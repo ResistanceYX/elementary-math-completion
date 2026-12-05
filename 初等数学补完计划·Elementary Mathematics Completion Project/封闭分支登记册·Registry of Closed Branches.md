@@ -1,7 +1,7 @@
 # 封闭分支登记册 · Registry of Closed Branches
 
-> 2026-12-03 建立；2026-12-05 按章程 v0.3 修订。C0—C5 已完成前辈工作补档，只作档案维护，不重写基础正典；B1 登记为限定范围施工闭合。所有评级均绑定对象与范围，不表示开放问题自动清零。  
-> Established 3 December 2026; revised 5 December 2026 under Charter v0.3. C0—C5 now have predecessor-work archives and receive archive maintenance only. B1 is registered as closed within its frozen construction scope. Every rating is scope-bound; no open problem is declared solved merely by a closure label.
+> 2026-12-03 建立；2026-12-05 按章程 v0.4 修订。C0—C5 已完成前辈工作补档，只作档案维护，不重写基础正典；B1、B2 均登记为限定范围施工闭合，B1 另有三项局部 L3 成果。B3—B5 只完成双语测绘与核心文献，不进入闭合登记。所有评级均绑定对象与范围，不表示开放问题自动清零。  
+> Established 3 December 2026; revised 5 December 2026 under Charter v0.4. C0—C5 now have predecessor-work archives and receive archive maintenance only. B1 and B2 are registered as closed within their frozen construction scopes, and B1 additionally has three scoped L3 results. B3—B5 have only bilingual surveys and core bibliographies and are not entered as closed. Every rating is scope-bound; no open problem is declared solved merely by a closure label.
 
 ---
 
@@ -66,15 +66,26 @@
 
 - **级别与对象**：冻结的 G01—G16 八坐标谱系、D7-A 判定规程及 Q01—Q12 七字段问题登记达到 **L1**；公理与定义、核心定理、方法与失效、习题解答、文献回指和研究边界组成的四模块教程达到 **L2**。本项不是 L4，也不是整个组合对策论学科的封闭宣言。
 - **裁决依据**：[《全书复核与边界固化》](分支·Branches/组合对策论·Combinatorial%20Game%20Theory/全书复核与边界固化·Whole-Book%20Review%20and%20Boundary%20Freeze.md)记录了逐章复核、唯一实质勘误 B1-R9-C01、46 道习题对账及全树验收。
-- **交付状态**：九轮施工闭合；九轮正式包包含 18 份 Markdown 和 8 个独立验算程序，共 26 份文件。ZIP 的 CRC、UTF-8 路径、实际解压、逐字节一致性及解压后程序复跑均通过。另有《未来工作与新对话任务书》v0.1，属于后续研究规格，不计入这 26 份文件，也不构成开工或成果登记。
-- **不得推出**：Q04、Q09、Q11 仍为 `OPEN_AS_OF`，Q07 仍为 `PREPRINT_CLAIM`，Q10 与 Q12 分别保持外部和本地有限计算状态。有限枚举不升级为全称定理，外部求解不归因于本书独立复现。
+- **交付状态**：九轮施工闭合；九轮正式包包含 18 份 Markdown 和 8 个独立验算程序，共 26 份文件。ZIP 的 CRC、UTF-8 路径、实际解压、逐字节一致性及解压后程序复跑均通过。《未来工作与新对话任务书》v0.1 不计入这 26 份文件；其中“尚未开工”的表述只保留立稿时的历史状态，当前成果以另册登记为准。
+- **后续局部 L3**：固定有限减法集游戏的 Grundy 层级一阶理论（L3-A-S）、加入实际解释的一元 Grundy 函数符号和任意有限嵌套项的扩张（L3-A-S-G）、一致有界深度的 LIA 可定义无偏博弈完整一阶理论（UBD）达到各自明确语言与模型类的 **局部 L3**。统一入口为[《局部 L3 成果登记》](分支·Branches/组合对策论·Combinatorial%20Game%20Theory/局部L3成果登记·Scoped%20L3%20Results%20Register.md)。授级依据是覆盖全部合法句子的一般证明；项目内第二实现不等于外部独立审稿。
+- **不得推出**：上述局部 L3 不推出 B1 整支 L3 或 L4。Q04、Q09、Q11 仍为 `OPEN_AS_OF`，Q07 仍为 `PREPRINT_CLAIM`，Q10 与 Q12 分别保持外部和本地有限计算状态。有限枚举不升级为全称定理，外部求解不归因于本书独立复现，局部成果也不自动建立学界原创性。
 - **接轨区**：完整超现实数、一般 loopy／无限博弈、深入温度理论、misère 统一代数、具体游戏的大规模求解与 AI 交叉均不在本次闭合范围内。
-- **后续治理**：本次九轮施工闭合，不自动启动 B2 或其他分支；新增研究、评级变更或后续施工须另行授权并更新核查日期。
+- **后续治理**：九轮教程和本轮局部成果分别登记；新增研究、评级变更或后续施工须另行授权并更新核查日期。
+
+## B2 · 迭代与递推 Iteration and Recurrence（限定范围闭合）
+
+- **级别与对象**：冻结的 I01—I26 八坐标谱系、A—E 区属、理论路由、证据状态与失效路径，连同 P01—P12 七字段问题登记达到 **L1**；第 1 轮校准、D2—D8 正文、83 道双语习题与解答、共享文献和七套独立验算组成的指定教程链达到 **L2**。
+- **裁决依据**：[《全书复核与边界固化》](分支·Branches/迭代与递推·Iteration%20and%20Recurrence/全书复核与边界固化·Whole-Book%20Review%20and%20Boundary%20Freeze.md)记录九轮全书复核、I12 参数端点修复、旧日志公式镜像同步、习题与程序对账及最终边界裁决。
+- **交付状态**：九轮施工闭合；完整树含 17 份 Markdown 和 7 个独立验算程序，共 24 份文件。原完整包和 `B2/` 短根目录兼容包均通过 CRC、UTF-8 路径、逐字节一致性、实际解压、Markdown 再解析及第 2—8 轮程序复跑。
+- **不得推出**：L1／L2 只覆盖明示冻结对象，不表示整个迭代与递推学科闭合。L3、L4 均未授予；原始 Collatz 全称命题等保持带日期开放状态，有限枚举、截断轨道、外部有限计算、预印本和证明检查器输出不得互相升级。
+- **接轨区**：实分析完备性、连续区间映射、选择工具、完整动力系统、Conway／FRACTRAN 的外部一般理论和原始 Collatz 全称命题不由本次评级吸收。
+- **后续治理**：第 7、8 轮当时“不授级”的文字保留为历史快照；当前状态以第 9 轮复核为准。新增研究或施工须另行授权，不回写历史日志来制造事后一致性。
 
 ## 修订记录
 
 - **2026-12-03**：建立 C0—C5 初始登记。
-- **2026-12-05**：回写 C0—C5 补档中待审核的归属、范围与接轨校正；新增 B1 限定范围 L1／L2 闭合记录。没有改变 C0—C5 的项目管理级别，但 C3 的 L3 对象被明确限缩为有限单位圆代数片段。
+- **2026-12-05（v0.3）**：回写 C0—C5 补档中待审核的归属、范围与接轨校正；新增 B1 限定范围 L1／L2 闭合记录。没有改变 C0—C5 的项目管理级别，但 C3 的 L3 对象被明确限缩为有限单位圆代数片段。
+- **2026-12-05（v0.4）**：新增 B2 限定范围 L1／L2 闭合记录；把 B1 的 L3-A-S、L3-A-S-G、UBD 登记为局部 L3，明确九轮冻结文件不变且不推出整支 L3／L4。B3—B5 仅测绘，不进入闭合登记。
 
 ---
 
@@ -139,12 +150,23 @@
 
 - **Levels and objects**: the frozen eight-coordinate registry G01—G16, Protocol D7-A, and seven-field problem registrations Q01—Q12 achieve **L1**; the four-module treatise comprising axioms and definitions, core theorems, methods and failure analysis, exercises with solutions, bibliographic back-references, and research boundaries achieves **L2**. This is neither L4 nor a declaration that the entire discipline is closed.
 - **Adjudication**: the [Whole-Book Review and Boundary Freeze](分支·Branches/组合对策论·Combinatorial%20Game%20Theory/全书复核与边界固化·Whole-Book%20Review%20and%20Boundary%20Freeze.md) records the chapter-by-chapter review, the sole substantive correction B1-R9-C01, reconciliation of 46 exercises, and whole-tree acceptance.
-- **Delivery status**: nine construction rounds are closed. The formal nine-round package contains 18 Markdown documents and 8 independent-check programs, for 26 files in total. ZIP CRC, UTF-8 paths, actual extraction, byte-for-byte identity, and execution of all eight extracted programs passed. The separate *Future Work and New-Session Brief* v0.1 is a later research specification, outside those 26 files and evidence neither of commencement nor of a result.
-- **Non-entailments**: Q04, Q09, and Q11 remain `OPEN_AS_OF`; Q07 remains `PREPRINT_CLAIM`; Q10 and Q12 retain their external and local finite-computation statuses. Finite enumeration is not promoted to a universal theorem, and external solutions are not attributed to independent reproduction by the treatise.
+- **Delivery status**: nine construction rounds are closed. The formal nine-round package contains 18 Markdown documents and 8 independent-check programs, for 26 files in total. ZIP CRC, UTF-8 paths, actual extraction, byte-for-byte identity, and execution of all eight extracted programs passed. The *Future Work and New-Session Brief* v0.1 is outside those 26 files; its statement that work had not started is retained only as its status at the time of drafting, while current results are registered separately.
+- **Later scoped L3 results**: the first-order theory of Grundy strata for a fixed finite subtraction game (L3-A-S), its expansion by an actually interpreted unary Grundy-function symbol and arbitrary finite nested terms (L3-A-S-G), and the complete first-order theory of LIA-definable impartial games of uniformly bounded depth (UBD) achieve **scoped L3** for their respective languages and model classes. The common entry point is the [*Scoped L3 Results Register*](分支·Branches/组合对策论·Combinatorial%20Game%20Theory/局部L3成果登记·Scoped%20L3%20Results%20Register.md). Each verdict rests on a general proof covering every legal sentence; a second implementation within the project is not external independent review.
+- **Non-entailments**: these scoped L3 verdicts imply neither branch-wide L3 nor L4. Q04, Q09, and Q11 remain `OPEN_AS_OF`; Q07 remains `PREPRINT_CLAIM`; Q10 and Q12 retain their external and local finite-computation statuses. Finite enumeration is not promoted to a universal theorem, external solutions are not attributed to independent reproduction by the treatise, and local results do not by themselves establish priority in the literature.
 - **Junction zones**: full surreal numbers, general loopy or infinite games, advanced temperature theory, unified misère algebra, large-scale solution campaigns for particular games, and AI intersections remain outside this closure.
-- **Further governance**: closure of these nine rounds does not automatically start B2 or any other branch. New research, rating changes, or further construction require separate authorization and a fresh verification date.
+- **Further governance**: the nine-round treatise and this round's scoped results are registered separately. New research, rating changes, or further construction require separate authorization and a fresh verification date.
+
+## B2 · Iteration and Recurrence (Scoped Closure)
+
+- **Levels and objects**: the frozen eight-coordinate registry I01—I26, zones A—E, theory routes, evidence statuses, and failure paths, together with the seven-field problem registrations P01—P12, achieve **L1**. The designated treatise chain comprising the Round-1 calibration, D2—D8, 83 bilingual exercises and solutions, the shared bibliography, and seven independent-check programs achieves **L2**.
+- **Adjudication**: the [Whole-Book Review and Boundary Freeze](分支·Branches/迭代与递推·Iteration%20and%20Recurrence/全书复核与边界固化·Whole-Book%20Review%20and%20Boundary%20Freeze.md) records the nine-round review, the I12 parameter-endpoint repair, formula-mirror synchronization in old logs, exercise and program reconciliation, and the final boundary verdict.
+- **Delivery status**: nine construction rounds are closed. The complete tree contains 17 Markdown documents and 7 independent-check programs, for 24 files in total. Both the original complete package and the short-path package with root `B2/` passed CRC, UTF-8 path, byte-identity, actual-extraction, renewed Markdown-parsing, and Round-2—8 program-execution checks.
+- **Non-entailments**: L1/L2 covers only the expressly frozen objects, not the whole discipline of iteration and recurrence. Neither L3 nor L4 is awarded. The original universal Collatz proposition and other dated open statuses remain open; finite enumeration, truncated orbits, external finite computations, preprints, and proof-checker outputs are not promoted into one another.
+- **Junction zones**: real-analytic completeness, continuous interval maps, choice machinery, full dynamical systems, the external general theories of Conway/FRACTRAN, and the original universal Collatz proposition are not absorbed by this rating.
+- **Further governance**: the Round-7 and Round-8 statements that no rating was awarded remain dated historical snapshots; the Round-9 review controls current status. New research or construction requires separate authorization, and historical logs are not rewritten to manufacture retrospective agreement.
 
 ## Revision History
 
 - **3 December 2026**: established the initial C0—C5 registry.
-- **5 December 2026**: incorporated the pending attribution, scope, and junction corrections recorded in the C0—C5 supplements, and added B1's scoped L1/L2 closure. The project-management levels of C0—C5 are unchanged, but C3's L3 object is explicitly narrowed to the finite unit-circle algebraic fragment.
+- **5 December 2026 (v0.3)**: incorporated the pending attribution, scope, and junction corrections recorded in the C0—C5 supplements, and added B1's scoped L1/L2 closure. The project-management levels of C0—C5 are unchanged, but C3's L3 object is explicitly narrowed to the finite unit-circle algebraic fragment.
+- **5 December 2026 (v0.4)**: added B2's scoped L1/L2 closure and registered B1's L3-A-S, L3-A-S-G, and UBD as scoped L3 results. The 26 files in B1's frozen Round-9 delivery remain unchanged, and no branch-wide L3 or L4 follows. B3—B5 are surveyed only and are not entered as closed.

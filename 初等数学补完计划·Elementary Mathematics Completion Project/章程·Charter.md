@@ -1,8 +1,10 @@
-# 初等数学补完计划 · 章程 v0.3
+# 初等数学补完计划 · 章程 v0.4
 
 > v0.1（2026-12-03）起草 → v0.2（2026-12-03）修订：① 增补初等数学的明确定义；② 台账纳入已封闭分支，使谱系完整；③ 每个已封闭分支明确与高等数学的接轨；④ 确立双语命名与双语文档规范；⑤ 确立目录规范：小分支文档置于其大分支文件夹内，已封闭大分支不再细化小分支。  
-> v0.3（2026-12-05）修订：① 评级必须绑定对象与范围，禁止把局部评级扩张为整支或 L4；② 回写 C0—C5 前辈工作补档已提出的总账校正；③ C3 的 L3 限定于有限单位圆代数片段；④ 允许 C 系列各设一个档案文件夹，但不重开基础教程施工；⑤ 登记 B1 九轮施工闭合及限定范围 L1／L2 通过。纲领与初等数学的工具判据不变。  
-> v0.3 (5 December 2026): scope every rating to a stated object; incorporate the corrections recorded in the C0—C5 archive supplements; restrict C3's L3 verdict to the finite unit-circle algebraic fragment; permit one archive folder per series-C branch without reopening textbook construction; and register B1's nine completed rounds and scoped L1/L2 pass. The charter and the tool criterion for elementary mathematics are unchanged.
+> v0.3（2026-12-05）修订：① 评级必须绑定对象与范围，禁止把局部评级扩张为整支或 L4；② 回写 C0—C5 前辈工作补档已提出的总账校正；③ C3 的 L3 限定于有限单位圆代数片段；④ 允许 C 系列各设一个档案文件夹，但不重开基础教程施工；⑤ 登记 B1 九轮施工闭合及限定范围 L1／L2 通过。  
+> v0.4（2026-12-05）修订：① 登记 B2 九轮施工闭合及限定范围 L1／L2 通过；② 将 B1 已完成的 L3-A-S、L3-A-S-G、UBD 三项局部 L3 成果接入总账，但不改授 B1 整支 L3 或 L4；③ 将 B3、B4、B5 分别登记为“双语测绘与核心文献已建立，待授权施工”，本轮不授级；④ B6 数学游戏与谜题谱系仍留在未测绘候选池。历史轮次记录不回写，纲领与初等数学的工具判据不变。  
+> v0.3 (5 December 2026): scope every rating to a stated object; incorporate the corrections recorded in the C0—C5 archive supplements; restrict C3's L3 verdict to the finite unit-circle algebraic fragment; permit one archive folder per series-C branch without reopening textbook construction; and register B1's nine completed rounds and scoped L1/L2 pass.  
+> v0.4 (5 December 2026): register B2's nine completed rounds and scoped L1/L2 pass; incorporate B1's completed scoped L3 results L3-A-S, L3-A-S-G, and UBD without awarding branch-wide L3 or L4; register B3, B4, and B5 separately as having bilingual surveys and core bibliographies, awaiting construction authorization and receiving no rating in this revision; and leave B6, games and puzzles, in the unsurveyed candidate pool. Historical round records are not rewritten, and the charter and tool criterion remain unchanged.
 
 ---
 
@@ -65,9 +67,12 @@
 
 | 编号 | 分支 | 状态 | 目标 | 与高等数学的接轨 |
 |---|---|---|---|---|
-| B1 | 组合对策论 | 九轮施工闭合，完整包验收通过 | 冻结谱系与指定问题类型 L1 通过；四模块教程 L2 通过；不是 L4 | 超现实数、完整 loopy／无限理论、深入温度理论与 misère 统一代数仍为接轨区 |
-| B2 | 迭代与递推 | 已测绘，本批只测绘画边界 | B 区 L2 + 边界图 | 动力系统（费根鲍姆普适性）；不可判定性（Conway 1972/1987） |
-| B3+ | 候选池 | 未测绘 | 待定 | 现代三角形几何 / 组合几何 / 初等概率基础 / 数学游戏与谜题谱系 |
+| B1 | 组合对策论 | 九轮教程施工闭合；后续局部 L3 成果已另册登记 | 冻结谱系与指定问题登记 L1 通过；四模块教程 L2 通过；L3-A-S、L3-A-S-G、UBD 仅获局部 L3；整支 L3 与 L4 均未授予 | 超现实数、完整 loopy／无限理论、深入温度理论与 misère 统一代数仍为接轨区 |
+| B2 | 迭代与递推 | 九轮施工闭合，完整包与短路径兼容包验收通过 | 冻结的 I01—I26 谱系与 P01—P12 问题登记 L1 通过；指定教程链 L2 通过；L3、L4 未授予 | 动力系统、实分析、算法复杂性与逻辑可判定性仍为接轨区 |
+| B3 | 现代三角形几何 | 双语测绘与核心文献已建立，待授权施工 | T01—T08 版图和后续 L1／L2／局部 L3 候选闸门已列；本轮不授级 | 射影与代数几何、实代数判定、符号计算和形式化 |
+| B4 | 组合几何 | 双语测绘与核心文献已建立，待授权施工 | CG01—CG08 版图和证据分层已列；本轮不授级 | 离散与计算几何、代数与概率方法、 Ramsey 理论、实代数与形式化 |
+| B5 | 初等概率基础 | 双语测绘与核心文献已建立，待授权施工 | EP01—EP08 版图及有限核心／测度论／概率逻辑边界已列；本轮不授级 | 测度论、随机过程、极限定理和概率逻辑 |
+| B6 | 数学游戏与谜题谱系 | 未测绘候选；不自动启动 | 待定 | 待定 |
 
 ## 3. 工作方法（三段式）
 
@@ -89,6 +94,7 @@
 - **交付**：L1 分类（游戏谱系 + 问题类型谱系）、L2 教材初稿（四模块）、习题与解答。
 - **明确排除**：具体博弈的计算求解攻关（复杂度警告区）、misère 统一代数前沿、与 AI 的交叉。
 - **闭合结果（2026-12-05 登记）**：九轮施工闭合；G01—G16、D7-A、Q01—Q12 等冻结对象达到限定范围 L1，四模块教程达到 L2。最终交付为 18 份 Markdown、8 个独立验算程序及 46 道双语习题解答。开放问题、预印本和有限计算状态均不因此升级；依据为 B1《全书复核与边界固化》。2026-12-05 另立的《未来工作与新对话任务书》只是后续研究规格，不计入上述 26 份正式交付，不预授 L3、L4 或原创性结论。
+- **后续局部 L3 登记（2026-12-05 增补）**：固定有限减法集游戏的 Grundy 层级一阶理论（L3-A-S）、其实际解释的一元 Grundy 函数符号及任意有限嵌套项扩张（L3-A-S-G），以及一致有界深度的 LIA 可定义无偏博弈完整一阶理论（UBD），已由[《局部 L3 成果登记》](分支·Branches/组合对策论·Combinatorial%20Game%20Theory/局部L3成果登记·Scoped%20L3%20Results%20Register.md)统一登记。授级依据是覆盖各自全部合法句子的一般证明，不是有限回归次数；九轮冻结的 26 份文件保持原样。这些局部结果不推出 B1 整支 L3、L4、外部独立审稿或学界原创性。
 
 ## 6. 治理与母项目占位
 
@@ -176,9 +182,12 @@ Details: see *Registry of Closed Branches*.
 
 | ID | Branch | Status | Goal | Junction with higher mathematics |
 |---|---|---|---|---|
-| B1 | Combinatorial game theory | Nine construction rounds closed; complete package accepted | Scoped L1 pass for the frozen taxonomy and specified problem types; L2 pass for the four-module treatise; not L4 | Full surreal numbers, general loopy/infinite theory, advanced temperature theory, and unified misère algebra remain junction zones |
-| B2 | Iteration and recurrence | Surveyed; boundary mapping only this phase | Zone-B L2 + boundary map | Dynamical systems (Feigenbaum universality); undecidability (Conway 1972/1987) |
-| B3+ | Candidate pool | unsurveyed | TBD | Modern triangle geometry / combinatorial geometry / elementary probability foundations / games and puzzles |
+| B1 | Combinatorial game theory | Nine treatise-construction rounds closed; later scoped L3 results registered separately | Scoped L1 pass for the frozen taxonomy and problem register; L2 pass for the four-module treatise; L3-A-S, L3-A-S-G, and UBD receive only scoped L3; neither branch-wide L3 nor L4 is awarded | Full surreal numbers, general loopy/infinite theory, advanced temperature theory, and unified misère algebra remain junction zones |
+| B2 | Iteration and recurrence | Nine construction rounds closed; complete and short-path packages accepted | Scoped L1 pass for frozen I01—I26 and P01—P12; L2 pass for the designated treatise chain; neither L3 nor L4 awarded | Dynamical systems, real analysis, algorithmic complexity, and logical decidability remain junction zones |
+| B3 | Modern triangle geometry | Bilingual survey and core bibliography established; awaiting construction authorization | T01—T08 map and later L1/L2/scoped-L3 gates stated; no rating in this revision | Projective and algebraic geometry, real-algebraic decision methods, symbolic computation, and formalization |
+| B4 | Combinatorial geometry | Bilingual survey and core bibliography established; awaiting construction authorization | CG01—CG08 map and evidence tiers stated; no rating in this revision | Discrete and computational geometry, algebraic and probabilistic methods, Ramsey theory, real algebra, and formalization |
+| B5 | Elementary probability foundations | Bilingual survey and core bibliography established; awaiting construction authorization | EP01—EP08 map and finite-core/measure-theory/probability-logic boundaries stated; no rating in this revision | Measure theory, stochastic processes, limit theorems, and probabilistic logic |
+| B6 | Genealogy of mathematical games and puzzles | Unsurveyed candidate; no automatic start | TBD | TBD |
 
 ## 3. Method (Three Phases)
 
@@ -200,6 +209,7 @@ Details: see *Registry of Closed Branches*.
 - **Deliverables**: L1 classification (game genealogy + problem-type genealogy), L2 treatise draft (four modules), exercises with solutions.
 - **Explicit exclusions**: computational solving campaigns for specific games (complexity warning zone), the misère algebraic frontier, intersections with AI.
 - **Closure result (registered 5 December 2026)**: nine construction rounds are closed. The frozen objects G01—G16, D7-A, and Q01—Q12 achieve scoped L1, and the four-module treatise achieves L2. The final delivery contains 18 Markdown documents, 8 independent-check programs, and bilingual solutions to 46 exercises. Open, preprint, and finite-computation statuses are not upgraded by this verdict; the controlling record is B1's *Whole-Book Review and Boundary Freeze*. The separately dated *Future Work and New-Session Brief* of 5 December 2026 is only a later research specification: it is outside the 26-file formal delivery and grants no L3, L4, or originality claim.
+- **Later scoped L3 register (added 5 December 2026)**: the first-order theory of Grundy strata for a fixed finite subtraction game (L3-A-S), its expansion by an actually interpreted unary Grundy-function symbol and arbitrary finite nested terms (L3-A-S-G), and the complete first-order theory of LIA-definable impartial games of uniformly bounded depth (UBD) are consolidated in the [*Scoped L3 Results Register*](分支·Branches/组合对策论·Combinatorial%20Game%20Theory/局部L3成果登记·Scoped%20L3%20Results%20Register.md). Each rating rests on a general proof covering every legal sentence in its stated language, not on a finite regression count. The 26 frozen Round-9 files remain unchanged. These local results imply neither branch-wide L3 nor L4, external independent review, or priority in the literature.
 
 ## 6. Governance and Parent-Project Placeholder
 
