@@ -1,0 +1,1194 @@
+#!/usr/bin/env python3
+"""
+一致有界深度博弈完整理论参考判定器
+Reference Decider for the Full Theory of Uniformly Bounded-Depth Games
+
+实现范围 / Implemented scope:
+  一般 LIA 项与公式 AST、合法迁移、正常形式 (NF)、累积 W_i/L_i、
+  Cov_i/Disj_i、任意对象一阶公式的捕捉规避翻译、已知上界判定、
+  未知上界承诺搜索，以及 Z3 后端真值判定。
+  General LIA term/formula ASTs, legal moves, normal form (NF), cumulative
+  W_i/L_i, Cov_i/Disj_i, capture-avoiding translation of arbitrary object
+  first-order formulas, known-bound decision, unknown-bound promise search,
+  and solver-backed truth decision with Z3.
+
+真值纪律 / Truth discipline:
+  对闭句 psi 查询 Not(psi)：unsat => TRUE，sat => FALSE；
+  unknown => UNKNOWN，异常或无法识别的响应 => BACKEND_ERROR。
+  搜索上限 => SEARCH_LIMIT。所有非确定状态的真值均为 null。
+  For a sentence psi, query Not(psi): unsat => TRUE and sat => FALSE;
+  unknown => UNKNOWN; errors/unrecognised responses => BACKEND_ERROR;
+  a search cap => SEARCH_LIMIT. Every non-definite status has null truth.
+
+边界 / Boundary:
+  本程序是可复现参考实现，不是第二个数学证明、外部独立审稿、Lean
+  形式化或承诺识别器。有限回归不替代第二轮的一般证明。
+  This is a reproducible reference implementation, not a second mathematical
+  proof, external independent review, Lean formalization, or promise
+  recognizer. Finite regressions do not replace the general Round 2 proof.
+
+运行 / Run:
+  python3 "一致有界深度博弈完整理论判定器·Bounded-Depth Full-Theory Decider.txt" --self-test
+
+依赖 / Dependencies: Python 3.10+，z3-solver（实测 Z3 5.4.2）。
+"""
+
+from __future__ import annotations
+
+import argparse
+import functools
+import hashlib
+import json
+from dataclasses import dataclass
+from typing import Iterable
+
+import z3
+
+VERSION = "R3.0"
+DEFAULT_TIMEOUT_MS = 20_000
+
+
+# ----------------------------- 项 / Terms -----------------------------
+
+@dataclass(frozen=True)
+class Var:
+    name: str
+
+
+@dataclass(frozen=True)
+class Const:
+    value: int
+
+
+@dataclass(frozen=True)
+class Add:
+    left: object
+    right: object
+
+
+@dataclass(frozen=True)
+class Sub:
+    left: object
+    right: object
+
+
+@dataclass(frozen=True)
+class Scale:
+    coefficient: int
+    term: object
+
+
+# ---------------------------- 公式 / Formulas --------------------------
+
+@dataclass(frozen=True)
+class Bool:
+    value: bool
+
+
+@dataclass(frozen=True)
+class Eq:
+    left: object
+    right: object
+
+
+@dataclass(frozen=True)
+class Le:
+    left: object
+    right: object
+
+
+@dataclass(frozen=True)
+class Cong:
+    modulus: int
+    left: object
+    right: object
+
+
+@dataclass(frozen=True)
+class Not:
+    body: object
+
+
+@dataclass(frozen=True)
+class And:
+    left: object
+    right: object
+
+
+@dataclass(frozen=True)
+class Or:
+    left: object
+    right: object
+
+
+@dataclass(frozen=True)
+class Imp:
+    left: object
+    right: object
+
+
+@dataclass(frozen=True)
+class Iff:
+    left: object
+    right: object
+
+
+@dataclass(frozen=True)
+class Exists:
+    name: str
+    body: object
+
+
+@dataclass(frozen=True)
+class ForAll:
+    name: str
+    body: object
+
+
+@dataclass(frozen=True)
+class Win:
+    terms: tuple[object, ...]
+
+
+@dataclass(frozen=True)
+class Lose:
+    terms: tuple[object, ...]
+
+
+@dataclass(frozen=True)
+class CAtom:
+    terms: tuple[object, ...]
+
+
+@dataclass(frozen=True)
+class EAtom:
+    terms: tuple[object, ...]
+
+
+@dataclass(frozen=True)
+class MAtom:
+    predecessor: tuple[object, ...]
+    successor: tuple[object, ...]
+
+
+OBJECT_ATOMS = (Win, Lose, CAtom, EAtom, MAtom)
+QUANTIFIERS = (Exists, ForAll)
+BINARY_CONNECTIVES = (And, Or, Imp, Iff)
+
+
+def conjunction(items: Iterable[object]) -> object:
+    values = tuple(items)
+    result = Bool(True)
+    for item in reversed(values):
+        result = And(item, result)
+    return result
+
+
+def disjunction(items: Iterable[object]) -> object:
+    values = tuple(items)
+    result = Bool(False)
+    for item in reversed(values):
+        result = Or(item, result)
+    return result
+
+
+def exists_many(names: Iterable[str], body: object) -> object:
+    result = body
+    for name in reversed(tuple(names)):
+        result = Exists(name, result)
+    return result
+
+
+def forall_many(names: Iterable[str], body: object) -> object:
+    result = body
+    for name in reversed(tuple(names)):
+        result = ForAll(name, result)
+    return result
+
+
+def Ge(left: object, right: object) -> object:
+    return Le(right, left)
+
+
+def Gt(left: object, right: object) -> object:
+    return Not(Le(left, right))
+
+
+def Lt(left: object, right: object) -> object:
+    return Not(Le(right, left))
+
+
+def validate_term(term: object) -> None:
+    if isinstance(term, Var):
+        if not isinstance(term.name, str) or not term.name:
+            raise ValueError("Variable name must be nonempty / 变量名必须非空")
+        return
+    if isinstance(term, Const):
+        if type(term.value) is not int:
+            raise ValueError("Integer constant must be an int / 整数常量必须是 int")
+        return
+    if isinstance(term, (Add, Sub)):
+        validate_term(term.left)
+        validate_term(term.right)
+        return
+    if isinstance(term, Scale):
+        if type(term.coefficient) is not int:
+            raise ValueError("Scale coefficient must be an int / 常数倍系数必须是 int")
+        validate_term(term.term)
+        return
+    raise ValueError(f"Unknown term node / 未知项节点: {term!r}")
+
+
+def validate_formula(formula: object, allow_object: bool = True) -> None:
+    if isinstance(formula, Bool):
+        if type(formula.value) is not bool:
+            raise ValueError("Bool value must be bool / Bool 值必须是布尔值")
+        return
+    if isinstance(formula, (Eq, Le)):
+        validate_term(formula.left)
+        validate_term(formula.right)
+        return
+    if isinstance(formula, Cong):
+        if type(formula.modulus) is not int or formula.modulus < 2:
+            raise ValueError("Congruence modulus must be >= 2 / 同余模数必须至少为 2")
+        validate_term(formula.left)
+        validate_term(formula.right)
+        return
+    if isinstance(formula, Not):
+        validate_formula(formula.body, allow_object)
+        return
+    if isinstance(formula, BINARY_CONNECTIVES):
+        validate_formula(formula.left, allow_object)
+        validate_formula(formula.right, allow_object)
+        return
+    if isinstance(formula, QUANTIFIERS):
+        if not isinstance(formula.name, str) or not formula.name:
+            raise ValueError("Quantifier name must be nonempty / 量词变量名必须非空")
+        validate_formula(formula.body, allow_object)
+        return
+    if isinstance(formula, OBJECT_ATOMS):
+        if not allow_object:
+            raise ValueError(f"Object atom in pure LIA output / 纯 LIA 输出仍含对象原子: {formula!r}")
+        tuples = (formula.predecessor, formula.successor) if isinstance(formula, MAtom) else (formula.terms,)
+        for terms in tuples:
+            if not isinstance(terms, tuple):
+                raise ValueError("Atom terms must be tuples / 原子项列表必须是 tuple")
+            for term in terms:
+                validate_term(term)
+        return
+    raise ValueError(f"Unknown formula node / 未知公式节点: {formula!r}")
+
+
+def term_variables(term: object) -> set[str]:
+    if isinstance(term, Var):
+        return {term.name}
+    if isinstance(term, Const):
+        return set()
+    if isinstance(term, (Add, Sub)):
+        return term_variables(term.left) | term_variables(term.right)
+    if isinstance(term, Scale):
+        return term_variables(term.term)
+    raise ValueError(f"Unknown term / 未知项: {term!r}")
+
+
+def free_variables(formula: object) -> set[str]:
+    if isinstance(formula, Bool):
+        return set()
+    if isinstance(formula, (Eq, Le)):
+        return term_variables(formula.left) | term_variables(formula.right)
+    if isinstance(formula, Cong):
+        return term_variables(formula.left) | term_variables(formula.right)
+    if isinstance(formula, Not):
+        return free_variables(formula.body)
+    if isinstance(formula, BINARY_CONNECTIVES):
+        return free_variables(formula.left) | free_variables(formula.right)
+    if isinstance(formula, QUANTIFIERS):
+        return free_variables(formula.body) - {formula.name}
+    if isinstance(formula, MAtom):
+        result = set()
+        for term in formula.predecessor + formula.successor:
+            result |= term_variables(term)
+        return result
+    if isinstance(formula, (Win, Lose, CAtom, EAtom)):
+        result = set()
+        for term in formula.terms:
+            result |= term_variables(term)
+        return result
+    raise ValueError(f"Unknown formula / 未知公式: {formula!r}")
+
+
+def all_names(formula: object) -> set[str]:
+    result = free_variables(formula)
+    if isinstance(formula, Not):
+        return result | all_names(formula.body)
+    if isinstance(formula, BINARY_CONNECTIVES):
+        return result | all_names(formula.left) | all_names(formula.right)
+    if isinstance(formula, QUANTIFIERS):
+        return result | {formula.name} | all_names(formula.body)
+    return result
+
+
+# -------------------- 捕捉规避替换 / Capture-avoiding substitution --------------------
+
+_FRESH_COUNTER = 0
+
+
+def fresh_name(reserved: set[str]) -> str:
+    global _FRESH_COUNTER
+    while True:
+        name = f"__ubd3_fresh_{_FRESH_COUNTER}"
+        _FRESH_COUNTER += 1
+        if name not in reserved:
+            return name
+
+
+def substitute_term(term: object, mapping: dict[str, object]) -> object:
+    if isinstance(term, Var):
+        return mapping.get(term.name, term)
+    if isinstance(term, Const):
+        return term
+    if isinstance(term, Add):
+        return Add(substitute_term(term.left, mapping), substitute_term(term.right, mapping))
+    if isinstance(term, Sub):
+        return Sub(substitute_term(term.left, mapping), substitute_term(term.right, mapping))
+    if isinstance(term, Scale):
+        return Scale(term.coefficient, substitute_term(term.term, mapping))
+    raise ValueError(f"Unknown term in substitution / 替换中的未知项: {term!r}")
+
+
+def substitute_formula(formula: object, mapping: dict[str, object]) -> object:
+    """同时替换自由变量；内层同名量词正确遮蔽 / Simultaneous free substitution."""
+    if not mapping:
+        return formula
+    for variable, replacement in mapping.items():
+        if not isinstance(variable, str) or not variable:
+            raise ValueError("Substitution key must be a variable name / 替换键必须是变量名")
+        validate_term(replacement)
+
+    if isinstance(formula, Bool):
+        return formula
+    if isinstance(formula, (Eq, Le)):
+        return type(formula)(
+            substitute_term(formula.left, mapping),
+            substitute_term(formula.right, mapping),
+        )
+    if isinstance(formula, Cong):
+        return Cong(
+            formula.modulus,
+            substitute_term(formula.left, mapping),
+            substitute_term(formula.right, mapping),
+        )
+    if isinstance(formula, Not):
+        return Not(substitute_formula(formula.body, mapping))
+    if isinstance(formula, BINARY_CONNECTIVES):
+        return type(formula)(
+            substitute_formula(formula.left, mapping),
+            substitute_formula(formula.right, mapping),
+        )
+    if isinstance(formula, QUANTIFIERS):
+        variable = formula.name
+        local = {key: value for key, value in mapping.items() if key != variable}
+        if not local:
+            return formula
+        body = formula.body
+        bound_name = variable
+        needs_rename = variable in free_variables(body) and any(
+            variable in term_variables(replacement) for replacement in local.values()
+        )
+        if needs_rename:
+            reserved = all_names(formula) | set(local)
+            for replacement in local.values():
+                reserved |= term_variables(replacement)
+            bound_name = fresh_name(reserved)
+            body = substitute_formula(body, {variable: Var(bound_name)})
+        body = substitute_formula(body, local)
+        return type(formula)(bound_name, body)
+    if isinstance(formula, MAtom):
+        return MAtom(
+            tuple(substitute_term(term, mapping) for term in formula.predecessor),
+            tuple(substitute_term(term, mapping) for term in formula.successor),
+        )
+    if isinstance(formula, (Win, Lose, CAtom, EAtom)):
+        return type(formula)(tuple(substitute_term(term, mapping) for term in formula.terms))
+    raise ValueError(f"Unknown formula in substitution / 替换中的未知公式: {formula!r}")
+
+
+def term_nodes(term: object) -> int:
+    if isinstance(term, (Var, Const)):
+        return 1
+    if isinstance(term, (Add, Sub)):
+        return 1 + term_nodes(term.left) + term_nodes(term.right)
+    if isinstance(term, Scale):
+        return 1 + term_nodes(term.term)
+    raise ValueError(f"Unknown term / 未知项: {term!r}")
+
+
+def formula_nodes(formula: object) -> int:
+    if isinstance(formula, Bool):
+        return 1
+    if isinstance(formula, (Eq, Le)):
+        return 1 + term_nodes(formula.left) + term_nodes(formula.right)
+    if isinstance(formula, Cong):
+        return 1 + term_nodes(formula.left) + term_nodes(formula.right)
+    if isinstance(formula, Not):
+        return 1 + formula_nodes(formula.body)
+    if isinstance(formula, BINARY_CONNECTIVES):
+        return 1 + formula_nodes(formula.left) + formula_nodes(formula.right)
+    if isinstance(formula, QUANTIFIERS):
+        return 1 + formula_nodes(formula.body)
+    if isinstance(formula, MAtom):
+        return 1 + sum(term_nodes(t) for t in formula.predecessor + formula.successor)
+    if isinstance(formula, (Win, Lose, CAtom, EAtom)):
+        return 1 + sum(term_nodes(t) for t in formula.terms)
+    raise ValueError(f"Unknown formula / 未知公式: {formula!r}")
+
+
+def quantifier_count(formula: object) -> int:
+    if isinstance(formula, QUANTIFIERS):
+        return 1 + quantifier_count(formula.body)
+    if isinstance(formula, Not):
+        return quantifier_count(formula.body)
+    if isinstance(formula, BINARY_CONNECTIVES):
+        return quantifier_count(formula.left) + quantifier_count(formula.right)
+    return 0
+
+
+# ------------------------- 博弈与逐层公式 / Game and layers -------------------------
+
+@dataclass(frozen=True)
+class Game:
+    name: str
+    state: tuple[str, ...]
+    prime: tuple[str, ...]
+    C: object
+    E: object
+    T: object
+
+    @property
+    def r(self) -> int:
+        return len(self.state)
+
+    @property
+    def M(self) -> object:
+        return legal_move(self)
+
+
+def validate_game(game: Game) -> None:
+    if not isinstance(game, Game):
+        raise ValueError("Expected Game / 需要 Game 对象")
+    if not game.name or len(game.state) < 1 or len(game.prime) != len(game.state):
+        raise ValueError("Invalid game name or state dimension / 博弈名或状态维数无效")
+    if len(set(game.state)) != len(game.state) or len(set(game.prime)) != len(game.prime):
+        raise ValueError("State variables must be distinct / 状态变量必须互异")
+    if set(game.state) & set(game.prime):
+        raise ValueError("State and successor variables must be disjoint / 前态与后态变量必须互异")
+    if any(not isinstance(name, str) or not name for name in game.state + game.prime):
+        raise ValueError("Invalid variable name / 变量名无效")
+    for formula in (game.C, game.E, game.T):
+        validate_formula(formula, allow_object=False)
+    if not free_variables(game.C) <= set(game.state):
+        raise ValueError("C has non-state free variables / C 含非状态自由变量")
+    if not free_variables(game.E) <= set(game.state):
+        raise ValueError("E has non-state free variables / E 含非状态自由变量")
+    if not free_variables(game.T) <= set(game.state + game.prime):
+        raise ValueError("T has unrelated free variables / T 含无关自由变量")
+
+
+@functools.lru_cache(maxsize=None)
+def legal_move(game: Game) -> object:
+    validate_game(game)
+    successor_legal = substitute_formula(game.C, dict(zip(game.state, tuple(Var(v) for v in game.prime))))
+    return conjunction((game.C, game.T, successor_legal))
+
+
+@functools.lru_cache(maxsize=None)
+def normal_form(game: Game) -> object:
+    validate_game(game)
+    no_successor = Not(exists_many(game.prime, game.M))
+    return forall_many(game.state, Imp(game.C, Iff(game.E, no_successor)))
+
+
+@functools.lru_cache(maxsize=None)
+def layers(game: Game, index: int) -> tuple[object, object]:
+    validate_game(game)
+    if type(index) is not int or index < 0:
+        raise ValueError("Layer index must be a nonnegative int / 层数必须是非负 int")
+    if index == 0:
+        return Bool(False), And(game.C, game.E)
+    previous_w, previous_l = layers(game, index - 1)
+    to_prime = dict(zip(game.state, tuple(Var(v) for v in game.prime)))
+    previous_l_prime = substitute_formula(previous_l, to_prime)
+    previous_w_prime = substitute_formula(previous_w, to_prime)
+    current_a = And(
+        game.C,
+        exists_many(game.prime, And(game.M, previous_l_prime)),
+    )
+    current_b = conjunction((
+        game.C,
+        Not(game.E),
+        forall_many(game.prime, Imp(game.M, previous_w_prime)),
+    ))
+    return Or(previous_w, current_a), Or(previous_l, current_b)
+
+
+@functools.lru_cache(maxsize=None)
+def coverage(game: Game, index: int) -> object:
+    winning, losing = layers(game, index)
+    return forall_many(game.state, Imp(game.C, Or(winning, losing)))
+
+
+@functools.lru_cache(maxsize=None)
+def disjointness(game: Game, index: int) -> object:
+    winning, losing = layers(game, index)
+    return forall_many(game.state, Not(And(winning, losing)))
+
+
+def atom_arity(atom: object) -> tuple[int, ...]:
+    if isinstance(atom, MAtom):
+        return len(atom.predecessor), len(atom.successor)
+    if isinstance(atom, (Win, Lose, CAtom, EAtom)):
+        return (len(atom.terms),)
+    raise ValueError(f"Not an object atom / 不是对象原子: {atom!r}")
+
+
+@functools.lru_cache(maxsize=None)
+def translate(game: Game, index: int, formula: object) -> object:
+    """实现一般对象公式的 R_i / Implement R_i for general object formulas."""
+    validate_game(game)
+    validate_formula(formula, allow_object=True)
+    if type(index) is not int or index < 0:
+        raise ValueError("Translation layer must be nonnegative / 翻译层数必须非负")
+    original_free = free_variables(formula)
+    winning, losing = layers(game, index)
+
+    def rec(node: object) -> object:
+        if isinstance(node, (Bool, Eq, Le, Cong)):
+            return node
+        if isinstance(node, Not):
+            return Not(rec(node.body))
+        if isinstance(node, BINARY_CONNECTIVES):
+            return type(node)(rec(node.left), rec(node.right))
+        if isinstance(node, QUANTIFIERS):
+            return type(node)(node.name, rec(node.body))
+        if isinstance(node, (Win, Lose, CAtom, EAtom)):
+            if len(node.terms) != game.r:
+                raise ValueError(f"Atom arity mismatch / 原子元数不符: {node!r}")
+            mapping = dict(zip(game.state, node.terms))
+            if isinstance(node, Win):
+                template = winning
+            elif isinstance(node, Lose):
+                template = losing
+            elif isinstance(node, CAtom):
+                template = game.C
+            else:
+                template = game.E
+            return substitute_formula(template, mapping)
+        if isinstance(node, MAtom):
+            if len(node.predecessor) != game.r or len(node.successor) != game.r:
+                raise ValueError(f"Move atom arity mismatch / 迁移原子元数不符: {node!r}")
+            mapping = dict(zip(game.state + game.prime, node.predecessor + node.successor))
+            return substitute_formula(game.M, mapping)
+        raise ValueError(f"Unknown object formula / 未知对象公式: {node!r}")
+
+    result = rec(formula)
+    validate_formula(result, allow_object=False)
+    if free_variables(result) != original_free:
+        raise AssertionError("Translation changed free variables / 翻译改变了自由变量")
+    return result
+
+
+# ---------------------- 纯 LIA 到 Z3 / Pure LIA to Z3 ----------------------
+
+@dataclass(frozen=True)
+class Compilation:
+    expression: object
+    binders: tuple[str, ...]
+    sexpr: str
+    sha256: str
+
+
+class PureCompiler:
+    def __init__(self):
+        self.counter = 0
+        self.binders: list[str] = []
+
+    def term(self, term: object, env: dict[str, object]):
+        if isinstance(term, Var):
+            if term.name not in env:
+                raise ValueError(f"Unbound backend variable / 后端自由变量: {term.name}")
+            return env[term.name]
+        if isinstance(term, Const):
+            return z3.IntVal(term.value)
+        if isinstance(term, Add):
+            return self.term(term.left, env) + self.term(term.right, env)
+        if isinstance(term, Sub):
+            return self.term(term.left, env) - self.term(term.right, env)
+        if isinstance(term, Scale):
+            return z3.IntVal(term.coefficient) * self.term(term.term, env)
+        raise ValueError(f"Non-LIA term reached backend / 非 LIA 项到达后端: {term!r}")
+
+    def formula(self, formula: object, env: dict[str, object]):
+        if isinstance(formula, Bool):
+            return z3.BoolVal(formula.value)
+        if isinstance(formula, Eq):
+            return self.term(formula.left, env) == self.term(formula.right, env)
+        if isinstance(formula, Le):
+            return self.term(formula.left, env) <= self.term(formula.right, env)
+        if isinstance(formula, Cong):
+            difference = self.term(formula.left, env) - self.term(formula.right, env)
+            return difference % formula.modulus == 0
+        if isinstance(formula, Not):
+            return z3.Not(self.formula(formula.body, env))
+        if isinstance(formula, And):
+            return z3.And(self.formula(formula.left, env), self.formula(formula.right, env))
+        if isinstance(formula, Or):
+            return z3.Or(self.formula(formula.left, env), self.formula(formula.right, env))
+        if isinstance(formula, Imp):
+            return z3.Implies(self.formula(formula.left, env), self.formula(formula.right, env))
+        if isinstance(formula, Iff):
+            left = self.formula(formula.left, env)
+            right = self.formula(formula.right, env)
+            return z3.And(z3.Implies(left, right), z3.Implies(right, left))
+        if isinstance(formula, QUANTIFIERS):
+            internal = f"__ubd3_backend_{self.counter}"
+            self.counter += 1
+            self.binders.append(internal)
+            binder = z3.Int(internal)
+            body = self.formula(formula.body, env | {formula.name: binder})
+            if isinstance(formula, Exists):
+                return z3.Exists([binder], body)
+            return z3.ForAll([binder], body)
+        raise ValueError(f"Object atom reached backend / 对象原子到达后端: {formula!r}")
+
+
+def compile_pure(formula: object) -> Compilation:
+    validate_formula(formula, allow_object=False)
+    free = free_variables(formula)
+    if free:
+        raise ValueError(f"Backend input is not closed / 后端输入不是闭句: {sorted(free)}")
+    compiler = PureCompiler()
+    expression = compiler.formula(formula, {})
+    if len(compiler.binders) != quantifier_count(formula):
+        raise AssertionError("Backend binder count mismatch / 后端绑定变量数量不符")
+    if len(compiler.binders) != len(set(compiler.binders)):
+        raise AssertionError("Backend binder collision / 后端绑定变量冲突")
+    text = expression.sexpr()
+    return Compilation(expression, tuple(compiler.binders), text, hashlib.sha256(text.encode()).hexdigest())
+
+
+@dataclass(frozen=True)
+class RawAnswer:
+    status: str
+    reason: str = ""
+
+
+@dataclass(frozen=True)
+class Decision:
+    status: str
+    truth: object
+    raw_status: str
+    reason: str
+    backend: str
+
+    def as_dict(self) -> dict:
+        return {
+            "status": self.status,
+            "truth": self.truth,
+            "raw_status": self.raw_status,
+            "reason": self.reason,
+            "backend": self.backend,
+        }
+
+
+class Z3Backend:
+    name = "Z3"
+
+    def check_negated(self, expression: object, timeout_ms: int) -> RawAnswer:
+        solver = z3.Solver()
+        solver.set("timeout", timeout_ms)
+        solver.add(z3.Not(expression))
+        try:
+            answer = solver.check()
+        except Exception as exc:
+            return RawAnswer("error", f"{type(exc).__name__}: {exc}")
+        status = str(answer)
+        reason = solver.reason_unknown() if answer == z3.unknown else ""
+        return RawAnswer(status, reason)
+
+
+def validate_timeout(timeout_ms: int) -> int:
+    if type(timeout_ms) is not int or timeout_ms <= 0:
+        raise ValueError("timeout_ms must be positive / timeout_ms 必须为正")
+    return timeout_ms
+
+
+def decide_compilation(
+    compilation: Compilation,
+    backend: object | None = None,
+    timeout_ms: int = DEFAULT_TIMEOUT_MS,
+) -> Decision:
+    validate_timeout(timeout_ms)
+    selected = backend or Z3Backend()
+    name = getattr(selected, "name", type(selected).__name__)
+    try:
+        raw = selected.check_negated(compilation.expression, timeout_ms)
+    except Exception as exc:
+        return Decision("BACKEND_ERROR", None, "error", f"{type(exc).__name__}: {exc}", name)
+    if not isinstance(raw, RawAnswer):
+        return Decision("BACKEND_ERROR", None, "error", "Malformed backend response / 后端响应格式错误", name)
+    if raw.status == "unsat":
+        return Decision("TRUE", True, raw.status, raw.reason, name)
+    if raw.status == "sat":
+        return Decision("FALSE", False, raw.status, raw.reason, name)
+    if raw.status == "unknown":
+        return Decision("UNKNOWN", None, raw.status, raw.reason or "unknown", name)
+    return Decision("BACKEND_ERROR", None, raw.status, raw.reason or "unrecognised status", name)
+
+
+def decide_pure(
+    formula: object,
+    backend: object | None = None,
+    timeout_ms: int = DEFAULT_TIMEOUT_MS,
+) -> Decision:
+    compilation = compile_pure(formula)
+    return decide_compilation(compilation, backend, timeout_ms)
+
+
+# ------------------------- 两种算法 / The two algorithms -------------------------
+
+def algorithm_record(
+    game: Game,
+    mode: str,
+    status: str,
+    truth: object = None,
+    layer: object = None,
+    stage: str = "",
+    reason: str = "",
+    nf: Decision | None = None,
+    cov: Decision | None = None,
+    final: Decision | None = None,
+    translation: object = None,
+) -> dict:
+    record = {
+        "validator_version": VERSION,
+        "game": game.name,
+        "mode": mode,
+        "status": status,
+        "truth": truth,
+        "layer": layer,
+        "stage": stage,
+        "reason": reason,
+        "nf": nf.as_dict() if nf else None,
+        "coverage": cov.as_dict() if cov else None,
+        "final": final.as_dict() if final else None,
+    }
+    if translation is not None:
+        record["translation_nodes"] = formula_nodes(translation)
+        record["translation_quantifiers"] = quantifier_count(translation)
+        record["translation_sha256"] = hashlib.sha256(repr(translation).encode()).hexdigest()
+    return record
+
+
+def validate_object_sentence(game: Game, sentence: object) -> None:
+    validate_game(game)
+    validate_formula(sentence, allow_object=True)
+    free = free_variables(sentence)
+    if free:
+        raise ValueError(f"Object input is not a sentence / 对象输入不是闭句: {sorted(free)}")
+
+
+def decide_known_bound(
+    game: Game,
+    bound: int,
+    sentence: object,
+    backend: object | None = None,
+    timeout_ms: int = DEFAULT_TIMEOUT_MS,
+) -> dict:
+    if type(bound) is not int or bound < 0:
+        raise ValueError("Bound must be a nonnegative int / 上界必须是非负 int")
+    validate_object_sentence(game, sentence)
+    nf = decide_pure(normal_form(game), backend, timeout_ms)
+    if nf.status == "FALSE":
+        return algorithm_record(game, "KNOWN_BOUND", "INVALID_NF", stage="NF", nf=nf)
+    if nf.status != "TRUE":
+        return algorithm_record(game, "KNOWN_BOUND", nf.status, stage="NF", reason=nf.reason, nf=nf)
+    cov = decide_pure(coverage(game, bound), backend, timeout_ms)
+    if cov.status == "FALSE":
+        return algorithm_record(game, "KNOWN_BOUND", "INVALID_BOUND", layer=bound, stage="COVERAGE", nf=nf, cov=cov)
+    if cov.status != "TRUE":
+        return algorithm_record(game, "KNOWN_BOUND", cov.status, layer=bound, stage="COVERAGE", reason=cov.reason, nf=nf, cov=cov)
+    translated = translate(game, bound, sentence)
+    final = decide_pure(translated, backend, timeout_ms)
+    return algorithm_record(
+        game, "KNOWN_BOUND", final.status, final.truth, bound, "FINAL", final.reason,
+        nf=nf, cov=cov, final=final, translation=translated,
+    )
+
+
+def decide_unknown_bound(
+    game: Game,
+    sentence: object,
+    max_layers: int | None = None,
+    backend: object | None = None,
+    timeout_ms: int = DEFAULT_TIMEOUT_MS,
+) -> dict:
+    if max_layers is not None and (type(max_layers) is not int or max_layers < 0):
+        raise ValueError("max_layers must be nonnegative or None / max_layers 必须非负或为 None")
+    validate_object_sentence(game, sentence)
+    nf = decide_pure(normal_form(game), backend, timeout_ms)
+    if nf.status == "FALSE":
+        return algorithm_record(game, "UNKNOWN_BOUND", "INVALID_NF", stage="NF", nf=nf)
+    if nf.status != "TRUE":
+        return algorithm_record(game, "UNKNOWN_BOUND", nf.status, stage="NF", reason=nf.reason, nf=nf)
+    index = 0
+    while max_layers is None or index < max_layers:
+        cov = decide_pure(coverage(game, index), backend, timeout_ms)
+        if cov.status == "TRUE":
+            translated = translate(game, index, sentence)
+            final = decide_pure(translated, backend, timeout_ms)
+            return algorithm_record(
+                game, "UNKNOWN_BOUND", final.status, final.truth, index, "FINAL", final.reason,
+                nf=nf, cov=cov, final=final, translation=translated,
+            )
+        if cov.status != "FALSE":
+            return algorithm_record(
+                game, "UNKNOWN_BOUND", cov.status, None, index, "COVERAGE", cov.reason,
+                nf=nf, cov=cov,
+            )
+        index += 1
+    return algorithm_record(
+        game, "UNKNOWN_BOUND", "SEARCH_LIMIT", None, max_layers, "COVERAGE",
+        f"No coverage found in layers 0..{max_layers - 1} / 所检层内未找到覆盖",
+        nf=nf,
+    )
+
+
+# ------------------------- 解析测试册 / Analytic test games -------------------------
+
+ZERO = Const(0)
+ONE = Const(1)
+
+
+def make_games() -> dict[str, Game]:
+    x, y = Var("x"), Var("y")
+    a0 = Game("A0_empty", ("x",), ("y",), Bool(False), Bool(False), Bool(False))
+    a1 = Game("A1_all_terminal", ("x",), ("y",), Ge(x, ZERO), Bool(True), Bool(False))
+    shortcut_t = And(Gt(x, ZERO), Or(Eq(y, ZERO), Eq(y, Sub(x, ONE))))
+    a2 = Game("A2_shortcut_chain", ("x",), ("y",), Ge(x, ZERO), Eq(x, ZERO), shortcut_t)
+    a3 = Game(
+        "A3_unit_chain", ("x",), ("y",), Ge(x, ZERO), Eq(x, ZERO),
+        And(Gt(x, ZERO), Eq(y, Sub(x, ONE))),
+    )
+
+    r, n, rp, np = Var("r"), Var("n"), Var("rp"), Var("np")
+    a4_c = disjunction((
+        And(Eq(r, ZERO), Eq(n, ZERO)),
+        And(Eq(r, ONE), Ge(n, ZERO)),
+        And(Eq(r, Const(2)), Eq(n, ZERO)),
+    ))
+    a4_t = disjunction((
+        conjunction((Eq(r, ZERO), Eq(n, ZERO), Eq(rp, ONE), Ge(np, ZERO))),
+        conjunction((Eq(r, ONE), Ge(n, ZERO), Eq(rp, Const(2)), Eq(np, ZERO))),
+    ))
+    a4 = Game("A4_infinite_losing_root", ("r", "n"), ("rp", "np"), a4_c, Eq(r, Const(2)), a4_t)
+
+    a5 = Game(
+        "A5_nonterminal_dead", ("x",), ("y",),
+        And(Ge(x, ZERO), Le(x, ONE)), Eq(x, ZERO), Bool(False),
+    )
+    a6 = Game(
+        "A6_self_loop", ("x",), ("y",), Eq(x, ZERO), Bool(False),
+        And(Eq(x, ZERO), Eq(y, ZERO)),
+    )
+
+    u, v, up, vp = Var("u"), Var("v"), Var("up"), Var("vp")
+    a9_c = Or(
+        And(Eq(u, ONE), Eq(v, ZERO)),
+        And(Eq(u, ZERO), Ge(v, ZERO)),
+    )
+    a9_e = And(Eq(u, ZERO), Eq(v, ZERO))
+    a9_t = disjunction((
+        conjunction((Eq(u, ZERO), Gt(v, ZERO), Eq(up, ZERO), Eq(vp, Sub(v, ONE)))),
+        conjunction((
+            Eq(u, ONE), Eq(v, ZERO), Eq(up, ZERO), Gt(vp, ZERO), Cong(2, vp, ONE),
+        )),
+    ))
+    a9 = Game("A9_unbounded_odd_successors", ("u", "v"), ("up", "vp"), a9_c, a9_e, a9_t)
+    return {game.name: game for game in (a0, a1, a2, a3, a4, a5, a6, a9)}
+
+
+class CountingBackend:
+    name = "Z3"
+
+    def __init__(self):
+        self.inner = Z3Backend()
+        self.queries = 0
+        self.raw_statuses: list[str] = []
+
+    def check_negated(self, expression: object, timeout_ms: int) -> RawAnswer:
+        self.queries += 1
+        raw = self.inner.check_negated(expression, timeout_ms)
+        self.raw_statuses.append(raw.status)
+        return raw
+
+
+class FakeBackend:
+    def __init__(self, name: str, response: object):
+        self.name = name
+        self.response = response
+
+    def check_negated(self, expression: object, timeout_ms: int) -> object:
+        if isinstance(self.response, Exception):
+            raise self.response
+        return self.response
+
+
+def expected_status(expected: bool) -> str:
+    return "TRUE" if expected else "FALSE"
+
+
+def run_self_test() -> dict:
+    games = make_games()
+    backend = CountingBackend()
+    records: list[dict] = []
+    failures: list[str] = []
+
+    def record_check(name: str, observed: object, expected: object, family: str, detail: object = None):
+        passed = observed == expected
+        records.append({
+            "name": name,
+            "family": family,
+            "observed": observed,
+            "expected": expected,
+            "pass": passed,
+            "detail": detail,
+        })
+        if not passed:
+            failures.append(f"{name}: observed={observed!r}, expected={expected!r}")
+
+    def check_formula(name: str, formula: object, expected: bool, family: str):
+        decision = decide_pure(formula, backend)
+        record_check(name, decision.status, expected_status(expected), family, decision.as_dict())
+
+    analytic = {
+        "A0_empty": (True, {0: True}),
+        "A1_all_terminal": (True, {0: True}),
+        "A2_shortcut_chain": (True, {0: False, 1: True}),
+        "A3_unit_chain": (True, {0: False, 1: False, 2: False, 3: False}),
+        "A4_infinite_losing_root": (True, {0: False, 1: False, 2: True}),
+        "A5_nonterminal_dead": (False, {}),
+        "A6_self_loop": (True, {0: False, 1: False, 2: False, 3: False}),
+        "A9_unbounded_odd_successors": (True, {0: False, 1: False, 2: False, 3: False}),
+    }
+    for name, (nf_expected, coverage_expected) in analytic.items():
+        game = games[name]
+        nf_decision = decide_pure(normal_form(game), backend)
+        record_check(f"{name}_NF", nf_decision.status, expected_status(nf_expected), "A0_A9_NF", nf_decision.as_dict())
+        for index, expected in coverage_expected.items():
+            cov_decision = decide_pure(coverage(game, index), backend)
+            record_check(
+                f"{name}_Cov_{index}", cov_decision.status, expected_status(expected),
+                "A0_A9_COVERAGE", cov_decision.as_dict(),
+            )
+        if nf_expected:
+            last = max(coverage_expected)
+            disj_decision = decide_pure(disjointness(game, last), backend)
+            record_check(
+                f"{name}_Disj_{last}", disj_decision.status, "TRUE",
+                "DISJOINTNESS", disj_decision.as_dict(),
+            )
+
+    # A8：正规玩法终端基例 / Normal-play terminal base cases.
+    a1 = games["A1_all_terminal"]
+    check_formula("A8_terminal_not_winning", translate(a1, 0, Win((ZERO,))), False, "A8_NORMAL_PLAY")
+    check_formula("A8_terminal_losing", translate(a1, 0, Lose((ZERO,))), True, "A8_NORMAL_PLAY")
+
+    # 已知与未知上界完整算法 / Full known- and unknown-bound algorithms.
+    a2 = games["A2_shortcut_chain"]
+    a4 = games["A4_infinite_losing_root"]
+    exists_win = Exists("x", Win((Var("x"),)))
+    algorithm_cases = (
+        ("A2_known_invalid_bound", decide_known_bound(a2, 0, exists_win, backend), "INVALID_BOUND", None, 0),
+        ("A2_known_bound", decide_known_bound(a2, 1, exists_win, backend), "TRUE", True, 1),
+        ("A2_unknown_bound", decide_unknown_bound(a2, exists_win, 4, backend), "TRUE", True, 1),
+        (
+            "A4_known_invalid_bound",
+            decide_known_bound(a4, 1, Lose((ZERO, ZERO)), backend),
+            "INVALID_BOUND", None, 1,
+        ),
+        (
+            "A4_unknown_bound",
+            decide_unknown_bound(a4, Lose((ZERO, ZERO)), 4, backend),
+            "TRUE", True, 2,
+        ),
+        (
+            "A0_unknown_bound",
+            decide_unknown_bound(games["A0_empty"], ForAll("x", Not(Win((Var("x"),)))), 3, backend),
+            "TRUE", True, 0,
+        ),
+        (
+            "A1_unknown_bound",
+            decide_unknown_bound(a1, ForAll("x", Imp(CAtom((Var("x"),)), Lose((Var("x"),)))), 3, backend),
+            "TRUE", True, 0,
+        ),
+        (
+            "A5_invalid_nf",
+            decide_unknown_bound(games["A5_nonterminal_dead"], Bool(True), 3, backend),
+            "INVALID_NF", None, None,
+        ),
+        ("A3_search_limit", decide_unknown_bound(games["A3_unit_chain"], exists_win, 4, backend), "SEARCH_LIMIT", None, 4),
+        ("A6_search_limit", decide_unknown_bound(games["A6_self_loop"], exists_win, 4, backend), "SEARCH_LIMIT", None, 4),
+        (
+            "A9_search_limit",
+            decide_unknown_bound(games["A9_unbounded_odd_successors"], Bool(True), 4, backend),
+            "SEARCH_LIMIT", None, 4,
+        ),
+    )
+    for name, result, status, truth, layer in algorithm_cases:
+        record_check(name, (result["status"], result["truth"], result["layer"]), (status, truth, layer), "ALGORITHMS", result)
+
+    # 完整一阶句子；手工预言机来自 A2 的 W={x>=1}, L={0}。
+    # Full FO sentences; manual oracle from W={x>=1}, L={0} for A2.
+    x, y = Var("x"), Var("y")
+    w_x, w_y = Win((x,)), Win((y,))
+    l_x, l_y = Lose((x,)), Lose((y,))
+    sentence_cases = (
+        ("FO_win_exact", ForAll("x", Iff(w_x, Ge(x, ONE))), True),
+        ("FO_lose_exact", ForAll("x", Iff(l_x, Eq(x, ZERO))), True),
+        (
+            "FO_legal_partition",
+            ForAll("x", Imp(Ge(x, ZERO), And(Or(w_x, l_x), Not(And(w_x, l_x))))),
+            True,
+        ),
+        ("FO_coverage_requires_legality", ForAll("x", Or(w_x, l_x)), False),
+        ("FO_win_exists", Exists("x", w_x), True),
+        ("FO_not_all_win", ForAll("x", w_x), False),
+        (
+            "FO_unbounded_winning_above",
+            ForAll("x", Exists("y", And(Gt(y, x), w_y))),
+            True,
+        ),
+        (
+            "FO_no_unbounded_losing_above",
+            ForAll("x", Exists("y", And(Gt(y, x), Lose((y,))))),
+            False,
+        ),
+        (
+            "FO_nested_terms_quantifier_alternation",
+            ForAll("x", Exists("y", And(Gt(y, x), And(w_y, Not(Lose((Add(y, x),))))))),
+            True,
+        ),
+        ("FO_capture_forall", ForAll("y", Iff(w_y, Ge(y, ONE))), True),
+        ("FO_capture_exists", Exists("y", And(w_y, Eq(y, Const(3)))), True),
+        (
+            "FO_shadowed_quantifier",
+            ForAll("x", Imp(Ge(x, ZERO), Exists("x", And(Eq(x, ZERO), l_x)))),
+            True,
+        ),
+        (
+            "FO_congruence",
+            ForAll("x", Imp(w_x, Or(Cong(2, x, ZERO), Cong(2, x, ONE)))),
+            True,
+        ),
+        (
+            "FO_definitional_NF",
+            ForAll("x", Imp(
+                CAtom((x,)),
+                Iff(EAtom((x,)), Not(Exists("y", MAtom((x,), (y,))))),
+            )),
+            True,
+        ),
+        (
+            "FO_definitional_move_to_terminal",
+            ForAll("x", Imp(Gt(x, ZERO), MAtom((x,), (ZERO,)))),
+            True,
+        ),
+    )
+    for name, sentence, expected in sentence_cases:
+        translated = translate(a2, 1, sentence)
+        decision = decide_pure(translated, backend)
+        detail = {
+            "decision": decision.as_dict(),
+            "free_variables": sorted(free_variables(translated)),
+            "nodes": formula_nodes(translated),
+            "quantifiers": quantifier_count(translated),
+            "fresh_rename_present": "__ubd3_fresh_" in repr(translated),
+        }
+        record_check(name, decision.status, expected_status(expected), "FULL_FIRST_ORDER", detail)
+
+    # 纯 Presburger 锚点 / Pure Presburger anchors.
+    check_formula(
+        "PURE_successor_exists",
+        ForAll("x", Exists("y", Eq(y, Add(x, ONE)))),
+        True,
+        "PURE_PRESBURGER",
+    )
+    check_formula(
+        "PURE_not_every_integer_even",
+        ForAll("x", Exists("y", Eq(x, Add(y, y)))),
+        False,
+        "PURE_PRESBURGER",
+    )
+    check_formula(
+        "PURE_mod_two_partition",
+        ForAll("x", Or(Cong(2, x, ZERO), Cong(2, x, ONE))),
+        True,
+        "PURE_PRESBURGER",
+    )
+
+    # 人工后端故障探针不进入真实查询统计 / Fake backend probes are not real queries.
+    fake_compilation = compile_pure(Bool(True))
+    fake_cases = (
+        ("BACKEND_unsat_to_true", RawAnswer("unsat"), "TRUE", True),
+        ("BACKEND_sat_to_false", RawAnswer("sat"), "FALSE", False),
+        ("BACKEND_unknown_stays_undecided", RawAnswer("unknown", "timeout"), "UNKNOWN", None),
+        ("BACKEND_error_stays_undecided", RawAnswer("error", "injected"), "BACKEND_ERROR", None),
+        ("BACKEND_malformed_response", "not-a-raw-answer", "BACKEND_ERROR", None),
+        ("BACKEND_exception", RuntimeError("injected"), "BACKEND_ERROR", None),
+    )
+    for name, response, status, truth in fake_cases:
+        decision = decide_compilation(fake_compilation, FakeBackend(name, response))
+        record_check(name, (decision.status, decision.truth), (status, truth), "BACKEND_DISCIPLINE", decision.as_dict())
+
+    capture_details = [r for r in records if r["name"] in {"FO_capture_forall", "FO_capture_exists"}]
+    for detail in capture_details:
+        record_check(
+            detail["name"] + "_fresh_rename",
+            detail["detail"]["fresh_rename_present"],
+            True,
+            "CAPTURE_RENAME_CERTIFICATE",
+        )
+
+    summary = {
+        "validator_version": VERSION,
+        "z3_version": z3.get_version_string(),
+        "total_checks": len(records),
+        "passed_checks": sum(r["pass"] for r in records),
+        "failed_checks": len(failures),
+        "real_backend_queries": backend.queries,
+        "real_backend_raw_status_counts": {
+            status: backend.raw_statuses.count(status)
+            for status in sorted(set(backend.raw_statuses))
+        },
+        "full_first_order_sentences": len(sentence_cases),
+        "analytic_games": len(analytic),
+        "scope": "Finite regression only; general proof remains in Round 2 / 仅有限回归；一般证明见第二轮",
+    }
+    return {"summary": summary, "failures": failures, "records": records}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--self-test", action="store_true", help="Run the full R3 regression / 运行第三轮完整回归")
+    args = parser.parse_args()
+    if not args.self_test:
+        parser.print_help()
+        return
+    report = run_self_test()
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    if report["failures"]:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
