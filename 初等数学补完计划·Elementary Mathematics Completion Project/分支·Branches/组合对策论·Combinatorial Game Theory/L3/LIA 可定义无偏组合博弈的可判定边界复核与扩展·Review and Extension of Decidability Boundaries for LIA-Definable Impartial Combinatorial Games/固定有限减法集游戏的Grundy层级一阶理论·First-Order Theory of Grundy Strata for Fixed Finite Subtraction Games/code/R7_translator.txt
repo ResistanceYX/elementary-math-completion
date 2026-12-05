@@ -1,0 +1,918 @@
+#!/usr/bin/env python3
+"""
+L3-A-S-G 一阶公式翻译器 / L3-A-S-G First-Order Formula Translator
+
+用途 / Purpose:
+  把基础层级语言或加入任意有限 Grundy 嵌套项的一阶公式 AST，
+  经窗口证书、项扁平化和层级消去，翻译为纯 Presburger 公式 AST。
+  Translate a first-order formula AST in the base stratum language, optionally
+  with arbitrary finite Grundy-nested terms, into a pure Presburger formula AST
+  by window certification, term flattening, and stratum elimination.
+
+边界 / Boundary:
+  本程序实现一般公式 AST 翻译，但不实现文本公式解析器或 Presburger 求解器。
+  它返回翻译公式而不判定其真值；有限语义测试不构成全称证明或 Lean 形式化。
+  It implements general formula-AST translation, but neither a textual formula
+  parser nor a Presburger solver. It returns a translation without deciding its
+  truth; finite semantic tests are not universal proofs or Lean formalization.
+
+运行 / Run:
+  python3 "L3-A-S-G一阶翻译器·First-Order Translator.txt" --self-test
+  python3 "L3-A-S-G一阶翻译器·First-Order Translator.txt" --ruleset 1,3
+
+依赖 / Dependencies: Python 3.10+，仅标准库 / standard library only.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from dataclasses import dataclass
+from itertools import product
+from typing import Callable, Sequence
+
+
+@dataclass(frozen=True)
+class Var:
+    name: str
+
+
+@dataclass(frozen=True)
+class Nat:
+    value: int
+
+
+@dataclass(frozen=True)
+class Add:
+    left: object
+    right: object
+
+
+@dataclass(frozen=True)
+class G:
+    argument: object
+
+
+@dataclass(frozen=True)
+class Eq:
+    left: object
+    right: object
+
+
+@dataclass(frozen=True)
+class Lt:
+    left: object
+    right: object
+
+
+@dataclass(frozen=True)
+class A:
+    index: int
+    term: object
+
+
+@dataclass(frozen=True)
+class Not:
+    body: object
+
+
+@dataclass(frozen=True)
+class And:
+    left: object
+    right: object
+
+
+@dataclass(frozen=True)
+class Or:
+    left: object
+    right: object
+
+
+@dataclass(frozen=True)
+class Imp:
+    left: object
+    right: object
+
+
+@dataclass(frozen=True)
+class Iff:
+    left: object
+    right: object
+
+
+@dataclass(frozen=True)
+class Exists:
+    name: str
+    body: object
+
+
+@dataclass(frozen=True)
+class ForAll:
+    name: str
+    body: object
+
+
+Term = Var | Nat | Add | G
+Formula = Eq | Lt | A | Not | And | Or | Imp | Iff | Exists | ForAll
+ZERO = Nat(0)
+ONE = Nat(1)
+X = Var("x")
+Y = Var("y")
+RULESETS = ((1,), (2,), (1, 3))
+
+
+def validate_ruleset(values: Sequence[int]) -> tuple[int, ...]:
+    if not values:
+        raise ValueError("S must be nonempty / S 必须非空")
+    if any(type(s) is not int for s in values):
+        raise ValueError("Every element must be an int / 每个元素必须是整数")
+    if any(s <= 0 for s in values):
+        raise ValueError("Every element must be positive / 每个元素必须为正")
+    if any(values[i] >= values[i + 1] for i in range(len(values) - 1)):
+        raise ValueError("S must be strictly increasing / S 必须严格递增且无重复")
+    return tuple(values)
+
+
+def validate_term(term: object, allow_g: bool = True) -> None:
+    if isinstance(term, Var):
+        if not isinstance(term.name, str) or not term.name:
+            raise ValueError("Variable name must be nonempty text / 变量名必须非空")
+        return
+    if isinstance(term, Nat):
+        if type(term.value) is not int or term.value < 0:
+            raise ValueError("Natural constants must be nonnegative ints / 常数必须是自然数")
+        return
+    if isinstance(term, Add):
+        validate_term(term.left, allow_g)
+        validate_term(term.right, allow_g)
+        return
+    if isinstance(term, G):
+        if not allow_g:
+            raise ValueError("G remains in allegedly pure output / 纯输出仍含 G")
+        validate_term(term.argument, allow_g)
+        return
+    raise ValueError(f"Unknown term node / 未知项节点: {term!r}")
+
+
+def validate_formula(formula: object, m: int, allow_game: bool = True) -> None:
+    if isinstance(formula, (Eq, Lt)):
+        validate_term(formula.left, allow_game)
+        validate_term(formula.right, allow_game)
+        return
+    if isinstance(formula, A):
+        if not allow_game:
+            raise ValueError("A remains in allegedly pure output / 纯输出仍含 A")
+        if type(formula.index) is not int or not 0 <= formula.index <= m:
+            raise ValueError("Stratum index outside 0..m / 层级索引超出 0..m")
+        validate_term(formula.term, allow_game)
+        return
+    if isinstance(formula, Not):
+        validate_formula(formula.body, m, allow_game)
+        return
+    if isinstance(formula, (And, Or, Imp, Iff)):
+        validate_formula(formula.left, m, allow_game)
+        validate_formula(formula.right, m, allow_game)
+        return
+    if isinstance(formula, (Exists, ForAll)):
+        if not isinstance(formula.name, str) or not formula.name:
+            raise ValueError("Quantifier name must be nonempty text / 量词变量名必须非空")
+        validate_formula(formula.body, m, allow_game)
+        return
+    raise ValueError(f"Unknown formula node / 未知公式节点: {formula!r}")
+
+
+def term_variables(term: Term) -> set[str]:
+    if isinstance(term, Var):
+        return {term.name}
+    if isinstance(term, Nat):
+        return set()
+    if isinstance(term, Add):
+        return term_variables(term.left) | term_variables(term.right)
+    return term_variables(term.argument)
+
+
+def formula_variables(formula: Formula) -> set[str]:
+    """所有出现名与量词名 / All occurrence names and quantifier names."""
+    if isinstance(formula, (Eq, Lt)):
+        return term_variables(formula.left) | term_variables(formula.right)
+    if isinstance(formula, A):
+        return term_variables(formula.term)
+    if isinstance(formula, Not):
+        return formula_variables(formula.body)
+    if isinstance(formula, (And, Or, Imp, Iff)):
+        return formula_variables(formula.left) | formula_variables(formula.right)
+    return {formula.name} | formula_variables(formula.body)
+
+
+def free_variables(formula: Formula) -> set[str]:
+    if isinstance(formula, (Eq, Lt)):
+        return term_variables(formula.left) | term_variables(formula.right)
+    if isinstance(formula, A):
+        return term_variables(formula.term)
+    if isinstance(formula, Not):
+        return free_variables(formula.body)
+    if isinstance(formula, (And, Or, Imp, Iff)):
+        return free_variables(formula.left) | free_variables(formula.right)
+    return free_variables(formula.body) - {formula.name}
+
+
+def subterms(term: Term):
+    yield term
+    if isinstance(term, Add):
+        yield from subterms(term.left)
+        yield from subterms(term.right)
+    elif isinstance(term, G):
+        yield from subterms(term.argument)
+
+
+def atom_terms(formula: Formula):
+    if isinstance(formula, (Eq, Lt)):
+        yield formula.left
+        yield formula.right
+    elif isinstance(formula, A):
+        yield formula.term
+    elif isinstance(formula, Not):
+        yield from atom_terms(formula.body)
+    elif isinstance(formula, (And, Or, Imp, Iff)):
+        yield from atom_terms(formula.left)
+        yield from atom_terms(formula.right)
+    else:
+        yield from atom_terms(formula.body)
+
+
+def term_nodes(term: Term) -> int:
+    return sum(1 for _ in subterms(term))
+
+
+def formula_nodes(formula: Formula) -> int:
+    if isinstance(formula, (Eq, Lt)):
+        return 1 + term_nodes(formula.left) + term_nodes(formula.right)
+    if isinstance(formula, A):
+        return 1 + term_nodes(formula.term)
+    if isinstance(formula, Not):
+        return 1 + formula_nodes(formula.body)
+    if isinstance(formula, (And, Or, Imp, Iff)):
+        return 1 + formula_nodes(formula.left) + formula_nodes(formula.right)
+    return 1 + formula_nodes(formula.body)
+
+
+def quantifier_count(formula: Formula) -> int:
+    if isinstance(formula, (Eq, Lt, A)):
+        return 0
+    if isinstance(formula, Not):
+        return quantifier_count(formula.body)
+    if isinstance(formula, (And, Or, Imp, Iff)):
+        return quantifier_count(formula.left) + quantifier_count(formula.right)
+    return 1 + quantifier_count(formula.body)
+
+
+def term_sexpr(term: Term) -> str:
+    if isinstance(term, Var):
+        return f"(var {term.name})"
+    if isinstance(term, Nat):
+        return str(term.value)
+    if isinstance(term, Add):
+        return f"(+ {term_sexpr(term.left)} {term_sexpr(term.right)})"
+    return f"(g {term_sexpr(term.argument)})"
+
+
+def formula_sexpr(formula: Formula) -> str:
+    if isinstance(formula, Eq):
+        return f"(= {term_sexpr(formula.left)} {term_sexpr(formula.right)})"
+    if isinstance(formula, Lt):
+        return f"(< {term_sexpr(formula.left)} {term_sexpr(formula.right)})"
+    if isinstance(formula, A):
+        return f"(A {formula.index} {term_sexpr(formula.term)})"
+    if isinstance(formula, Not):
+        return f"(not {formula_sexpr(formula.body)})"
+    symbols = {And: "and", Or: "or", Imp: "=>", Iff: "iff"}
+    if isinstance(formula, tuple(symbols)):
+        return f"({symbols[type(formula)]} {formula_sexpr(formula.left)} {formula_sexpr(formula.right)})"
+    if isinstance(formula, Exists):
+        return f"(exists {formula.name} {formula_sexpr(formula.body)})"
+    if isinstance(formula, ForAll):
+        return f"(forall {formula.name} {formula_sexpr(formula.body)})"
+    raise ValueError("Unknown formula / 未知公式")
+
+
+@dataclass(frozen=True)
+class Certificate:
+    ruleset: tuple[int, ...]
+    m: int
+    M: int
+    B: int
+    a: int
+    b: int
+    N: int
+    p: int
+
+    def as_dict(self) -> dict:
+        return {
+            "ruleset": list(self.ruleset),
+            "m": self.m,
+            "M": self.M,
+            "state_bound_B": self.B,
+            "a": self.a,
+            "b": self.b,
+            "N": self.N,
+            "p": self.p,
+            "termination_bound_holds": self.b <= self.M - 1 + self.B,
+        }
+
+
+def build_certificate(ruleset: Sequence[int]) -> tuple[Certificate, list[int]]:
+    """从 n=M-1 起寻找第一次重复窗口 / Find the first repeated length-M window."""
+    S = validate_ruleset(ruleset)
+    m, M = len(S), max(S)
+    B = (m + 1) ** M
+    values: list[int] = []
+    seen: dict[tuple[int, ...], int] = {}
+    n = 0
+    while True:
+        position = len(values)
+        if position == 0:
+            values.append(0)
+        else:
+            used = {values[position - s] for s in S if s <= position}
+            values.append(next(k for k in range(m + 1) if k not in used))
+        if n >= M - 1:
+            window = tuple(values[n - M + 1 : n + 1])
+            if window in seen:
+                a, b = seen[window], n
+                cert = Certificate(S, m, M, B, a, b, a - M + 1, b - a)
+                if b > M - 1 + B:
+                    raise AssertionError("Window bound failed / 窗口终止界失效")
+                return cert, values
+            seen[window] = n
+        if n > M - 1 + B:
+            raise AssertionError("Window search exceeded its bound / 窗口搜索超过证明界")
+        n += 1
+
+
+def strata_tables(cert: Certificate, values: Sequence[int]):
+    N, p, m = cert.N, cert.p, cert.m
+    if N + p - 1 >= cert.b:
+        raise AssertionError("Period table needs unknown suffix / 周期表需要未知后缀")
+    P = tuple(tuple(n for n in range(N) if values[n] == k) for k in range(m + 1))
+    R = tuple(tuple(r for r in range(p) if values[N + r] == k) for k in range(m + 1))
+    return P, R
+
+
+class Fresh:
+    """全公式新鲜变量供应器 / Whole-formula fresh-variable supply."""
+
+    def __init__(self, used: set[str]):
+        self.used = set(used)
+        self.counter = 0
+        self.minted: list[str] = []
+
+    def new(self, stem: str) -> str:
+        while True:
+            name = f"__{stem}_{self.counter}"
+            self.counter += 1
+            if name not in self.used:
+                self.used.add(name)
+                self.minted.append(name)
+                return name
+
+
+def big_or(items: Sequence[Formula]) -> Formula:
+    if not items:
+        raise ValueError("Internal empty disjunction needs explicit falsehood / 空析取须显式处理")
+    result = items[-1]
+    for item in reversed(items[:-1]):
+        result = Or(item, result)
+    return result
+
+
+def repeated_addition(p: int, term: Term) -> Term:
+    if type(p) is not int or p <= 0:
+        raise ValueError("p must be positive / p 必须为正")
+    result = term
+    for _ in range(p - 1):
+        result = Add(result, term)
+    return result
+
+
+def flatten_term(term: Term, output: Var, m: int, fresh: Fresh) -> Formula:
+    """R4 的 Fl_term(output)，只含基础语言 / R4's Fl_term(output), base language only."""
+    if isinstance(term, Var):
+        return Eq(output, term)
+    if isinstance(term, Nat):
+        return Eq(output, term)
+    if isinstance(term, Add):
+        u1 = Var(fresh.new("fl_add_left"))
+        u2 = Var(fresh.new("fl_add_right"))
+        return Exists(
+            u1.name,
+            Exists(
+                u2.name,
+                And(
+                    flatten_term(term.left, u1, m, fresh),
+                    And(
+                        flatten_term(term.right, u2, m, fresh),
+                        Eq(output, Add(u1, u2)),
+                    ),
+                ),
+            ),
+        )
+    if isinstance(term, G):
+        u = Var(fresh.new("fl_g_input"))
+        graph = big_or(
+            [And(Eq(output, Nat(k)), A(k, u)) for k in range(m + 1)]
+        )
+        return Exists(u.name, And(flatten_term(term.argument, u, m, fresh), graph))
+    raise ValueError("Unknown term in flattening / 扁平化遇到未知项")
+
+
+def eliminate_g(formula: Formula, m: int, fresh: Fresh) -> Formula:
+    """消去任意原子中的 g，保留所有布尔结构与量词 / Eliminate g from every atom."""
+    if isinstance(formula, (Eq, Lt)):
+        v1 = Var(fresh.new("atom_left"))
+        v2 = Var(fresh.new("atom_right"))
+        relation = Eq(v1, v2) if isinstance(formula, Eq) else Lt(v1, v2)
+        return Exists(
+            v1.name,
+            Exists(
+                v2.name,
+                And(
+                    flatten_term(formula.left, v1, m, fresh),
+                    And(flatten_term(formula.right, v2, m, fresh), relation),
+                ),
+            ),
+        )
+    if isinstance(formula, A):
+        v = Var(fresh.new("stratum_term"))
+        return Exists(v.name, And(flatten_term(formula.term, v, m, fresh), A(formula.index, v)))
+    if isinstance(formula, Not):
+        return Not(eliminate_g(formula.body, m, fresh))
+    if isinstance(formula, And):
+        return And(eliminate_g(formula.left, m, fresh), eliminate_g(formula.right, m, fresh))
+    if isinstance(formula, Or):
+        return Or(eliminate_g(formula.left, m, fresh), eliminate_g(formula.right, m, fresh))
+    if isinstance(formula, Imp):
+        return Imp(eliminate_g(formula.left, m, fresh), eliminate_g(formula.right, m, fresh))
+    if isinstance(formula, Iff):
+        return Iff(eliminate_g(formula.left, m, fresh), eliminate_g(formula.right, m, fresh))
+    if isinstance(formula, Exists):
+        return Exists(formula.name, eliminate_g(formula.body, m, fresh))
+    if isinstance(formula, ForAll):
+        return ForAll(formula.name, eliminate_g(formula.body, m, fresh))
+    raise ValueError("Unknown formula in g elimination / g 消去遇到未知公式")
+
+
+def tau_formula(index: int, term: Term, cert: Certificate, P, R, fresh: Fresh) -> Formula:
+    """有限前缀＋残差类公式；两个空析取合成为 term!=term。"""
+    branches: list[Formula] = [Eq(term, Nat(n)) for n in P[index]]
+    for r in R[index]:
+        q = Var(fresh.new("division"))
+        branches.append(
+            Exists(
+                q.name,
+                Eq(
+                    term,
+                    Add(
+                        Add(Nat(cert.N), Nat(r)),
+                        repeated_addition(cert.p, q),
+                    ),
+                ),
+            )
+        )
+    if not branches:
+        return Not(Eq(term, term))
+    return big_or(branches)
+
+
+def eliminate_strata(formula: Formula, cert: Certificate, P, R, fresh: Fresh) -> Formula:
+    """同态消去全部 A 谓词 / Homomorphically eliminate every A predicate."""
+    if isinstance(formula, (Eq, Lt)):
+        return formula
+    if isinstance(formula, A):
+        return tau_formula(formula.index, formula.term, cert, P, R, fresh)
+    if isinstance(formula, Not):
+        return Not(eliminate_strata(formula.body, cert, P, R, fresh))
+    if isinstance(formula, And):
+        return And(eliminate_strata(formula.left, cert, P, R, fresh), eliminate_strata(formula.right, cert, P, R, fresh))
+    if isinstance(formula, Or):
+        return Or(eliminate_strata(formula.left, cert, P, R, fresh), eliminate_strata(formula.right, cert, P, R, fresh))
+    if isinstance(formula, Imp):
+        return Imp(eliminate_strata(formula.left, cert, P, R, fresh), eliminate_strata(formula.right, cert, P, R, fresh))
+    if isinstance(formula, Iff):
+        return Iff(eliminate_strata(formula.left, cert, P, R, fresh), eliminate_strata(formula.right, cert, P, R, fresh))
+    if isinstance(formula, Exists):
+        return Exists(formula.name, eliminate_strata(formula.body, cert, P, R, fresh))
+    if isinstance(formula, ForAll):
+        return ForAll(formula.name, eliminate_strata(formula.body, cert, P, R, fresh))
+    raise ValueError("Unknown formula in stratum elimination / 层级消去遇到未知公式")
+
+
+@dataclass(frozen=True)
+class TranslationResult:
+    formula: Formula
+    certificate: Certificate
+    P: tuple[tuple[int, ...], ...]
+    R: tuple[tuple[int, ...], ...]
+    fresh_variables: tuple[str, ...]
+
+
+def translate(ruleset: Sequence[int], formula: Formula, require_sentence: bool = True) -> TranslationResult:
+    """完整 AST 翻译管线 / Complete AST translation pipeline."""
+    S = validate_ruleset(ruleset)
+    m = len(S)
+    validate_formula(formula, m, allow_game=True)
+    original_free = free_variables(formula)
+    if require_sentence and original_free:
+        raise ValueError(f"Input is not a sentence / 输入不是句子: {sorted(original_free)}")
+    original_names = formula_variables(formula)
+    fresh = Fresh(original_names)
+    cert, values = build_certificate(S)
+    P, R = strata_tables(cert, values)
+    without_g = eliminate_g(formula, m, fresh)
+    validate_formula(without_g, m, allow_game=True)
+    output = eliminate_strata(without_g, cert, P, R, fresh)
+    validate_formula(output, m, allow_game=False)
+    if free_variables(output) != original_free:
+        raise AssertionError("Free variables changed / 自由变量发生变化")
+    if set(fresh.minted) & original_names:
+        raise AssertionError("Fresh variable collision / 新鲜变量冲突")
+    return TranslationResult(output, cert, P, R, tuple(fresh.minted))
+
+
+class GrundyOracle:
+    """按需扩展的直接递推表 / On-demand direct-recurrence table."""
+
+    def __init__(self, ruleset: Sequence[int]):
+        self.S = validate_ruleset(ruleset)
+        self.values = [0]
+
+    def __call__(self, n: int) -> int:
+        if type(n) is not int or n < 0:
+            raise ValueError("Grundy index must be a natural / Grundy 下标必须是自然数")
+        m = len(self.S)
+        while len(self.values) <= n:
+            position = len(self.values)
+            used = {self.values[position - s] for s in self.S if s <= position}
+            value = 0
+            while value in used:
+                value += 1
+            if value > m:
+                raise AssertionError("Boundedness failed / 有界性失效")
+            self.values.append(value)
+        return self.values[n]
+
+
+def eval_direct_term(term: Term, env: dict[str, int], oracle: GrundyOracle) -> int:
+    if isinstance(term, Var):
+        return env[term.name]
+    if isinstance(term, Nat):
+        return term.value
+    if isinstance(term, Add):
+        return eval_direct_term(term.left, env, oracle) + eval_direct_term(term.right, env, oracle)
+    return oracle(eval_direct_term(term.argument, env, oracle))
+
+
+def eval_original_qf(formula: Formula, env: dict[str, int], oracle: GrundyOracle) -> bool:
+    """无数量词原公式的直接语义 / Direct semantics of a quantifier-free source formula."""
+    if isinstance(formula, Eq):
+        return eval_direct_term(formula.left, env, oracle) == eval_direct_term(formula.right, env, oracle)
+    if isinstance(formula, Lt):
+        return eval_direct_term(formula.left, env, oracle) < eval_direct_term(formula.right, env, oracle)
+    if isinstance(formula, A):
+        return oracle(eval_direct_term(formula.term, env, oracle)) == formula.index
+    if isinstance(formula, Not):
+        return not eval_original_qf(formula.body, env, oracle)
+    if isinstance(formula, And):
+        return eval_original_qf(formula.left, env, oracle) and eval_original_qf(formula.right, env, oracle)
+    if isinstance(formula, Or):
+        return eval_original_qf(formula.left, env, oracle) or eval_original_qf(formula.right, env, oracle)
+    if isinstance(formula, Imp):
+        return (not eval_original_qf(formula.left, env, oracle)) or eval_original_qf(formula.right, env, oracle)
+    if isinstance(formula, Iff):
+        return eval_original_qf(formula.left, env, oracle) == eval_original_qf(formula.right, env, oracle)
+    raise ValueError("Semantic regression source must be quantifier-free / 语义回归原公式必须无数量词")
+
+
+def eval_pure_term(term: Term, env: dict[str, int]) -> int:
+    if isinstance(term, Var):
+        return env[term.name]
+    if isinstance(term, Nat):
+        return term.value
+    if isinstance(term, Add):
+        return eval_pure_term(term.left, env) + eval_pure_term(term.right, env)
+    raise ValueError("G in pure term / 纯项中含 G")
+
+
+def eval_pure(formula: Formula, env: dict[str, int], bound: int) -> bool:
+    """
+    纯公式求值；量词遍历 0..bound，并按子公式及其自由赋值缓存。
+    Evaluate with quantifiers over 0..bound, memoizing by subformula and free assignment.
+    """
+    if type(bound) is not int or bound < 0:
+        raise ValueError("Evaluation bound must be a natural / 求值上界必须是自然数")
+    cache: dict[tuple[int, tuple[int, ...]], bool] = {}
+    free_cache: dict[int, tuple[str, ...]] = {}
+
+    def free_names(node: Formula) -> tuple[str, ...]:
+        key = id(node)
+        if key not in free_cache:
+            free_cache[key] = tuple(sorted(free_variables(node)))
+        return free_cache[key]
+
+    def rec(node: Formula, assignment: dict[str, int]) -> bool:
+        names = free_names(node)
+        key = (id(node), tuple(assignment[name] for name in names))
+        if key in cache:
+            return cache[key]
+        if isinstance(node, Eq):
+            value = eval_pure_term(node.left, assignment) == eval_pure_term(node.right, assignment)
+        elif isinstance(node, Lt):
+            value = eval_pure_term(node.left, assignment) < eval_pure_term(node.right, assignment)
+        elif isinstance(node, A):
+            raise ValueError("A in pure formula / 纯公式中含 A")
+        elif isinstance(node, Not):
+            value = not rec(node.body, assignment)
+        elif isinstance(node, And):
+            value = rec(node.left, assignment) and rec(node.right, assignment)
+        elif isinstance(node, Or):
+            value = rec(node.left, assignment) or rec(node.right, assignment)
+        elif isinstance(node, Imp):
+            value = (not rec(node.left, assignment)) or rec(node.right, assignment)
+        elif isinstance(node, Iff):
+            value = rec(node.left, assignment) == rec(node.right, assignment)
+        elif isinstance(node, Exists):
+            value = any(
+                rec(node.body, assignment | {node.name: witness})
+                for witness in range(bound + 1)
+            )
+        elif isinstance(node, ForAll):
+            value = all(
+                rec(node.body, assignment | {node.name: witness})
+                for witness in range(bound + 1)
+            )
+        else:
+            raise ValueError("Unknown pure formula / 未知纯公式")
+        cache[key] = value
+        return value
+
+    return rec(formula, env)
+
+
+def upper_bound(term: Term, env: dict[str, int], m: int) -> int:
+    if isinstance(term, Var):
+        return env[term.name]
+    if isinstance(term, Nat):
+        return term.value
+    if isinstance(term, Add):
+        return upper_bound(term.left, env, m) + upper_bound(term.right, env, m)
+    return m
+
+
+def formula_witness_bound(formula: Formula, env: dict[str, int], m: int) -> int:
+    """
+    覆盖原项全部子项值及翻译新增证人 / Cover all source-subterm values and new witnesses.
+    对周期原子 t，若其值 v>=N，则除法证人 q<=v<=B；其余扁平证人是子项值。
+    For a periodic atom t with value v>=N, its division witness q<=v<=B;
+    every flattening witness is a subterm value.
+    """
+    return max(
+        upper_bound(subterm, env, m)
+        for atom in atom_terms(formula)
+        for subterm in subterms(atom)
+    )
+
+
+QF_SUITE = (
+    Eq(G(X), ZERO),
+    Lt(G(Add(G(X), ONE)), ONE),
+    A(0, Add(X, Y)),
+    A(1, G(G(X))),
+    And(Eq(G(X), G(Y)), Not(A(0, X))),
+    Or(A(0, G(Add(X, Y))), Eq(G(G(X)), ONE)),
+    Imp(A(1, X), Eq(G(G(X)), G(X))),
+    Iff(Eq(G(X), ZERO), A(0, X)),
+    Eq(
+        G(Add(G(Add(X, Y)), Add(G(G(X)), Y))),
+        G(Add(X, G(Y))),
+    ),
+)
+
+
+def quantified_demo() -> Formula:
+    q = Var("q")
+    return ForAll(
+        "q",
+        Exists(
+            "x",
+            And(
+                A(1, Add(G(X), q)),
+                Eq(G(Add(G(X), ONE)), q),
+            ),
+        ),
+    )
+
+
+COLLISION_DEMO = (
+    lambda: (
+        lambda z: Exists(z.name, And(A(1, G(z)), Eq(z, ZERO)))
+    )(Var("__stratum_term_0"))
+)()
+
+QUANTIFIED_SUITE = (
+    ForAll("x", Exists("y", Or(Lt(X, Y), A(0, X)))),
+    quantified_demo(),
+    COLLISION_DEMO,
+)
+STRUCTURAL_SUITE = QF_SUITE + QUANTIFIED_SUITE
+
+
+def check_invalid_inputs() -> int:
+    calls: list[Callable[[], object]] = []
+    for bad in ([], [0], [1, 1], [2, 1], [1, -1], [True]):
+        calls.append(lambda bad=bad: validate_ruleset(bad))
+    calls.extend(
+        (
+            lambda: translate((1,), A(2, X), False),
+            lambda: translate((1,), A(-1, X), False),
+            lambda: translate((1,), A(True, X), False),
+            lambda: translate((1,), Eq(Nat(-1), X), False),
+            lambda: translate((1,), Exists("", A(0, X)), False),
+            lambda: translate((1,), Not("bad"), False),
+            lambda: translate((1,), Eq(("bad",), X), False),
+            lambda: translate((1,), Eq(X, X), True),
+        )
+    )
+    rejected = 0
+    for call in calls:
+        try:
+            call()
+        except ValueError:
+            rejected += 1
+        else:
+            raise AssertionError("Invalid input accepted / 非法输入被接受")
+    return rejected
+
+
+def translation_digest(result: TranslationResult) -> str:
+    return hashlib.sha256(formula_sexpr(result.formula).encode()).hexdigest()
+
+
+def self_test() -> dict:
+    structural_checks = 0
+    deterministic_checks = 0
+    capture_checks = 0
+    free_variable_checks = 0
+    sentence_checks = 0
+    semantic_checks = 0
+    max_output_nodes = 0
+    max_output_quantifiers = 0
+    max_fresh_variables = 0
+    max_semantic_bound = 0
+    demo_digests: dict[str, str] = {}
+
+    for S in RULESETS:
+        m = len(S)
+        for formula in STRUCTURAL_SUITE:
+            original_names = formula_variables(formula)
+            original_free = free_variables(formula)
+            first = translate(S, formula, require_sentence=False)
+            second = translate(S, formula, require_sentence=False)
+            validate_formula(first.formula, m, allow_game=False)
+            if free_variables(first.formula) != original_free:
+                raise AssertionError("Free-variable regression / 自由变量回归失败")
+            free_variable_checks += 1
+            if set(first.fresh_variables) & original_names:
+                raise AssertionError("Capture-avoidance regression / 捕获避免回归失败")
+            capture_checks += 1
+            if (
+                formula_sexpr(first.formula) != formula_sexpr(second.formula)
+                or first.fresh_variables != second.fresh_variables
+            ):
+                raise AssertionError("Deterministic translation failed / 确定性翻译失败")
+            deterministic_checks += 1
+            structural_checks += 1
+            max_output_nodes = max(max_output_nodes, formula_nodes(first.formula))
+            max_output_quantifiers = max(max_output_quantifiers, quantifier_count(first.formula))
+            max_fresh_variables = max(max_fresh_variables, len(first.fresh_variables))
+
+        sentence_result = translate(S, quantified_demo(), require_sentence=True)
+        if free_variables(sentence_result.formula):
+            raise AssertionError("Translated sentence has free variables / 翻译句子仍有自由变量")
+        sentence_checks += 1
+        demo_digests[str(list(S))] = translation_digest(sentence_result)
+
+        oracle = GrundyOracle(S)
+        for formula in QF_SUITE:
+            result = translate(S, formula, require_sentence=False)
+            for x, y in product(range(6), repeat=2):
+                env = {"x": x, "y": y}
+                expected = eval_original_qf(formula, env, oracle)
+                bound = formula_witness_bound(formula, env, m)
+                actual = eval_pure(result.formula, env, bound)
+                if actual != expected:
+                    raise AssertionError(
+                        f"Semantic mismatch: S={S}, formula={formula_sexpr(formula)}, "
+                        f"env={env}, expected={expected}, actual={actual} / 语义不一致"
+                    )
+                semantic_checks += 1
+                max_semantic_bound = max(max_semantic_bound, bound)
+
+    # S={1,3} 的空层级 A_2 必须翻译为恒假 / Empty A_2 must become false.
+    empty_formula = A(2, X)
+    empty_result = translate((1, 3), empty_formula, require_sentence=False)
+    empty_oracle = GrundyOracle((1, 3))
+    for x in range(6):
+        env = {"x": x}
+        expected = eval_original_qf(empty_formula, env, empty_oracle)
+        bound = formula_witness_bound(empty_formula, env, 2)
+        actual = eval_pure(empty_result.formula, env, bound)
+        if expected or actual != expected:
+            raise AssertionError("Empty-stratum translation failed / 空层级翻译失败")
+        semantic_checks += 1
+        max_semantic_bound = max(max_semantic_bound, bound)
+
+    invalid_rejected = check_invalid_inputs()
+    if structural_checks != len(RULESETS) * len(STRUCTURAL_SUITE):
+        raise AssertionError("Structural count mismatch / 结构检查数量不符")
+    if semantic_checks != 978:
+        raise AssertionError("Semantic count mismatch / 语义检查数量不符")
+    return {
+        "status": "PASS",
+        "validator_version": "R7.0",
+        "rulesets": [list(S) for S in RULESETS],
+        "structural_formula_count_per_ruleset": len(STRUCTURAL_SUITE),
+        "structural_translation_checks": structural_checks,
+        "deterministic_retranslation_checks": deterministic_checks,
+        "capture_avoidance_checks": capture_checks,
+        "free_variable_preservation_checks": free_variable_checks,
+        "quantified_sentence_translation_checks": sentence_checks,
+        "quantifier_free_semantic_checks": semantic_checks,
+        "invalid_inputs_rejected": invalid_rejected,
+        "max_output_formula_nodes": max_output_nodes,
+        "max_output_quantifiers": max_output_quantifiers,
+        "max_fresh_variables": max_fresh_variables,
+        "max_semantic_witness_bound": max_semantic_bound,
+        "quantified_demo_output_sha256": demo_digests,
+        "general_first_order_ast_translator_implemented": True,
+        "base_and_g_expanded_languages_supported": True,
+        "text_formula_parser_implemented": False,
+        "presburger_solver_implemented": False,
+        "sentence_truth_decision_implemented": False,
+        "lean_formalization": False,
+        "evidence_level": "FINITE_ERROR_SEEKING_ONLY",
+        "scope_note": "General AST translation is implemented; truth decision is not. Finite semantic tests do not replace the general proof. / 已实现一般 AST 翻译，未实现真值判定；有限语义测试不替代一般证明。",
+    }
+
+
+def query_ruleset(ruleset: Sequence[int]) -> dict:
+    """翻译一个含量词、嵌套项和既有 q 的句子 / Translate a quantified nested sentence."""
+    S = validate_ruleset(ruleset)
+    source = quantified_demo()
+    result = translate(S, source, require_sentence=True)
+    source_text = formula_sexpr(source)
+    output_text = formula_sexpr(result.formula)
+    return {
+        "status": "TRANSLATION_PASS",
+        "validator_version": "R7.0",
+        "ruleset": list(S),
+        "certificate": result.certificate.as_dict(),
+        "P_prefix_sets": [list(row) for row in result.P],
+        "R_residue_sets": [list(row) for row in result.R],
+        "original_sexpr": source_text,
+        "original_sha256": hashlib.sha256(source_text.encode()).hexdigest(),
+        "translated_sexpr": output_text,
+        "translated_sha256": hashlib.sha256(output_text.encode()).hexdigest(),
+        "original_free_variables": sorted(free_variables(source)),
+        "output_free_variables": sorted(free_variables(result.formula)),
+        "fresh_variables": list(result.fresh_variables),
+        "output_formula_nodes": formula_nodes(result.formula),
+        "output_quantifiers": quantifier_count(result.formula),
+        "sentence_truth_decided": False,
+        "scope_note": "The output is a pure Presburger sentence; its truth is not decided. / 输出为纯 Presburger 句子，但未判定其真值。",
+    }
+
+
+def parse_ruleset(text: str) -> tuple[int, ...]:
+    try:
+        values = [int(part.strip()) for part in text.split(",")]
+    except ValueError as exc:
+        raise ValueError("Use comma-separated integers / 请使用逗号分隔整数") from exc
+    return validate_ruleset(values)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--self-test", action="store_true", help="run all checks / 运行全部检查")
+    group.add_argument("--ruleset", type=str, help="e.g. 1,3 / 例如 1,3")
+    args = parser.parse_args()
+    try:
+        result = self_test() if args.self_test else query_ruleset(parse_ruleset(args.ruleset))
+    except ValueError as exc:
+        parser.error(str(exc))
+        return
+    print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

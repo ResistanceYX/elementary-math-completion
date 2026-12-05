@@ -1,0 +1,616 @@
+#!/usr/bin/env python3
+"""
+L3-A-S-G 双后端交叉验证器 / L3-A-S-G Dual-Backend Cross-Validator
+
+用途 / Purpose:
+  重放 R8 的全部 37 个人工真值锚点，并增加 8 个 R9 对抗句。
+  同一份 R7 纯 Presburger 输出分别经 R8 的 Z3 编译器和本文件的
+  独立 CVC5 编译器处理，逐句比较人工预期、Z3、CVC5 及正反查询状态。
+  Replay all 37 R8 manual truth anchors and add eight R9 adversarial sentences.
+  Compile the same pure R7 output independently to Z3 (via R8) and CVC5,
+  comparing manual expectations, both backends, and direct/negated statuses.
+
+独立性与边界 / Independence and boundary:
+  两个后端的编译、绑定和求解调用独立；R7 翻译器与人工锚点集合仍共用。
+  这不是 R7 的第二份实现，不是数学定理的新证明，也不证明实际完备性。
+  Backend compilation, binding, and calls are independent; the R7 translator
+  and manual anchor set remain shared. This is neither a second R7 implementation
+  nor a new proof of the theorem or of practical completeness.
+
+失败口径 / Failure policy:
+  unknown、异常和无法识别的响应均不转成布尔值；交叉程序返回原始状态，
+  自测若遇到非预期状态则失败，绝不删除或替换样例来制造通过。
+  Unknowns, exceptions, and malformed responses never become Booleans. Raw
+  states are returned; self-test fails on unexpected states rather than
+  deleting or replacing cases.
+
+运行 / Run:
+  python3 "L3-A-S-G双后端交叉验证器·Dual-Backend Cross-Validator.txt" --self-test
+  python3 "L3-A-S-G双后端交叉验证器·Dual-Backend Cross-Validator.txt" --ruleset 1,3
+
+依赖 / Dependencies:
+  Python 3.10+；同目录 R8、R7 源码；z3-solver 5.4.2.0；cvc5 1.4.2。
+  Python 3.10+; sibling R8/R7 sources; z3-solver 5.4.2.0; cvc5 1.4.2.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib.machinery
+import importlib.metadata
+import importlib.util
+import json
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Sequence
+
+import cvc5
+import z3
+
+
+VERSION = "R9.0"
+DEFAULT_TIMEOUT_MS = 20_000
+R8_FILENAME = "L3-A-S-G求解器判定器·Solver-Backed Decider.txt"
+R8_PATH = Path(__file__).resolve().with_name(R8_FILENAME)
+
+
+def load_r8():
+    if not R8_PATH.is_file():
+        raise RuntimeError(f"Missing R8 decider / 缺少 R8 判定器: {R8_PATH}")
+    loader = importlib.machinery.SourceFileLoader("r8_decider_for_r9", str(R8_PATH))
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    if spec is None:
+        raise RuntimeError("Cannot create R8 module specification / 无法建立 R8 模块规格")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[loader.name] = module
+    loader.exec_module(module)
+    return module
+
+
+R8 = load_r8()
+R7 = R8.R7
+Var, Nat, Add = R8.Var, R8.Nat, R8.Add
+Eq, Lt = R8.Eq, R8.Lt
+Not, And, Or, Imp, Iff = R8.Not, R8.And, R8.Or, R8.Imp, R8.Iff
+Exists, ForAll = R8.Exists, R8.ForAll
+ZERO, ONE, X, Y = R8.ZERO, R8.ONE, R8.X, R8.Y
+Z = Var("z")
+
+
+def sha256_text(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def file_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def validate_timeout(timeout_ms: int) -> int:
+    if type(timeout_ms) is not int or timeout_ms <= 0:
+        raise ValueError("timeout_ms must be a positive int / timeout_ms 必须是正整数")
+    return timeout_ms
+
+
+def cvc5_version() -> str:
+    value = cvc5.Solver().getVersion()
+    return value.decode("utf-8") if isinstance(value, bytes) else str(value)
+
+
+@dataclass(frozen=True)
+class Cvc5Compilation:
+    solver: object
+    expression: object
+    binder_names: tuple[str, ...]
+    expression_sexpr: str
+    expression_sha256: str
+
+
+class Cvc5Compiler:
+    """直接从 R7 AST 编译，不读取 Z3 表达式 / Compile without reading Z3 ASTs."""
+
+    def __init__(self, timeout_ms: int):
+        self.solver = cvc5.Solver()
+        self.solver.setOption("tlimit", str(validate_timeout(timeout_ms)))
+        self.solver.setLogic("LIA")
+        self.integer_sort = self.solver.getIntegerSort()
+        self.zero = self.solver.mkInteger(0)
+        self.counter = 0
+        self.binders: list[str] = []
+
+    def term(self, term: object, env: dict[str, object]):
+        K = cvc5.Kind
+        if isinstance(term, Var):
+            return env[term.name]
+        if isinstance(term, Nat):
+            return self.solver.mkInteger(term.value)
+        if isinstance(term, Add):
+            return self.solver.mkTerm(K.ADD, self.term(term.left, env), self.term(term.right, env))
+        raise ValueError(f"Non-Presburger term reached CVC5 / 非纯项到达 CVC5: {term!r}")
+
+    def formula(self, formula: object, env: dict[str, object]):
+        K = cvc5.Kind
+        s = self.solver
+        if isinstance(formula, Eq):
+            return s.mkTerm(K.EQUAL, self.term(formula.left, env), self.term(formula.right, env))
+        if isinstance(formula, Lt):
+            return s.mkTerm(K.LT, self.term(formula.left, env), self.term(formula.right, env))
+        if isinstance(formula, Not):
+            return s.mkTerm(K.NOT, self.formula(formula.body, env))
+        if isinstance(formula, And):
+            return s.mkTerm(K.AND, self.formula(formula.left, env), self.formula(formula.right, env))
+        if isinstance(formula, Or):
+            return s.mkTerm(K.OR, self.formula(formula.left, env), self.formula(formula.right, env))
+        if isinstance(formula, Imp):
+            return s.mkTerm(K.IMPLIES, self.formula(formula.left, env), self.formula(formula.right, env))
+        if isinstance(formula, Iff):
+            return s.mkTerm(K.EQUAL, self.formula(formula.left, env), self.formula(formula.right, env))
+        if isinstance(formula, (Exists, ForAll)):
+            name = f"__r9_cvc5_nat_binder_{self.counter}"
+            self.counter += 1
+            self.binders.append(name)
+            binder = s.mkVar(self.integer_sort, name)
+            body = self.formula(formula.body, env | {formula.name: binder})
+            variables = s.mkTerm(K.VARIABLE_LIST, binder)
+            guard = s.mkTerm(K.GEQ, binder, self.zero)
+            if isinstance(formula, Exists):
+                return s.mkTerm(K.EXISTS, variables, s.mkTerm(K.AND, guard, body))
+            return s.mkTerm(K.FORALL, variables, s.mkTerm(K.IMPLIES, guard, body))
+        raise ValueError(f"Non-Presburger formula reached CVC5 / 非纯公式到达 CVC5: {formula!r}")
+
+
+def compile_cvc5(formula: object, timeout_ms: int = DEFAULT_TIMEOUT_MS) -> Cvc5Compilation:
+    """独立校验并编译闭句 / Independently validate and compile a closed sentence."""
+    timeout_ms = validate_timeout(timeout_ms)
+    R7.validate_formula(formula, 0, allow_game=False)
+    free = R7.free_variables(formula)
+    if free:
+        raise ValueError(f"CVC5 input is not a sentence / CVC5 输入不是句子: {sorted(free)}")
+    compiler = Cvc5Compiler(timeout_ms)
+    expression = compiler.formula(formula, {})
+    if len(compiler.binders) != R7.quantifier_count(formula):
+        raise AssertionError("CVC5 binder count mismatch / CVC5 绑定变量数量不符")
+    if len(compiler.binders) != len(set(compiler.binders)):
+        raise AssertionError("CVC5 binder collision / CVC5 绑定变量冲突")
+    text = str(expression)
+    return Cvc5Compilation(
+        compiler.solver,
+        expression,
+        tuple(compiler.binders),
+        text,
+        sha256_text(text),
+    )
+
+
+@dataclass(frozen=True)
+class RawAnswer:
+    status: str
+    reason: str = ""
+
+
+@dataclass(frozen=True)
+class Verdict:
+    status: str
+    truth: object
+    raw_status: str
+    reason: str
+    backend: str
+
+
+def verdict_from_raw(raw: RawAnswer, backend: str) -> Verdict:
+    """R9 独立状态映射；不用 R8 的裁决函数 / Independent R9 status mapping."""
+    if raw.status == "unsat":
+        return Verdict("TRUE", True, raw.status, raw.reason, backend)
+    if raw.status == "sat":
+        return Verdict("FALSE", False, raw.status, raw.reason, backend)
+    if raw.status == "unknown":
+        return Verdict("UNKNOWN", None, raw.status, raw.reason or "unknown", backend)
+    return Verdict("BACKEND_ERROR", None, raw.status, raw.reason or "backend error", backend)
+
+
+class Cvc5Backend:
+    name = "CVC5"
+
+    def check(self, compilation: Cvc5Compilation, negate: bool) -> RawAnswer:
+        solver = compilation.solver
+        try:
+            solver.resetAssertions()
+            expression = (
+                solver.mkTerm(cvc5.Kind.NOT, compilation.expression)
+                if negate
+                else compilation.expression
+            )
+            solver.assertFormula(expression)
+            result = solver.checkSat()
+            if result.isSat():
+                return RawAnswer("sat")
+            if result.isUnsat():
+                return RawAnswer("unsat")
+            if result.isUnknown():
+                return RawAnswer("unknown", str(result))
+            return RawAnswer("error", f"Unrecognised CVC5 result / 未识别的 CVC5 结果: {result}")
+        except Exception as exc:
+            return RawAnswer("error", f"{type(exc).__name__}: {exc}")
+
+
+def r9_adversarial_cases() -> tuple[R8.Case, ...]:
+    """新增的八个人工锚点 / Eight new manual anchors."""
+    return (
+        R8.Case(
+            "R9_addition_commutative",
+            (1,),
+            ForAll("x", ForAll("y", Eq(Add(X, Y), Add(Y, X)))),
+            True,
+            "R9_adversarial",
+        ),
+        R8.Case(
+            "R9_addition_total",
+            (1,),
+            ForAll("x", ForAll("y", Exists("z", Eq(Z, Add(X, Y))))),
+            True,
+            "R9_adversarial",
+        ),
+        R8.Case(
+            "R9_additive_zero_exists",
+            (1,),
+            Exists("x", ForAll("y", Eq(Add(X, Y), Y))),
+            True,
+            "R9_adversarial",
+        ),
+        R8.Case(
+            "R9_no_universal_natural_additive_inverse",
+            (1,),
+            ForAll("x", Exists("y", Eq(Add(X, Y), ZERO))),
+            False,
+            "R9_adversarial",
+        ),
+        R8.Case(
+            "R9_strict_order_asymmetric",
+            (1,),
+            ForAll("x", ForAll("y", Imp(Lt(X, Y), Not(Lt(Y, X))))),
+            True,
+            "R9_adversarial",
+        ),
+        R8.Case(
+            "R9_shadowing_restores_outer_variable",
+            (1,),
+            ForAll(
+                "x",
+                And(Exists("x", Eq(X, ONE)), Exists("y", Eq(Y, X))),
+            ),
+            True,
+            "R9_adversarial",
+        ),
+        R8.Case(
+            "R9_inner_shadowing_can_falsify",
+            (1,),
+            Exists("x", And(Eq(X, ZERO), ForAll("x", Eq(X, ONE)))),
+            False,
+            "R9_adversarial",
+        ),
+        R8.Case(
+            "R9_quantifier_duality",
+            (1,),
+            Iff(Exists("x", R8.A(0, X)), Not(ForAll("x", Not(R8.A(0, X))))),
+            True,
+            "R9_adversarial",
+        ),
+    )
+
+
+def all_cases() -> tuple[R8.Case, ...]:
+    return R8.game_cases() + r9_adversarial_cases()
+
+
+def cross_validate_case(
+    case: R8.Case,
+    timeout_ms: int = DEFAULT_TIMEOUT_MS,
+    include_formulas: bool = False,
+) -> dict:
+    """返回原始结果，不因 unknown 而崩溃或猜真值 / Preserve all raw outcomes."""
+    timeout_ms = validate_timeout(timeout_ms)
+    prepared = R8.prepare_sentence(case.ruleset, case.formula)
+    cvc5_compilation = compile_cvc5(prepared.translation.formula, timeout_ms)
+    z3_backend = R8.Z3Backend()
+    cvc5_backend = Cvc5Backend()
+
+    z3_negated = z3_backend.check(prepared.compilation.expression, timeout_ms, negate=True)
+    z3_direct = z3_backend.check(prepared.compilation.expression, timeout_ms, negate=False)
+    cvc5_negated_raw = cvc5_backend.check(cvc5_compilation, negate=True)
+    cvc5_direct_raw = cvc5_backend.check(cvc5_compilation, negate=False)
+
+    # 统一转成 R9 的原始响应数据，再由 R9 自己映射真值。
+    # Normalise raw data, then let R9 perform its own verdict mapping.
+    z3_negated_raw = RawAnswer(z3_negated.status, z3_negated.reason)
+    z3_direct_raw = RawAnswer(z3_direct.status, z3_direct.reason)
+    z3_verdict = verdict_from_raw(z3_negated_raw, "Z3")
+    cvc5_verdict = verdict_from_raw(cvc5_negated_raw, "CVC5")
+    definite_agreement = (
+        z3_verdict.status in {"TRUE", "FALSE"}
+        and z3_verdict.status == cvc5_verdict.status
+        and z3_verdict.truth is cvc5_verdict.truth
+    )
+    record = {
+        "name": case.name,
+        "family": case.family,
+        "ruleset": list(case.ruleset),
+        "expected": case.expected,
+        "z3_decision": z3_verdict.status,
+        "cvc5_decision": cvc5_verdict.status,
+        "z3_truth": z3_verdict.truth,
+        "cvc5_truth": cvc5_verdict.truth,
+        "z3_negated_query": z3_negated_raw.status,
+        "cvc5_negated_query": cvc5_negated_raw.status,
+        "z3_direct_query": z3_direct_raw.status,
+        "cvc5_direct_query": cvc5_direct_raw.status,
+        "z3_reason": z3_negated_raw.reason,
+        "cvc5_reason": cvc5_negated_raw.reason,
+        "definite_backend_agreement": definite_agreement,
+        "source_sha256": sha256_text(R7.formula_sexpr(case.formula)),
+        "translated_sha256": sha256_text(R7.formula_sexpr(prepared.translation.formula)),
+        "z3_expression_sha256": prepared.compilation.expression_sha256,
+        "cvc5_expression_sha256": cvc5_compilation.expression_sha256,
+        "output_formula_nodes": R7.formula_nodes(prepared.translation.formula),
+        "output_quantifiers": R7.quantifier_count(prepared.translation.formula),
+        "z3_binders": len(prepared.compilation.binder_names),
+        "cvc5_binders": len(cvc5_compilation.binder_names),
+        "cvc5_binders_unique": len(cvc5_compilation.binder_names)
+        == len(set(cvc5_compilation.binder_names)),
+    }
+    if include_formulas:
+        record.update(
+            {
+                "validator_version": VERSION,
+                "timeout_ms_per_query": timeout_ms,
+                "z3_version": z3.get_version_string(),
+                "z3_solver_distribution_version": importlib.metadata.version("z3-solver"),
+                "cvc5_version": cvc5_version(),
+                "cvc5_distribution_version": importlib.metadata.version("cvc5"),
+                "certificate": prepared.translation.certificate.as_dict(),
+                "source_sexpr": R7.formula_sexpr(case.formula),
+                "translated_sexpr": R7.formula_sexpr(prepared.translation.formula),
+            }
+        )
+        record["status"] = z3_verdict.status if definite_agreement else "NOT_JOINTLY_DECIDED"
+    return record
+
+
+class FakeResult:
+    def __init__(self, status: str):
+        self.status = status
+
+    def isSat(self):
+        return self.status == "sat"
+
+    def isUnsat(self):
+        return self.status == "unsat"
+
+    def isUnknown(self):
+        return self.status == "unknown"
+
+    def __str__(self):
+        return self.status
+
+
+class FakeSolver:
+    def __init__(self, result: object = None, raises: bool = False):
+        self.result = result
+        self.raises = raises
+
+    def resetAssertions(self):
+        return None
+
+    def assertFormula(self, expression):
+        return None
+
+    def checkSat(self):
+        if self.raises:
+            raise RuntimeError("injected CVC5 crash")
+        return self.result
+
+
+def fake_compilation(solver: object) -> Cvc5Compilation:
+    return Cvc5Compilation(solver, object(), tuple(), "fake", "fake")
+
+
+def check_failure_paths() -> list[dict]:
+    backend = Cvc5Backend()
+    tests = (
+        ("unknown", FakeSolver(FakeResult("unknown")), "UNKNOWN"),
+        ("unrecognised", FakeSolver(FakeResult("bogus")), "BACKEND_ERROR"),
+        ("exception", FakeSolver(raises=True), "BACKEND_ERROR"),
+        ("malformed_none", FakeSolver(None), "BACKEND_ERROR"),
+    )
+    results = []
+    for name, solver, expected_status in tests:
+        raw = backend.check(fake_compilation(solver), negate=False)
+        verdict = verdict_from_raw(raw, "CVC5_FAULT_INJECTION")
+        if verdict.status != expected_status or verdict.truth is not None:
+            raise AssertionError("CVC5 failure path leaked truth / CVC5 失败路径泄漏真值")
+        results.append(
+            {
+                "name": name,
+                "raw_status": raw.status,
+                "decision": verdict.status,
+                "truth": verdict.truth,
+            }
+        )
+    return results
+
+
+def check_invalid_inputs() -> int:
+    calls = (
+        lambda: compile_cvc5(Eq(X, X)),
+        lambda: compile_cvc5(Eq(R8.G(X), ZERO)),
+        lambda: compile_cvc5(R8.A(0, X)),
+        lambda: compile_cvc5(Eq(Nat(-1), ZERO)),
+        lambda: compile_cvc5(Not("bad")),
+        lambda: compile_cvc5(Eq(("bad",), ZERO)),
+        lambda: compile_cvc5(Eq(ZERO, ZERO), timeout_ms=0),
+        lambda: compile_cvc5(Eq(ZERO, ZERO), timeout_ms=True),
+        lambda: cross_validate_case(R8.Case("bad_free", (1,), Eq(X, X), True, "invalid")),
+        lambda: cross_validate_case(R8.Case("bad_ruleset", [], Eq(ZERO, ZERO), True, "invalid")),
+        lambda: cross_validate_case(R8.Case("bad_stratum", (1,), Exists("x", R8.A(2, X)), False, "invalid")),
+    )
+    rejected = 0
+    for call in calls:
+        try:
+            call()
+        except ValueError:
+            rejected += 1
+        else:
+            raise AssertionError("Invalid input accepted / 非法输入被接受")
+    return rejected
+
+
+def integer_domain_contrast_checks() -> int:
+    solver = cvc5.Solver()
+    solver.setOption("tlimit", str(DEFAULT_TIMEOUT_MS))
+    solver.setLogic("LIA")
+    integer = solver.getIntegerSort()
+    K = cvc5.Kind
+    x = solver.mkVar(integer, "__r9_integer_contrast_x")
+    y = solver.mkVar(integer, "__r9_integer_contrast_y")
+    zero, one = solver.mkInteger(0), solver.mkInteger(1)
+    formulas = (
+        solver.mkTerm(
+            K.EXISTS,
+            solver.mkTerm(K.VARIABLE_LIST, x),
+            solver.mkTerm(K.EQUAL, solver.mkTerm(K.ADD, x, one), zero),
+        ),
+        solver.mkTerm(
+            K.FORALL,
+            solver.mkTerm(K.VARIABLE_LIST, x),
+            solver.mkTerm(
+                K.EXISTS,
+                solver.mkTerm(K.VARIABLE_LIST, y),
+                solver.mkTerm(K.LT, y, x),
+            ),
+        ),
+    )
+    for formula in formulas:
+        solver.resetAssertions()
+        solver.assertFormula(formula)
+        if not solver.checkSat().isSat():
+            raise AssertionError("Unexpected CVC5 integer-domain contrast / CVC5 整数域对照异常")
+    return len(formulas)
+
+
+def self_test() -> dict:
+    cases = all_cases()
+    results = []
+    true_cases = 0
+    false_cases = 0
+    real_unknown = 0
+    real_errors = 0
+    max_nodes = 0
+    max_quantifiers = 0
+    max_cvc5_binders = 0
+
+    for case in cases:
+        record = cross_validate_case(case)
+        expected_decision = "TRUE" if case.expected else "FALSE"
+        expected_negated = "unsat" if case.expected else "sat"
+        expected_direct = "sat" if case.expected else "unsat"
+        if record["z3_decision"] != expected_decision or record["cvc5_decision"] != expected_decision:
+            raise AssertionError(f"Backend/manual mismatch / 后端与人工锚点不一致: {record}")
+        if record["z3_truth"] is not case.expected or record["cvc5_truth"] is not case.expected:
+            raise AssertionError("Backend truth mismatch / 后端真值不一致")
+        for key in ("z3_negated_query", "cvc5_negated_query"):
+            if record[key] != expected_negated:
+                raise AssertionError(f"Negated-query mismatch / 否定查询不一致: {case.name}, {record[key]}")
+        for key in ("z3_direct_query", "cvc5_direct_query"):
+            if record[key] != expected_direct:
+                raise AssertionError(f"Direct-query mismatch / 直接查询不一致: {case.name}, {record[key]}")
+        if not record["definite_backend_agreement"]:
+            raise AssertionError("No definite backend agreement / 后端无确定一致结论")
+        if record["z3_binders"] != record["output_quantifiers"] or record["cvc5_binders"] != record["output_quantifiers"]:
+            raise AssertionError("Backend binder-count mismatch / 后端绑定变量数量不符")
+        raw_statuses = [
+            record[key]
+            for key in ("z3_negated_query", "cvc5_negated_query", "z3_direct_query", "cvc5_direct_query")
+        ]
+        real_unknown += sum(status == "unknown" for status in raw_statuses)
+        real_errors += sum(status not in {"sat", "unsat", "unknown"} for status in raw_statuses)
+        true_cases += int(case.expected)
+        false_cases += int(not case.expected)
+        max_nodes = max(max_nodes, record["output_formula_nodes"])
+        max_quantifiers = max(max_quantifiers, record["output_quantifiers"])
+        max_cvc5_binders = max(max_cvc5_binders, record["cvc5_binders"])
+        results.append(record)
+
+    failure_results = check_failure_paths()
+    invalid_rejected = check_invalid_inputs()
+    domain_contrasts = integer_domain_contrast_checks()
+    return {
+        "status": "PASS",
+        "validator_version": VERSION,
+        "r8_source_sha256": file_sha256(R8_PATH),
+        "r7_source_sha256": file_sha256(R8.R7_PATH),
+        "z3_version": z3.get_version_string(),
+        "z3_solver_distribution_version": importlib.metadata.version("z3-solver"),
+        "cvc5_version": cvc5_version(),
+        "cvc5_distribution_version": importlib.metadata.version("cvc5"),
+        "timeout_ms_per_query": DEFAULT_TIMEOUT_MS,
+        "r8_anchor_cases_replayed": len(R8.game_cases()),
+        "r9_new_adversarial_cases": len(r9_adversarial_cases()),
+        "total_closed_sentence_cases": len(cases),
+        "true_sentence_cases": true_cases,
+        "false_sentence_cases": false_cases,
+        "manual_anchor_agreement_checks": len(cases),
+        "definite_dual_backend_agreement_checks": len(cases),
+        "real_queries_per_backend": 2 * len(cases),
+        "total_real_backend_queries": 4 * len(cases),
+        "integer_domain_contrast_checks": domain_contrasts,
+        "cvc5_failure_path_results": failure_results,
+        "invalid_inputs_rejected": invalid_rejected,
+        "real_backend_unknown_results": real_unknown,
+        "real_backend_error_results": real_errors,
+        "max_output_formula_nodes": max_nodes,
+        "max_output_quantifiers": max_quantifiers,
+        "max_cvc5_binders": max_cvc5_binders,
+        "case_results": results,
+        "independent_backend_compilers": True,
+        "independent_r7_translator_implementations": False,
+        "new_mathematical_proof": False,
+        "all_inputs_guaranteed_to_terminate_in_practice": False,
+        "l3_mathematical_verdicts_changed": False,
+        "text_formula_parser_implemented": False,
+        "lean_formalization": False,
+        "evidence_level": "FINITE_DUAL_BACKEND_CROSS_VALIDATION_PLUS_GENERAL_R2_R4_PROOFS",
+        "scope_note": "Z3 and CVC5 use independent compilers and solver calls on the same R7 output. Finite agreement is error-seeking evidence, not a new general proof. / Z3 与 CVC5 对同一 R7 输出采用独立编译器和求解调用；有限一致性是排错证据，不是新的一般证明。",
+    }
+
+
+def query_ruleset(ruleset: Sequence[int]) -> dict:
+    S = R7.validate_ruleset(ruleset)
+    name = f"R7_quantified_demo_{'_'.join(map(str, S))}"
+    case = R8.Case(name, S, R7.quantified_demo(), False, "R7_demo")
+    return cross_validate_case(case, include_formulas=True)
+
+
+def parse_ruleset(text: str) -> tuple[int, ...]:
+    try:
+        values = [int(part.strip()) for part in text.split(",")]
+    except ValueError as exc:
+        raise ValueError("Use comma-separated integers / 请使用逗号分隔整数") from exc
+    return R7.validate_ruleset(values)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--self-test", action="store_true", help="run all checks / 运行全部检查")
+    group.add_argument("--ruleset", type=str, help="e.g. 1,3 / 例如 1,3")
+    args = parser.parse_args()
+    try:
+        result = self_test() if args.self_test else query_ruleset(parse_ruleset(args.ruleset))
+    except ValueError as exc:
+        parser.error(str(exc))
+        return
+    print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

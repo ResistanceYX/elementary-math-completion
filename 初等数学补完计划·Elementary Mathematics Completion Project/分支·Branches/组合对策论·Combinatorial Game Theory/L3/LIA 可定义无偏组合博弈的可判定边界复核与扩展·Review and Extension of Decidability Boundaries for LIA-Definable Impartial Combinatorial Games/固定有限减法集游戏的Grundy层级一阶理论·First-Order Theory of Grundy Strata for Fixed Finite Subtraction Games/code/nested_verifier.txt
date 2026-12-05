@@ -1,0 +1,483 @@
+#!/usr/bin/env python3
+"""
+L3-A-S-G 嵌套项验证器 / L3-A-S-G Nested-Term Verifier
+
+用途 / Purpose:
+  独立比较任意有限 Grundy 嵌套项的直接求值与 R4 扁平化关系求值。
+  Independently compare direct evaluation of arbitrary finite Grundy-nested
+  terms with evaluation of the Round 4 flattening relation.
+
+边界 / Boundary:
+  本程序只做有限排错与回归，不是 R4 原始测试源码的恢复，不实现文本项解析器、
+  完整一阶公式翻译器、Presburger 判定器或 Lean 形式化，也不构成全称证明。
+  This program performs finite error-seeking and regression only. It does not
+  recover the original R4 test source, parse textual terms, translate general
+  first-order formulas, solve Presburger arithmetic, formalize results in Lean,
+  or prove a universal statement.
+
+运行 / Run:
+  python3 "L3-A-S-G嵌套项验证器·Nested-Term Verifier.txt" --self-test
+  python3 "L3-A-S-G嵌套项验证器·Nested-Term Verifier.txt" --ruleset 1,3 --x 2 --y 3
+
+依赖 / Dependencies: Python 3.10+，仅标准库 / standard library only.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import random
+from dataclasses import dataclass
+from itertools import product
+from typing import Callable, Sequence
+
+
+@dataclass(frozen=True)
+class Var:
+    name: str
+
+
+@dataclass(frozen=True)
+class Const:
+    # 自然数常数是 0,1,+ 的语法缩写 / A natural constant abbreviates 0,1,+.
+    value: int
+
+
+@dataclass(frozen=True)
+class Add:
+    left: object
+    right: object
+
+
+@dataclass(frozen=True)
+class G:
+    argument: object
+
+
+Term = Var | Const | Add | G
+RULESETS = ((1,), (2,), (1, 3))
+SEED = 20261205
+
+
+def validate_ruleset(values: Sequence[int]) -> tuple[int, ...]:
+    """要求严格递增正整数编码 / Require a strictly increasing positive encoding."""
+    if not values:
+        raise ValueError("S must be nonempty / S 必须非空")
+    if any(type(s) is not int for s in values):
+        raise ValueError("Every element must be an int / 每个元素必须是整数")
+    if any(s <= 0 for s in values):
+        raise ValueError("Every element must be positive / 每个元素必须为正")
+    if any(values[i] >= values[i + 1] for i in range(len(values) - 1)):
+        raise ValueError("S must be strictly increasing / S 必须严格递增且无重复")
+    return tuple(values)
+
+
+def validate_term(term: object) -> None:
+    """只接受四类有限项节点 / Accept only the four finite term-node types."""
+    if isinstance(term, Var):
+        if not term.name or not isinstance(term.name, str):
+            raise ValueError("Variable name must be nonempty text / 变量名必须非空")
+        return
+    if isinstance(term, Const):
+        if type(term.value) is not int or term.value < 0:
+            raise ValueError("Constants must be natural integers / 常数必须是自然数")
+        return
+    if isinstance(term, Add):
+        validate_term(term.left)
+        validate_term(term.right)
+        return
+    if isinstance(term, G):
+        validate_term(term.argument)
+        return
+    raise ValueError(f"Unknown term node / 未知项节点: {term!r}")
+
+
+def validate_environment(env: object) -> None:
+    if not isinstance(env, dict):
+        raise ValueError("Assignment must be a dict / 赋值必须是字典")
+    for name, value in env.items():
+        if not isinstance(name, str) or not name:
+            raise ValueError("Assignment names must be nonempty text / 赋值变量名必须非空")
+        if type(value) is not int or value < 0:
+            raise ValueError("Assigned values must be naturals / 赋值必须是自然数")
+
+
+def variables(term: Term) -> set[str]:
+    if isinstance(term, Var):
+        return {term.name}
+    if isinstance(term, Const):
+        return set()
+    if isinstance(term, Add):
+        return variables(term.left) | variables(term.right)
+    return variables(term.argument)
+
+
+def subterms(term: Term):
+    yield term
+    if isinstance(term, Add):
+        yield from subterms(term.left)
+        yield from subterms(term.right)
+    elif isinstance(term, G):
+        yield from subterms(term.argument)
+
+
+def show(term: Term) -> str:
+    if isinstance(term, Var):
+        return term.name
+    if isinstance(term, Const):
+        return str(term.value)
+    if isinstance(term, Add):
+        return f"({show(term.left)} + {show(term.right)})"
+    return f"g({show(term.argument)})"
+
+
+def term_nodes(term: Term) -> int:
+    return sum(1 for _ in subterms(term))
+
+
+def g_nesting(term: Term) -> int:
+    if isinstance(term, G):
+        return 1 + g_nesting(term.argument)
+    if isinstance(term, Add):
+        return max(g_nesting(term.left), g_nesting(term.right))
+    return 0
+
+
+def compute_upto(ruleset: Sequence[int], n: int) -> list[int]:
+    """独立直接递推 / Independent direct recurrence, without importing R3 code."""
+    S = validate_ruleset(ruleset)
+    if type(n) is not int or n < 0:
+        raise ValueError("n must be a nonnegative int / n 必须是非负整数")
+    m = len(S)
+    values = [0]
+    for position in range(1, n + 1):
+        used = {values[position - s] for s in S if s <= position}
+        value = 0
+        while value in used:
+            value += 1
+        if value > m:
+            raise AssertionError("Boundedness failed / 有界性失效")
+        values.append(value)
+    return values
+
+
+def upper_bound(term: Term, env: dict[str, int], m: int) -> int:
+    """由 g 的值域给出语法上界 / Syntactic upper bound using 0<=g<=m."""
+    if isinstance(term, Var):
+        return env[term.name]
+    if isinstance(term, Const):
+        return term.value
+    if isinstance(term, Add):
+        return upper_bound(term.left, env, m) + upper_bound(term.right, env, m)
+    return m
+
+
+def direct_eval(term: Term, env: dict[str, int], values: Sequence[int]) -> int:
+    """按扩张项的通常语义递归求值 / Evaluate by the usual expanded-term semantics."""
+    if isinstance(term, Var):
+        return env[term.name]
+    if isinstance(term, Const):
+        return term.value
+    if isinstance(term, Add):
+        return direct_eval(term.left, env, values) + direct_eval(term.right, env, values)
+    argument = direct_eval(term.argument, env, values)
+    return values[argument]
+
+
+def flatten_relation(
+    term: Term,
+    env: dict[str, int],
+    values: Sequence[int],
+    m: int,
+    bound: int,
+) -> frozenset[int]:
+    """
+    直接按 R4 的 Fl_t(v) 语义求有限关系值集。
+    Evaluate the finite value set of R4's Fl_t(v) directly from its semantics.
+    """
+    domain = range(bound + 1)
+    if isinstance(term, Var):
+        return frozenset(v for v in domain if v == env[term.name])
+    if isinstance(term, Const):
+        return frozenset(v for v in domain if v == term.value)
+    if isinstance(term, Add):
+        left = flatten_relation(term.left, env, values, m, bound)
+        right = flatten_relation(term.right, env, values, m, bound)
+        return frozenset(
+            v
+            for v in domain
+            if any(v == u1 + u2 for u1 in left for u2 in right)
+        )
+    argument = flatten_relation(term.argument, env, values, m, bound)
+    # v 必须落在某个 0..m 的图形析取分支中，且 g(u)=v。
+    # v must lie in one graph disjunct 0..m, with g(u)=v.
+    return frozenset(
+        v
+        for v in domain
+        if 0 <= v <= m and any(values[u] == v for u in argument)
+    )
+
+
+def check_term(ruleset: Sequence[int], term: Term, env: dict[str, int]) -> dict:
+    """比较一个项在两条独立实现下的值 / Compare one term under two implementations."""
+    S = validate_ruleset(ruleset)
+    validate_term(term)
+    validate_environment(env)
+    if not variables(term) <= set(env):
+        raise ValueError("Missing variable assignment / 缺少变量赋值")
+    m = len(S)
+    bound = max(upper_bound(subterm, env, m) for subterm in subterms(term))
+    values = compute_upto(S, bound)
+    actual = direct_eval(term, env, values)
+    relation = flatten_relation(term, env, values, m, bound)
+    if relation != frozenset({actual}):
+        raise AssertionError(
+            f"Flattening mismatch: S={S}, t={show(term)}, env={env}, "
+            f"direct={actual}, relation={sorted(relation)} / 扁平化关系不一致"
+        )
+    return {
+        "term": show(term),
+        "direct_value": actual,
+        "flattening_relation": sorted(relation),
+        "finite_witness_domain": [0, bound],
+        "nodes": term_nodes(term),
+        "g_nesting": g_nesting(term),
+    }
+
+
+X = Var("x")
+Y = Var("y")
+ZERO = Const(0)
+ONE = Const(1)
+
+
+def g_term(argument: Term) -> Term:
+    return G(argument)
+
+
+CORE_TERMS = (
+    g_term(X),
+    g_term(Add(g_term(X), ONE)),
+    g_term(g_term(g_term(X))),
+    g_term(Add(X, Y)),
+    Add(g_term(X), g_term(Y)),
+    g_term(Add(g_term(Add(X, Y)), Add(g_term(g_term(X)), Y))),
+)
+
+
+def deep_g_term(depth: int) -> Term:
+    term: Term = X
+    for _ in range(depth):
+        term = g_term(term)
+    return term
+
+
+def random_term(rng: random.Random, depth: int) -> Term:
+    """固定种子的有限项生成器 / Deterministic finite-term generator."""
+    if depth <= 0:
+        return rng.choice((X, Y, ZERO, ONE))
+    shape = rng.choice(("leaf", "add", "add", "g", "g"))
+    if shape == "leaf":
+        return rng.choice((X, Y, ZERO, ONE))
+    if shape == "add":
+        return Add(random_term(rng, depth - 1), random_term(rng, depth - 1))
+    return g_term(random_term(rng, depth - 1))
+
+
+def generated_suite(count: int = 24) -> tuple[Term, ...]:
+    rng = random.Random(SEED)
+    result: list[Term] = []
+    seen: set[Term] = set()
+    while len(result) < count:
+        candidate = random_term(rng, rng.randint(2, 6))
+        if g_nesting(candidate) < 2 or candidate in seen:
+            continue
+        seen.add(candidate)
+        result.append(candidate)
+    if max(g_nesting(term) for term in result) < 4:
+        raise AssertionError("Generated suite lacks deep nesting / 生成套件缺少深层嵌套")
+    return tuple(result)
+
+
+def check_hand_computed_anchors() -> int:
+    """手算期望值锚点 / Hand-computed expected-value anchors."""
+    cases: tuple[tuple[tuple[int, ...], Term, Callable[[int], int]], ...] = (
+        ((1,), CORE_TERMS[0], lambda x: x % 2),
+        ((1,), CORE_TERMS[1], lambda x: (x + 1) % 2),
+        ((1,), CORE_TERMS[2], lambda x: x % 2),
+        ((2,), CORE_TERMS[0], lambda x: (x // 2) % 2),
+        ((1, 3), CORE_TERMS[0], lambda x: x % 2),
+    )
+    checks = 0
+    for S, term, expected in cases:
+        for x in range(6):
+            result = check_term(S, term, {"x": x, "y": 0})
+            if result["direct_value"] != expected(x):
+                raise AssertionError("Hand-computed anchor failed / 手算锚点失效")
+            checks += 1
+    return checks
+
+
+def check_invalid_inputs() -> int:
+    """非法规则、项、赋值及递推上标必须拒绝 / Reject malformed inputs."""
+    calls: list[Callable[[], object]] = []
+    for bad in ([], [0], [1, 1], [2, 1], [1, -1], [True]):
+        calls.append(lambda bad=bad: validate_ruleset(bad))
+    for bad in (Const(-1), Const(True), Var(""), ("raw", "tuple")):
+        calls.append(lambda bad=bad: validate_term(bad))
+    calls.extend(
+        (
+            lambda: check_term((1,), X, {}),
+            lambda: check_term((1,), X, {"x": -1}),
+            lambda: check_term((1,), X, {"x": True}),
+            lambda: compute_upto((1,), -1),
+            lambda: compute_upto((1,), True),
+        )
+    )
+    rejected = 0
+    for call in calls:
+        try:
+            call()
+        except ValueError:
+            rejected += 1
+        else:
+            raise AssertionError("Invalid input accepted / 非法输入被接受")
+    return rejected
+
+
+def self_test() -> dict:
+    """完整确定性有限自测 / Complete deterministic finite self-test."""
+    core_checks = 0
+    negative_controls = 0
+    generated_checks = 0
+    deep_checks = 0
+    max_bound = 0
+    max_nodes = 0
+    max_nesting = 0
+
+    def absorb(result: dict) -> None:
+        nonlocal max_bound, max_nodes, max_nesting
+        max_bound = max(max_bound, result["finite_witness_domain"][1])
+        max_nodes = max(max_nodes, result["nodes"])
+        max_nesting = max(max_nesting, result["g_nesting"])
+
+    for S in RULESETS:
+        for x, y in product(range(6), repeat=2):
+            env = {"x": x, "y": y}
+            for term in CORE_TERMS:
+                result = check_term(S, term, env)
+                absorb(result)
+                core_checks += 1
+                # 非平凡反证控制：正确关系不可能等于“实际值 + 1”的单值集。
+                # Nontrivial negative control: the correct relation cannot be {actual+1}.
+                if result["flattening_relation"] == [result["direct_value"] + 1]:
+                    raise AssertionError("Negative control failed / 反证控制失效")
+                negative_controls += 1
+
+    generated = generated_suite()
+    for S in RULESETS:
+        for x, y in product(range(6), repeat=2):
+            env = {"x": x, "y": y}
+            for term in generated:
+                absorb(check_term(S, term, env))
+                generated_checks += 1
+
+    deep = deep_g_term(64)
+    for S in RULESETS:
+        for x in range(6):
+            absorb(check_term(S, deep, {"x": x, "y": 0}))
+            deep_checks += 1
+
+    hand_checks = check_hand_computed_anchors()
+    invalid_rejected = check_invalid_inputs()
+    expected_core = len(RULESETS) * 36 * len(CORE_TERMS)
+    expected_generated = len(RULESETS) * 36 * len(generated)
+    if core_checks != 648 or core_checks != expected_core:
+        raise AssertionError("Core count mismatch / 核心检查数量不符")
+    if generated_checks != expected_generated:
+        raise AssertionError("Generated count mismatch / 生成检查数量不符")
+    if deep_checks != 18 or g_nesting(deep) != 64:
+        raise AssertionError("Deep-nesting count mismatch / 深层嵌套数量不符")
+
+    core_text = "\n".join(show(term) for term in CORE_TERMS)
+    generated_text = "\n".join(show(term) for term in generated)
+    return {
+        "status": "PASS",
+        "validator_version": "R6.0",
+        "rulesets": [list(S) for S in RULESETS],
+        "assignments_per_ruleset_and_term": 36,
+        "core_term_shapes": len(CORE_TERMS),
+        "core_semantic_checks": core_checks,
+        "generated_term_count": len(generated),
+        "generated_semantic_checks": generated_checks,
+        "deep_nesting_depth": 64,
+        "deep_nesting_checks": deep_checks,
+        "semantic_checks_total": core_checks + generated_checks + deep_checks,
+        "hand_computed_anchor_checks": hand_checks,
+        "negative_control_checks": negative_controls,
+        "invalid_inputs_rejected": invalid_rejected,
+        "random_seed": SEED,
+        "max_finite_witness_bound": max_bound,
+        "max_term_nodes": max_nodes,
+        "max_g_nesting": max_nesting,
+        "core_terms_sha256": hashlib.sha256(core_text.encode()).hexdigest(),
+        "generated_terms_sha256": hashlib.sha256(generated_text.encode()).hexdigest(),
+        "finite_term_ast_evaluator_implemented": True,
+        "text_term_parser_implemented": False,
+        "general_first_order_formula_translator_implemented": False,
+        "presburger_solver_implemented": False,
+        "lean_formalization": False,
+        "r4_original_test_source_recovered": False,
+        "evidence_level": "FINITE_ERROR_SEEKING_ONLY",
+        "scope_note": "Finite tests support error detection only; L3-A-S-G rests on the general proof. / 有限测试仅支持排错，L3-A-S-G 依据一般证明。",
+    }
+
+
+def query_ruleset(ruleset: Sequence[int], x: int, y: int) -> dict:
+    """对六个核心项给出可审计明细 / Give auditable details for the six core terms."""
+    S = validate_ruleset(ruleset)
+    if type(x) is not int or x < 0 or type(y) is not int or y < 0:
+        raise ValueError("x and y must be naturals / x、y 必须是自然数")
+    results = [check_term(S, term, {"x": x, "y": y}) for term in CORE_TERMS]
+    return {
+        "status": "PASS",
+        "validator_version": "R6.0",
+        "ruleset": list(S),
+        "assignment": {"x": x, "y": y},
+        "checks": len(results),
+        "results": results,
+        "evidence_level": "FINITE_ERROR_SEEKING_ONLY",
+        "scope_note": "Finite verification only, not a general proof. / 仅有限验证，不是一般证明。",
+    }
+
+
+def parse_ruleset(text: str) -> tuple[int, ...]:
+    try:
+        values = [int(part.strip()) for part in text.split(",")]
+    except ValueError as exc:
+        raise ValueError("Use comma-separated integers / 请使用逗号分隔整数") from exc
+    return validate_ruleset(values)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--self-test", action="store_true", help="run all finite checks / 运行全部有限检查")
+    group.add_argument("--ruleset", type=str, help="e.g. 1,3 / 例如 1,3")
+    parser.add_argument("--x", type=int, default=2, help="natural x for --ruleset / 查询用的自然数 x")
+    parser.add_argument("--y", type=int, default=3, help="natural y for --ruleset / 查询用的自然数 y")
+    args = parser.parse_args()
+    try:
+        if args.self_test:
+            result = self_test()
+        else:
+            result = query_ruleset(parse_ruleset(args.ruleset), args.x, args.y)
+    except ValueError as exc:
+        parser.error(str(exc))
+        return
+    print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

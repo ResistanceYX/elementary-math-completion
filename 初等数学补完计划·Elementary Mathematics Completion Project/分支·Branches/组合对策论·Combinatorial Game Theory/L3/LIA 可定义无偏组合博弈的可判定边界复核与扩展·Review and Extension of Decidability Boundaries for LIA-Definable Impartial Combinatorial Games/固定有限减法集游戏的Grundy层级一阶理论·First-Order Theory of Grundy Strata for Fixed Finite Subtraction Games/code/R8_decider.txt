@@ -1,0 +1,620 @@
+#!/usr/bin/env python3
+"""
+L3-A-S-G 求解器判定器 / L3-A-S-G Solver-Backed Decider
+
+用途 / Purpose:
+  在不修改 R7 源码的前提下，把基础／Grundy 扩张语言的一阶句子经 R7
+  翻译为纯 Presburger AST，再编码到 Z3 的整数线性算术并返回真值。
+  Without changing R7, translate a base/Grundy-expanded first-order sentence
+  to a pure Presburger AST, encode it in Z3 integer linear arithmetic, and
+  return its truth value when the backend gives a definite answer.
+
+自然数编码 / Natural-number encoding:
+  Exists x phi  -> Exists z (z >= 0 and [phi])
+  ForAll x phi  -> ForAll z (z >= 0 implies [phi])
+  每个量词节点取得独立后端变量，按词法作用域查表。
+  Every quantifier node receives a distinct backend variable and lexical scope.
+
+判定约定 / Decision convention:
+  对闭句 psi 查询 Not([psi])。unsat => TRUE；sat => FALSE；
+  unknown => UNKNOWN；异常或其他状态 => BACKEND_ERROR。
+  不把 unknown、超时或异常转换成布尔猜测。
+  For a closed psi, query Not([psi]): unsat => TRUE, sat => FALSE,
+  unknown => UNKNOWN, and exceptions/other states => BACKEND_ERROR.
+  Unknowns, timeouts, and errors are never converted into Boolean guesses.
+
+边界 / Boundary:
+  本程序接入外部求解器，不自行实现 Presburger 判定算法，不证明后端在
+  任意资源和任意规模输入上停机。有限回归不构成全称证明或 Lean 形式化。
+  This program integrates an external solver; it does not itself implement a
+  Presburger decision algorithm or prove termination on arbitrary inputs and
+  resources. Finite regressions are neither universal proofs nor Lean proofs.
+
+运行 / Run:
+  python3 "L3-A-S-G求解器判定器·Solver-Backed Decider.txt" --self-test
+  python3 "L3-A-S-G求解器判定器·Solver-Backed Decider.txt" --ruleset 1,3
+
+依赖 / Dependencies:
+  Python 3.10+；同目录 R7 翻译器；z3-solver（本次实测发行版 5.4.2.0，Z3 5.4.2）。
+  Python 3.10+; the sibling R7 translator; z3-solver (tested distribution
+  5.4.2.0, Z3 5.4.2).
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib.machinery
+import importlib.metadata
+import importlib.util
+import json
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Sequence
+
+import z3
+
+
+VERSION = "R8.0"
+DEFAULT_TIMEOUT_MS = 20_000
+R7_FILENAME = "L3-A-S-G一阶翻译器·First-Order Translator.txt"
+R7_PATH = Path(__file__).resolve().with_name(R7_FILENAME)
+
+
+def load_r7():
+    """显式加载 .txt 中的 R7 源码 / Explicitly load R7 source from .txt."""
+    if not R7_PATH.is_file():
+        raise RuntimeError(f"Missing R7 translator / 缺少 R7 翻译器: {R7_PATH}")
+    loader = importlib.machinery.SourceFileLoader("r7_translator_for_r8", str(R7_PATH))
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    if spec is None:
+        raise RuntimeError("Cannot create R7 module specification / 无法建立 R7 模块规格")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[loader.name] = module
+    loader.exec_module(module)
+    return module
+
+
+R7 = load_r7()
+Var, Nat, Add, G = R7.Var, R7.Nat, R7.Add, R7.G
+Eq, Lt, A = R7.Eq, R7.Lt, R7.A
+Not, And, Or, Imp, Iff = R7.Not, R7.And, R7.Or, R7.Imp, R7.Iff
+Exists, ForAll = R7.Exists, R7.ForAll
+ZERO, ONE, X, Y = R7.ZERO, R7.ONE, R7.X, R7.Y
+
+
+def sha256_text(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def validate_timeout(timeout_ms: int) -> int:
+    if type(timeout_ms) is not int or timeout_ms <= 0:
+        raise ValueError("timeout_ms must be a positive int / timeout_ms 必须是正整数")
+    return timeout_ms
+
+
+def distribution_version() -> str:
+    try:
+        return importlib.metadata.version("z3-solver")
+    except importlib.metadata.PackageNotFoundError:
+        return "NOT_INSTALLED_AS_Z3_SOLVER_DISTRIBUTION"
+
+
+@dataclass(frozen=True)
+class BackendCheck:
+    """后端原始状态；error 也不是布尔值 / Raw status; error is not Boolean."""
+
+    status: str
+    reason: str = ""
+
+
+@dataclass(frozen=True)
+class Compilation:
+    expression: object
+    binder_names: tuple[str, ...]
+    expression_sexpr: str
+    expression_sha256: str
+
+
+class PureCompiler:
+    """纯 Presburger AST 到 Z3 的词法作用域编译器 / Lexically scoped compiler."""
+
+    def __init__(self):
+        self.counter = 0
+        self.binders: list[str] = []
+
+    def term(self, term: object, env: dict[str, object]):
+        if isinstance(term, Var):
+            return env[term.name]
+        if isinstance(term, Nat):
+            return z3.IntVal(term.value)
+        if isinstance(term, Add):
+            return self.term(term.left, env) + self.term(term.right, env)
+        raise ValueError(f"Non-Presburger term reached backend / 非纯项到达后端: {term!r}")
+
+    def formula(self, formula: object, env: dict[str, object]):
+        if isinstance(formula, Eq):
+            return self.term(formula.left, env) == self.term(formula.right, env)
+        if isinstance(formula, Lt):
+            return self.term(formula.left, env) < self.term(formula.right, env)
+        if isinstance(formula, Not):
+            return z3.Not(self.formula(formula.body, env))
+        if isinstance(formula, And):
+            return z3.And(self.formula(formula.left, env), self.formula(formula.right, env))
+        if isinstance(formula, Or):
+            return z3.Or(self.formula(formula.left, env), self.formula(formula.right, env))
+        if isinstance(formula, Imp):
+            return z3.Implies(self.formula(formula.left, env), self.formula(formula.right, env))
+        if isinstance(formula, Iff):
+            return self.formula(formula.left, env) == self.formula(formula.right, env)
+        if isinstance(formula, (Exists, ForAll)):
+            internal_name = f"__r8_nat_binder_{self.counter}"
+            self.counter += 1
+            self.binders.append(internal_name)
+            binder = z3.Int(internal_name)
+            # 环境复制使同名内层量词只遮蔽当前子树，不影响外层或兄弟分支。
+            # Copying the environment confines shadowing to the current subtree.
+            body = self.formula(formula.body, env | {formula.name: binder})
+            if isinstance(formula, Exists):
+                guarded = z3.And(binder >= 0, body)
+                return z3.Exists([binder], guarded)
+            guarded = z3.Implies(binder >= 0, body)
+            return z3.ForAll([binder], guarded)
+        raise ValueError(f"Non-Presburger formula reached backend / 非纯公式到达后端: {formula!r}")
+
+
+def compile_pure(formula: object) -> Compilation:
+    """只接受无自由变量的纯 Presburger AST / Accept closed pure ASTs only."""
+    R7.validate_formula(formula, 0, allow_game=False)
+    free = R7.free_variables(formula)
+    if free:
+        raise ValueError(f"Backend input is not a sentence / 后端输入不是句子: {sorted(free)}")
+    compiler = PureCompiler()
+    expression = compiler.formula(formula, {})
+    if len(compiler.binders) != len(set(compiler.binders)):
+        raise AssertionError("Backend binder collision / 后端绑定变量冲突")
+    text = expression.sexpr()
+    return Compilation(expression, tuple(compiler.binders), text, sha256_text(text))
+
+
+class Z3Backend:
+    """真实 Z3 后端；查询时可选择是否否定整个闭句 / Real Z3 backend."""
+
+    name = "Z3"
+
+    def check(self, expression: object, timeout_ms: int, negate: bool) -> BackendCheck:
+        timeout_ms = validate_timeout(timeout_ms)
+        solver = z3.Solver()
+        solver.set("timeout", timeout_ms)
+        solver.add(z3.Not(expression) if negate else expression)
+        try:
+            answer = solver.check()
+        except z3.Z3Exception as exc:
+            return BackendCheck("error", f"Z3Exception: {exc}")
+        status = str(answer)
+        reason = solver.reason_unknown() if answer == z3.unknown else ""
+        return BackendCheck(status, reason)
+
+    def check_negated(self, expression: object, timeout_ms: int) -> BackendCheck:
+        return self.check(expression, timeout_ms, negate=True)
+
+
+@dataclass(frozen=True)
+class Decision:
+    status: str
+    truth: object
+    raw_status: str
+    reason: str
+    backend_name: str
+
+    def as_dict(self) -> dict:
+        return {
+            "status": self.status,
+            "sentence_truth_decided": self.truth is not None,
+            "sentence_truth": self.truth,
+            "backend_query": "check(Not(encoded_translated_sentence))",
+            "backend_query_status": self.raw_status,
+            "backend_reason": self.reason,
+            "backend_name": self.backend_name,
+        }
+
+
+def decide_compilation(
+    compilation: Compilation,
+    backend: object,
+    timeout_ms: int = DEFAULT_TIMEOUT_MS,
+) -> Decision:
+    """只把 unsat/sat 映射为真/假，其余全部保持未判定 / No Boolean guessing."""
+    timeout_ms = validate_timeout(timeout_ms)
+    backend_name = getattr(backend, "name", type(backend).__name__)
+    try:
+        raw = backend.check_negated(compilation.expression, timeout_ms)
+    except Exception as exc:  # 后端故障不得越过接口变成真值 / Contain backend faults.
+        return Decision("BACKEND_ERROR", None, "error", f"{type(exc).__name__}: {exc}", backend_name)
+    if not isinstance(raw, BackendCheck):
+        return Decision("BACKEND_ERROR", None, "error", "Malformed backend response / 后端响应格式错误", backend_name)
+    if raw.status == "unsat":
+        return Decision("TRUE", True, raw.status, raw.reason, backend_name)
+    if raw.status == "sat":
+        return Decision("FALSE", False, raw.status, raw.reason, backend_name)
+    if raw.status == "unknown":
+        return Decision("UNKNOWN", None, raw.status, raw.reason or "unknown", backend_name)
+    return Decision(
+        "BACKEND_ERROR",
+        None,
+        raw.status,
+        raw.reason or "Unrecognised backend status / 未识别的后端状态",
+        backend_name,
+    )
+
+
+@dataclass(frozen=True)
+class PreparedSentence:
+    ruleset: tuple[int, ...]
+    source: object
+    translation: object
+    compilation: Compilation
+
+
+def prepare_sentence(ruleset: Sequence[int], formula: object) -> PreparedSentence:
+    S = R7.validate_ruleset(ruleset)
+    translation = R7.translate(S, formula, require_sentence=True)
+    compilation = compile_pure(translation.formula)
+    return PreparedSentence(S, formula, translation, compilation)
+
+
+def decision_record(
+    prepared: PreparedSentence,
+    decision: Decision,
+    timeout_ms: int,
+    include_formulas: bool = False,
+) -> dict:
+    source_text = R7.formula_sexpr(prepared.source)
+    translated_text = R7.formula_sexpr(prepared.translation.formula)
+    record = {
+        **decision.as_dict(),
+        "validator_version": VERSION,
+        "ruleset": list(prepared.ruleset),
+        "timeout_ms": timeout_ms,
+        "z3_version": z3.get_version_string(),
+        "z3_solver_distribution_version": distribution_version(),
+        "certificate": prepared.translation.certificate.as_dict(),
+        "source_sha256": sha256_text(source_text),
+        "translated_sha256": sha256_text(translated_text),
+        "backend_expression_sha256": prepared.compilation.expression_sha256,
+        "output_formula_nodes": R7.formula_nodes(prepared.translation.formula),
+        "output_quantifiers": R7.quantifier_count(prepared.translation.formula),
+        "backend_binders": len(prepared.compilation.binder_names),
+        "backend_binders_unique": len(prepared.compilation.binder_names)
+        == len(set(prepared.compilation.binder_names)),
+        "scope_note": "Definite truth is returned only for sat/unsat; unknown and errors remain undecided. / 仅 sat/unsat 给出确定真值；unknown 与错误保持未判定。",
+    }
+    if include_formulas:
+        record["source_sexpr"] = source_text
+        record["translated_sexpr"] = translated_text
+        record["backend_expression_sexpr"] = prepared.compilation.expression_sexpr
+    return record
+
+
+def decide_sentence(
+    ruleset: Sequence[int],
+    formula: object,
+    timeout_ms: int = DEFAULT_TIMEOUT_MS,
+    backend: object | None = None,
+    include_formulas: bool = False,
+) -> dict:
+    timeout_ms = validate_timeout(timeout_ms)
+    prepared = prepare_sentence(ruleset, formula)
+    decision = decide_compilation(prepared.compilation, backend or Z3Backend(), timeout_ms)
+    return decision_record(prepared, decision, timeout_ms, include_formulas)
+
+
+@dataclass(frozen=True)
+class Case:
+    name: str
+    ruleset: tuple[int, ...]
+    formula: object
+    expected: bool
+    family: str
+
+
+def N(value: int):
+    return Nat(value)
+
+
+def successor(term):
+    return Add(term, ONE)
+
+
+def twice(term):
+    return Add(term, term)
+
+
+def thrice(term):
+    return Add(Add(term, term), term)
+
+
+def game_cases() -> tuple[Case, ...]:
+    """人工给定独立预期真值的闭句套件 / Closed cases with independently fixed truth."""
+    q, z = Var("q"), Var("z")
+    cases = [
+        Case("pure_reflexive_true", (1,), Eq(ZERO, ZERO), True, "pure"),
+        Case("pure_one_lt_zero_false", (1,), Lt(ONE, ZERO), False, "pure"),
+        Case("forall_exists_larger_true", (1,), ForAll("x", Exists("y", Lt(X, Y))), True, "quantifier"),
+        Case("forall_exists_smaller_false", (1,), ForAll("x", Exists("y", Lt(Y, X))), False, "natural_domain"),
+        Case("no_natural_predecessor_of_zero", (1,), Exists("x", Eq(successor(X), ZERO)), False, "natural_domain"),
+        Case("natural_domain_nonempty", (1,), Exists("x", Eq(X, X)), True, "natural_domain"),
+        Case("forall_lt_irreflexive", (1,), ForAll("x", Not(Lt(X, X))), True, "quantifier"),
+        Case(
+            "forall_parity_decomposition",
+            (1,),
+            ForAll("x", Exists("q", Or(Eq(X, twice(q)), Eq(X, successor(twice(q)))))),
+            True,
+            "quantifier",
+        ),
+        Case(
+            "forall_multiple_of_three_false",
+            (1,),
+            ForAll("x", Exists("q", Eq(X, thrice(q)))),
+            False,
+            "quantifier",
+        ),
+        Case("nested_shadowing_true", (1,), ForAll("x", Exists("x", Eq(X, ZERO))), True, "binding"),
+        Case(
+            "sibling_reused_name_true",
+            (1,),
+            And(Exists("x", Eq(X, ZERO)), Exists("x", Eq(X, ONE))),
+            True,
+            "binding",
+        ),
+        Case("iff_less_one_and_zero", (1,), ForAll("x", Iff(Lt(X, ONE), Eq(X, ZERO))), True, "natural_domain"),
+        Case(
+            "no_natural_maximum",
+            (1,),
+            Exists("x", ForAll("y", Or(Lt(Y, X), Eq(Y, X)))),
+            False,
+            "quantifier",
+        ),
+        Case(
+            "forall_exists_immediate_successor",
+            (1,),
+            ForAll("x", Exists("y", And(Lt(X, Y), Lt(Y, Add(X, N(2)))))),
+            True,
+            "quantifier",
+        ),
+        Case("not_every_number_even", (1,), Not(ForAll("x", Exists("q", Eq(X, twice(q))))), True, "quantifier"),
+        Case("S1_strata_exhaustive", (1,), ForAll("x", Or(A(0, X), A(1, X))), True, "game"),
+        Case("S1_not_all_zero_stratum", (1,), ForAll("x", A(0, X)), False, "game"),
+        Case("S1_g_period_two", (1,), ForAll("x", Eq(G(Add(X, N(2))), G(X))), True, "game"),
+        Case("S1_g_not_period_one", (1,), ForAll("x", Eq(G(successor(X)), G(X))), False, "game"),
+        Case("S1_g_idempotent", (1,), ForAll("x", Eq(G(G(X)), G(X))), True, "nested"),
+        Case("S2_g_g_zero", (2,), ForAll("x", Eq(G(G(X)), ZERO)), True, "nested"),
+        Case("S2_g_g_not_identity", (2,), ForAll("x", Eq(G(G(X)), G(X))), False, "nested"),
+        Case("S2_g_period_four", (2,), ForAll("x", Eq(G(Add(X, N(4))), G(X))), True, "game"),
+        Case("S2_g_not_period_two", (2,), ForAll("x", Eq(G(Add(X, N(2))), G(X))), False, "game"),
+        Case("S13_empty_stratum_absent", (1, 3), Not(Exists("x", A(2, X))), True, "empty_stratum"),
+        Case("S13_empty_stratum_nested_false", (1, 3), Exists("x", A(2, Add(G(X), X))), False, "empty_stratum"),
+        Case("S13_zero_one_strata_exhaustive", (1, 3), ForAll("x", Or(A(0, X), A(1, X))), True, "game"),
+        Case("S13_g_idempotent", (1, 3), ForAll("x", Eq(G(G(X)), G(X))), True, "nested"),
+    ]
+    for S in R7.RULESETS:
+        cases.append(Case(f"R7_quantified_demo_{'_'.join(map(str, S))}", S, R7.quantified_demo(), False, "R7_demo"))
+        cases.append(Case(f"R7_collision_demo_{'_'.join(map(str, S))}", S, R7.COLLISION_DEMO, False, "binding"))
+        cases.append(
+            Case(
+                f"triple_g_collapses_to_double_g_{'_'.join(map(str, S))}",
+                S,
+                ForAll("x", Eq(G(G(G(X))), G(G(X)))),
+                True,
+                "nested",
+            )
+        )
+    return tuple(cases)
+
+
+class FixedBackend:
+    """故障注入后端，不用于任何真值证据 / Fault injection, never truth evidence."""
+
+    def __init__(self, response: BackendCheck):
+        self.response = response
+        self.name = "FAULT_INJECTION"
+
+    def check_negated(self, expression: object, timeout_ms: int) -> BackendCheck:
+        return self.response
+
+
+class RaisingBackend:
+    name = "FAULT_INJECTION_EXCEPTION"
+
+    def check_negated(self, expression: object, timeout_ms: int) -> BackendCheck:
+        raise RuntimeError("injected backend crash")
+
+
+def check_failure_paths() -> int:
+    compilation = compile_pure(Eq(ZERO, ZERO))
+    tests = (
+        (FixedBackend(BackendCheck("unknown", "injected unknown")), "UNKNOWN"),
+        (FixedBackend(BackendCheck("error", "injected error")), "BACKEND_ERROR"),
+        (FixedBackend(BackendCheck("bogus", "injected malformed status")), "BACKEND_ERROR"),
+        (RaisingBackend(), "BACKEND_ERROR"),
+    )
+    for backend, expected_status in tests:
+        result = decide_compilation(compilation, backend)
+        if result.status != expected_status or result.truth is not None:
+            raise AssertionError("Failure path leaked a Boolean truth / 失败路径泄漏布尔真值")
+    return len(tests)
+
+
+def check_invalid_inputs() -> int:
+    calls = (
+        lambda: decide_sentence((1,), Eq(X, X)),
+        lambda: compile_pure(Eq(G(X), ZERO)),
+        lambda: compile_pure(A(0, X)),
+        lambda: compile_pure(Eq(Nat(-1), ZERO)),
+        lambda: compile_pure(Not("bad")),
+        lambda: compile_pure(Eq(("bad",), ZERO)),
+        lambda: decide_sentence((1,), Eq(ZERO, ZERO), timeout_ms=0),
+        lambda: decide_sentence((1,), Eq(ZERO, ZERO), timeout_ms=True),
+        lambda: decide_sentence([], Eq(ZERO, ZERO)),
+        lambda: decide_sentence((1,), Exists("x", A(2, X))),
+    )
+    rejected = 0
+    for call in calls:
+        try:
+            call()
+        except ValueError:
+            rejected += 1
+        else:
+            raise AssertionError("Invalid input accepted / 非法输入被接受")
+    return rejected
+
+
+def integer_domain_contrast_checks() -> int:
+    """对照显示非负约束不可省略；不用于判定源句 / Show why guards are mandatory."""
+    x = z3.Int("__r8_integer_contrast_x")
+    y = z3.Int("__r8_integer_contrast_y")
+    integer_formulas = (
+        z3.Exists([x], successor_z3(x) == 0),
+        z3.ForAll([x], z3.Exists([y], y < x)),
+    )
+    for formula in integer_formulas:
+        solver = z3.Solver()
+        solver.set("timeout", DEFAULT_TIMEOUT_MS)
+        solver.add(formula)
+        if solver.check() != z3.sat:
+            raise AssertionError("Unexpected integer-domain contrast / 整数域对照异常")
+    return len(integer_formulas)
+
+
+def successor_z3(term):
+    return term + 1
+
+
+def self_test() -> dict:
+    backend = Z3Backend()
+    cases = game_cases()
+    summaries = []
+    true_cases = 0
+    false_cases = 0
+    real_unknown = 0
+    real_errors = 0
+    max_nodes = 0
+    max_quantifiers = 0
+    max_binders = 0
+
+    for case in cases:
+        prepared = prepare_sentence(case.ruleset, case.formula)
+        decision = decide_compilation(prepared.compilation, backend, DEFAULT_TIMEOUT_MS)
+        record = decision_record(prepared, decision, DEFAULT_TIMEOUT_MS)
+        expected_status = "TRUE" if case.expected else "FALSE"
+        expected_negated = "unsat" if case.expected else "sat"
+        expected_direct = "sat" if case.expected else "unsat"
+        if decision.status != expected_status or decision.truth is not case.expected:
+            raise AssertionError(
+                f"Decision mismatch / 判定不一致: {case.name}, expected={case.expected}, record={record}"
+            )
+        if decision.raw_status != expected_negated:
+            raise AssertionError("Negated-query convention failed / 否定查询约定失败")
+        # 同一后端公式的直接查询独立核对 sat/unsat 与真假的反向关系。
+        # A direct query independently cross-checks the truth/saturation relation.
+        direct = backend.check(prepared.compilation.expression, DEFAULT_TIMEOUT_MS, negate=False)
+        if direct.status != expected_direct:
+            raise AssertionError(
+                f"Direct-query cross-check failed / 直接查询交叉核对失败: {case.name}, {direct}"
+            )
+        true_cases += int(case.expected)
+        false_cases += int(not case.expected)
+        real_unknown += int(decision.status == "UNKNOWN" or direct.status == "unknown")
+        real_errors += int(decision.status == "BACKEND_ERROR" or direct.status == "error")
+        max_nodes = max(max_nodes, record["output_formula_nodes"])
+        max_quantifiers = max(max_quantifiers, record["output_quantifiers"])
+        max_binders = max(max_binders, record["backend_binders"])
+        summaries.append(
+            {
+                "name": case.name,
+                "family": case.family,
+                "ruleset": list(case.ruleset),
+                "expected": case.expected,
+                "decision": decision.status,
+                "negated_query": decision.raw_status,
+                "direct_query": direct.status,
+                "source_sha256": record["source_sha256"],
+                "translated_sha256": record["translated_sha256"],
+                "backend_expression_sha256": record["backend_expression_sha256"],
+            }
+        )
+
+    failure_paths = check_failure_paths()
+    invalid_rejected = check_invalid_inputs()
+    domain_contrasts = integer_domain_contrast_checks()
+    if true_cases + false_cases != len(cases):
+        raise AssertionError("Case count mismatch / 用例计数不符")
+    return {
+        "status": "PASS",
+        "validator_version": VERSION,
+        "r7_source_sha256": hashlib.sha256(R7_PATH.read_bytes()).hexdigest(),
+        "backend_name": "Z3",
+        "z3_version": z3.get_version_string(),
+        "z3_solver_distribution_version": distribution_version(),
+        "timeout_ms_per_query": DEFAULT_TIMEOUT_MS,
+        "end_to_end_sentence_cases": len(cases),
+        "true_sentence_cases": true_cases,
+        "false_sentence_cases": false_cases,
+        "negated_real_backend_queries": len(cases),
+        "direct_real_backend_crosschecks": len(cases),
+        "natural_number_integer_domain_contrast_checks": domain_contrasts,
+        "backend_failure_path_checks": failure_paths,
+        "invalid_inputs_rejected": invalid_rejected,
+        "real_backend_unknown_results": real_unknown,
+        "real_backend_error_results": real_errors,
+        "max_output_formula_nodes": max_nodes,
+        "max_output_quantifiers": max_quantifiers,
+        "max_backend_binders": max_binders,
+        "case_results": summaries,
+        "external_presburger_backend_integrated": True,
+        "solver_backed_sentence_truth_decision_implemented": True,
+        "internal_presburger_algorithm_implemented": False,
+        "all_inputs_guaranteed_to_terminate_in_practice": False,
+        "text_formula_parser_implemented": False,
+        "lean_formalization": False,
+        "l3_mathematical_verdicts_changed": False,
+        "evidence_level": "REAL_BACKEND_FINITE_REGRESSION_PLUS_GENERAL_R2_R4_PROOFS",
+        "scope_note": "All sampled sentences received definite real-backend answers; fault-injection failures are separate. No practical completeness, complexity, or optimality claim is made. / 所有样本均获真实后端确定回答，故障注入另列；不主张实际完备性、复杂度或最优性。",
+    }
+
+
+def query_ruleset(ruleset: Sequence[int]) -> dict:
+    return decide_sentence(
+        ruleset,
+        R7.quantified_demo(),
+        timeout_ms=DEFAULT_TIMEOUT_MS,
+        backend=Z3Backend(),
+        include_formulas=True,
+    )
+
+
+def parse_ruleset(text: str) -> tuple[int, ...]:
+    try:
+        values = [int(part.strip()) for part in text.split(",")]
+    except ValueError as exc:
+        raise ValueError("Use comma-separated integers / 请使用逗号分隔整数") from exc
+    return R7.validate_ruleset(values)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--self-test", action="store_true", help="run all checks / 运行全部检查")
+    group.add_argument("--ruleset", type=str, help="e.g. 1,3 / 例如 1,3")
+    args = parser.parse_args()
+    try:
+        result = self_test() if args.self_test else query_ruleset(parse_ruleset(args.ruleset))
+    except ValueError as exc:
+        parser.error(str(exc))
+        return
+    print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

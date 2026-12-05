@@ -1,0 +1,828 @@
+#!/usr/bin/env python3
+"""
+L3-A-S-G 独立翻译复核器 / L3-A-S-G Independent-Translation Auditor
+
+用途 / Purpose:
+  在不调用 R7 证书构造或翻译函数的前提下，实现第二套项目内的一遍式
+  Grundy 项关系与层级消去算法。将 R7 与 R10 的纯 Presburger 输出分别
+  编译到 Z3 和 CVC5，并检查闭句真值、翻译等价性和无数量词全称闭包。
+  Implement a second project-internal, one-pass Grundy-term relation and
+  stratum-elimination algorithm without calling R7 certificate/translation
+  functions. Compile R7 and R10 pure outputs to Z3 and CVC5, checking sentence
+  truth, translation equivalence, and universal closures of QF formulas.
+
+独立性边界 / Independence boundary:
+  算法代码、证书搜索、自由变量检查和新鲜变量供应均另行实现；AST 节点类型、
+  测试用例、后端及序列化工具仍共用。这是项目内第二实现，不是外部独立审稿。
+  Algorithm, certificate search, free-variable checks, and freshness are
+  reimplemented; AST node classes, tests, backends, and serialization remain
+  shared. This is a second project-internal implementation, not external review.
+
+失败口径 / Failure policy:
+  后端 unknown 或错误不转成布尔值；自测遇到非预期状态即失败，不删除样例。
+  Backend unknowns/errors never become Booleans; unexpected states fail the
+  self-test without deleting cases.
+
+运行 / Run:
+  python3 "L3-A-S-G独立翻译复核器·Independent-Translation Auditor.txt" --self-test
+  python3 "L3-A-S-G独立翻译复核器·Independent-Translation Auditor.txt" --ruleset 1,3
+
+依赖 / Dependencies:
+  Python 3.10+；同目录 R9/R8/R7；z3-solver 5.4.2.0；cvc5 1.4.2。
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib.machinery
+import importlib.metadata
+import importlib.util
+import json
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Sequence
+
+import cvc5
+import z3
+
+
+VERSION = "R10.0"
+DEFAULT_TIMEOUT_MS = 20_000
+EQUIVALENCE_RETRY_TIMEOUT_MS = 120_000
+R9_FILENAME = "L3-A-S-G双后端交叉验证器·Dual-Backend Cross-Validator.txt"
+R9_PATH = Path(__file__).resolve().with_name(R9_FILENAME)
+
+
+def load_r9():
+    if not R9_PATH.is_file():
+        raise RuntimeError(f"Missing R9 cross-validator / 缺少 R9 交叉验证器: {R9_PATH}")
+    loader = importlib.machinery.SourceFileLoader("r9_cross_validator_for_r10", str(R9_PATH))
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    if spec is None:
+        raise RuntimeError("Cannot create R9 module specification / 无法建立 R9 模块规格")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[loader.name] = module
+    loader.exec_module(module)
+    return module
+
+
+R9 = load_r9()
+R8, R7 = R9.R8, R9.R7
+Var, Nat, Add, G = R7.Var, R7.Nat, R7.Add, R7.G
+Eq, Lt, A = R7.Eq, R7.Lt, R7.A
+Not, And, Or, Imp, Iff = R7.Not, R7.And, R7.Or, R7.Imp, R7.Iff
+Exists, ForAll = R7.Exists, R7.ForAll
+ZERO, ONE, X, Y = R7.ZERO, R7.ONE, R7.X, R7.Y
+
+
+def sha256_text(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def file_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def validate_ruleset(values: Sequence[int]) -> tuple[int, ...]:
+    """R10 自写校验，不转调 R7 / R10 validation, not delegated to R7."""
+    if not values:
+        raise ValueError("S must be nonempty / S 必须非空")
+    if any(type(s) is not int or s <= 0 for s in values):
+        raise ValueError("S elements must be positive ints / S 元素必须是正整数")
+    if len(set(values)) != len(values) or tuple(sorted(values)) != tuple(values):
+        raise ValueError("S must be strictly increasing / S 必须严格递增且无重复")
+    return tuple(values)
+
+
+def validate_term(term: object, allow_g: bool) -> None:
+    if isinstance(term, Var):
+        if not isinstance(term.name, str) or not term.name:
+            raise ValueError("Bad variable name / 非法变量名")
+        return
+    if isinstance(term, Nat):
+        if type(term.value) is not int or term.value < 0:
+            raise ValueError("Bad natural constant / 非法自然数常数")
+        return
+    if isinstance(term, Add):
+        validate_term(term.left, allow_g)
+        validate_term(term.right, allow_g)
+        return
+    if isinstance(term, G):
+        if not allow_g:
+            raise ValueError("G in pure R10 output / R10 纯输出仍含 G")
+        validate_term(term.argument, allow_g)
+        return
+    raise ValueError(f"Unknown term / 未知项: {term!r}")
+
+
+def validate_formula(formula: object, m: int, allow_game: bool) -> None:
+    if isinstance(formula, (Eq, Lt)):
+        validate_term(formula.left, allow_game)
+        validate_term(formula.right, allow_game)
+        return
+    if isinstance(formula, A):
+        if not allow_game or type(formula.index) is not int or not 0 <= formula.index <= m:
+            raise ValueError("Bad or residual stratum / 非法或残留层级")
+        validate_term(formula.term, allow_game)
+        return
+    if isinstance(formula, Not):
+        validate_formula(formula.body, m, allow_game)
+        return
+    if isinstance(formula, (And, Or, Imp, Iff)):
+        validate_formula(formula.left, m, allow_game)
+        validate_formula(formula.right, m, allow_game)
+        return
+    if isinstance(formula, (Exists, ForAll)):
+        if not isinstance(formula.name, str) or not formula.name:
+            raise ValueError("Bad quantifier name / 非法量词名")
+        validate_formula(formula.body, m, allow_game)
+        return
+    raise ValueError(f"Unknown formula / 未知公式: {formula!r}")
+
+
+def term_names(term: object) -> set[str]:
+    if isinstance(term, Var):
+        return {term.name}
+    if isinstance(term, Nat):
+        return set()
+    if isinstance(term, Add):
+        return term_names(term.left) | term_names(term.right)
+    return term_names(term.argument)
+
+
+def all_names(formula: object) -> set[str]:
+    if isinstance(formula, (Eq, Lt)):
+        return term_names(formula.left) | term_names(formula.right)
+    if isinstance(formula, A):
+        return term_names(formula.term)
+    if isinstance(formula, Not):
+        return all_names(formula.body)
+    if isinstance(formula, (And, Or, Imp, Iff)):
+        return all_names(formula.left) | all_names(formula.right)
+    return {formula.name} | all_names(formula.body)
+
+
+def free_names(formula: object) -> set[str]:
+    if isinstance(formula, (Eq, Lt)):
+        return term_names(formula.left) | term_names(formula.right)
+    if isinstance(formula, A):
+        return term_names(formula.term)
+    if isinstance(formula, Not):
+        return free_names(formula.body)
+    if isinstance(formula, (And, Or, Imp, Iff)):
+        return free_names(formula.left) | free_names(formula.right)
+    return free_names(formula.body) - {formula.name}
+
+
+@dataclass(frozen=True)
+class IndependentCertificate:
+    ruleset: tuple[int, ...]
+    m: int
+    M: int
+    B: int
+    a: int
+    b: int
+    N: int
+    p: int
+
+    def as_dict(self) -> dict:
+        return {
+            "ruleset": list(self.ruleset),
+            "m": self.m,
+            "M": self.M,
+            "state_bound_B": self.B,
+            "a": self.a,
+            "b": self.b,
+            "N": self.N,
+            "p": self.p,
+            "termination_bound_holds": self.b <= self.M - 1 + self.B,
+        }
+
+
+def build_certificate(ruleset: Sequence[int]) -> tuple[IndependentCertificate, list[int]]:
+    """独立递推与首次重复窗口搜索 / Independent recurrence and window search."""
+    S = validate_ruleset(ruleset)
+    m, M = len(S), S[-1]
+    bound = (m + 1) ** M
+    values: list[int] = []
+    first_seen: dict[tuple[int, ...], int] = {}
+    while True:
+        n = len(values)
+        used = {values[n - s] for s in S if s <= n}
+        value = 0
+        while value in used:
+            value += 1
+        if value > m:
+            raise AssertionError("Independent boundedness failure / 独立有界性检查失败")
+        values.append(value)
+        if n >= M - 1:
+            window = tuple(values[-M:])
+            if window in first_seen:
+                a = first_seen[window]
+                cert = IndependentCertificate(S, m, M, bound, a, n, a - M + 1, n - a)
+                if n > M - 1 + bound or cert.p <= 0 or cert.N < 0:
+                    raise AssertionError("Independent certificate bound failure / 独立证书界失效")
+                return cert, values
+            first_seen[window] = n
+        if n > M - 1 + bound:
+            raise AssertionError("Independent window search overrun / 独立窗口搜索越界")
+
+
+def strata_tables(cert: IndependentCertificate, values: list[int]):
+    prefix = tuple(tuple(i for i in range(cert.N) if values[i] == k) for k in range(cert.m + 1))
+    residue = tuple(
+        tuple(j for j in range(cert.p) if values[cert.N + j] == k)
+        for k in range(cert.m + 1)
+    )
+    return prefix, residue
+
+
+class Fresh:
+    def __init__(self, occupied: set[str]):
+        self.occupied = set(occupied)
+        self.serial = 0
+        self.minted: list[str] = []
+
+    def new(self, stem: str) -> str:
+        while True:
+            candidate = f"__r10_{stem}_{self.serial}"
+            self.serial += 1
+            if candidate not in self.occupied:
+                self.occupied.add(candidate)
+                self.minted.append(candidate)
+                return candidate
+
+
+def disjoin(items: list[object]) -> object:
+    if not items:
+        raise ValueError("Internal empty disjunction / 内部空析取")
+    result = items[0]
+    for item in items[1:]:
+        result = Or(result, item)
+    return result
+
+
+def repeated_sum(period: int, variable: Var) -> object:
+    result: object = variable
+    for _ in range(period - 1):
+        result = Add(result, variable)
+    return result
+
+
+def stratum_formula(
+    index: int,
+    term: object,
+    cert: IndependentCertificate,
+    prefix,
+    residue,
+    fresh: Fresh,
+) -> object:
+    """直接输出纯 Presburger 层级公式 / Direct pure Presburger stratum formula."""
+    choices: list[object] = [Eq(term, Nat(i)) for i in prefix[index]]
+    for r in residue[index]:
+        q = Var(fresh.new("quotient"))
+        # 与 R7 不同，N+r 在构造时合并为一个自然常数。
+        # Unlike R7, N+r is folded into one natural constant here.
+        choices.append(
+            Exists(q.name, Eq(term, Add(Nat(cert.N + r), repeated_sum(cert.p, q))))
+        )
+    return disjoin(choices) if choices else Not(Eq(term, term))
+
+
+def term_relation(
+    term: object,
+    output: Var,
+    cert: IndependentCertificate,
+    prefix,
+    residue,
+    fresh: Fresh,
+) -> object:
+    """一遍式纯关系翻译；不生成含 A 的中间公式 / One-pass pure relational translation."""
+    if isinstance(term, (Var, Nat)):
+        return Eq(output, term)
+    if isinstance(term, Add):
+        left = Var(fresh.new("sum_left"))
+        right = Var(fresh.new("sum_right"))
+        return Exists(
+            left.name,
+            Exists(
+                right.name,
+                And(
+                    Eq(output, Add(left, right)),
+                    And(
+                        term_relation(term.left, left, cert, prefix, residue, fresh),
+                        term_relation(term.right, right, cert, prefix, residue, fresh),
+                    ),
+                ),
+            ),
+        )
+    if isinstance(term, G):
+        argument = Var(fresh.new("g_argument"))
+        graph = disjoin(
+            [
+                And(
+                    stratum_formula(k, argument, cert, prefix, residue, fresh),
+                    Eq(output, Nat(k)),
+                )
+                for k in range(cert.m + 1)
+            ]
+        )
+        return Exists(
+            argument.name,
+            And(graph, term_relation(term.argument, argument, cert, prefix, residue, fresh)),
+        )
+    raise ValueError("Unknown term in R10 relation / R10 关系遇到未知项")
+
+
+def translate_formula(
+    formula: object,
+    cert: IndependentCertificate,
+    prefix,
+    residue,
+    fresh: Fresh,
+) -> object:
+    if isinstance(formula, (Eq, Lt)):
+        left = Var(fresh.new("atom_left"))
+        right = Var(fresh.new("atom_right"))
+        relation = Eq(left, right) if isinstance(formula, Eq) else Lt(left, right)
+        return Exists(
+            left.name,
+            Exists(
+                right.name,
+                And(
+                    term_relation(formula.left, left, cert, prefix, residue, fresh),
+                    And(
+                        term_relation(formula.right, right, cert, prefix, residue, fresh),
+                        relation,
+                    ),
+                ),
+            ),
+        )
+    if isinstance(formula, A):
+        value = Var(fresh.new("stratum_value"))
+        return Exists(
+            value.name,
+            And(
+                stratum_formula(formula.index, value, cert, prefix, residue, fresh),
+                term_relation(formula.term, value, cert, prefix, residue, fresh),
+            ),
+        )
+    if isinstance(formula, Not):
+        return Not(translate_formula(formula.body, cert, prefix, residue, fresh))
+    constructors = {And: And, Or: Or, Imp: Imp, Iff: Iff}
+    if isinstance(formula, tuple(constructors)):
+        return constructors[type(formula)](
+            translate_formula(formula.left, cert, prefix, residue, fresh),
+            translate_formula(formula.right, cert, prefix, residue, fresh),
+        )
+    if isinstance(formula, Exists):
+        return Exists(formula.name, translate_formula(formula.body, cert, prefix, residue, fresh))
+    if isinstance(formula, ForAll):
+        return ForAll(formula.name, translate_formula(formula.body, cert, prefix, residue, fresh))
+    raise ValueError("Unknown formula in R10 / R10 遇到未知公式")
+
+
+@dataclass(frozen=True)
+class IndependentTranslation:
+    formula: object
+    certificate: IndependentCertificate
+    prefix: tuple[tuple[int, ...], ...]
+    residue: tuple[tuple[int, ...], ...]
+    fresh_variables: tuple[str, ...]
+
+
+def translate_independent(
+    ruleset: Sequence[int], formula: object, require_sentence: bool = True
+) -> IndependentTranslation:
+    S = validate_ruleset(ruleset)
+    m = len(S)
+    validate_formula(formula, m, allow_game=True)
+    original_free = free_names(formula)
+    if require_sentence and original_free:
+        raise ValueError(f"R10 input is not a sentence / R10 输入不是句子: {sorted(original_free)}")
+    cert, values = build_certificate(S)
+    prefix, residue = strata_tables(cert, values)
+    fresh = Fresh(all_names(formula))
+    output = translate_formula(formula, cert, prefix, residue, fresh)
+    validate_formula(output, m, allow_game=False)
+    if free_names(output) != original_free:
+        raise AssertionError("R10 free variables changed / R10 自由变量改变")
+    if set(fresh.minted) & all_names(formula):
+        raise AssertionError("R10 fresh-name collision / R10 新鲜变量冲突")
+    return IndependentTranslation(output, cert, prefix, residue, tuple(fresh.minted))
+
+
+def canonical(formula: object) -> str:
+    return R7.formula_sexpr(formula)
+
+
+def universal_closure(formula: object) -> object:
+    result = formula
+    for name in sorted(free_names(formula), reverse=True):
+        result = ForAll(name, result)
+    return result
+
+
+def decision_from_negated(raw_status: str) -> tuple[str, object]:
+    if raw_status == "unsat":
+        return "TRUE", True
+    if raw_status == "sat":
+        return "FALSE", False
+    if raw_status == "unknown":
+        return "UNKNOWN", None
+    return "BACKEND_ERROR", None
+
+
+def check_z3(compilation, negate: bool = True, timeout_ms: int = DEFAULT_TIMEOUT_MS):
+    timeout_ms = R9.validate_timeout(timeout_ms)
+    return R8.Z3Backend().check(compilation.expression, timeout_ms, negate=negate)
+
+
+def check_cvc5(compilation, negate: bool = True, timeout_ms: int = DEFAULT_TIMEOUT_MS):
+    timeout_ms = R9.validate_timeout(timeout_ms)
+    try:
+        compilation.solver.setOption("tlimit", str(timeout_ms))
+    except Exception as exc:
+        return R9.RawAnswer("error", f"{type(exc).__name__}: {exc}")
+    return R9.Cvc5Backend().check(compilation, negate=negate)
+
+
+def check_z3_qe_smt(compilation):
+    """Z3 量词消去后备：只有单一 False/True 子目标才给出 unsat/sat。"""
+    try:
+        goal = z3.Goal()
+        goal.add(z3.Not(compilation.expression))
+        subgoals = z3.Then("qe", "smt")(goal)
+        if len(subgoals) != 1 or len(subgoals[0]) != 1:
+            return R9.RawAnswer("unknown", f"qe_smt returned non-singleton result: {subgoals}")
+        reduced = subgoals[0][0]
+        if z3.is_false(reduced):
+            return R9.RawAnswer("unsat", str(subgoals))
+        if z3.is_true(reduced):
+            return R9.RawAnswer("sat", str(subgoals))
+        return R9.RawAnswer("unknown", f"qe_smt left non-Boolean goal: {subgoals}")
+    except Exception as exc:
+        return R9.RawAnswer("error", f"qe_smt {type(exc).__name__}: {exc}")
+
+
+def retry_record(raw, strategy: str, timeout_ms: int | None = None) -> dict:
+    record = {"strategy": strategy, "query": raw.status, "reason": raw.reason}
+    if timeout_ms is not None:
+        record["timeout_ms"] = timeout_ms
+    return record
+
+
+def equivalence_queries(r7_formula: object, r10_formula: object) -> dict:
+    """首次 20 秒；unknown 后仅复核一次：Z3 用 qe_smt，CVC5 用延长时限。"""
+    equivalence = universal_closure(Iff(r7_formula, r10_formula))
+    z3_compilation = R8.compile_pure(equivalence)
+    cvc5_compilation = R9.compile_cvc5(equivalence, DEFAULT_TIMEOUT_MS)
+    z3_raw = check_z3(z3_compilation)
+    cvc5_raw = check_cvc5(cvc5_compilation)
+    z3_retry = None
+    cvc5_retry = None
+    if z3_raw.status == "unknown":
+        z3_retry = retry_record(check_z3_qe_smt(z3_compilation), "qe_smt")
+    if cvc5_raw.status == "unknown":
+        cvc5_retry = retry_record(
+            check_cvc5(cvc5_compilation, timeout_ms=EQUIVALENCE_RETRY_TIMEOUT_MS),
+            "extended_timeout",
+            EQUIVALENCE_RETRY_TIMEOUT_MS,
+        )
+    return {
+        "z3_query": z3_raw.status,
+        "cvc5_query": cvc5_raw.status,
+        "z3_reason": z3_raw.reason,
+        "cvc5_reason": cvc5_raw.reason,
+        "z3_retry": z3_retry,
+        "cvc5_retry": cvc5_retry,
+        "z3_effective_query": z3_retry["query"] if z3_retry else z3_raw.status,
+        "cvc5_effective_query": cvc5_retry["query"] if cvc5_retry else cvc5_raw.status,
+        "z3_expression_sha256": z3_compilation.expression_sha256,
+        "cvc5_expression_sha256": cvc5_compilation.expression_sha256,
+        "closed_free_variables": sorted(free_names(equivalence)),
+    }
+
+
+def equivalence_all_statuses(equivalence: dict) -> list[str]:
+    statuses = [equivalence["z3_query"], equivalence["cvc5_query"]]
+    for key in ("z3_retry", "cvc5_retry"):
+        if equivalence[key] is not None:
+            statuses.append(equivalence[key]["query"])
+    return statuses
+
+
+def equivalence_retry_count(equivalence: dict) -> int:
+    return sum(equivalence[key] is not None for key in ("z3_retry", "cvc5_retry"))
+
+
+def cross_sentence_case(case: R8.Case, include_formulas: bool = False) -> dict:
+    r7_result = R7.translate(case.ruleset, case.formula, require_sentence=True)
+    r10_result = translate_independent(case.ruleset, case.formula, require_sentence=True)
+    repeat = translate_independent(case.ruleset, case.formula, require_sentence=True)
+    deterministic = canonical(r10_result.formula) == canonical(repeat.formula)
+    certificate_agreement = r7_result.certificate.as_dict() == r10_result.certificate.as_dict()
+
+    z3_r7 = R8.compile_pure(r7_result.formula)
+    cvc5_r7 = R9.compile_cvc5(r7_result.formula, DEFAULT_TIMEOUT_MS)
+    z3_r10 = R8.compile_pure(r10_result.formula)
+    cvc5_r10 = R9.compile_cvc5(r10_result.formula, DEFAULT_TIMEOUT_MS)
+    raw = {
+        "r7_z3": check_z3(z3_r7).status,
+        "r7_cvc5": check_cvc5(cvc5_r7).status,
+        "r10_z3": check_z3(z3_r10).status,
+        "r10_cvc5": check_cvc5(cvc5_r10).status,
+    }
+    decisions = {key: decision_from_negated(value) for key, value in raw.items()}
+    equivalence = equivalence_queries(r7_result.formula, r10_result.formula)
+    truths = [value[1] for value in decisions.values()]
+    statuses = [value[0] for value in decisions.values()]
+    agreement = all(status in {"TRUE", "FALSE"} for status in statuses) and all(
+        truth is truths[0] for truth in truths
+    )
+    record = {
+        "name": case.name,
+        "family": case.family,
+        "ruleset": list(case.ruleset),
+        "expected": case.expected,
+        "raw_decision_queries": raw,
+        "decisions": {key: value[0] for key, value in decisions.items()},
+        "truths": {key: value[1] for key, value in decisions.items()},
+        "four_way_definite_agreement": agreement,
+        "translation_equivalence": equivalence,
+        "r10_deterministic": deterministic,
+        "certificate_agreement": certificate_agreement,
+        "r7_translation_sha256": sha256_text(canonical(r7_result.formula)),
+        "r10_translation_sha256": sha256_text(canonical(r10_result.formula)),
+        "r7_formula_nodes": R7.formula_nodes(r7_result.formula),
+        "r10_formula_nodes": R7.formula_nodes(r10_result.formula),
+        "r7_quantifiers": R7.quantifier_count(r7_result.formula),
+        "r10_quantifiers": R7.quantifier_count(r10_result.formula),
+        "r10_fresh_variables": len(r10_result.fresh_variables),
+        "r10_free_variables": sorted(free_names(r10_result.formula)),
+    }
+    if include_formulas:
+        record.update(
+            {
+                "validator_version": VERSION,
+                "z3_version": z3.get_version_string(),
+                "cvc5_version": R9.cvc5_version(),
+                "z3_solver_distribution_version": importlib.metadata.version("z3-solver"),
+                "cvc5_distribution_version": importlib.metadata.version("cvc5"),
+                "r7_certificate": r7_result.certificate.as_dict(),
+                "r10_certificate": r10_result.certificate.as_dict(),
+                "source_sexpr": canonical(case.formula),
+                "r7_translated_sexpr": canonical(r7_result.formula),
+                "r10_translated_sexpr": canonical(r10_result.formula),
+            }
+        )
+        record["status"] = decisions["r7_z3"][0] if agreement else "NOT_JOINTLY_DECIDED"
+    return record
+
+
+def qf_universal_equivalence_cases() -> list[tuple[str, tuple[int, ...], object]]:
+    cases = []
+    for S in R7.RULESETS:
+        for index, formula in enumerate(R7.QF_SUITE):
+            cases.append((f"QF_{index}_{'_'.join(map(str, S))}", S, formula))
+    cases.append(("QF_empty_stratum_1_3", (1, 3), A(2, X)))
+    return cases
+
+
+def check_qf_universal_equivalence(name: str, ruleset: tuple[int, ...], source: object) -> dict:
+    r7_result = R7.translate(ruleset, source, require_sentence=False)
+    r10_result = translate_independent(ruleset, source, require_sentence=False)
+    repeat = translate_independent(ruleset, source, require_sentence=False)
+    equivalence = equivalence_queries(r7_result.formula, r10_result.formula)
+    return {
+        "name": name,
+        "ruleset": list(ruleset),
+        "source_free_variables": sorted(free_names(source)),
+        "r7_free_variables": sorted(free_names(r7_result.formula)),
+        "r10_free_variables": sorted(free_names(r10_result.formula)),
+        "r10_deterministic": canonical(r10_result.formula) == canonical(repeat.formula),
+        "certificate_agreement": r7_result.certificate.as_dict() == r10_result.certificate.as_dict(),
+        "r7_translation_sha256": sha256_text(canonical(r7_result.formula)),
+        "r10_translation_sha256": sha256_text(canonical(r10_result.formula)),
+        "equivalence": equivalence,
+    }
+
+
+def direct_semantic_checks() -> int:
+    """把 R10 输出直接与原公式递推语义对照 / Compare R10 output with source semantics."""
+    checks = 0
+    for S in R7.RULESETS:
+        oracle = R7.GrundyOracle(S)
+        m = len(S)
+        for source in R7.QF_SUITE:
+            translated = translate_independent(S, source, require_sentence=False)
+            for x in range(6):
+                for y in range(6):
+                    env = {"x": x, "y": y}
+                    expected = R7.eval_original_qf(source, env, oracle)
+                    bound = R7.formula_witness_bound(source, env, m)
+                    actual = R7.eval_pure(translated.formula, env, bound)
+                    if actual != expected:
+                        raise AssertionError(
+                            f"R10 direct semantic mismatch / R10 直接语义不一致: {S}, {canonical(source)}, {env}"
+                        )
+                    checks += 1
+    source = A(2, X)
+    translated = translate_independent((1, 3), source, require_sentence=False)
+    oracle = R7.GrundyOracle((1, 3))
+    for x in range(6):
+        env = {"x": x}
+        expected = R7.eval_original_qf(source, env, oracle)
+        bound = R7.formula_witness_bound(source, env, 2)
+        if R7.eval_pure(translated.formula, env, bound) != expected or expected:
+            raise AssertionError("R10 empty-stratum semantic failure / R10 空层级语义失败")
+        checks += 1
+    return checks
+
+
+def check_invalid_inputs() -> int:
+    calls = (
+        lambda: translate_independent([], Eq(ZERO, ZERO)),
+        lambda: translate_independent([0], Eq(ZERO, ZERO)),
+        lambda: translate_independent([1, 1], Eq(ZERO, ZERO)),
+        lambda: translate_independent([2, 1], Eq(ZERO, ZERO)),
+        lambda: translate_independent((1,), Eq(("bad",), ZERO)),
+        lambda: translate_independent((1,), Eq(Nat(-1), ZERO)),
+        lambda: translate_independent((1,), A(2, X), False),
+        lambda: translate_independent((1,), Not("bad"), False),
+        lambda: translate_independent((1,), Exists("", A(0, X)), False),
+        lambda: translate_independent((1,), Eq(X, X), True),
+        lambda: validate_formula(Eq(G(X), ZERO), 1, allow_game=False),
+        lambda: validate_formula(A(0, X), 1, allow_game=False),
+    )
+    rejected = 0
+    for call in calls:
+        try:
+            call()
+        except ValueError:
+            rejected += 1
+        else:
+            raise AssertionError("R10 accepted invalid input / R10 接受非法输入")
+    return rejected
+
+
+def capture_avoidance_probe() -> dict:
+    name = "__r10_stratum_value_0"
+    z = Var(name)
+    source = Exists(name, And(A(1, G(z)), Eq(z, ZERO)))
+    result = translate_independent((1,), source, require_sentence=True)
+    if name in result.fresh_variables:
+        raise AssertionError("R10 capture probe failed / R10 捕获探针失败")
+    return {"occupied_name": name, "fresh_variables": list(result.fresh_variables), "passed": True}
+
+
+def self_test() -> dict:
+    cases = R9.all_cases()
+    sentence_results = []
+    real_unknown = 0
+    real_errors = 0
+    retry_queries = 0
+    unresolved_after_retry = 0
+    max_r7_nodes = 0
+    max_r10_nodes = 0
+
+    for case in cases:
+        record = cross_sentence_case(case)
+        expected_decision = "TRUE" if case.expected else "FALSE"
+        expected_raw = "unsat" if case.expected else "sat"
+        if any(status != expected_decision for status in record["decisions"].values()):
+            raise AssertionError(f"R10 four-way decision mismatch / 四路判定不一致: {record}")
+        if any(status != expected_raw for status in record["raw_decision_queries"].values()):
+            raise AssertionError("R10 raw decision status mismatch / R10 原始判定状态不一致")
+        if not record["four_way_definite_agreement"]:
+            raise AssertionError("R10 no four-way agreement / R10 无四路一致")
+        if record["translation_equivalence"]["z3_effective_query"] != "unsat" or record["translation_equivalence"]["cvc5_effective_query"] != "unsat":
+            raise AssertionError(f"R10 sentence equivalence failed / 闭句翻译等价失败: {case.name}")
+        if not record["r10_deterministic"] or not record["certificate_agreement"]:
+            raise AssertionError("R10 determinism/certificate failure / R10 确定性或证书失败")
+        equivalence = record["translation_equivalence"]
+        statuses = list(record["raw_decision_queries"].values()) + equivalence_all_statuses(equivalence)
+        retry_queries += equivalence_retry_count(equivalence)
+        unresolved_after_retry += sum(
+            equivalence[key] != "unsat" for key in ("z3_effective_query", "cvc5_effective_query")
+        )
+        real_unknown += sum(status == "unknown" for status in statuses)
+        real_errors += sum(status not in {"sat", "unsat", "unknown"} for status in statuses)
+        max_r7_nodes = max(max_r7_nodes, record["r7_formula_nodes"])
+        max_r10_nodes = max(max_r10_nodes, record["r10_formula_nodes"])
+        sentence_results.append(record)
+
+    universal_results = []
+    for name, S, source in qf_universal_equivalence_cases():
+        record = check_qf_universal_equivalence(name, S, source)
+        if record["equivalence"]["z3_effective_query"] != "unsat" or record["equivalence"]["cvc5_effective_query"] != "unsat":
+            raise AssertionError(f"R10 universal QF equivalence failed / 无数量词全称等价失败: {name}")
+        if not record["r10_deterministic"] or not record["certificate_agreement"]:
+            raise AssertionError("R10 QF determinism/certificate failure / R10 QF 确定性或证书失败")
+        if record["source_free_variables"] != record["r7_free_variables"] or record["source_free_variables"] != record["r10_free_variables"]:
+            raise AssertionError("R10 QF free-variable mismatch / R10 QF 自由变量不一致")
+        equivalence = record["equivalence"]
+        statuses = equivalence_all_statuses(equivalence)
+        retry_queries += equivalence_retry_count(equivalence)
+        unresolved_after_retry += sum(
+            equivalence[key] != "unsat" for key in ("z3_effective_query", "cvc5_effective_query")
+        )
+        real_unknown += sum(status == "unknown" for status in statuses)
+        real_errors += sum(status not in {"sat", "unsat", "unknown"} for status in statuses)
+        universal_results.append(record)
+
+    semantic_checks = direct_semantic_checks()
+    invalid_rejected = check_invalid_inputs()
+    capture = capture_avoidance_probe()
+    deterministic_checks = len(sentence_results) + len(universal_results)
+    sentence_queries = 6 * len(sentence_results)
+    universal_queries = 2 * len(universal_results)
+    return {
+        "status": "PASS_WITH_RECORDED_UNKNOWN_AND_FALLBACK",
+        "validator_version": VERSION,
+        "r9_source_sha256": file_sha256(R9_PATH),
+        "r8_source_sha256": file_sha256(R9.R8_PATH),
+        "r7_source_sha256": file_sha256(R8.R7_PATH),
+        "z3_version": z3.get_version_string(),
+        "z3_solver_distribution_version": importlib.metadata.version("z3-solver"),
+        "cvc5_version": R9.cvc5_version(),
+        "cvc5_distribution_version": importlib.metadata.version("cvc5"),
+        "timeout_ms_per_initial_query": DEFAULT_TIMEOUT_MS,
+        "z3_equivalence_fallback_strategy": "qe_smt",
+        "cvc5_equivalence_retry_timeout_ms": EQUIVALENCE_RETRY_TIMEOUT_MS,
+        "closed_sentence_cases": len(cases),
+        "true_sentence_cases": sum(case.expected for case in cases),
+        "false_sentence_cases": sum(not case.expected for case in cases),
+        "four_way_manual_truth_agreement_checks": 4 * len(cases),
+        "sentence_decision_queries": 4 * len(cases),
+        "sentence_translation_equivalence_queries": 2 * len(cases),
+        "qf_universal_equivalence_cases": len(universal_results),
+        "qf_universal_equivalence_queries": universal_queries,
+        "initial_real_backend_queries": sentence_queries + universal_queries,
+        "equivalence_retry_queries": retry_queries,
+        "total_real_backend_queries": sentence_queries + universal_queries + retry_queries,
+        "r10_direct_source_semantic_checks": semantic_checks,
+        "r10_deterministic_translation_checks": deterministic_checks,
+        "certificate_agreement_checks": deterministic_checks,
+        "free_variable_preservation_checks": deterministic_checks,
+        "capture_avoidance_probe": capture,
+        "invalid_inputs_rejected": invalid_rejected,
+        "real_backend_unknown_results": real_unknown,
+        "real_backend_error_results": real_errors,
+        "real_backend_unresolved_after_declared_retry": unresolved_after_retry,
+        "max_r7_formula_nodes": max_r7_nodes,
+        "max_r10_formula_nodes": max_r10_nodes,
+        "sentence_results": sentence_results,
+        "qf_universal_equivalence_results": universal_results,
+        "second_project_internal_translator_implemented": True,
+        "r7_certificate_or_translation_functions_called_by_r10": False,
+        "ast_node_classes_shared": True,
+        "external_independent_translation_review": False,
+        "new_mathematical_proof": False,
+        "all_inputs_guaranteed_to_terminate_in_practice": False,
+        "l3_mathematical_verdicts_changed": False,
+        "text_formula_parser_implemented": False,
+        "lean_formalization": False,
+        "evidence_level": "SECOND_INTERNAL_TRANSLATION_PLUS_DUAL_BACKEND_FINITE_AND_UNIVERSAL_QF_REGRESSION",
+        "scope_note": "R10 independently reimplements translation code but shares AST classes and tests. Initial unknowns and declared retries remain visible. Dual-backend equivalence is regression evidence, not external review or a new general proof. / R10 独立重写翻译代码但共用 AST 类型和测试；首次 unknown 与声明的后备复核均保留。双后端等价是回归证据，不是外部审稿或新的一般证明。",
+    }
+
+
+def query_ruleset(ruleset: Sequence[int]) -> dict:
+    S = R7.validate_ruleset(ruleset)
+    case = R8.Case(
+        f"R7_quantified_demo_{'_'.join(map(str, S))}",
+        S,
+        R7.quantified_demo(),
+        False,
+        "R7_demo",
+    )
+    return cross_sentence_case(case, include_formulas=True)
+
+
+def parse_ruleset(text: str) -> tuple[int, ...]:
+    try:
+        values = [int(part.strip()) for part in text.split(",")]
+    except ValueError as exc:
+        raise ValueError("Use comma-separated integers / 请使用逗号分隔整数") from exc
+    return R7.validate_ruleset(values)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--self-test", action="store_true", help="run all checks / 运行全部检查")
+    group.add_argument("--ruleset", type=str, help="e.g. 1,3 / 例如 1,3")
+    args = parser.parse_args()
+    try:
+        result = self_test() if args.self_test else query_ruleset(parse_ruleset(args.ruleset))
+    except ValueError as exc:
+        parser.error(str(exc))
+        return
+    print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
