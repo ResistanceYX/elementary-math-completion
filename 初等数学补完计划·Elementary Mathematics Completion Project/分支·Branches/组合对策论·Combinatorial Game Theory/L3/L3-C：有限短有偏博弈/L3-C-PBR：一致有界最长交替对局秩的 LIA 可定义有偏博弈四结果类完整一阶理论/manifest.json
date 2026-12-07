@@ -1,0 +1,115 @@
+{
+  "archive_root": "PBR_L3",
+  "date": "2026-12-06",
+  "direction_en": "Full First-Order Theory of Four Outcome Classes for LIA-Definable Partizan Games with Uniformly Bounded Longest Alternating-Play Rank",
+  "direction_zh": "一致有界最长交替对局秩的 LIA 可定义有偏博弈四结果类完整一阶理论",
+  "entire_l3_c": "L3_C_NOT_CLOSED",
+  "external_peer_review": "EXTERNAL_PEER_REVIEW_NOT_CONDUCTED",
+  "final_integrated_implementation": "frozen Round 3 core + Round 5 FinalBackend",
+  "internal_code": "L3-C-PBR",
+  "l4": "L4_NOT_CLAIMED",
+  "package_round": "ROUND_6",
+  "paper_originality": "PAPER_ORIGINALITY_NOT_ESTABLISHED",
+  "path_policy": "All ZIP member paths are short ASCII paths; manifest.json maps payload files to original UTF-8 relative paths.",
+  "research_file_count": 12,
+  "research_files": [
+    {
+      "bytes": 51448,
+      "id": "001",
+      "original_path": "形式规格与候选定理·Formal Specification and Candidate Theorems.md",
+      "payload_path": "payload/001.md",
+      "round": "ROUND_1",
+      "sha256": "a6e55a1ef23c23ba39b9b8f3f7516080b727bc790a1a55611952d990ecd45b71"
+    },
+    {
+      "bytes": 29809,
+      "id": "002",
+      "original_path": "第一轮文献与形式化审计·Round 1 Literature and Formalization Audit.md",
+      "payload_path": "payload/002.md",
+      "round": "ROUND_1",
+      "sha256": "8ada20b43c7baf101757357b799fa070f1183c5fdd56b6f6491259feee05980a"
+    },
+    {
+      "bytes": 58001,
+      "id": "003",
+      "original_path": "第二轮完整证明·Round 2 Complete Proof.md",
+      "payload_path": "payload/003.md",
+      "round": "ROUND_2",
+      "sha256": "1fb82f851d2582714325e687bd0981f56061d284b3f1ac043dc2ed5685d43cf4"
+    },
+    {
+      "bytes": 29733,
+      "id": "004",
+      "original_path": "第三轮统一判定器实现与验证·Round 3 Uniform Decider Implementation and Verification.md",
+      "payload_path": "payload/004.md",
+      "round": "ROUND_3",
+      "sha256": "1eb2a65869e87f7175faab97acb25466f5232e35c96b359a85826956e939b817"
+    },
+    {
+      "bytes": 62047,
+      "id": "005",
+      "original_path": "验证·Verification/第三轮统一判定器与对抗测试·Round 3 Uniform Decider and Adversarial Tests.txt",
+      "payload_path": "payload/005.txt",
+      "round": "ROUND_3",
+      "sha256": "430962dad3c9f5f21aada1d5a931e479b0d2e0798f3e0f0b750c842dbb5015ea"
+    },
+    {
+      "bytes": 74273,
+      "id": "006",
+      "original_path": "验证·Verification/第三轮统一判定器与对抗测试日志·Round 3 Uniform Decider and Adversarial Test Log.json",
+      "payload_path": "payload/006.json",
+      "round": "ROUND_3",
+      "sha256": "373cb33a1e710b059953185899378d6466dcda551093ae8edba76dcee79c195d"
+    },
+    {
+      "bytes": 28226,
+      "id": "007",
+      "original_path": "第四轮对抗性证明与实现审计·Round 4 Adversarial Proof and Implementation Audit.md",
+      "payload_path": "payload/007.md",
+      "round": "ROUND_4",
+      "sha256": "16b6a815b09e9724cb3122955aacedff4fcaba12819207a50080137df267af33"
+    },
+    {
+      "bytes": 31840,
+      "id": "008",
+      "original_path": "验证·Verification/第四轮对抗性复核器·Round 4 Adversarial Auditor.txt",
+      "payload_path": "payload/008.txt",
+      "round": "ROUND_4",
+      "sha256": "6c68ec37430c88d5841a867a3d5d92c6f6f26512de0907179b28490b359f1175"
+    },
+    {
+      "bytes": 377499,
+      "id": "009",
+      "original_path": "验证·Verification/第四轮对抗性复核记录·Round 4 Adversarial Audit Log.json",
+      "payload_path": "payload/009.json",
+      "round": "ROUND_4",
+      "sha256": "1416b3f74e03243b2a81a513acaae4d328a027c5ed6738b84d23d6068b86d212"
+    },
+    {
+      "bytes": 24617,
+      "id": "010",
+      "original_path": "第五轮综合终审与局部L3判定·Round 5 Final Comprehensive Audit and Scoped L3 Decision.md",
+      "payload_path": "payload/010.md",
+      "round": "ROUND_5",
+      "sha256": "f74b3a35d56e43f6636bcba4df417367f2256c39e3603deb213ba370f1630f26"
+    },
+    {
+      "bytes": 17695,
+      "id": "011",
+      "original_path": "验证·Verification/第五轮综合终审与集成复核器·Round 5 Final Integrated Auditor.txt",
+      "payload_path": "payload/011.txt",
+      "round": "ROUND_5",
+      "sha256": "707dc48fef73fc4272425c6eee8c0497974c230b47dc91c7418d860b83196618"
+    },
+    {
+      "bytes": 34663,
+      "id": "012",
+      "original_path": "验证·Verification/第五轮综合终审与证据清单·Round 5 Final Comprehensive Audit and Evidence Manifest.json",
+      "payload_path": "payload/012.json",
+      "round": "ROUND_5",
+      "sha256": "32d62e300d9c860fea8d5e7bb4d56d4f3a4d6e485a605a62a6e04b13632384fb"
+    }
+  ],
+  "schema": "L3-C-PBR-FINAL-PACKAGE-1",
+  "scoped_l3": "L3_C_PBR_SCOPED_L3_PASS"
+}
