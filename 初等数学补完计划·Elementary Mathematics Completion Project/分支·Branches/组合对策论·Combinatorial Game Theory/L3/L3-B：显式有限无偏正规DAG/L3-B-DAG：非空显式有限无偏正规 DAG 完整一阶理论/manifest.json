@@ -1,0 +1,221 @@
+{
+  "archive_root": "DAG_L3",
+  "created_on": "2026-12-07",
+  "formal_name_en": "Complete First-Order Theories of Individual Nonempty Explicit Finite Impartial Normal-Play DAGs: Outcomes, Grundy Strata, Longest-Play Rank, and Winning Moves",
+  "formal_name_zh": "非空显式有限无偏正规DAG的胜负、Grundy层级、最长对局秩与制胜迁移完整一阶理论",
+  "helpers": {
+    "README.md": {
+      "bytes": 2003,
+      "sha256": "e11abef08491a3855f3db60d129246aa47128c2d90064093ab367125c356de5f"
+    },
+    "restore.py": {
+      "bytes": 2238,
+      "sha256": "fc77907e2ca757837b0953028fff2c0d5faf92569bdf5a274cbcf88530dc6faa"
+    },
+    "verify.py": {
+      "bytes": 3338,
+      "sha256": "0c118b7a80dad40e141ef5b10eb95e3a2f50002f00c997874aaa660aae244af9"
+    }
+  },
+  "max_member_path_length": 22,
+  "package_member_count": 34,
+  "research_file_count": 30,
+  "research_files": [
+    {
+      "archive_path": "r1/audit.md",
+      "bytes": 15670,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/第一轮文献与形式化审计·Round 1 Literature and Formalization Audit.md",
+      "sha256": "1cfd71303bfb2613052c55061d33284793431897aa42952c727a45d5c1f8b608"
+    },
+    {
+      "archive_path": "r1/base.py",
+      "bytes": 24340,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/第一轮独立语义与有限模型检查基线·Round 1 Independent Semantics and Finite Model-Checking Baseline.py",
+      "sha256": "093a34a7626c8ae3699438806b77a2e6fb46691e08896d2039441f646eaf834f"
+    },
+    {
+      "archive_path": "r1/in.txt",
+      "bytes": 34342,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/第一轮输入文件散列基线·Round 1 Input SHA-256.txt",
+      "sha256": "8da6c51de62b51cbfc082d9e17c498340f3c5b532afb0d3fd1b7295a6f2c2fb4"
+    },
+    {
+      "archive_path": "r1/log.json",
+      "bytes": 21009,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/第一轮独立语义与有限模型检查日志·Round 1 Independent Semantics and Finite Model-Checking Log.json",
+      "sha256": "45b243c3b2cfae3c88b98e523773ea34a3b153b34ace96c11f5b0e35f2e556fb"
+    },
+    {
+      "archive_path": "r1/manifest.txt",
+      "bytes": 4201,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/第一轮文件散列清单·Round 1 Artifact SHA-256.txt",
+      "sha256": "eb05af8dfbcfcf0d78f98c62db3f5f45b4ada3b14c0575516bb66678454f7b34"
+    },
+    {
+      "archive_path": "r1/rerun.json",
+      "bytes": 21009,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/第一轮独立语义与有限模型检查复跑日志·Round 1 Independent Semantics and Finite Model-Checking Rerun Log.json",
+      "sha256": "45b243c3b2cfae3c88b98e523773ea34a3b153b34ace96c11f5b0e35f2e556fb"
+    },
+    {
+      "archive_path": "r1/s/fmc.csv",
+      "bytes": 5950,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/学术检索·Scholar Search/finite_model_checking.csv",
+      "sha256": "38c0c9d87b501554719f2964d1c4ed8708335539cf3f326da10b063ee206420f"
+    },
+    {
+      "archive_path": "r1/s/fmt.csv",
+      "bytes": 5308,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/学术检索·Scholar Search/finite_model_theory_boundaries.csv",
+      "sha256": "c35af6e8ad6bda1c228d7429ddab8adc4432ed47091cf9bb793f27add0dc2b67"
+    },
+    {
+      "archive_path": "r1/s/games.csv",
+      "bytes": 5052,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/学术检索·Scholar Search/games_first_order.csv",
+      "sha256": "5a85dc30c2dd4546ae7bc4889c3a9c4b35cc8d46cfae19f2c484bba9bc9dba87"
+    },
+    {
+      "archive_path": "r1/s/grundy.csv",
+      "bytes": 5373,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/学术检索·Scholar Search/grundy_dag.csv",
+      "sha256": "2318e7b6dede3598237ce4c07f7fd6fd61ec61b1a51701b6cab30d83190ceaf9"
+    },
+    {
+      "archive_path": "r1/s/rank.csv",
+      "bytes": 5244,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/学术检索·Scholar Search/dag_rank_optimal_moves.csv",
+      "sha256": "4d36867f8f3f95c968a77d9701bc8ea1aca45f229d17bd8a0f280aaa4fcb2971"
+    },
+    {
+      "archive_path": "r1/s/web.json",
+      "bytes": 4617,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/学术检索·Scholar Search/第一轮网络检索与访问边界·Round 1 Web Search and Access Boundaries.json",
+      "sha256": "57abf0ca54eaf838f7f7b6546c0371876da6d2532c8e9f8f92cb3ed5b1b48a53"
+    },
+    {
+      "archive_path": "r1/spec.md",
+      "bytes": 14604,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/形式规格与候选定理·Formal Specification and Candidate Theorems.md",
+      "sha256": "e1474339706cb3ec9cfdf3d68af00ca5889ea03a8e7a40beab6f0d36ca303ce5"
+    },
+    {
+      "archive_path": "r2/audit.md",
+      "bytes": 10697,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/第二轮证明覆盖与范围审计·Round 2 Proof Coverage and Scope Audit.md",
+      "sha256": "a5fb7a968b7685c6d9cc18af516168d53f241724f930752f58a3c8b77dff1488"
+    },
+    {
+      "archive_path": "r2/in.txt",
+      "bytes": 38274,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/第二轮输入文件散列基线·Round 2 Input SHA-256.txt",
+      "sha256": "f4b13bd74153b949e0d031a873e141c5ed0567f7b4fc1218d0b4e18db784e74e"
+    },
+    {
+      "archive_path": "r2/manifest.txt",
+      "bytes": 1388,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/第二轮文件散列清单·Round 2 Artifact SHA-256.txt",
+      "sha256": "f31084a4ef8de40cb63c482ed54dec8973a1ce234a58273d71335eb18708db10"
+    },
+    {
+      "archive_path": "r2/proof.md",
+      "bytes": 23994,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/第二轮一般证明·Round 2 General Proof.md",
+      "sha256": "2ef9deb15d1e615155793b67c8d3eb6027935ca571f4260449120c6736252464"
+    },
+    {
+      "archive_path": "r3/audit.md",
+      "bytes": 10452,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/第三轮实现与对抗验证审计·Round 3 Implementation and Adversarial Verification Audit.md",
+      "sha256": "c3c5a946297e5fcd9e6a83783cbd427cf0e13ffd438d24ba650d69a589389627"
+    },
+    {
+      "archive_path": "r3/code.py",
+      "bytes": 38531,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/第三轮统一判定与对抗复核器·Round 3 Unified Decision and Adversarial Auditor.py",
+      "sha256": "14e6045f372ae762dd6dc6b88bb6694c9b6e9cc6f348dd5bb90f2fa8408c7524"
+    },
+    {
+      "archive_path": "r3/in.txt",
+      "bytes": 39362,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/第三轮输入文件散列基线·Round 3 Input SHA-256.txt",
+      "sha256": "053c8d0e0a13ff4df3ffdc6198a86bc60589b7d89802e34e0df80dd0e031d31f"
+    },
+    {
+      "archive_path": "r3/log.json",
+      "bytes": 28365,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/第三轮统一判定与对抗复核日志·Round 3 Unified Decision and Adversarial Log.json",
+      "sha256": "551919ee2bbf34a635ecf0179e2b318de51b0f78ff6117980a286372831a6e07"
+    },
+    {
+      "archive_path": "r3/manifest.txt",
+      "bytes": 2221,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/第三轮文件散列清单·Round 3 Artifact SHA-256.txt",
+      "sha256": "d637e67b1523781f61556c4f6eddf82b98ad7f73b31e35fc5bc3af805b33e3b0"
+    },
+    {
+      "archive_path": "r3/rerun.json",
+      "bytes": 28365,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/第三轮统一判定与对抗复核复跑日志·Round 3 Unified Decision and Adversarial Rerun Log.json",
+      "sha256": "551919ee2bbf34a635ecf0179e2b318de51b0f78ff6117980a286372831a6e07"
+    },
+    {
+      "archive_path": "r4/audit.md",
+      "bytes": 13777,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/第四轮综合终审与局部L3判定·Round 4 Final Comprehensive Audit and Scoped L3 Decision.md",
+      "sha256": "b557777357fd5df904b6272cecaa8504f18cd2e5b7cd102c86315c28a1535c14"
+    },
+    {
+      "archive_path": "r4/code.py",
+      "bytes": 11865,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/第四轮综合证据与范围复核器·Round 4 Comprehensive Evidence and Scope Auditor.py",
+      "sha256": "083e47d54bab2fff24b2a628e2301c81a30b37e89a4eb538571c6085f08af717"
+    },
+    {
+      "archive_path": "r4/in.txt",
+      "bytes": 41177,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/第四轮输入文件散列基线·Round 4 Input SHA-256.txt",
+      "sha256": "cf8be68f6d8b2b29fed752c3b5c890c70bccee9debda04c27a532f3257ad5867"
+    },
+    {
+      "archive_path": "r4/log.json",
+      "bytes": 6812,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/第四轮综合证据与范围复核日志·Round 4 Comprehensive Evidence and Scope Log.json",
+      "sha256": "5ea307b0b5136c4466284b0fafdc5092b472e45d24516d6d2152051a73c9de0b"
+    },
+    {
+      "archive_path": "r4/manifest.txt",
+      "bytes": 2617,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/第四轮文件散列清单·Round 4 Artifact SHA-256.txt",
+      "sha256": "bb33b33bc98fa8b933551cb74012894c75ad087ff9e622bdb166e5041100d414"
+    },
+    {
+      "archive_path": "r4/replay.json",
+      "bytes": 28365,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/第四轮独立重放日志·Round 4 Independent Replay Log.json",
+      "sha256": "551919ee2bbf34a635ecf0179e2b318de51b0f78ff6117980a286372831a6e07"
+    },
+    {
+      "archive_path": "r4/rerun.json",
+      "bytes": 6812,
+      "original_path": "未来工作·Future Work/非空显式有限无偏正规DAG的胜负Grundy层级最长对局秩与制胜迁移完整一阶理论/验证·Verification/第四轮综合证据与范围复核复跑日志·Round 4 Comprehensive Evidence and Scope Rerun Log.json",
+      "sha256": "5ea307b0b5136c4466284b0fafdc5092b472e45d24516d6d2152051a73c9de0b"
+    }
+  ],
+  "round_file_counts": {
+    "R1": 13,
+    "R2": 4,
+    "R3": 6,
+    "R4": 7
+  },
+  "schema": "DAG_L3_DELIVERY_V1",
+  "source_branch_file_count_before_packaging": 173,
+  "source_branch_root_sha256_before_packaging": "a297db3c7485438138bcdfb5ddb012a9efd2ad324a04dc4d880a4666c357bb9d",
+  "status": [
+    "L3_B_DAG_SCOPED_L3_PASS",
+    "L3_B_NOT_CLOSED",
+    "B1_NOT_CLOSED",
+    "L4_NOT_CLAIMED",
+    "PAPER_ORIGINALITY_NOT_ESTABLISHED"
+  ]
+}
