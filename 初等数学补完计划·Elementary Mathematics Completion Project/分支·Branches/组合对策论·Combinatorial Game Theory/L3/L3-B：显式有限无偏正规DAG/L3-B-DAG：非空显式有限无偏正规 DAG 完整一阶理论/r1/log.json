@@ -1,0 +1,1111 @@
+{
+  "evidence_scope": "FINITE_COMPUTED local",
+  "exhaustive_labeled_loop_free_graphs": {
+    "1": {
+      "closed_formula_evaluations": 30,
+      "complete_paths_enumerated": 1,
+      "cyclic_graphs_rejected": 0,
+      "direct_point_checks": 11,
+      "edges_in_valid_dags": 0,
+      "formula_false_results": 8,
+      "formula_true_results": 22,
+      "loop_free_graphs_enumerated": 1,
+      "per_formula": {
+        "G0_exists": {
+          "false": 0,
+          "true": 1
+        },
+        "G_at_most_H_by_strata": {
+          "false": 0,
+          "true": 1
+        },
+        "G_strata_cover": {
+          "false": 0,
+          "true": 1
+        },
+        "G_strata_disjoint": {
+          "false": 0,
+          "true": 1
+        },
+        "H0_exists": {
+          "false": 0,
+          "true": 1
+        },
+        "H0_implies_G0": {
+          "false": 0,
+          "true": 1
+        },
+        "H_strata_cover": {
+          "false": 0,
+          "true": 1
+        },
+        "H_strata_disjoint": {
+          "false": 0,
+          "true": 1
+        },
+        "P_exists": {
+          "false": 0,
+          "true": 1
+        },
+        "P_iff_G0": {
+          "false": 0,
+          "true": 1
+        },
+        "P_with_winning_successor": {
+          "false": 1,
+          "true": 0
+        },
+        "all_vertices_have_move": {
+          "false": 1,
+          "true": 0
+        },
+        "all_vertices_winning": {
+          "false": 1,
+          "true": 0
+        },
+        "excluded_middle_W": {
+          "false": 0,
+          "true": 1
+        },
+        "exists_G_0": {
+          "false": 0,
+          "true": 1
+        },
+        "exists_H_0": {
+          "false": 0,
+          "true": 1
+        },
+        "exists_edge": {
+          "false": 1,
+          "true": 0
+        },
+        "exists_winning": {
+          "false": 1,
+          "true": 0
+        },
+        "forall_exists_equality": {
+          "false": 0,
+          "true": 1
+        },
+        "no_two_way_edge": {
+          "false": 0,
+          "true": 1
+        },
+        "nonempty_domain": {
+          "false": 0,
+          "true": 1
+        },
+        "optimal_move_definition": {
+          "false": 0,
+          "true": 1
+        },
+        "optimal_targets_G0": {
+          "false": 0,
+          "true": 1
+        },
+        "shadow_exists_forall": {
+          "false": 1,
+          "true": 0
+        },
+        "shadow_mixed": {
+          "false": 1,
+          "true": 0
+        },
+        "singleton_domain": {
+          "false": 0,
+          "true": 1
+        },
+        "terminal_exists": {
+          "false": 0,
+          "true": 1
+        },
+        "terminal_iff_H0": {
+          "false": 0,
+          "true": 1
+        },
+        "winning_iff_optimal_successor": {
+          "false": 0,
+          "true": 1
+        },
+        "winning_with_all_successors_P": {
+          "false": 1,
+          "true": 0
+        }
+      },
+      "semantic_positions_compared": 1,
+      "valid_labeled_dags": 1,
+      "valid_plus_cyclic": 1
+    },
+    "2": {
+      "closed_formula_evaluations": 93,
+      "complete_paths_enumerated": 6,
+      "cyclic_graphs_rejected": 1,
+      "direct_point_checks": 66,
+      "edges_in_valid_dags": 2,
+      "formula_false_results": 24,
+      "formula_true_results": 69,
+      "loop_free_graphs_enumerated": 4,
+      "per_formula": {
+        "G0_exists": {
+          "false": 0,
+          "true": 3
+        },
+        "G_at_most_H_by_strata": {
+          "false": 0,
+          "true": 3
+        },
+        "G_strata_cover": {
+          "false": 0,
+          "true": 3
+        },
+        "G_strata_disjoint": {
+          "false": 0,
+          "true": 3
+        },
+        "H0_exists": {
+          "false": 0,
+          "true": 3
+        },
+        "H0_implies_G0": {
+          "false": 0,
+          "true": 3
+        },
+        "H_strata_cover": {
+          "false": 0,
+          "true": 3
+        },
+        "H_strata_disjoint": {
+          "false": 0,
+          "true": 3
+        },
+        "P_exists": {
+          "false": 0,
+          "true": 3
+        },
+        "P_iff_G0": {
+          "false": 0,
+          "true": 3
+        },
+        "P_with_winning_successor": {
+          "false": 3,
+          "true": 0
+        },
+        "all_vertices_have_move": {
+          "false": 3,
+          "true": 0
+        },
+        "all_vertices_winning": {
+          "false": 3,
+          "true": 0
+        },
+        "excluded_middle_W": {
+          "false": 0,
+          "true": 3
+        },
+        "exists_G1": {
+          "false": 1,
+          "true": 2
+        },
+        "exists_G_1": {
+          "false": 1,
+          "true": 2
+        },
+        "exists_H_1": {
+          "false": 1,
+          "true": 2
+        },
+        "exists_edge": {
+          "false": 1,
+          "true": 2
+        },
+        "exists_winning": {
+          "false": 1,
+          "true": 2
+        },
+        "forall_exists_equality": {
+          "false": 0,
+          "true": 3
+        },
+        "no_two_way_edge": {
+          "false": 0,
+          "true": 3
+        },
+        "nonempty_domain": {
+          "false": 0,
+          "true": 3
+        },
+        "optimal_move_definition": {
+          "false": 0,
+          "true": 3
+        },
+        "optimal_targets_G0": {
+          "false": 0,
+          "true": 3
+        },
+        "shadow_exists_forall": {
+          "false": 3,
+          "true": 0
+        },
+        "shadow_mixed": {
+          "false": 3,
+          "true": 0
+        },
+        "singleton_domain": {
+          "false": 3,
+          "true": 0
+        },
+        "terminal_exists": {
+          "false": 0,
+          "true": 3
+        },
+        "terminal_iff_H0": {
+          "false": 0,
+          "true": 3
+        },
+        "winning_iff_optimal_successor": {
+          "false": 0,
+          "true": 3
+        },
+        "winning_with_all_successors_P": {
+          "false": 1,
+          "true": 2
+        }
+      },
+      "semantic_positions_compared": 6,
+      "valid_labeled_dags": 3,
+      "valid_plus_cyclic": 4
+    },
+    "3": {
+      "closed_formula_evaluations": 775,
+      "complete_paths_enumerated": 84,
+      "cyclic_graphs_rejected": 39,
+      "direct_point_checks": 825,
+      "edges_in_valid_dags": 48,
+      "formula_false_results": 180,
+      "formula_true_results": 595,
+      "loop_free_graphs_enumerated": 64,
+      "per_formula": {
+        "G0_exists": {
+          "false": 0,
+          "true": 25
+        },
+        "G_at_most_H_by_strata": {
+          "false": 0,
+          "true": 25
+        },
+        "G_strata_cover": {
+          "false": 0,
+          "true": 25
+        },
+        "G_strata_disjoint": {
+          "false": 0,
+          "true": 25
+        },
+        "H0_exists": {
+          "false": 0,
+          "true": 25
+        },
+        "H0_implies_G0": {
+          "false": 0,
+          "true": 25
+        },
+        "H_strata_cover": {
+          "false": 0,
+          "true": 25
+        },
+        "H_strata_disjoint": {
+          "false": 0,
+          "true": 25
+        },
+        "P_exists": {
+          "false": 0,
+          "true": 25
+        },
+        "P_iff_G0": {
+          "false": 0,
+          "true": 25
+        },
+        "P_with_winning_successor": {
+          "false": 19,
+          "true": 6
+        },
+        "all_vertices_have_move": {
+          "false": 25,
+          "true": 0
+        },
+        "all_vertices_winning": {
+          "false": 25,
+          "true": 0
+        },
+        "excluded_middle_W": {
+          "false": 0,
+          "true": 25
+        },
+        "exists_G1": {
+          "false": 1,
+          "true": 24
+        },
+        "exists_G_2": {
+          "false": 19,
+          "true": 6
+        },
+        "exists_H_2": {
+          "false": 13,
+          "true": 12
+        },
+        "exists_edge": {
+          "false": 1,
+          "true": 24
+        },
+        "exists_winning": {
+          "false": 1,
+          "true": 24
+        },
+        "forall_exists_equality": {
+          "false": 0,
+          "true": 25
+        },
+        "no_two_way_edge": {
+          "false": 0,
+          "true": 25
+        },
+        "nonempty_domain": {
+          "false": 0,
+          "true": 25
+        },
+        "optimal_move_definition": {
+          "false": 0,
+          "true": 25
+        },
+        "optimal_targets_G0": {
+          "false": 0,
+          "true": 25
+        },
+        "shadow_exists_forall": {
+          "false": 25,
+          "true": 0
+        },
+        "shadow_mixed": {
+          "false": 25,
+          "true": 0
+        },
+        "singleton_domain": {
+          "false": 25,
+          "true": 0
+        },
+        "terminal_exists": {
+          "false": 0,
+          "true": 25
+        },
+        "terminal_iff_H0": {
+          "false": 0,
+          "true": 25
+        },
+        "winning_iff_optimal_successor": {
+          "false": 0,
+          "true": 25
+        },
+        "winning_with_all_successors_P": {
+          "false": 1,
+          "true": 24
+        }
+      },
+      "semantic_positions_compared": 75,
+      "valid_labeled_dags": 25,
+      "valid_plus_cyclic": 64
+    },
+    "4": {
+      "closed_formula_evaluations": 16833,
+      "complete_paths_enumerated": 2960,
+      "cyclic_graphs_rejected": 3553,
+      "direct_point_checks": 23892,
+      "edges_in_valid_dags": 2016,
+      "formula_false_results": 3880,
+      "formula_true_results": 12953,
+      "loop_free_graphs_enumerated": 4096,
+      "per_formula": {
+        "G0_exists": {
+          "false": 0,
+          "true": 543
+        },
+        "G_at_most_H_by_strata": {
+          "false": 0,
+          "true": 543
+        },
+        "G_strata_cover": {
+          "false": 0,
+          "true": 543
+        },
+        "G_strata_disjoint": {
+          "false": 0,
+          "true": 543
+        },
+        "H0_exists": {
+          "false": 0,
+          "true": 543
+        },
+        "H0_implies_G0": {
+          "false": 0,
+          "true": 543
+        },
+        "H_strata_cover": {
+          "false": 0,
+          "true": 543
+        },
+        "H_strata_disjoint": {
+          "false": 0,
+          "true": 543
+        },
+        "P_exists": {
+          "false": 0,
+          "true": 543
+        },
+        "P_iff_G0": {
+          "false": 0,
+          "true": 543
+        },
+        "P_with_winning_successor": {
+          "false": 291,
+          "true": 252
+        },
+        "all_vertices_have_move": {
+          "false": 543,
+          "true": 0
+        },
+        "all_vertices_winning": {
+          "false": 543,
+          "true": 0
+        },
+        "excluded_middle_W": {
+          "false": 0,
+          "true": 543
+        },
+        "exists_G1": {
+          "false": 1,
+          "true": 542
+        },
+        "exists_G_3": {
+          "false": 519,
+          "true": 24
+        },
+        "exists_H_3": {
+          "false": 351,
+          "true": 192
+        },
+        "exists_edge": {
+          "false": 1,
+          "true": 542
+        },
+        "exists_winning": {
+          "false": 1,
+          "true": 542
+        },
+        "forall_exists_equality": {
+          "false": 0,
+          "true": 543
+        },
+        "no_two_way_edge": {
+          "false": 0,
+          "true": 543
+        },
+        "nonempty_domain": {
+          "false": 0,
+          "true": 543
+        },
+        "optimal_move_definition": {
+          "false": 0,
+          "true": 543
+        },
+        "optimal_targets_G0": {
+          "false": 0,
+          "true": 543
+        },
+        "shadow_exists_forall": {
+          "false": 543,
+          "true": 0
+        },
+        "shadow_mixed": {
+          "false": 543,
+          "true": 0
+        },
+        "singleton_domain": {
+          "false": 543,
+          "true": 0
+        },
+        "terminal_exists": {
+          "false": 0,
+          "true": 543
+        },
+        "terminal_iff_H0": {
+          "false": 0,
+          "true": 543
+        },
+        "winning_iff_optimal_successor": {
+          "false": 0,
+          "true": 543
+        },
+        "winning_with_all_successors_P": {
+          "false": 1,
+          "true": 542
+        }
+      },
+      "semantic_positions_compared": 2172,
+      "valid_labeled_dags": 543,
+      "valid_plus_cyclic": 4096
+    }
+  },
+  "general_theorem_proved": false,
+  "implementation_sha256": "093a34a7626c8ae3699438806b77a2e6fb46691e08896d2039441f646eaf834f",
+  "invalid_input_tests": {
+    "illegal_formulas": [
+      {
+        "code": "OPEN_SENTENCE",
+        "name": "open_sentence",
+        "status": "REJECTED"
+      },
+      {
+        "code": "UNKNOWN_PREDICATE_OR_OPERATOR",
+        "name": "unknown_predicate",
+        "status": "REJECTED"
+      },
+      {
+        "code": "OUT_OF_RANGE_STRATUM",
+        "name": "out_of_range_G",
+        "status": "REJECTED"
+      },
+      {
+        "code": "OUT_OF_RANGE_STRATUM",
+        "name": "negative_H",
+        "status": "REJECTED"
+      },
+      {
+        "code": "BAD_CONNECTIVE_ARITY",
+        "name": "malformed_node",
+        "status": "REJECTED"
+      },
+      {
+        "code": "BAD_VARIABLE",
+        "name": "bad_variable_type",
+        "status": "REJECTED"
+      },
+      {
+        "code": "BAD_STRATUM_SYNTAX",
+        "name": "boolean_stratum",
+        "status": "REJECTED"
+      },
+      {
+        "code": "BAD_QUANTIFIER",
+        "name": "bad_quantifier",
+        "status": "REJECTED"
+      }
+    ],
+    "illegal_graphs": [
+      {
+        "code": "EMPTY_DOMAIN",
+        "name": "empty_graph",
+        "status": "REJECTED"
+      },
+      {
+        "code": "EMPTY_DOMAIN",
+        "name": "negative_n",
+        "status": "REJECTED"
+      },
+      {
+        "code": "BAD_N_TYPE",
+        "name": "boolean_n",
+        "status": "REJECTED"
+      },
+      {
+        "code": "SELF_LOOP",
+        "name": "self_loop",
+        "status": "REJECTED"
+      },
+      {
+        "code": "DIRECTED_CYCLE",
+        "name": "two_cycle",
+        "status": "REJECTED"
+      },
+      {
+        "code": "DIRECTED_CYCLE",
+        "name": "three_cycle",
+        "status": "REJECTED"
+      },
+      {
+        "code": "OUT_OF_RANGE_EDGE",
+        "name": "high_endpoint",
+        "status": "REJECTED"
+      },
+      {
+        "code": "OUT_OF_RANGE_EDGE",
+        "name": "negative_endpoint",
+        "status": "REJECTED"
+      },
+      {
+        "code": "DUPLICATE_EDGE",
+        "name": "duplicate_edge",
+        "status": "REJECTED"
+      },
+      {
+        "code": "MALFORMED_EDGE",
+        "name": "malformed_edge",
+        "status": "REJECTED"
+      },
+      {
+        "code": "BAD_VERTEX_TYPE",
+        "name": "boolean_endpoint",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "limitations": [
+    "Finite enumeration is not a general proof.",
+    "The exhaustive run covers loop-free encoded graphs through n=4 only.",
+    "No complexity, class-theory, infinite-game, or paper-originality claim follows.",
+    "A passing log does not award scoped L3."
+  ],
+  "routes": {
+    "logic_route": "structural recursion with exhaustive finite assignment extension",
+    "rank_route_B": "enumeration of every directed path from every vertex",
+    "route_A": "reverse-topological dynamic programming",
+    "route_B": "direct recursion without memoization or topological order"
+  },
+  "schema": "L3-B-DAG/R1-finite-baseline-v1",
+  "scoped_L3_awarded": false,
+  "status": "R1_FINITE_BASELINE_PASS",
+  "targeted_examples": [
+    {
+      "complete_paths_enumerated": 5,
+      "edges": [],
+      "grundy_dp": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "grundy_recursive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "n": 5,
+      "name": "five_isolated_vertices",
+      "optimal_moves": [],
+      "rank_by_full_paths": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rank_dp": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "win_dp": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "win_recursive": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "complete_paths_enumerated": 16,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "grundy_dp": [
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "grundy_recursive": [
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "n": 5,
+      "name": "complete_forward_dag",
+      "optimal_moves": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "rank_by_full_paths": [
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "rank_dp": [
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "win_dp": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "win_recursive": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "complete_paths_enumerated": 5,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "grundy_dp": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "grundy_recursive": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "n": 5,
+      "name": "five_vertex_chain",
+      "optimal_moves": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "rank_by_full_paths": [
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "rank_dp": [
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "win_dp": [
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "win_recursive": [
+        false,
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "complete_paths_enumerated": 16,
+      "edges": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "grundy_dp": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "grundy_recursive": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "n": 5,
+      "name": "backward_labelled_complete_dag",
+      "optimal_moves": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "rank_by_full_paths": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "rank_dp": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "win_dp": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "win_recursive": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "complete_paths_enumerated": 8,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "grundy_dp": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "grundy_recursive": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "n": 7,
+      "name": "disconnected_branching",
+      "optimal_moves": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "rank_by_full_paths": [
+        2,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "rank_dp": [
+        2,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "win_dp": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "win_recursive": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false
+      ]
+    }
+  ],
+  "unknown_results": 0
+}
