@@ -1,0 +1,1172 @@
+{
+  "algorithm_under_test": "frozen Round 3 core + Round 5 FinalBackend",
+  "audit": "PASS",
+  "auditor_source_sha256": "707dc48fef73fc4272425c6eee8c0497974c230b47dc91c7418d860b83196618",
+  "date": "2026-12-06",
+  "direction_en": "Full First-Order Theory of Four Outcome Classes for LIA-Definable Partizan Games with Uniformly Bounded Longest Alternating-Play Rank",
+  "direction_zh": "一致有界最长交替对局秩的 LIA 可定义有偏博弈四结果类完整一阶理论",
+  "environment": {
+    "python": "3.12.12",
+    "z3": "5.5.0"
+  },
+  "final_backend_boundary": {
+    "exception_cases": [
+      {
+        "decision": {
+          "negative_reason": "backend_exception:RuntimeError",
+          "negative_status": "backend_error",
+          "positive_reason": "backend_exception:RuntimeError",
+          "positive_status": "backend_error",
+          "status": "BACKEND_ERROR",
+          "truth": null
+        },
+        "exception": "RuntimeError"
+      },
+      {
+        "decision": {
+          "negative_reason": "backend_exception:Z3Exception",
+          "negative_status": "backend_error",
+          "positive_reason": "backend_exception:Z3Exception",
+          "positive_status": "backend_error",
+          "status": "BACKEND_ERROR",
+          "truth": null
+        },
+        "exception": "Z3Exception"
+      }
+    ],
+    "malformed_cases": [
+      {
+        "coverage_run": {
+          "coverage": [
+            {
+              "holds": null,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "malformed_backend_response",
+                "status": "backend_error"
+              }
+            }
+          ],
+          "formula": "Out_L(1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "BACKEND_ERROR",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        },
+        "decision": {
+          "negative_reason": "malformed_backend_response",
+          "negative_status": "backend_error",
+          "positive_reason": "malformed_backend_response",
+          "positive_status": "backend_error",
+          "status": "BACKEND_ERROR",
+          "truth": null
+        },
+        "response_kind": "NoneType",
+        "response_repr": "None"
+      },
+      {
+        "coverage_run": {
+          "coverage": [
+            {
+              "holds": null,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "malformed_backend_response",
+                "status": "backend_error"
+              }
+            }
+          ],
+          "formula": "Out_L(1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "BACKEND_ERROR",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        },
+        "decision": {
+          "negative_reason": "malformed_backend_response",
+          "negative_status": "backend_error",
+          "positive_reason": "malformed_backend_response",
+          "positive_status": "backend_error",
+          "status": "BACKEND_ERROR",
+          "truth": null
+        },
+        "response_kind": "dict",
+        "response_repr": "{}"
+      },
+      {
+        "coverage_run": {
+          "coverage": [
+            {
+              "holds": null,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "malformed_backend_response",
+                "status": "backend_error"
+              }
+            }
+          ],
+          "formula": "Out_L(1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "BACKEND_ERROR",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        },
+        "decision": {
+          "negative_reason": "malformed_backend_response",
+          "negative_status": "backend_error",
+          "positive_reason": "malformed_backend_response",
+          "positive_status": "backend_error",
+          "status": "BACKEND_ERROR",
+          "truth": null
+        },
+        "response_kind": "dict",
+        "response_repr": "{'status': 'bogus', 'reason': 'x'}"
+      },
+      {
+        "coverage_run": {
+          "coverage": [
+            {
+              "holds": null,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "malformed_backend_response",
+                "status": "backend_error"
+              }
+            }
+          ],
+          "formula": "Out_L(1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "BACKEND_ERROR",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        },
+        "decision": {
+          "negative_reason": "malformed_backend_response",
+          "negative_status": "backend_error",
+          "positive_reason": "malformed_backend_response",
+          "positive_status": "backend_error",
+          "status": "BACKEND_ERROR",
+          "truth": null
+        },
+        "response_kind": "dict",
+        "response_repr": "{'status': 'sat', 'reason': 7}"
+      },
+      {
+        "coverage_run": {
+          "coverage": [
+            {
+              "holds": null,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "malformed_backend_response",
+                "status": "backend_error"
+              }
+            }
+          ],
+          "formula": "Out_L(1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "BACKEND_ERROR",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        },
+        "decision": {
+          "negative_reason": "malformed_backend_response",
+          "negative_status": "backend_error",
+          "positive_reason": "malformed_backend_response",
+          "positive_status": "backend_error",
+          "status": "BACKEND_ERROR",
+          "truth": null
+        },
+        "response_kind": "list",
+        "response_repr": "['unsat']"
+      },
+      {
+        "coverage_run": {
+          "coverage": [
+            {
+              "holds": null,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "malformed_backend_response",
+                "status": "backend_error"
+              }
+            }
+          ],
+          "formula": "Out_L(1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "BACKEND_ERROR",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        },
+        "decision": {
+          "negative_reason": "malformed_backend_response",
+          "negative_status": "backend_error",
+          "positive_reason": "malformed_backend_response",
+          "positive_status": "backend_error",
+          "status": "BACKEND_ERROR",
+          "truth": null
+        },
+        "response_kind": "dict",
+        "response_repr": "{'status': [], 'reason': 'x'}"
+      },
+      {
+        "coverage_run": {
+          "coverage": [
+            {
+              "holds": null,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "malformed_backend_response",
+                "status": "backend_error"
+              }
+            }
+          ],
+          "formula": "Out_L(1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "BACKEND_ERROR",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        },
+        "decision": {
+          "negative_reason": "malformed_backend_response",
+          "negative_status": "backend_error",
+          "positive_reason": "malformed_backend_response",
+          "positive_status": "backend_error",
+          "status": "BACKEND_ERROR",
+          "truth": null
+        },
+        "response_kind": "dict",
+        "response_repr": "{'status': {}, 'reason': 'x'}"
+      },
+      {
+        "coverage_run": {
+          "coverage": [
+            {
+              "holds": null,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "malformed_backend_response",
+                "status": "backend_error"
+              }
+            }
+          ],
+          "formula": "Out_L(1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "BACKEND_ERROR",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        },
+        "decision": {
+          "negative_reason": "malformed_backend_response",
+          "negative_status": "backend_error",
+          "positive_reason": "malformed_backend_response",
+          "positive_status": "backend_error",
+          "status": "BACKEND_ERROR",
+          "truth": null
+        },
+        "response_kind": "dict",
+        "response_repr": "{'status': ['unsat'], 'reason': 'x'}"
+      },
+      {
+        "coverage_run": {
+          "coverage": [
+            {
+              "holds": null,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "malformed_backend_response",
+                "status": "backend_error"
+              }
+            }
+          ],
+          "formula": "Out_L(1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "BACKEND_ERROR",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        },
+        "decision": {
+          "negative_reason": "malformed_backend_response",
+          "negative_status": "backend_error",
+          "positive_reason": "malformed_backend_response",
+          "positive_status": "backend_error",
+          "status": "BACKEND_ERROR",
+          "truth": null
+        },
+        "response_kind": "dict",
+        "response_repr": "{'status': None, 'reason': 'x'}"
+      },
+      {
+        "coverage_run": {
+          "coverage": [
+            {
+              "holds": null,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "malformed_backend_response",
+                "status": "backend_error"
+              }
+            }
+          ],
+          "formula": "Out_L(1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "BACKEND_ERROR",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        },
+        "decision": {
+          "negative_reason": "malformed_backend_response",
+          "negative_status": "backend_error",
+          "positive_reason": "malformed_backend_response",
+          "positive_status": "backend_error",
+          "status": "BACKEND_ERROR",
+          "truth": null
+        },
+        "response_kind": "dict",
+        "response_repr": "{'status': 7, 'reason': 'x'}"
+      },
+      {
+        "coverage_run": {
+          "coverage": [
+            {
+              "holds": null,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "malformed_backend_response",
+                "status": "backend_error"
+              }
+            }
+          ],
+          "formula": "Out_L(1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "BACKEND_ERROR",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        },
+        "decision": {
+          "negative_reason": "malformed_backend_response",
+          "negative_status": "backend_error",
+          "positive_reason": "malformed_backend_response",
+          "positive_status": "backend_error",
+          "status": "BACKEND_ERROR",
+          "truth": null
+        },
+        "response_kind": "dict",
+        "response_repr": "{'status': True, 'reason': 'x'}"
+      },
+      {
+        "coverage_run": {
+          "coverage": [
+            {
+              "holds": null,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "malformed_backend_response",
+                "status": "backend_error"
+              }
+            }
+          ],
+          "formula": "Out_L(1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "BACKEND_ERROR",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        },
+        "decision": {
+          "negative_reason": "malformed_backend_response",
+          "negative_status": "backend_error",
+          "positive_reason": "malformed_backend_response",
+          "positive_status": "backend_error",
+          "status": "BACKEND_ERROR",
+          "truth": null
+        },
+        "response_kind": "dict",
+        "response_repr": "{'status': 'sat', 'reason': []}"
+      },
+      {
+        "coverage_run": {
+          "coverage": [
+            {
+              "holds": null,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "malformed_backend_response",
+                "status": "backend_error"
+              }
+            }
+          ],
+          "formula": "Out_L(1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "BACKEND_ERROR",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        },
+        "decision": {
+          "negative_reason": "malformed_backend_response",
+          "negative_status": "backend_error",
+          "positive_reason": "malformed_backend_response",
+          "positive_status": "backend_error",
+          "status": "BACKEND_ERROR",
+          "truth": null
+        },
+        "response_kind": "dict",
+        "response_repr": "{'status': 'unknown', 'reason': None}"
+      }
+    ],
+    "malformed_type_count": 13,
+    "mixed_cases": [
+      {
+        "decision": {
+          "negative_reason": "malformed_backend_response",
+          "negative_status": "backend_error",
+          "positive_reason": "scripted",
+          "positive_status": "unsat",
+          "status": "FALSE",
+          "truth": false
+        },
+        "name": "unhashable_negative_decisive_false"
+      },
+      {
+        "decision": {
+          "negative_reason": "scripted",
+          "negative_status": "unsat",
+          "positive_reason": "malformed_backend_response",
+          "positive_status": "backend_error",
+          "status": "TRUE",
+          "truth": true
+        },
+        "name": "decisive_true_unhashable_positive"
+      },
+      {
+        "decision": {
+          "negative_reason": "malformed_backend_response",
+          "negative_status": "backend_error",
+          "positive_reason": "scripted",
+          "positive_status": "unknown",
+          "status": "BACKEND_ERROR",
+          "truth": null
+        },
+        "name": "malformed_negative_unknown_positive"
+      },
+      {
+        "decision": {
+          "negative_reason": "scripted",
+          "negative_status": "unknown",
+          "positive_reason": "malformed_backend_response",
+          "positive_status": "backend_error",
+          "status": "BACKEND_ERROR",
+          "truth": null
+        },
+        "name": "unknown_negative_malformed_positive"
+      },
+      {
+        "decision": {
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "unsat",
+          "status": "BACKEND_ERROR",
+          "truth": null
+        },
+        "name": "both_unsat_inconsistent"
+      },
+      {
+        "decision": {
+          "negative_reason": "",
+          "negative_status": "sat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "status": "BACKEND_ERROR",
+          "truth": null
+        },
+        "name": "both_sat_inconsistent"
+      }
+    ],
+    "status": "PASS",
+    "valid_cases": [
+      {
+        "adapted": {
+          "reason": "",
+          "status": "sat"
+        },
+        "response": {
+          "reason": "",
+          "status": "sat"
+        }
+      },
+      {
+        "adapted": {
+          "reason": "proof",
+          "status": "unsat"
+        },
+        "response": {
+          "reason": "proof",
+          "status": "unsat"
+        }
+      },
+      {
+        "adapted": {
+          "reason": "timeout",
+          "status": "unknown"
+        },
+        "response": {
+          "reason": "timeout",
+          "status": "unknown"
+        }
+      },
+      {
+        "adapted": {
+          "reason": "scripted",
+          "status": "backend_error"
+        },
+        "response": {
+          "reason": "scripted",
+          "status": "backend_error"
+        }
+      },
+      {
+        "adapted": {
+          "reason": "",
+          "status": "unknown"
+        },
+        "response": {
+          "status": "unknown"
+        }
+      }
+    ]
+  },
+  "internal_code": "L3-C-PBR",
+  "ordinary_valid_backend": {
+    "coverage": [
+      {
+        "holds": true,
+        "layer": 1,
+        "not_coverage": {
+          "length": 2593,
+          "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+        },
+        "raw": {
+          "reason": "",
+          "status": "unsat"
+        }
+      }
+    ],
+    "formula": "Out_L(1)",
+    "game": {
+      "C": "0 <= x1 & x1 <= 3",
+      "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+      "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+      "r": 1
+    },
+    "mode": "known_bound",
+    "negative_reason": "",
+    "negative_status": "unsat",
+    "positive_reason": "",
+    "positive_status": "sat",
+    "search_limit": null,
+    "selected_bound": 1,
+    "status": "TRUE",
+    "supplied_bound": 1,
+    "translation": {
+      "length": 2764,
+      "sha256": "8d3a6fb246f286f462c0e1d00066bdeccdf4baa5cdac6332e96260f702305fab"
+    },
+    "truth": true
+  },
+  "pre_round5_direction_artifacts": [
+    {
+      "bytes": 51448,
+      "path": "形式规格与候选定理·Formal Specification and Candidate Theorems.md",
+      "sha256": "a6e55a1ef23c23ba39b9b8f3f7516080b727bc790a1a55611952d990ecd45b71",
+      "unchanged": true
+    },
+    {
+      "bytes": 29809,
+      "path": "第一轮文献与形式化审计·Round 1 Literature and Formalization Audit.md",
+      "sha256": "8ada20b43c7baf101757357b799fa070f1183c5fdd56b6f6491259feee05980a",
+      "unchanged": true
+    },
+    {
+      "bytes": 58001,
+      "path": "第二轮完整证明·Round 2 Complete Proof.md",
+      "sha256": "1fb82f851d2582714325e687bd0981f56061d284b3f1ac043dc2ed5685d43cf4",
+      "unchanged": true
+    },
+    {
+      "bytes": 29733,
+      "path": "第三轮统一判定器实现与验证·Round 3 Uniform Decider Implementation and Verification.md",
+      "sha256": "1eb2a65869e87f7175faab97acb25466f5232e35c96b359a85826956e939b817",
+      "unchanged": true
+    },
+    {
+      "bytes": 28226,
+      "path": "第四轮对抗性证明与实现审计·Round 4 Adversarial Proof and Implementation Audit.md",
+      "sha256": "16b6a815b09e9724cb3122955aacedff4fcaba12819207a50080137df267af33",
+      "unchanged": true
+    },
+    {
+      "bytes": 62047,
+      "path": "验证·Verification/第三轮统一判定器与对抗测试·Round 3 Uniform Decider and Adversarial Tests.txt",
+      "sha256": "430962dad3c9f5f21aada1d5a931e479b0d2e0798f3e0f0b750c842dbb5015ea",
+      "unchanged": true
+    },
+    {
+      "bytes": 74273,
+      "path": "验证·Verification/第三轮统一判定器与对抗测试日志·Round 3 Uniform Decider and Adversarial Test Log.json",
+      "sha256": "373cb33a1e710b059953185899378d6466dcda551093ae8edba76dcee79c195d",
+      "unchanged": true
+    },
+    {
+      "bytes": 31840,
+      "path": "验证·Verification/第四轮对抗性复核器·Round 4 Adversarial Auditor.txt",
+      "sha256": "6c68ec37430c88d5841a867a3d5d92c6f6f26512de0907179b28490b359f1175",
+      "unchanged": true
+    },
+    {
+      "bytes": 377499,
+      "path": "验证·Verification/第四轮对抗性复核记录·Round 4 Adversarial Audit Log.json",
+      "sha256": "1416b3f74e03243b2a81a513acaae4d328a027c5ed6738b84d23d6068b86d212",
+      "unchanged": true
+    }
+  ],
+  "pre_round5_direction_artifacts_unchanged": true,
+  "round3_integrated_regression": {
+    "adapter_under_test": "Round 5 FinalBackend",
+    "analytic_case_count": 38,
+    "analytic_cases": [
+      {
+        "game": "A0",
+        "name": "A0_no_legal_states",
+        "selected_bound": 0,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A0",
+        "name": "A0_empty_outcomes",
+        "selected_bound": 0,
+        "status": "FALSE",
+        "truth": false
+      },
+      {
+        "game": "A0",
+        "name": "A0_nonempty_integer_domain",
+        "selected_bound": 0,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A0",
+        "name": "A0_empty_rank_relations",
+        "selected_bound": 0,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A1",
+        "name": "A1_all_previous_player",
+        "selected_bound": 0,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A1",
+        "name": "A1_exact_zero_ranks",
+        "selected_bound": 0,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A1",
+        "name": "A1_no_left_outcome",
+        "selected_bound": 0,
+        "status": "FALSE",
+        "truth": false
+      },
+      {
+        "game": "A2",
+        "name": "A2_state_0_full_specification",
+        "selected_bound": 1,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A2",
+        "name": "A2_state_1_full_specification",
+        "selected_bound": 1,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A2",
+        "name": "A2_state_2_full_specification",
+        "selected_bound": 1,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A2",
+        "name": "A2_state_3_full_specification",
+        "selected_bound": 1,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A2",
+        "name": "A2_unknown_bound_finds_one",
+        "selected_bound": 1,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A3",
+        "name": "A3_state_0_full_specification",
+        "selected_bound": 2,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A3",
+        "name": "A3_state_1_full_specification",
+        "selected_bound": 2,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A3",
+        "name": "A3_state_2_full_specification",
+        "selected_bound": 2,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A3",
+        "name": "A3_state_two_has_a_move",
+        "selected_bound": 2,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A4",
+        "name": "A4_root_previous_player",
+        "selected_bound": 2,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A4",
+        "name": "A4_all_intermediates_left",
+        "selected_bound": 2,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A4",
+        "name": "A4_root_exact_right_rank",
+        "selected_bound": 2,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A4",
+        "name": "A4_all_right_successors",
+        "selected_bound": 2,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A4",
+        "name": "A4_illegal_state_has_no_outcome",
+        "selected_bound": 2,
+        "status": "FALSE",
+        "truth": false
+      },
+      {
+        "game": "A5",
+        "name": "A5_left_outcomes_despite_union_cycle",
+        "selected_bound": 1,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A5",
+        "name": "A5_exact_alternating_ranks",
+        "selected_bound": 1,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A6",
+        "name": "A6_bound_three_invalid",
+        "selected_bound": null,
+        "status": "INVALID_BOUND",
+        "truth": null
+      },
+      {
+        "game": "A6",
+        "name": "A6_search_limit",
+        "selected_bound": null,
+        "status": "SEARCH_LIMIT",
+        "truth": null
+      },
+      {
+        "game": "A7",
+        "name": "A7_termination_is_not_bounded_rank",
+        "selected_bound": null,
+        "status": "SEARCH_LIMIT",
+        "truth": null
+      },
+      {
+        "game": "A8",
+        "name": "A8_self_loops_search_limit",
+        "selected_bound": null,
+        "status": "SEARCH_LIMIT",
+        "truth": null
+      },
+      {
+        "game": "A2",
+        "name": "A9_invalid_bound_precedes_local_truth",
+        "selected_bound": null,
+        "status": "INVALID_BOUND",
+        "truth": null
+      },
+      {
+        "game": "A2",
+        "name": "A10_capture_result_atom",
+        "selected_bound": 1,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A2",
+        "name": "A10_capture_rank_atom",
+        "selected_bound": 1,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A2",
+        "name": "A10_same_name_shadowing_true",
+        "selected_bound": 1,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A2",
+        "name": "A10_same_name_shadowing_false",
+        "selected_bound": 1,
+        "status": "FALSE",
+        "truth": false
+      },
+      {
+        "game": "A2",
+        "name": "A11_exact_legal_coverage",
+        "selected_bound": 1,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A2",
+        "name": "A11_pairwise_disjoint",
+        "selected_bound": 1,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A2",
+        "name": "A11_illegal_states_excluded",
+        "selected_bound": 1,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A2",
+        "name": "A11_rank_relation_legal_guard",
+        "selected_bound": 1,
+        "status": "TRUE",
+        "truth": true
+      },
+      {
+        "game": "A2",
+        "name": "A11_quantifier_alternation_false",
+        "selected_bound": 1,
+        "status": "FALSE",
+        "truth": false
+      },
+      {
+        "game": "A2",
+        "name": "A11_compound_term_probe",
+        "selected_bound": 1,
+        "status": "TRUE",
+        "truth": true
+      }
+    ],
+    "analytic_section_equal_to_frozen_log": true,
+    "analytic_section_sha256": "2d55c96ac748adaecbd1a4aba9c18af127a4510e6af0d55f09edbe7999cef82b",
+    "analytic_status_counts": {
+      "FALSE": 5,
+      "INVALID_BOUND": 2,
+      "SEARCH_LIMIT": 3,
+      "TRUE": 28
+    },
+    "capture_control_equal_to_frozen_log": true,
+    "naive_capture_control_remains_false": true,
+    "status": "PASS"
+  },
+  "round4_integrated_regression": {
+    "adapter_under_test": "Round 5 FinalBackend substituted in memory only",
+    "audit": "PASS",
+    "byte_identical_to_frozen_round4_log": true,
+    "frozen_round4_log_bytes": 377499,
+    "generated_games": 24,
+    "generated_log_sha256": "1416b3f74e03243b2a81a513acaae4d328a027c5ed6738b84d23d6068b86d212",
+    "historical_source_modified": false,
+    "note": "The compared payload deliberately retains its historical Round 4 field names; the Round 5 record separately identifies FinalBackend as the adapter actually used.",
+    "random_ast_counts": {
+      "alpha_full_decisions": 24,
+      "alpha_semantic_checks": 96,
+      "false": 57,
+      "move_atoms": 19,
+      "outcome_atoms": 33,
+      "parser_roundtrips": 192,
+      "rank_atoms": 30,
+      "sentences": 96,
+      "total_full_decisions": 120,
+      "true": 39
+    },
+    "status": "PASS",
+    "summary": {
+      "alpha_semantic_checks": 96,
+      "generated_games": 24,
+      "malformed_backend_cases": 5,
+      "parser_roundtrips": 192,
+      "random_alpha_full_decisions": 24,
+      "random_sentences": 96,
+      "strict_backend_adapter": "PASS",
+      "targeted_decisions": 126
+    },
+    "targeted_counts": {
+      "decisions": 126,
+      "illegal_move_sentences": 24,
+      "illegal_state_sentences": 48,
+      "nonminimal_valid_bounds": 24,
+      "strictly_smaller_invalid_bounds": 24,
+      "unknown_bound_searches": 6
+    }
+  },
+  "round4_unhashable_status_defect": {
+    "cases": [
+      {
+        "error": "unhashable type: 'list'",
+        "exception": "TypeError",
+        "response_repr": "{'status': [], 'reason': 'x'}"
+      },
+      {
+        "error": "unhashable type: 'dict'",
+        "exception": "TypeError",
+        "response_repr": "{'status': {}, 'reason': 'x'}"
+      },
+      {
+        "error": "unhashable type: 'list'",
+        "exception": "TypeError",
+        "response_repr": "{'status': ['unsat'], 'reason': 'x'}"
+      }
+    ],
+    "defect_confirmed": true,
+    "scope": "Round 4 adapter only; no rank, outcome, or translation formula changed"
+  },
+  "schema": "L3-C-PBR-R5-FINAL-INTEGRATED-AUDIT-V1",
+  "scope": "internal final integration audit; not a general proof or external review",
+  "status_boundary": {
+    "external_refereeing_not_performed": true,
+    "finite_tests_not_general_proofs": true,
+    "paper_originality_not_established": true,
+    "round3_raw_backend_defect_remains_historical": true,
+    "round4_unhashable_status_defect_confirmed": true,
+    "round5_final_adapter_required_for_total_S9_response_boundary": true,
+    "round_6_not_started": true,
+    "scoped_L3_not_decided_by_this_program": true,
+    "zip_not_created": true
+  },
+  "summary": {
+    "exception_types": 2,
+    "historical_direction_files_unchanged": 9,
+    "malformed_response_types": 13,
+    "mixed_status_cases": 6,
+    "round3_analytic_cases": 38,
+    "round4_game_sentence_decisions": 246,
+    "round4_log_byte_identical": true,
+    "round4_parser_roundtrips": 192,
+    "round4_unhashable_status_probes": 3,
+    "valid_response_cases": 5
+  }
+}

@@ -1,0 +1,705 @@
+#!/usr/bin/env python3
+"""Round 4 adversarial auditor for the frozen L3-C-PBR implementation.
+
+Despite the .txt suffix this is executable Python. It never edits Round 1--3
+files. It verifies the frozen Round 3 hashes before import, tests malformed
+backend responses through a strict adapter, and compares random bounded object
+sentences with an independent finite-model evaluator.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib.machinery
+import importlib.util
+import json
+import platform
+import random
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+import z3
+
+
+HERE = Path(__file__).resolve().parent
+ROUND3_NAME = "第三轮统一判定器与对抗测试·Round 3 Uniform Decider and Adversarial Tests.txt"
+ROUND3_LOG_NAME = "第三轮统一判定器与对抗测试日志·Round 3 Uniform Decider and Adversarial Test Log.json"
+ROUND3_SHA256 = "430962dad3c9f5f21aada1d5a931e479b0d2e0798f3e0f0b750c842dbb5015ea"
+ROUND3_LOG_SHA256 = "373cb33a1e710b059953185899378d6466dcda551093ae8edba76dcee79c195d"
+FIXED_SEED = 2026120604
+
+
+def file_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def load_frozen_round3():
+    source = HERE / ROUND3_NAME
+    log = HERE / ROUND3_LOG_NAME
+    assert file_sha256(source) == ROUND3_SHA256, "Round 3 source hash changed"
+    assert file_sha256(log) == ROUND3_LOG_SHA256, "Round 3 log hash changed"
+    name = "pbr_round3_frozen_for_round4"
+    loader = importlib.machinery.SourceFileLoader(name, str(source))
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[loader.name] = module
+    loader.exec_module(module)
+    return module
+
+
+R3 = load_frozen_round3()
+
+
+# ---------------------- Malformed backend response defense ----------------------
+
+
+class RawBackend:
+    def __init__(self, responses=None, exception: Exception | None = None) -> None:
+        self.responses = list(responses or [])
+        self.exception = exception
+        self.calls = 0
+
+    def check(self, formula, timeout_ms=None):
+        self.calls += 1
+        if self.exception is not None:
+            raise self.exception
+        if not self.responses:
+            raise AssertionError("Unexpected scripted backend call")
+        response = self.responses.pop(0)
+        return response(formula) if callable(response) else response
+
+
+class StrictBackend:
+    """Adapt arbitrary backend responses to the frozen four raw status channels."""
+
+    VALID = {"sat", "unsat", "unknown", "backend_error"}
+
+    def __init__(self, backend) -> None:
+        self.backend = backend
+        self.malformed = 0
+        self.exceptions = 0
+
+    def check(self, formula, timeout_ms=None) -> dict:
+        try:
+            response = self.backend.check(formula, timeout_ms)
+        except Exception as exc:
+            self.exceptions += 1
+            return {"status": "backend_error",
+                    "reason": f"backend_exception:{type(exc).__name__}"}
+        if not isinstance(response, dict):
+            self.malformed += 1
+            return {"status": "backend_error", "reason": "malformed_backend_response"}
+        status = response.get("status")
+        reason = response.get("reason", "")
+        if status not in self.VALID or not isinstance(reason, str):
+            self.malformed += 1
+            return {"status": "backend_error", "reason": "malformed_backend_response"}
+        return {"status": status, "reason": reason}
+
+
+def observed_raw_backend_behavior(response) -> dict:
+    record = {"response_kind": type(response).__name__, "response_repr": repr(response)}
+    try:
+        decision = R3.decide_with_backend(RawBackend([response, response]), z3.BoolVal(True))
+        record["decision"] = {"status": decision["status"], "truth": decision["truth"]}
+    except Exception as exc:
+        record["decision"] = {"exception": type(exc).__name__, "error": str(exc)}
+    try:
+        run = R3.decide_game(R3.analytic_games()["A2"], "Out_L(1)", bound=1,
+                             backend=RawBackend([response]))
+        record["coverage"] = {"status": run["status"], "truth": run["truth"]}
+    except Exception as exc:
+        record["coverage"] = {"exception": type(exc).__name__, "error": str(exc)}
+    return record
+
+
+def malformed_backend_regression() -> dict:
+    malformed = [None, {}, {"status": "bogus", "reason": "x"},
+                 {"status": "sat", "reason": 7}, ["unsat"]]
+    raw_records = [observed_raw_backend_behavior(response) for response in malformed]
+    assert raw_records[0]["decision"]["exception"] == "TypeError"
+    assert raw_records[1]["coverage"]["exception"] == "KeyError"
+    assert raw_records[2]["decision"] == {"status": "UNKNOWN", "truth": None}
+    assert raw_records[2]["coverage"] == {"status": "UNKNOWN", "truth": None}
+    strict_records = []
+    for response in malformed:
+        raw = RawBackend([response, response])
+        strict = StrictBackend(raw)
+        decision = R3.decide_with_backend(strict, z3.BoolVal(True))
+        assert decision["status"] == "BACKEND_ERROR" and decision["truth"] is None
+        assert strict.malformed == 2
+        raw_coverage = RawBackend([response])
+        strict_coverage = StrictBackend(raw_coverage)
+        run = R3.decide_game(R3.analytic_games()["A2"], "Out_L(1)", bound=1,
+                             backend=strict_coverage)
+        assert run["status"] == "BACKEND_ERROR" and run["truth"] is None
+        assert run["translation"] is None and strict_coverage.malformed == 1
+        strict_records.append({"response_kind": type(response).__name__,
+                               "response_repr": repr(response),
+                               "decision": decision, "coverage_run": run})
+
+    # A malformed response on one side must not erase a definite unsat on the other.
+    mixed_records = []
+    for name, responses, expected_status, expected_truth in [
+        ("malformed_negative_decisive_false",
+         [None, {"status": "unsat", "reason": "scripted"}], "FALSE", False),
+        ("decisive_true_malformed_positive",
+         [{"status": "unsat", "reason": "scripted"}, {}], "TRUE", True),
+    ]:
+        strict = StrictBackend(RawBackend(responses))
+        decision = R3.decide_with_backend(strict, z3.BoolVal(True))
+        assert decision["status"] == expected_status and decision["truth"] is expected_truth
+        mixed_records.append({"name": name, "decision": decision})
+
+    for exception in (RuntimeError("scripted backend failure"), z3.Z3Exception("scripted z3 failure")):
+        strict = StrictBackend(RawBackend(exception=exception))
+        decision = R3.decide_with_backend(strict, z3.BoolVal(True))
+        assert decision["status"] == "BACKEND_ERROR" and decision["truth"] is None
+        assert strict.exceptions == 2
+        mixed_records.append({"name": f"exception_{type(exception).__name__}",
+                              "decision": decision})
+
+    ordinary = R3.decide_game(R3.analytic_games()["A2"], "Out_L(1)", bound=1,
+                              backend=StrictBackend(R3.Backend()))
+    assert ordinary["status"] == "TRUE" and ordinary["truth"] is True
+    return {
+        "raw_defect_confirmed": True,
+        "raw_cases": raw_records,
+        "strict_malformed_cases": strict_records,
+        "mixed_and_exception_cases": mixed_records,
+        "ordinary_valid_backend": ordinary,
+        "defect_scope": "Round 3 runtime interface only; no mathematical formula changed",
+        "adapter_status": "PASS",
+    }
+
+
+# --------------------- Independent finite object semantics ---------------------
+
+
+@dataclass(frozen=True)
+class BoundedQuant(R3.Formula):
+    kind: str
+    variable: str
+    lower: int
+    upper: int
+    body: R3.Formula
+
+
+class FiniteModel:
+    """Independent bottom-up winning semantics and direct object evaluation."""
+
+    def __init__(self, states: tuple[int, ...], ml: set, mr: set) -> None:
+        self.states = states
+        self.state_set = set(states)
+        self.ml = set(ml)
+        self.mr = set(mr)
+        self.ranks = R3.direct_finite_ranks(states, self.ml, self.mr)
+        values = [value for value in self.ranks.values() if value is not None]
+        self.bound = max(values) if len(values) == 2 * len(states) else None
+        self.a = {state: False for state in states}
+        self.b = {state: False for state in states}
+        if self.bound is not None:
+            self.compute_winning_bottom_up()
+        self.outcomes = {
+            state: {(True, True): "L", (False, False): "R",
+                    (True, False): "N", (False, True): "P"}[self.a[state], self.b[state]]
+            for state in states
+        } if self.bound is not None else {}
+
+    def compute_winning_bottom_up(self) -> None:
+        assert self.bound is not None
+        for level in range(self.bound + 1):
+            for state in self.states:
+                if self.ranks[state, "L"] == level:
+                    successors = [y for x, y in self.ml if x == state]
+                    assert all(self.ranks[y, "R"] < level for y in successors)
+                    self.a[state] = any(self.b[y] for y in successors)
+                if self.ranks[state, "R"] == level:
+                    successors = [y for x, y in self.mr if x == state]
+                    assert all(self.ranks[y, "L"] < level for y in successors)
+                    self.b[state] = all(self.a[y] for y in successors)
+
+    def game(self):
+        return R3.finite_game(self.states, self.ml, self.mr)
+
+    def evaluate_term(self, term, environment: dict[str, int]) -> int:
+        if isinstance(term, R3.Const):
+            return term.value
+        if isinstance(term, R3.Var):
+            return environment[term.name]
+        if isinstance(term, R3.Neg):
+            return -self.evaluate_term(term.body, environment)
+        if isinstance(term, R3.Add):
+            return self.evaluate_term(term.left, environment) + self.evaluate_term(term.right, environment)
+        if isinstance(term, R3.Sub):
+            return self.evaluate_term(term.left, environment) - self.evaluate_term(term.right, environment)
+        if isinstance(term, R3.Mul):
+            return self.evaluate_term(term.left, environment) * self.evaluate_term(term.right, environment)
+        raise TypeError(type(term))
+
+    def evaluate(self, formula, environment=None) -> bool:
+        env = {} if environment is None else environment
+        if isinstance(formula, R3.BoolConst):
+            return formula.value
+        if isinstance(formula, R3.Rel):
+            left = self.evaluate_term(formula.left, env)
+            right = self.evaluate_term(formula.right, env)
+            return {"=": left == right, "!=": left != right, "<=": left <= right,
+                    "<": left < right, ">=": left >= right, ">": left > right}[formula.op]
+        if isinstance(formula, R3.Not):
+            return not self.evaluate(formula.body, env)
+        if isinstance(formula, R3.Connective):
+            left = self.evaluate(formula.left, env)
+            right = self.evaluate(formula.right, env)
+            return {"&": left and right, "|": left or right,
+                    "->": (not left) or right, "<->": left == right}[formula.op]
+        if isinstance(formula, BoundedQuant):
+            values = range(formula.lower, formula.upper + 1)
+            if formula.kind == "forall":
+                return all(self.evaluate(formula.body, {**env, formula.variable: value})
+                           for value in values)
+            if formula.kind == "exists":
+                return any(self.evaluate(formula.body, {**env, formula.variable: value})
+                           for value in values)
+            raise ValueError(formula.kind)
+        if isinstance(formula, R3.Quant):
+            raise AssertionError("Independent evaluator accepts only syntactically bounded quantifiers")
+        if not isinstance(formula, R3.Pred):
+            raise TypeError(type(formula))
+        name = formula.name
+        args = [self.evaluate_term(arg, env) for arg in formula.args]
+        if name == "equiv":
+            q, left, right = args
+            return q >= 2 and (left - right) % q == 0
+        if name.startswith("Out_") and name[4:] in {"L", "R", "N", "P"}:
+            return len(args) == 1 and self.outcomes.get(args[0]) == name[4:]
+        if name == "C":
+            return len(args) == 1 and args[0] in self.state_set
+        if name == "A":
+            return len(args) == 1 and self.a.get(args[0], False)
+        if name == "B":
+            return len(args) == 1 and self.b.get(args[0], False)
+        if name in {"M_L", "M_R"}:
+            if len(args) != 2:
+                return False
+            source, target = args
+            edges = self.ml if name == "M_L" else self.mr
+            return source in self.state_set and target in self.state_set and (source, target) in edges
+        if name in {"Rank_L", "Rank_R"}:
+            if len(args) != 2:
+                return False
+            rank = self.ranks.get((args[0], name[5:]))
+            return rank is not None and rank == args[1]
+        raise ValueError(name)
+
+
+def lower_bounded(formula):
+    """Compile bounded generator quantifiers to ordinary guarded object quantifiers."""
+    if isinstance(formula, BoundedQuant):
+        variable = R3.Var(formula.variable)
+        bounds = R3.Connective(
+            "&", R3.Rel("<=", integer_term(formula.lower), variable),
+            R3.Rel("<=", variable, integer_term(formula.upper)))
+        body = lower_bounded(formula.body)
+        if formula.kind == "forall":
+            return R3.Quant("forall", formula.variable, R3.Connective("->", bounds, body))
+        return R3.Quant("exists", formula.variable, R3.Connective("&", bounds, body))
+    if isinstance(formula, (R3.BoolConst, R3.Rel, R3.Pred)):
+        return formula
+    if isinstance(formula, R3.Not):
+        return R3.Not(lower_bounded(formula.body))
+    if isinstance(formula, R3.Connective):
+        return R3.Connective(formula.op, lower_bounded(formula.left), lower_bounded(formula.right))
+    if isinstance(formula, R3.Quant):
+        return R3.Quant(formula.kind, formula.variable, lower_bounded(formula.body))
+    raise TypeError(type(formula))
+
+
+# ----------------------- Rendering and alpha-renaming -----------------------
+
+
+def integer_term(value: int):
+    return R3.Const(value) if value >= 0 else R3.Neg(R3.Const(-value))
+
+
+def render_term(term) -> str:
+    if isinstance(term, R3.Const):
+        if term.value < 0:
+            raise ValueError("Negative constants must use Neg for exact parser round trips")
+        return str(term.value)
+    if isinstance(term, R3.Var):
+        return term.name
+    if isinstance(term, R3.Neg):
+        return f"(-{render_term(term.body)})"
+    if isinstance(term, R3.Add):
+        return f"({render_term(term.left)} + {render_term(term.right)})"
+    if isinstance(term, R3.Sub):
+        return f"({render_term(term.left)} - {render_term(term.right)})"
+    if isinstance(term, R3.Mul):
+        return f"({render_term(term.left)} * {render_term(term.right)})"
+    raise TypeError(type(term))
+
+
+def render_formula(formula) -> str:
+    if isinstance(formula, R3.BoolConst):
+        return "true" if formula.value else "false"
+    if isinstance(formula, R3.Rel):
+        return f"({render_term(formula.left)} {formula.op} {render_term(formula.right)})"
+    if isinstance(formula, R3.Pred):
+        return f"{formula.name}(" + ",".join(render_term(arg) for arg in formula.args) + ")"
+    if isinstance(formula, R3.Not):
+        return f"(not {render_formula(formula.body)})"
+    if isinstance(formula, R3.Connective):
+        return f"({render_formula(formula.left)} {formula.op} {render_formula(formula.right)})"
+    if isinstance(formula, R3.Quant):
+        return f"({formula.kind} {formula.variable}. {render_formula(formula.body)})"
+    if isinstance(formula, BoundedQuant):
+        return render_formula(lower_bounded(formula))
+    raise TypeError(type(formula))
+
+
+def alpha_rename(formula):
+    counter = [0]
+
+    def term_rename(term, environment):
+        if isinstance(term, R3.Const):
+            return term
+        if isinstance(term, R3.Var):
+            return R3.Var(environment.get(term.name, term.name))
+        if isinstance(term, R3.Neg):
+            return R3.Neg(term_rename(term.body, environment))
+        if isinstance(term, (R3.Add, R3.Sub, R3.Mul)):
+            return type(term)(term_rename(term.left, environment),
+                              term_rename(term.right, environment))
+        raise TypeError(type(term))
+
+    def visit(node, environment):
+        if isinstance(node, R3.BoolConst):
+            return node
+        if isinstance(node, R3.Rel):
+            return R3.Rel(node.op, term_rename(node.left, environment),
+                          term_rename(node.right, environment))
+        if isinstance(node, R3.Pred):
+            return R3.Pred(node.name, tuple(term_rename(arg, environment) for arg in node.args))
+        if isinstance(node, R3.Not):
+            return R3.Not(visit(node.body, environment))
+        if isinstance(node, R3.Connective):
+            return R3.Connective(node.op, visit(node.left, environment),
+                                 visit(node.right, environment))
+        if isinstance(node, (BoundedQuant, R3.Quant)):
+            fresh = f"alpha{counter[0]}"
+            counter[0] += 1
+            extended = dict(environment)
+            extended[node.variable] = fresh
+            body = visit(node.body, extended)
+            if isinstance(node, BoundedQuant):
+                return BoundedQuant(node.kind, fresh, node.lower, node.upper, body)
+            return R3.Quant(node.kind, fresh, body)
+        raise TypeError(type(node))
+
+    return visit(formula, {})
+
+
+# ---------------------------- Random bounded ASTs ----------------------------
+
+
+class SentenceGenerator:
+    VARIABLES = ["u", "v", "w", "x1", "y1", "__pbr_obj_0", "__pbr_out_0"]
+
+    def __init__(self, model: FiniteModel, rng: random.Random) -> None:
+        self.model = model
+        self.rng = rng
+        self.n = len(model.states)
+
+    def term(self, scope: list[str], depth: int = 1):
+        def base():
+            if scope and self.rng.random() < 0.65:
+                return R3.Var(self.rng.choice(scope))
+            return integer_term(self.rng.randint(-1, self.n))
+
+        if depth <= 0:
+            return base()
+        roll = self.rng.random()
+        if roll < 0.45:
+            return base()
+        left = self.term(scope, depth - 1)
+        if roll < 0.65:
+            return R3.Add(left, self.term(scope, depth - 1))
+        if roll < 0.82:
+            return R3.Sub(left, self.term(scope, depth - 1))
+        coefficient = self.rng.choice([-3, -2, 2, 3])
+        return R3.Mul(integer_term(coefficient), left)
+
+    def atom(self, scope: list[str]):
+        kind = self.rng.choice([
+            "outcome", "outcome", "rank", "rank", "legal", "ab",
+            "move", "relation", "relation", "equiv",
+        ])
+        if kind == "outcome":
+            return R3.Pred(f"Out_{self.rng.choice('LRNP')}", (self.term(scope),))
+        if kind == "rank":
+            return R3.Pred(self.rng.choice(["Rank_L", "Rank_R"]),
+                           (self.term(scope), self.term(scope)))
+        if kind == "legal":
+            return R3.Pred("C", (self.term(scope),))
+        if kind == "ab":
+            return R3.Pred(self.rng.choice(["A", "B"]), (self.term(scope),))
+        if kind == "move":
+            return R3.Pred(self.rng.choice(["M_L", "M_R"]),
+                           (self.term(scope), self.term(scope)))
+        if kind == "relation":
+            return R3.Rel(self.rng.choice(["=", "!=", "<=", "<", ">=", ">"]),
+                          self.term(scope), self.term(scope))
+        return R3.Pred("equiv", (R3.Const(self.rng.choice([2, 3, 4])),
+                                 self.term(scope), self.term(scope)))
+
+    def formula(self, scope: list[str], depth: int):
+        if depth <= 0:
+            return self.atom(scope)
+        roll = self.rng.random()
+        if roll < 0.35:
+            return self.atom(scope)
+        if roll < 0.62:
+            return R3.Connective(self.rng.choice(["&", "|", "->", "<->"]),
+                                 self.formula(scope, depth - 1),
+                                 self.formula(scope, depth - 1))
+        if roll < 0.75:
+            return R3.Not(self.formula(scope, depth - 1))
+        if scope and self.rng.random() < 0.35:
+            variable = self.rng.choice(scope)
+        else:
+            variable = self.rng.choice(self.VARIABLES)
+        lower, upper = self.rng.choice([(-1, self.n), (0, self.n - 1), (-1, self.n - 1)])
+        return BoundedQuant(self.rng.choice(["forall", "exists"]), variable,
+                            lower, upper, self.formula(scope + [variable], depth - 1))
+
+    def sentence(self, root_kind: str):
+        variable = self.rng.choice(self.VARIABLES)
+        return BoundedQuant(root_kind, variable, -1, self.n,
+                            self.formula([variable], depth=2))
+
+
+def generate_models(count: int) -> tuple[list[FiniteModel], list[dict]]:
+    if type(count) is not int or count < 1:
+        raise ValueError("count must be positive")
+    rng = random.Random(FIXED_SEED)
+    models: list[FiniteModel] = []
+    descriptions: list[dict] = []
+    seen = set()
+    attempts = 0
+    while len(models) < count:
+        index = len(models)
+        attempts += 1
+        if attempts > 10000:
+            raise AssertionError("Deterministic game generation did not converge")
+        n = 3 + index % 3
+        states = tuple(range(n))
+        method = ["one_player_union_cycle", "directed_acyclic", "sparse_rejection"][index % 3]
+        all_edges = [(x, y) for x in states for y in states]
+        model = None
+        if method == "one_player_union_cycle":
+            ml = {edge for edge in all_edges if rng.random() < 0.5}
+            mr = set()
+        elif method == "directed_acyclic":
+            possible = [(x, y) for x in states for y in states if x > y]
+            probability = 0.25 if index % 2 else 0.5
+            ml = {edge for edge in possible if rng.random() < probability}
+            mr = {edge for edge in possible if rng.random() < probability}
+        else:
+            probability = 0.125 if index % 2 else 0.25
+            for _ in range(256):
+                ml = {edge for edge in all_edges if rng.random() < probability}
+                mr = {edge for edge in all_edges if rng.random() < probability}
+                candidate = FiniteModel(states, ml, mr)
+                if candidate.bound is not None:
+                    model = candidate
+                    break
+            if model is None:
+                method = "sparse_rejection_fallback_one_player"
+                ml = {edge for edge in all_edges if rng.random() < 0.5}
+                mr = set()
+        if model is None:
+            model = FiniteModel(states, ml, mr)
+        assert model.bound is not None
+        key = (states, tuple(sorted(model.ml)), tuple(sorted(model.mr)))
+        if key in seen:
+            continue
+        seen.add(key)
+        models.append(model)
+        descriptions.append({"index": index, "states": n, "method": method,
+                             "bound": model.bound, "left_edges": sorted(model.ml),
+                             "right_edges": sorted(model.mr)})
+    return models, descriptions
+
+
+# ------------------------------ Full audit suites ------------------------------
+
+
+def check_decision(model: FiniteModel, formula: str, bound: int | None,
+                   search_limit: int | None, status: str, truth: bool | None,
+                   selected_bound: int | None = None) -> dict:
+    result = R3.decide_game(model.game(), formula, bound=bound, search_limit=search_limit,
+                            backend=StrictBackend(R3.Backend()))
+    assert result["status"] == status and result["truth"] is truth, (formula, result)
+    if selected_bound is not None:
+        assert result["selected_bound"] == selected_bound, result
+    return result
+
+
+def targeted_regression(models: list[FiniteModel]) -> dict:
+    records = []
+    counts = {"nonminimal_valid_bounds": 0, "strictly_smaller_invalid_bounds": 0,
+              "unknown_bound_searches": 0, "illegal_state_sentences": 0,
+              "illegal_move_sentences": 0}
+    for index, model in enumerate(models):
+        k = model.bound
+        assert k is not None
+        result = check_decision(model, "true", k + 1, None, "TRUE", True, k + 1)
+        records.append({"kind": "nonminimal_valid_bound", "game": index, "result": result})
+        counts["nonminimal_valid_bounds"] += 1
+        if k > 0:
+            result = check_decision(model, "true", k - 1, None, "INVALID_BOUND", None)
+            assert result["translation"] is None
+            records.append({"kind": "smaller_invalid_bound", "game": index, "result": result})
+            counts["strictly_smaller_invalid_bounds"] += 1
+        if index % 4 == 0:
+            result = check_decision(model, "true", None, k + 1, "TRUE", True, k)
+            records.append({"kind": "unknown_bound_search", "game": index, "result": result})
+            counts["unknown_bound_searches"] += 1
+        for illegal in (-1, len(model.states)):
+            formula = (
+                f"Out_L({illegal}) | Out_R({illegal}) | Out_N({illegal}) | Out_P({illegal}) | "
+                f"C({illegal}) | A({illegal}) | B({illegal}) | "
+                f"Rank_L({illegal},0) | Rank_R({illegal},0)"
+            )
+            result = check_decision(model, formula, k, None, "FALSE", False, k)
+            records.append({"kind": "illegal_state", "game": index, "result": result})
+            counts["illegal_state_sentences"] += 1
+        n = len(model.states)
+        formula = f"M_L(-1,0) | M_R(-1,0) | M_L(0,{n}) | M_R(0,{n})"
+        result = check_decision(model, formula, k, None, "FALSE", False, k)
+        records.append({"kind": "illegal_move", "game": index, "result": result})
+        counts["illegal_move_sentences"] += 1
+    counts["decisions"] = len(records)
+    return {"counts": counts, "records": records}
+
+
+def random_ast_regression(models: list[FiniteModel]) -> dict:
+    rng = random.Random(FIXED_SEED + 1)
+    records = []
+    counts = {"sentences": 0, "alpha_semantic_checks": 0, "parser_roundtrips": 0,
+              "alpha_full_decisions": 0, "true": 0, "false": 0,
+              "outcome_atoms": 0, "rank_atoms": 0, "move_atoms": 0}
+
+    def atom_walk(node):
+        if isinstance(node, R3.Pred):
+            if node.name.startswith("Out_"):
+                counts["outcome_atoms"] += 1
+            if node.name.startswith("Rank_"):
+                counts["rank_atoms"] += 1
+            if node.name in {"M_L", "M_R"}:
+                counts["move_atoms"] += 1
+        elif isinstance(node, R3.Not):
+            atom_walk(node.body)
+        elif isinstance(node, R3.Connective):
+            atom_walk(node.left); atom_walk(node.right)
+        elif isinstance(node, BoundedQuant):
+            atom_walk(node.body)
+
+    for game_index, model in enumerate(models):
+        generator = SentenceGenerator(model, rng)
+        for local_index in range(4):
+            generated = generator.sentence("forall" if local_index % 2 == 0 else "exists")
+            alpha = alpha_rename(generated)
+            original_ast = lower_bounded(generated)
+            alpha_ast = lower_bounded(alpha)
+            formula = render_formula(original_ast)
+            alpha_formula = render_formula(alpha_ast)
+            assert R3.free_variables(original_ast) == set()
+            assert R3.free_variables(alpha_ast) == set()
+            R3.validate_object_syntax(original_ast, 1)
+            R3.validate_object_syntax(alpha_ast, 1)
+            assert R3.parse_formula(formula) == original_ast
+            assert R3.parse_formula(alpha_formula) == alpha_ast
+            counts["parser_roundtrips"] += 2
+            expected = model.evaluate(generated)
+            alpha_expected = model.evaluate(alpha)
+            assert expected is alpha_expected
+            counts["alpha_semantic_checks"] += 1
+            atom_walk(generated)
+            result = check_decision(model, formula, model.bound, None,
+                                    "TRUE" if expected else "FALSE", expected, model.bound)
+            alpha_result = None
+            if local_index == 0:
+                alpha_result = check_decision(
+                    model, alpha_formula, model.bound, None,
+                    "TRUE" if expected else "FALSE", expected, model.bound)
+                counts["alpha_full_decisions"] += 1
+            counts["sentences"] += 1
+            counts["true" if expected else "false"] += 1
+            records.append({"game": game_index, "local_index": local_index,
+                            "formula": formula, "alpha_formula": alpha_formula,
+                            "independent_truth": expected, "result": result,
+                            "alpha_result": alpha_result})
+    counts["total_full_decisions"] = counts["sentences"] + counts["alpha_full_decisions"]
+    return {"counts": counts, "records": records}
+
+
+def run_audit(game_count: int = 24) -> dict:
+    models, descriptions = generate_models(game_count)
+    log = {
+        "schema": "L3-C-PBR-R4-ADVERSARIAL-AUDIT-V1",
+        "environment": {"python": platform.python_version(), "z3": z3.get_version_string()},
+        "auditor_source_sha256": file_sha256(Path(__file__).resolve()),
+        "frozen_round3": {"source_sha256": ROUND3_SHA256, "log_sha256": ROUND3_LOG_SHA256},
+        "fixed_seed": FIXED_SEED,
+        "scope": "internal adversarial audit; finite tests are not general proofs",
+        "malformed_backend": malformed_backend_regression(),
+        "generated_corpus": descriptions,
+        "targeted": targeted_regression(models),
+        "random_ast": random_ast_regression(models),
+    }
+    log["summary"] = {
+        "generated_games": game_count,
+        "targeted_decisions": log["targeted"]["counts"]["decisions"],
+        "random_sentences": log["random_ast"]["counts"]["sentences"],
+        "random_alpha_full_decisions": log["random_ast"]["counts"]["alpha_full_decisions"],
+        "parser_roundtrips": log["random_ast"]["counts"]["parser_roundtrips"],
+        "alpha_semantic_checks": log["random_ast"]["counts"]["alpha_semantic_checks"],
+        "malformed_backend_cases": len(log["malformed_backend"]["strict_malformed_cases"]),
+        "strict_backend_adapter": log["malformed_backend"]["adapter_status"],
+    }
+    log["audit"] = "PASS"
+    log["status_boundary"] = {
+        "round3_malformed_backend_defect_confirmed": True,
+        "round4_strict_adapter_required_for_full_S9_compliance": True,
+        "no_mathematical_counterexample_found_by_this_suite": True,
+        "finite_tests_not_general_proofs": True,
+        "external_refereeing_not_performed": True,
+        "L3_not_awarded": True,
+        "round5_not_started": True,
+    }
+    return log
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--games", type=int, default=24,
+                        help="generated three-to-five-state games (default: 24)")
+    parser.add_argument("--log", help="write deterministic JSON audit log")
+    args = parser.parse_args(argv)
+    log = run_audit(args.games)
+    if args.log:
+        text = json.dumps(log, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+        Path(args.log).write_text(text, encoding="utf-8")
+        print(json.dumps({"audit": log["audit"], "summary": log["summary"]},
+                         ensure_ascii=False, sort_keys=True))
+    else:
+        print(json.dumps(log, ensure_ascii=False, sort_keys=True, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

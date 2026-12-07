@@ -1,0 +1,389 @@
+#!/usr/bin/env python3
+"""Round 5 final integrated auditor for L3-C-PBR.
+
+The historical Round 3 and Round 4 files are hash-frozen.  This program adds a
+final backend adapter, records a newly found unhashable-status defect in the
+Round 4 adapter, and reruns the Round 3 analytic suite and the complete Round 4
+suite through the final adapter.  It never treats finite tests as a general
+proof and never makes the scoped-L3 decision by itself.
+"""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import hashlib
+import importlib.machinery
+import importlib.util
+import json
+import platform
+import sys
+from pathlib import Path
+
+import z3
+
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+ROUND3_NAME = "第三轮统一判定器与对抗测试·Round 3 Uniform Decider and Adversarial Tests.txt"
+ROUND3_LOG_NAME = "第三轮统一判定器与对抗测试日志·Round 3 Uniform Decider and Adversarial Test Log.json"
+ROUND4_NAME = "第四轮对抗性复核器·Round 4 Adversarial Auditor.txt"
+ROUND4_LOG_NAME = "第四轮对抗性复核记录·Round 4 Adversarial Audit Log.json"
+
+EXPECTED_ARTIFACTS = {
+    "形式规格与候选定理·Formal Specification and Candidate Theorems.md":
+        "a6e55a1ef23c23ba39b9b8f3f7516080b727bc790a1a55611952d990ecd45b71",
+    "第一轮文献与形式化审计·Round 1 Literature and Formalization Audit.md":
+        "8ada20b43c7baf101757357b799fa070f1183c5fdd56b6f6491259feee05980a",
+    "第二轮完整证明·Round 2 Complete Proof.md":
+        "1fb82f851d2582714325e687bd0981f56061d284b3f1ac043dc2ed5685d43cf4",
+    "第三轮统一判定器实现与验证·Round 3 Uniform Decider Implementation and Verification.md":
+        "1eb2a65869e87f7175faab97acb25466f5232e35c96b359a85826956e939b817",
+    "第四轮对抗性证明与实现审计·Round 4 Adversarial Proof and Implementation Audit.md":
+        "16b6a815b09e9724cb3122955aacedff4fcaba12819207a50080137df267af33",
+    f"验证·Verification/{ROUND3_NAME}":
+        "430962dad3c9f5f21aada1d5a931e479b0d2e0798f3e0f0b750c842dbb5015ea",
+    f"验证·Verification/{ROUND3_LOG_NAME}":
+        "373cb33a1e710b059953185899378d6466dcda551093ae8edba76dcee79c195d",
+    f"验证·Verification/{ROUND4_NAME}":
+        "6c68ec37430c88d5841a867a3d5d92c6f6f26512de0907179b28490b359f1175",
+    f"验证·Verification/{ROUND4_LOG_NAME}":
+        "1416b3f74e03243b2a81a513acaae4d328a027c5ed6738b84d23d6068b86d212",
+}
+
+
+def file_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def canonical_json(data) -> str:
+    return json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+
+
+def verify_historical_artifacts() -> list[dict]:
+    records = []
+    for relative, expected in EXPECTED_ARTIFACTS.items():
+        path = ROOT / relative
+        actual = file_sha256(path)
+        assert actual == expected, f"Historical artifact changed: {relative}"
+        records.append({"path": relative, "bytes": path.stat().st_size,
+                        "sha256": actual, "unchanged": True})
+    return records
+
+
+HISTORICAL_ARTIFACTS = verify_historical_artifacts()
+
+
+def load_frozen_round4():
+    source = HERE / ROUND4_NAME
+    name = "pbr_round4_frozen_for_round5"
+    loader = importlib.machinery.SourceFileLoader(name, str(source))
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[loader.name] = module
+    loader.exec_module(module)
+    return module
+
+
+R4 = load_frozen_round4()
+R3 = R4.R3
+
+
+class FinalBackend:
+    """Total ordinary-exception and malformed-response boundary for Round 3."""
+
+    VALID = frozenset({"sat", "unsat", "unknown", "backend_error"})
+
+    def __init__(self, backend) -> None:
+        self.backend = backend
+        self.malformed = 0
+        self.exceptions = 0
+
+    def malformed_response(self) -> dict:
+        self.malformed += 1
+        return {"status": "backend_error", "reason": "malformed_backend_response"}
+
+    def check(self, formula, timeout_ms=None) -> dict:
+        try:
+            response = self.backend.check(formula, timeout_ms)
+        except Exception as exc:
+            self.exceptions += 1
+            return {"status": "backend_error",
+                    "reason": f"backend_exception:{type(exc).__name__}"}
+        if not isinstance(response, dict):
+            return self.malformed_response()
+        status = response.get("status")
+        reason = response.get("reason", "")
+        # Check the type before set membership: list/dict statuses are unhashable.
+        if type(status) is not str or status not in self.VALID:
+            return self.malformed_response()
+        if not isinstance(reason, str):
+            return self.malformed_response()
+        return {"status": status, "reason": reason}
+
+
+def probe_round4_unhashable_status_defect() -> dict:
+    records = []
+    for status in ([], {}, ["unsat"]):
+        response = {"status": status, "reason": "x"}
+        try:
+            result = R4.StrictBackend(R4.RawBackend([response])).check(z3.BoolVal(True))
+        except Exception as exc:
+            record = {"response_repr": repr(response),
+                      "exception": type(exc).__name__, "error": str(exc)}
+        else:
+            record = {"response_repr": repr(response), "unexpected_result": result}
+        records.append(record)
+        assert record.get("exception") == "TypeError", record
+    return {"defect_confirmed": True, "cases": records,
+            "scope": "Round 4 adapter only; no rank, outcome, or translation formula changed"}
+
+
+def malformed_response_suite() -> dict:
+    malformed = [
+        None,
+        {},
+        {"status": "bogus", "reason": "x"},
+        {"status": "sat", "reason": 7},
+        ["unsat"],
+        {"status": [], "reason": "x"},
+        {"status": {}, "reason": "x"},
+        {"status": ["unsat"], "reason": "x"},
+        {"status": None, "reason": "x"},
+        {"status": 7, "reason": "x"},
+        {"status": True, "reason": "x"},
+        {"status": "sat", "reason": []},
+        {"status": "unknown", "reason": None},
+    ]
+    records = []
+    for response in malformed:
+        raw = R4.RawBackend([response, response])
+        final = FinalBackend(raw)
+        decision = R3.decide_with_backend(final, z3.BoolVal(True))
+        assert decision["status"] == "BACKEND_ERROR" and decision["truth"] is None
+        assert final.malformed == 2 and raw.calls == 2
+        raw_coverage = R4.RawBackend([response])
+        final_coverage = FinalBackend(raw_coverage)
+        run = R3.decide_game(R3.analytic_games()["A2"], "Out_L(1)", bound=1,
+                             backend=final_coverage)
+        assert run["status"] == "BACKEND_ERROR" and run["truth"] is None
+        assert run["translation"] is None and len(run["coverage"]) == 1
+        assert final_coverage.malformed == 1 and raw_coverage.calls == 1
+        records.append({"response_kind": type(response).__name__,
+                        "response_repr": repr(response),
+                        "decision": decision, "coverage_run": run})
+
+    valid = [
+        {"status": "sat", "reason": ""},
+        {"status": "unsat", "reason": "proof"},
+        {"status": "unknown", "reason": "timeout"},
+        {"status": "backend_error", "reason": "scripted"},
+        {"status": "unknown"},
+    ]
+    valid_records = []
+    for response in valid:
+        final = FinalBackend(R4.RawBackend([response]))
+        result = final.check(z3.BoolVal(True))
+        expected = {"status": response["status"], "reason": response.get("reason", "")}
+        assert result == expected and final.malformed == 0 and final.exceptions == 0
+        valid_records.append({"response": response, "adapted": result})
+
+    mixed_specs = [
+        ("unhashable_negative_decisive_false",
+         [{"status": []}, {"status": "unsat", "reason": "scripted"}], "FALSE", False),
+        ("decisive_true_unhashable_positive",
+         [{"status": "unsat", "reason": "scripted"}, {"status": {}}], "TRUE", True),
+        ("malformed_negative_unknown_positive",
+         [{"status": []}, {"status": "unknown", "reason": "scripted"}],
+         "BACKEND_ERROR", None),
+        ("unknown_negative_malformed_positive",
+         [{"status": "unknown", "reason": "scripted"}, {"status": []}],
+         "BACKEND_ERROR", None),
+        ("both_unsat_inconsistent",
+         [{"status": "unsat"}, {"status": "unsat"}], "BACKEND_ERROR", None),
+        ("both_sat_inconsistent",
+         [{"status": "sat"}, {"status": "sat"}], "BACKEND_ERROR", None),
+    ]
+    mixed_records = []
+    for name, responses, status, truth in mixed_specs:
+        final = FinalBackend(R4.RawBackend(responses))
+        decision = R3.decide_with_backend(final, z3.BoolVal(True))
+        assert decision["status"] == status and decision["truth"] is truth, decision
+        mixed_records.append({"name": name, "decision": decision})
+
+    exception_records = []
+    for exception in (RuntimeError("scripted backend failure"),
+                      z3.Z3Exception("scripted z3 failure")):
+        final = FinalBackend(R4.RawBackend(exception=exception))
+        decision = R3.decide_with_backend(final, z3.BoolVal(True))
+        assert decision["status"] == "BACKEND_ERROR" and decision["truth"] is None
+        assert final.exceptions == 2
+        exception_records.append({"exception": type(exception).__name__,
+                                  "decision": decision})
+
+    return {"status": "PASS", "malformed_type_count": len(malformed),
+            "malformed_cases": records, "valid_cases": valid_records,
+            "mixed_cases": mixed_records, "exception_cases": exception_records}
+
+
+def integrated_round3_regression() -> dict:
+    frozen = json.loads((HERE / ROUND3_LOG_NAME).read_text(encoding="utf-8"))
+    original_decide_game = R3.decide_game
+    call_count = [0]
+
+    def integrated_decide_game(game, formula, bound=None, search_limit=None,
+                               timeout_ms=None, backend=None):
+        assert backend is None, "The analytic suite must use the final real backend"
+        call_count[0] += 1
+        return original_decide_game(
+            game, formula, bound=bound, search_limit=search_limit,
+            timeout_ms=timeout_ms, backend=FinalBackend(R3.Backend()))
+
+    R3.decide_game = integrated_decide_game
+    try:
+        analytic = R3.analytic_regression(R3.analytic_games())
+    finally:
+        R3.decide_game = original_decide_game
+    assert call_count[0] == 38
+    assert analytic == frozen["analytic"], "Integrated Round 3 analytic regression changed"
+
+    external = z3.Int("capture_y")
+    template = R3.parse_formula("exists y. y = x")
+    correct_body = R3.compile_pure(template, {"x": external + 1}, R3.Fresh())
+    correct = z3.ForAll([external], correct_body)
+    naive = z3.Exists([external], external == external + 1)
+    correct_result = R3.decide_with_backend(FinalBackend(R3.Backend()), correct)
+    naive_result = R3.decide_with_backend(FinalBackend(R3.Backend()), naive)
+    capture = {
+        "correct": {"formula": R3.formula_digest(correct), "decision": correct_result},
+        "naive_textual_control": {"formula": R3.formula_digest(naive),
+                                  "decision": naive_result},
+        "note": "The false control is deliberate and is not an implementation failure.",
+    }
+    assert capture == frozen["capture_control"], "Integrated capture control changed"
+
+    status_counts = collections.Counter(case["result"]["status"] for case in analytic["cases"])
+    brief_cases = [{"name": case["name"], "game": case["game"],
+                    "status": case["result"]["status"],
+                    "truth": case["result"]["truth"],
+                    "selected_bound": case["result"].get("selected_bound")}
+                   for case in analytic["cases"]]
+    analytic_text = canonical_json(analytic)
+    return {
+        "status": "PASS",
+        "adapter_under_test": "Round 5 FinalBackend",
+        "analytic_case_count": analytic["case_count"],
+        "analytic_status_counts": dict(sorted(status_counts.items())),
+        "analytic_cases": brief_cases,
+        "analytic_section_sha256": hashlib.sha256(analytic_text.encode()).hexdigest(),
+        "analytic_section_equal_to_frozen_log": True,
+        "capture_control_equal_to_frozen_log": True,
+        "naive_capture_control_remains_false": naive_result["truth"] is False,
+    }
+
+
+def integrated_round4_regression() -> dict:
+    frozen_path = HERE / ROUND4_LOG_NAME
+    frozen_text = frozen_path.read_text(encoding="utf-8")
+    original_strict_backend = R4.StrictBackend
+    R4.StrictBackend = FinalBackend
+    try:
+        result = R4.run_audit(game_count=24)
+    finally:
+        R4.StrictBackend = original_strict_backend
+    generated_text = canonical_json(result)
+    assert generated_text == frozen_text, "Integrated Round 4 suite is not byte-identical"
+    return {
+        "status": "PASS",
+        "adapter_under_test": "Round 5 FinalBackend substituted in memory only",
+        "historical_source_modified": False,
+        "generated_games": result["summary"]["generated_games"],
+        "targeted_counts": result["targeted"]["counts"],
+        "random_ast_counts": result["random_ast"]["counts"],
+        "summary": result["summary"],
+        "audit": result["audit"],
+        "generated_log_sha256": hashlib.sha256(generated_text.encode()).hexdigest(),
+        "byte_identical_to_frozen_round4_log": True,
+        "frozen_round4_log_bytes": frozen_path.stat().st_size,
+        "note": ("The compared payload deliberately retains its historical Round 4 field names; "
+                 "the Round 5 record separately identifies FinalBackend as the adapter actually used."),
+    }
+
+
+def run_audit() -> dict:
+    historical_before = verify_historical_artifacts()
+    defect = probe_round4_unhashable_status_defect()
+    final_boundary = malformed_response_suite()
+    round3 = integrated_round3_regression()
+    round4 = integrated_round4_regression()
+    ordinary = R3.decide_game(R3.analytic_games()["A2"], "Out_L(1)", bound=1,
+                              backend=FinalBackend(R3.Backend()))
+    assert ordinary["status"] == "TRUE" and ordinary["truth"] is True
+    historical_after = verify_historical_artifacts()
+    assert historical_after == historical_before == HISTORICAL_ARTIFACTS
+
+    return {
+        "schema": "L3-C-PBR-R5-FINAL-INTEGRATED-AUDIT-V1",
+        "date": "2026-12-06",
+        "direction_zh": "一致有界最长交替对局秩的 LIA 可定义有偏博弈四结果类完整一阶理论",
+        "direction_en": ("Full First-Order Theory of Four Outcome Classes for LIA-Definable "
+                         "Partizan Games with Uniformly Bounded Longest Alternating-Play Rank"),
+        "internal_code": "L3-C-PBR",
+        "environment": {"python": platform.python_version(), "z3": z3.get_version_string()},
+        "auditor_source_sha256": file_sha256(Path(__file__).resolve()),
+        "algorithm_under_test": "frozen Round 3 core + Round 5 FinalBackend",
+        "scope": "internal final integration audit; not a general proof or external review",
+        "pre_round5_direction_artifacts": historical_before,
+        "pre_round5_direction_artifacts_unchanged": True,
+        "round4_unhashable_status_defect": defect,
+        "final_backend_boundary": final_boundary,
+        "round3_integrated_regression": round3,
+        "round4_integrated_regression": round4,
+        "ordinary_valid_backend": ordinary,
+        "summary": {
+            "historical_direction_files_unchanged": len(historical_before),
+            "round4_unhashable_status_probes": len(defect["cases"]),
+            "malformed_response_types": final_boundary["malformed_type_count"],
+            "valid_response_cases": len(final_boundary["valid_cases"]),
+            "mixed_status_cases": len(final_boundary["mixed_cases"]),
+            "exception_types": len(final_boundary["exception_cases"]),
+            "round3_analytic_cases": round3["analytic_case_count"],
+            "round4_game_sentence_decisions": (
+                round4["targeted_counts"]["decisions"]
+                + round4["random_ast_counts"]["total_full_decisions"]
+            ),
+            "round4_parser_roundtrips": round4["random_ast_counts"]["parser_roundtrips"],
+            "round4_log_byte_identical": True,
+        },
+        "audit": "PASS",
+        "status_boundary": {
+            "round3_raw_backend_defect_remains_historical": True,
+            "round4_unhashable_status_defect_confirmed": True,
+            "round5_final_adapter_required_for_total_S9_response_boundary": True,
+            "finite_tests_not_general_proofs": True,
+            "external_refereeing_not_performed": True,
+            "paper_originality_not_established": True,
+            "scoped_L3_not_decided_by_this_program": True,
+            "round_6_not_started": True,
+            "zip_not_created": True,
+        },
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--log", required=True, help="output JSON path")
+    args = parser.parse_args(argv)
+    result = run_audit()
+    Path(args.log).write_text(canonical_json(result), encoding="utf-8")
+    print("ROUND_5_FINAL_INTEGRATED_AUDIT = PASS")
+    print(f"ROUND_3_ANALYTIC_CASES = {result['summary']['round3_analytic_cases']}")
+    print(f"MALFORMED_RESPONSE_TYPES = {result['summary']['malformed_response_types']}")
+    print("ROUND_4_COMPLETE_LOG_BYTE_IDENTICAL = TRUE")
+    print(f"HISTORICAL_DIRECTION_FILES_UNCHANGED = {len(HISTORICAL_ARTIFACTS)} / 9")
+    print(f"LOG = {args.log}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

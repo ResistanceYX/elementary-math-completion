@@ -1,0 +1,2502 @@
+{
+  "actual_timeout": {
+    "note": "A fast non-timeout result would be retained rather than fabricated.",
+    "probe": "A6, known bound 24, solver timeout 1 ms",
+    "result": {
+      "coverage": [
+        {
+          "holds": null,
+          "layer": 24,
+          "not_coverage": {
+            "length": 182258,
+            "sha256": "4cbccaa00dbb90fe50164d828b959d11098e3ad086286dfd779b98f793257967"
+          },
+          "raw": {
+            "reason": "timeout",
+            "status": "unknown"
+          }
+        }
+      ],
+      "formula": "true",
+      "game": {
+        "C": "x1 >= 0",
+        "T_L": "x1 >= 1 & equiv(2,x1,1) & y1 = x1 - 1",
+        "T_R": "x1 >= 2 & equiv(2,x1,0) & y1 = x1 - 1",
+        "r": 1
+      },
+      "mode": "known_bound",
+      "search_limit": null,
+      "selected_bound": null,
+      "status": "UNKNOWN",
+      "supplied_bound": 24,
+      "translation": null,
+      "truth": null
+    },
+    "timeout_observed": true
+  },
+  "analytic": {
+    "case_count": 38,
+    "cases": [
+      {
+        "game": "A0",
+        "name": "A0_no_legal_states",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 0,
+              "not_coverage": {
+                "length": 280,
+                "sha256": "cb90b52baf765f79cbc3b9e5cac77c0cf889f266a1bfa61b7c3f5a888585847f"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "forall x. not C(x)",
+          "game": {
+            "C": "false",
+            "T_L": "false",
+            "T_R": "false",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 0,
+          "status": "TRUE",
+          "supplied_bound": 0,
+          "translation": {
+            "length": 105,
+            "sha256": "e43f98c609acd7ffde8a683492b0d26cd0ad60ba6eef189b3ecc657ce7a44f35"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A0",
+        "name": "A0_empty_outcomes",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 0,
+              "not_coverage": {
+                "length": 280,
+                "sha256": "cb90b52baf765f79cbc3b9e5cac77c0cf889f266a1bfa61b7c3f5a888585847f"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "exists x. Out_P(x)",
+          "game": {
+            "C": "false",
+            "T_L": "false",
+            "T_R": "false",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "sat",
+          "positive_reason": "",
+          "positive_status": "unsat",
+          "search_limit": null,
+          "selected_bound": 0,
+          "status": "FALSE",
+          "supplied_bound": 0,
+          "translation": {
+            "length": 214,
+            "sha256": "6af897057eb2fb4aa258396603166f0e88b6709477a5d38c709b8e1541734cc0"
+          },
+          "truth": false
+        }
+      },
+      {
+        "game": "A0",
+        "name": "A0_nonempty_integer_domain",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 0,
+              "not_coverage": {
+                "length": 280,
+                "sha256": "cb90b52baf765f79cbc3b9e5cac77c0cf889f266a1bfa61b7c3f5a888585847f"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "exists x. x = x",
+          "game": {
+            "C": "false",
+            "T_L": "false",
+            "T_R": "false",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 0,
+          "status": "TRUE",
+          "supplied_bound": 0,
+          "translation": {
+            "length": 56,
+            "sha256": "678806a9b110c179ff18c97fb44b17e61960e176168d5be453529abb25999261"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A0",
+        "name": "A0_empty_rank_relations",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 0,
+              "not_coverage": {
+                "length": 280,
+                "sha256": "cb90b52baf765f79cbc3b9e5cac77c0cf889f266a1bfa61b7c3f5a888585847f"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "forall x. forall u. not Rank_L(x,u)",
+          "game": {
+            "C": "false",
+            "T_L": "false",
+            "T_R": "false",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 0,
+          "status": "TRUE",
+          "supplied_bound": 0,
+          "translation": {
+            "length": 388,
+            "sha256": "fb61c8e09f2e3861df6b0ae4beec175a19dd123dec8f09b41f6af5d437c8a7bc"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A1",
+        "name": "A1_all_previous_player",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 0,
+              "not_coverage": {
+                "length": 440,
+                "sha256": "6f11e4a32a8e7855335c0c0be89ef840eddae50015a1ba7097250848d5108e87"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "forall x. (x >= 0 -> Out_P(x))",
+          "game": {
+            "C": "x1 >= 0",
+            "T_L": "false",
+            "T_R": "false",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 0,
+          "status": "TRUE",
+          "supplied_bound": 0,
+          "translation": {
+            "length": 376,
+            "sha256": "747aeb9603a84827286198e114570268d9d8607332f074476ab756c549ec30aa"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A1",
+        "name": "A1_exact_zero_ranks",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 0,
+              "not_coverage": {
+                "length": 440,
+                "sha256": "6f11e4a32a8e7855335c0c0be89ef840eddae50015a1ba7097250848d5108e87"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "forall x. (x >= 0 -> (Rank_L(x,0) & Rank_R(x,0)))",
+          "game": {
+            "C": "x1 >= 0",
+            "T_L": "false",
+            "T_R": "false",
+            "r": 1
+          },
+          "mode": "unknown_bound_promise",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": 1,
+          "selected_bound": 0,
+          "status": "TRUE",
+          "supplied_bound": null,
+          "translation": {
+            "length": 1118,
+            "sha256": "64f7ef8cfa81178b85cfd47e4b6853b0392a6d1cc5de6f126bc82c311c25223c"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A1",
+        "name": "A1_no_left_outcome",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 0,
+              "not_coverage": {
+                "length": 440,
+                "sha256": "6f11e4a32a8e7855335c0c0be89ef840eddae50015a1ba7097250848d5108e87"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "exists x. Out_L(x)",
+          "game": {
+            "C": "x1 >= 0",
+            "T_L": "false",
+            "T_R": "false",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "sat",
+          "positive_reason": "",
+          "positive_status": "unsat",
+          "search_limit": null,
+          "selected_bound": 0,
+          "status": "FALSE",
+          "supplied_bound": 0,
+          "translation": {
+            "length": 312,
+            "sha256": "9f7541f82dd7f633c4c4d214ce78a79a1d8659f2d0c864ce374f07c29de28ec8"
+          },
+          "truth": false
+        }
+      },
+      {
+        "game": "A2",
+        "name": "A2_state_0_full_specification",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "(Out_P(0) & Rank_L(0,0) & Rank_R(0,0) & not Out_L(0) & not Out_R(0) & not Out_N(0))",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 1,
+          "status": "TRUE",
+          "supplied_bound": 1,
+          "translation": {
+            "length": 21758,
+            "sha256": "b74899e1483b8afb3fc96c6b0c30266d9fde146a2756498e11eaf5cdcc5c29b7"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A2",
+        "name": "A2_state_1_full_specification",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "(Out_L(1) & Rank_L(1,1) & Rank_R(1,0) & not Out_R(1) & not Out_N(1) & not Out_P(1))",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 1,
+          "status": "TRUE",
+          "supplied_bound": 1,
+          "translation": {
+            "length": 21758,
+            "sha256": "ef751ee96a2a98099d7a5792ac6e0cbe803b2870316c5b3bb975854a19e414b0"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A2",
+        "name": "A2_state_2_full_specification",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "(Out_R(2) & Rank_L(2,0) & Rank_R(2,1) & not Out_L(2) & not Out_N(2) & not Out_P(2))",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 1,
+          "status": "TRUE",
+          "supplied_bound": 1,
+          "translation": {
+            "length": 21758,
+            "sha256": "2f36631de538d3f64f85a0d0b8e42444033acfe5f81fe245939b9068d18c689d"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A2",
+        "name": "A2_state_3_full_specification",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "(Out_N(3) & Rank_L(3,1) & Rank_R(3,1) & not Out_L(3) & not Out_R(3) & not Out_P(3))",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 1,
+          "status": "TRUE",
+          "supplied_bound": 1,
+          "translation": {
+            "length": 21758,
+            "sha256": "b238e67943af4f5cc65e6e0be0d37a580771a67e88a6cd18544dcc912191fef8"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A2",
+        "name": "A2_unknown_bound_finds_one",
+        "result": {
+          "coverage": [
+            {
+              "holds": false,
+              "layer": 0,
+              "not_coverage": {
+                "length": 961,
+                "sha256": "760b7349c1110a2846e14e9e0ef5e24942079fe15ba3a6f21dc01898d2871b9e"
+              },
+              "raw": {
+                "reason": "",
+                "status": "sat"
+              }
+            },
+            {
+              "holds": true,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "abbbcf8a07b9227a36d440871cec14873737eab340008ef0ec6f565973fd8ec1"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "Out_L(1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "unknown_bound_promise",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": 3,
+          "selected_bound": 1,
+          "status": "TRUE",
+          "supplied_bound": null,
+          "translation": {
+            "length": 2782,
+            "sha256": "41c6e1c9c3cb06aca52862327bfa05a6af9381cfd567ba64d792b01a3bfc7a9c"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A3",
+        "name": "A3_state_0_full_specification",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 2,
+              "not_coverage": {
+                "length": 5669,
+                "sha256": "c8f1ba14bd46756391dfd2495e6d7e2f9259b7620f4fd9cd2b783d2bb4687449"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "(Out_P(0) & Rank_L(0,0) & Rank_R(0,0) & not Out_L(0) & not Out_R(0) & not Out_N(0))",
+          "game": {
+            "C": "0 <= x1 & x1 <= 2",
+            "T_L": "(x1 = 1 & y1 = 0) | (x1 = 2 & y1 = 1)",
+            "T_R": "(x1 = 1 & y1 = 0) | (x1 = 2 & y1 = 1)",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 2,
+          "status": "TRUE",
+          "supplied_bound": 2,
+          "translation": {
+            "length": 65796,
+            "sha256": "28944f13adc35467cd381c781086dcf8ba9f9b1251c9c8a1c3ad45dd268beccd"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A3",
+        "name": "A3_state_1_full_specification",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 2,
+              "not_coverage": {
+                "length": 5669,
+                "sha256": "c8f1ba14bd46756391dfd2495e6d7e2f9259b7620f4fd9cd2b783d2bb4687449"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "(Out_N(1) & Rank_L(1,1) & Rank_R(1,1) & not Out_L(1) & not Out_R(1) & not Out_P(1))",
+          "game": {
+            "C": "0 <= x1 & x1 <= 2",
+            "T_L": "(x1 = 1 & y1 = 0) | (x1 = 2 & y1 = 1)",
+            "T_R": "(x1 = 1 & y1 = 0) | (x1 = 2 & y1 = 1)",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 2,
+          "status": "TRUE",
+          "supplied_bound": 2,
+          "translation": {
+            "length": 65796,
+            "sha256": "38cbdf92a932af19e21f444cf4322b16fdb261117032cdac4a5de22df55acc3d"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A3",
+        "name": "A3_state_2_full_specification",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 2,
+              "not_coverage": {
+                "length": 5669,
+                "sha256": "c8f1ba14bd46756391dfd2495e6d7e2f9259b7620f4fd9cd2b783d2bb4687449"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "(Out_P(2) & Rank_L(2,2) & Rank_R(2,2) & not Out_L(2) & not Out_R(2) & not Out_N(2))",
+          "game": {
+            "C": "0 <= x1 & x1 <= 2",
+            "T_L": "(x1 = 1 & y1 = 0) | (x1 = 2 & y1 = 1)",
+            "T_R": "(x1 = 1 & y1 = 0) | (x1 = 2 & y1 = 1)",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 2,
+          "status": "TRUE",
+          "supplied_bound": 2,
+          "translation": {
+            "length": 65796,
+            "sha256": "86f7ee7560684565af403afbe82ca0d3776c5d07182cd513cc33d1762e1f6637"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A3",
+        "name": "A3_state_two_has_a_move",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 2,
+              "not_coverage": {
+                "length": 5669,
+                "sha256": "c8f1ba14bd46756391dfd2495e6d7e2f9259b7620f4fd9cd2b783d2bb4687449"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "M_L(2,1) & M_R(2,1) & Out_P(2)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 2",
+            "T_L": "(x1 = 1 & y1 = 0) | (x1 = 2 & y1 = 1)",
+            "T_R": "(x1 = 1 & y1 = 0) | (x1 = 2 & y1 = 1)",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 2,
+          "status": "TRUE",
+          "supplied_bound": 2,
+          "translation": {
+            "length": 14830,
+            "sha256": "5232dd49686fa6213be45cc75de6634891055671a25bf9c76b8178d376cab28d"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A4",
+        "name": "A4_root_previous_player",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 2,
+              "not_coverage": {
+                "length": 10501,
+                "sha256": "69c9b2c6c0e1b18723c96f0b38b760d61df922a03a246d4db8b092aabc0f4116"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "Out_P(0,0)",
+          "game": {
+            "C": "(x1 = 0 & x2 = 0) | (x1 = 1 & x2 >= 0) | (x1 = 2 & x2 = 0)",
+            "T_L": "x1 = 1 & x2 >= 0 & y1 = 2 & y2 = 0",
+            "T_R": "x1 = 0 & x2 = 0 & y1 = 1 & y2 >= 0",
+            "r": 2
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 2,
+          "status": "TRUE",
+          "supplied_bound": 2,
+          "translation": {
+            "length": 18197,
+            "sha256": "1bc0dd4a5354c535dd1a37c1e96674b5039c3fa7320eee2dfaacefe36acdda23"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A4",
+        "name": "A4_all_intermediates_left",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 2,
+              "not_coverage": {
+                "length": 10501,
+                "sha256": "69c9b2c6c0e1b18723c96f0b38b760d61df922a03a246d4db8b092aabc0f4116"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "forall n. (n >= 0 -> Out_L(1,n))",
+          "game": {
+            "C": "(x1 = 0 & x2 = 0) | (x1 = 1 & x2 >= 0) | (x1 = 2 & x2 = 0)",
+            "T_L": "x1 = 1 & x2 >= 0 & y1 = 2 & y2 = 0",
+            "T_R": "x1 = 0 & x2 = 0 & y1 = 1 & y2 >= 0",
+            "r": 2
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 2,
+          "status": "TRUE",
+          "supplied_bound": 2,
+          "translation": {
+            "length": 27401,
+            "sha256": "3778565fa44aa05bd3e6236cc2877b4ffe33ca932dca7b62865e78c2669bfcfd"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A4",
+        "name": "A4_root_exact_right_rank",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 2,
+              "not_coverage": {
+                "length": 10501,
+                "sha256": "69c9b2c6c0e1b18723c96f0b38b760d61df922a03a246d4db8b092aabc0f4116"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "Rank_R(0,0,2) & not Rank_R(0,0,1)",
+          "game": {
+            "C": "(x1 = 0 & x2 = 0) | (x1 = 1 & x2 >= 0) | (x1 = 2 & x2 = 0)",
+            "T_L": "x1 = 1 & x2 >= 0 & y1 = 2 & y2 = 0",
+            "T_R": "x1 = 0 & x2 = 0 & y1 = 1 & y2 >= 0",
+            "r": 2
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 2,
+          "status": "TRUE",
+          "supplied_bound": 2,
+          "translation": {
+            "length": 22049,
+            "sha256": "2fecc3250c9dd645d3316f3acb025a0957662ab699e0b90359b6556917e6b44d"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A4",
+        "name": "A4_all_right_successors",
+        "result": {
+          "coverage": [
+            {
+              "holds": false,
+              "layer": 0,
+              "not_coverage": {
+                "length": 2243,
+                "sha256": "191e0cfa0239c5d8d1f06eeee7d8964da3302d09a0f972751b73912bb5e1ed8e"
+              },
+              "raw": {
+                "reason": "",
+                "status": "sat"
+              }
+            },
+            {
+              "holds": false,
+              "layer": 1,
+              "not_coverage": {
+                "length": 4397,
+                "sha256": "ed387ade56e6af1f3b96eb0882ec00e3ae07b732cb0be8bc50c112b14b0407dd"
+              },
+              "raw": {
+                "reason": "",
+                "status": "sat"
+              }
+            },
+            {
+              "holds": true,
+              "layer": 2,
+              "not_coverage": {
+                "length": 10589,
+                "sha256": "d922b282182b2443abc7dc465313429b80f9058cf64cb6c154f6081dadfd9a7c"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "forall n. (n >= 0 -> M_R(0,0,1,n))",
+          "game": {
+            "C": "(x1 = 0 & x2 = 0) | (x1 = 1 & x2 >= 0) | (x1 = 2 & x2 = 0)",
+            "T_L": "x1 = 1 & x2 >= 0 & y1 = 2 & y2 = 0",
+            "T_R": "x1 = 0 & x2 = 0 & y1 = 1 & y2 >= 0",
+            "r": 2
+          },
+          "mode": "unknown_bound_promise",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": 4,
+          "selected_bound": 2,
+          "status": "TRUE",
+          "supplied_bound": null,
+          "translation": {
+            "length": 954,
+            "sha256": "34e3c1a2376292fa2bd1059b6c0ac971e0bcf6db20e793cfe84646c184edf069"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A4",
+        "name": "A4_illegal_state_has_no_outcome",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 2,
+              "not_coverage": {
+                "length": 10501,
+                "sha256": "69c9b2c6c0e1b18723c96f0b38b760d61df922a03a246d4db8b092aabc0f4116"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "Out_P(0,1)",
+          "game": {
+            "C": "(x1 = 0 & x2 = 0) | (x1 = 1 & x2 >= 0) | (x1 = 2 & x2 = 0)",
+            "T_L": "x1 = 1 & x2 >= 0 & y1 = 2 & y2 = 0",
+            "T_R": "x1 = 0 & x2 = 0 & y1 = 1 & y2 >= 0",
+            "r": 2
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "sat",
+          "positive_reason": "",
+          "positive_status": "unsat",
+          "search_limit": null,
+          "selected_bound": 2,
+          "status": "FALSE",
+          "supplied_bound": 2,
+          "translation": {
+            "length": 18197,
+            "sha256": "d1bcfe9a8e8fd3c7601ce15fa5c2af869a1443fe9d31eed06ceb9927b5dba964"
+          },
+          "truth": false
+        }
+      },
+      {
+        "game": "A5",
+        "name": "A5_left_outcomes_despite_union_cycle",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2589,
+                "sha256": "fcaa26ddfc08f258cca5d2b3595edfb2c1a90ee374ef6180cde87d92a0bf8b20"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "forall x. ((0 <= x & x <= 1) -> Out_L(x))",
+          "game": {
+            "C": "0 <= x1 & x1 <= 1",
+            "T_L": "(x1 = 0 & y1 = 1) | (x1 = 1 & y1 = 0)",
+            "T_R": "false",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 1,
+          "status": "TRUE",
+          "supplied_bound": 1,
+          "translation": {
+            "length": 4386,
+            "sha256": "bc6133cc6e884f4a43eb87ca3f8afcf456a77d3abc516a7926653cc7791be9e7"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A5",
+        "name": "A5_exact_alternating_ranks",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2589,
+                "sha256": "fcaa26ddfc08f258cca5d2b3595edfb2c1a90ee374ef6180cde87d92a0bf8b20"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "Rank_L(0,1) & Rank_R(0,0) & Rank_L(1,1) & Rank_R(1,0)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 1",
+            "T_L": "(x1 = 0 & y1 = 1) | (x1 = 1 & y1 = 0)",
+            "T_R": "false",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 1,
+          "status": "TRUE",
+          "supplied_bound": 1,
+          "translation": {
+            "length": 6358,
+            "sha256": "14d28fb84a80355a51f0466698f3eeeba3cc0a6bf0605257ba2533c818de8d2e"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A6",
+        "name": "A6_bound_three_invalid",
+        "result": {
+          "coverage": [
+            {
+              "holds": false,
+              "layer": 3,
+              "not_coverage": {
+                "length": 7472,
+                "sha256": "55dcaad641f8dd9d8bba2b01f74c70d77edb2d7396cc355afd8c670b1f5dfcc0"
+              },
+              "raw": {
+                "reason": "",
+                "status": "sat"
+              }
+            }
+          ],
+          "formula": "true",
+          "game": {
+            "C": "x1 >= 0",
+            "T_L": "x1 >= 1 & equiv(2,x1,1) & y1 = x1 - 1",
+            "T_R": "x1 >= 2 & equiv(2,x1,0) & y1 = x1 - 1",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "INVALID_BOUND",
+          "supplied_bound": 3,
+          "translation": null,
+          "truth": null
+        }
+      },
+      {
+        "game": "A6",
+        "name": "A6_search_limit",
+        "result": {
+          "coverage": [
+            {
+              "holds": false,
+              "layer": 0,
+              "not_coverage": {
+                "length": 904,
+                "sha256": "413866c2fbdff7c04ca26d89a49768dd02cc0574e8c28fd77be52093fdd3ce34"
+              },
+              "raw": {
+                "reason": "",
+                "status": "sat"
+              }
+            },
+            {
+              "holds": false,
+              "layer": 1,
+              "not_coverage": {
+                "length": 1870,
+                "sha256": "d1a75b6429b5d0980090526064e17e03fce5f94f61c8eda9897e5c32dd1a54bd"
+              },
+              "raw": {
+                "reason": "",
+                "status": "sat"
+              }
+            },
+            {
+              "holds": false,
+              "layer": 2,
+              "not_coverage": {
+                "length": 4074,
+                "sha256": "e11eee82e818d5bc80cc4b863dffbabaf9520756fbb52ad3054b86fc3ed37703"
+              },
+              "raw": {
+                "reason": "",
+                "status": "sat"
+              }
+            },
+            {
+              "holds": false,
+              "layer": 3,
+              "not_coverage": {
+                "length": 7538,
+                "sha256": "6c9fd324b3f00cef5950c89ccc30fe2d97a90c9a7519434f377d65e6a23d6b0a"
+              },
+              "raw": {
+                "reason": "",
+                "status": "sat"
+              }
+            }
+          ],
+          "formula": "true",
+          "game": {
+            "C": "x1 >= 0",
+            "T_L": "x1 >= 1 & equiv(2,x1,1) & y1 = x1 - 1",
+            "T_R": "x1 >= 2 & equiv(2,x1,0) & y1 = x1 - 1",
+            "r": 1
+          },
+          "mode": "unknown_bound_promise",
+          "search_limit": 4,
+          "selected_bound": null,
+          "status": "SEARCH_LIMIT",
+          "supplied_bound": null,
+          "translation": null,
+          "truth": null
+        }
+      },
+      {
+        "game": "A7",
+        "name": "A7_termination_is_not_bounded_rank",
+        "result": {
+          "coverage": [
+            {
+              "holds": false,
+              "layer": 0,
+              "not_coverage": {
+                "length": 1400,
+                "sha256": "8ab134f1651c855283304cc0b30cd8cb8c398949d37e45768a0d9c9cb2dbcf92"
+              },
+              "raw": {
+                "reason": "",
+                "status": "sat"
+              }
+            },
+            {
+              "holds": false,
+              "layer": 1,
+              "not_coverage": {
+                "length": 4173,
+                "sha256": "59f26cfe7d9d0851b2c4c4e15d297c968e6fcce057cc24ed7ca0d1bff8d5bdcf"
+              },
+              "raw": {
+                "reason": "",
+                "status": "sat"
+              }
+            },
+            {
+              "holds": false,
+              "layer": 2,
+              "not_coverage": {
+                "length": 10493,
+                "sha256": "6831ea5d9604a1aa6dc799ecd89d238eb4dbb0352446a311c466188dbb18df07"
+              },
+              "raw": {
+                "reason": "",
+                "status": "sat"
+              }
+            },
+            {
+              "holds": false,
+              "layer": 3,
+              "not_coverage": {
+                "length": 16944,
+                "sha256": "68c4068879ffa1c1c40032f9b7b52703be41082bd4551633506f2a7d53d0c36a"
+              },
+              "raw": {
+                "reason": "",
+                "status": "sat"
+              }
+            }
+          ],
+          "formula": "true",
+          "game": {
+            "C": "x1 = -1 | x1 >= 0",
+            "T_L": "(x1 >= 1 & equiv(2,x1,1) & y1 = x1 - 1) | (x1 = -1 & y1 >= 0 & equiv(2,y1,0))",
+            "T_R": "x1 >= 2 & equiv(2,x1,0) & y1 = x1 - 1",
+            "r": 1
+          },
+          "mode": "unknown_bound_promise",
+          "search_limit": 4,
+          "selected_bound": null,
+          "status": "SEARCH_LIMIT",
+          "supplied_bound": null,
+          "translation": null,
+          "truth": null
+        }
+      },
+      {
+        "game": "A8",
+        "name": "A8_self_loops_search_limit",
+        "result": {
+          "coverage": [
+            {
+              "holds": false,
+              "layer": 0,
+              "not_coverage": {
+                "length": 705,
+                "sha256": "d72b74e0e98a0592aa4fb809c89cb56bcfc3a6968155799446113290a45ef4b5"
+              },
+              "raw": {
+                "reason": "",
+                "status": "sat"
+              }
+            },
+            {
+              "holds": false,
+              "layer": 1,
+              "not_coverage": {
+                "length": 1537,
+                "sha256": "3865ddf489f383b6f1225a67266db5dff682572ddaaf219ebe56c75f0ac2668b"
+              },
+              "raw": {
+                "reason": "",
+                "status": "sat"
+              }
+            },
+            {
+              "holds": false,
+              "layer": 2,
+              "not_coverage": {
+                "length": 2549,
+                "sha256": "37a3f03317dd803ea6074fc4d25dced48e83f9f476755793f7062bce1c34dd6d"
+              },
+              "raw": {
+                "reason": "",
+                "status": "sat"
+              }
+            }
+          ],
+          "formula": "true",
+          "game": {
+            "C": "x1 = 0",
+            "T_L": "x1 = 0 & y1 = 0",
+            "T_R": "x1 = 0 & y1 = 0",
+            "r": 1
+          },
+          "mode": "unknown_bound_promise",
+          "search_limit": 3,
+          "selected_bound": null,
+          "status": "SEARCH_LIMIT",
+          "supplied_bound": null,
+          "translation": null,
+          "truth": null
+        }
+      },
+      {
+        "game": "A2",
+        "name": "A9_invalid_bound_precedes_local_truth",
+        "result": {
+          "coverage": [
+            {
+              "holds": false,
+              "layer": 0,
+              "not_coverage": {
+                "length": 961,
+                "sha256": "760b7349c1110a2846e14e9e0ef5e24942079fe15ba3a6f21dc01898d2871b9e"
+              },
+              "raw": {
+                "reason": "",
+                "status": "sat"
+              }
+            }
+          ],
+          "formula": "Out_L(1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "INVALID_BOUND",
+          "supplied_bound": 0,
+          "translation": null,
+          "truth": null
+        }
+      },
+      {
+        "game": "A2",
+        "name": "A10_capture_result_atom",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "forall y. (Out_L(y+1) <-> y = 0)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 1,
+          "status": "TRUE",
+          "supplied_bound": 1,
+          "translation": {
+            "length": 4615,
+            "sha256": "3739718a9be1bdeae0e4fbb2bdc3be87c391bd55f8f303b5bfe1ee46d543d03c"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A2",
+        "name": "A10_capture_rank_atom",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "forall y1. (Rank_R(y1+2,1) <-> (y1 = 0 | y1 = 1))",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 1,
+          "status": "TRUE",
+          "supplied_bound": 1,
+          "translation": {
+            "length": 2198,
+            "sha256": "da80bf5a9796c8ac1fdcf3cdefe9e87eeb4cc25386d025406d4617897849c53c"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A2",
+        "name": "A10_same_name_shadowing_true",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "forall u. exists u. Out_L(u)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 1,
+          "status": "TRUE",
+          "supplied_bound": 1,
+          "translation": {
+            "length": 3068,
+            "sha256": "864886b0f108972a29c1de6a6a16a47354aefc10331abc5734377499b1e27cd1"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A2",
+        "name": "A10_same_name_shadowing_false",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "exists u. forall u. Out_L(u)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "sat",
+          "positive_reason": "",
+          "positive_status": "unsat",
+          "search_limit": null,
+          "selected_bound": 1,
+          "status": "FALSE",
+          "supplied_bound": 1,
+          "translation": {
+            "length": 3068,
+            "sha256": "8902d057f8727bdd3c403dcd9f879ec39abb40478c90378627aaa8bbd3ed60fe"
+          },
+          "truth": false
+        }
+      },
+      {
+        "game": "A2",
+        "name": "A11_exact_legal_coverage",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "forall x. ((0 <= x & x <= 3) <-> (Out_L(x) | Out_R(x) | Out_N(x) | Out_P(x)))",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 1,
+          "status": "TRUE",
+          "supplied_bound": 1,
+          "translation": {
+            "length": 19253,
+            "sha256": "06fbe93039ebfa1514f0a21dcc1f2ed7f4d9669091b8efddce46a89ab2f51a26"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A2",
+        "name": "A11_pairwise_disjoint",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "forall x. (not (Out_L(x) & Out_R(x)) & not (Out_L(x) & Out_N(x)) & not (Out_L(x) & Out_P(x)) & not (Out_R(x) & Out_N(x)) & not (Out_R(x) & Out_P(x)) & not (Out_N(x) & Out_P(x)))",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 1,
+          "status": "TRUE",
+          "supplied_bound": 1,
+          "translation": {
+            "length": 58354,
+            "sha256": "9788c5ffb3c9a64b7b0893a06f990d4f9c441f21846ce3b9df0429bcafb8521d"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A2",
+        "name": "A11_illegal_states_excluded",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "forall x. ((x < 0 | x > 3) -> (not Out_L(x) & not Out_R(x) & not Out_N(x) & not Out_P(x)))",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 1,
+          "status": "TRUE",
+          "supplied_bound": 1,
+          "translation": {
+            "length": 19284,
+            "sha256": "25c65b16365e1b5f707e74144ad9e5eee6cce4b33d70623ce298dfb463d7f19a"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A2",
+        "name": "A11_rank_relation_legal_guard",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "forall x. forall u. ((x < 0 | x > 3) -> (not Rank_L(x,u) & not Rank_R(x,u)))",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 1,
+          "status": "TRUE",
+          "supplied_bound": 1,
+          "translation": {
+            "length": 5416,
+            "sha256": "8190af6b69bbcdec37d8b9007b0fcef9aed6b881dbdf3fd3c72c9472a6a52650"
+          },
+          "truth": true
+        }
+      },
+      {
+        "game": "A2",
+        "name": "A11_quantifier_alternation_false",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "forall u. exists v. (v = u & Out_L(v))",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "sat",
+          "positive_reason": "",
+          "positive_status": "unsat",
+          "search_limit": null,
+          "selected_bound": 1,
+          "status": "FALSE",
+          "supplied_bound": 1,
+          "translation": {
+            "length": 4896,
+            "sha256": "5a18f07dbe1a98af9af1e63621904c104bc91d11b300ce83c04a630fb333992c"
+          },
+          "truth": false
+        }
+      },
+      {
+        "game": "A2",
+        "name": "A11_compound_term_probe",
+        "result": {
+          "coverage": [
+            {
+              "holds": true,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "forall u. (Out_L(u+1) <-> u = 0)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "negative_reason": "",
+          "negative_status": "unsat",
+          "positive_reason": "",
+          "positive_status": "sat",
+          "search_limit": null,
+          "selected_bound": 1,
+          "status": "TRUE",
+          "supplied_bound": 1,
+          "translation": {
+            "length": 4615,
+            "sha256": "3739718a9be1bdeae0e4fbb2bdc3be87c391bd55f8f303b5bfe1ee46d543d03c"
+          },
+          "truth": true
+        }
+      }
+    ]
+  },
+  "backend_channels": {
+    "case_count": 12,
+    "cases": [
+      {
+        "name": "negative_unsat_positive_unknown",
+        "result": {
+          "negative_reason": "scripted_unsat",
+          "negative_status": "unsat",
+          "positive_reason": "scripted_unknown",
+          "positive_status": "unknown",
+          "status": "TRUE",
+          "truth": true
+        },
+        "scripted_statuses": [
+          "unsat",
+          "unknown"
+        ]
+      },
+      {
+        "name": "negative_unknown_positive_unsat",
+        "result": {
+          "negative_reason": "scripted_unknown",
+          "negative_status": "unknown",
+          "positive_reason": "scripted_unsat",
+          "positive_status": "unsat",
+          "status": "FALSE",
+          "truth": false
+        },
+        "scripted_statuses": [
+          "unknown",
+          "unsat"
+        ]
+      },
+      {
+        "name": "both_unknown",
+        "result": {
+          "negative_reason": "scripted_unknown",
+          "negative_status": "unknown",
+          "positive_reason": "scripted_unknown",
+          "positive_status": "unknown",
+          "status": "UNKNOWN",
+          "truth": null
+        },
+        "scripted_statuses": [
+          "unknown",
+          "unknown"
+        ]
+      },
+      {
+        "name": "negative_error_positive_unknown",
+        "result": {
+          "negative_reason": "scripted_backend_error",
+          "negative_status": "backend_error",
+          "positive_reason": "scripted_unknown",
+          "positive_status": "unknown",
+          "status": "BACKEND_ERROR",
+          "truth": null
+        },
+        "scripted_statuses": [
+          "backend_error",
+          "unknown"
+        ]
+      },
+      {
+        "name": "decisive_true_other_error",
+        "result": {
+          "negative_reason": "scripted_unsat",
+          "negative_status": "unsat",
+          "positive_reason": "scripted_backend_error",
+          "positive_status": "backend_error",
+          "status": "TRUE",
+          "truth": true
+        },
+        "scripted_statuses": [
+          "unsat",
+          "backend_error"
+        ]
+      },
+      {
+        "name": "decisive_false_other_error",
+        "result": {
+          "negative_reason": "scripted_backend_error",
+          "negative_status": "backend_error",
+          "positive_reason": "scripted_unsat",
+          "positive_status": "unsat",
+          "status": "FALSE",
+          "truth": false
+        },
+        "scripted_statuses": [
+          "backend_error",
+          "unsat"
+        ]
+      },
+      {
+        "name": "both_unsat_inconsistent",
+        "result": {
+          "negative_reason": "scripted_unsat",
+          "negative_status": "unsat",
+          "positive_reason": "scripted_unsat",
+          "positive_status": "unsat",
+          "status": "BACKEND_ERROR",
+          "truth": null
+        },
+        "scripted_statuses": [
+          "unsat",
+          "unsat"
+        ]
+      },
+      {
+        "name": "both_sat_inconsistent",
+        "result": {
+          "negative_reason": "scripted_sat",
+          "negative_status": "sat",
+          "positive_reason": "scripted_sat",
+          "positive_status": "sat",
+          "status": "BACKEND_ERROR",
+          "truth": null
+        },
+        "scripted_statuses": [
+          "sat",
+          "sat"
+        ]
+      },
+      {
+        "name": "negative_sat_positive_unknown",
+        "result": {
+          "negative_reason": "scripted_sat",
+          "negative_status": "sat",
+          "positive_reason": "scripted_unknown",
+          "positive_status": "unknown",
+          "status": "UNKNOWN",
+          "truth": null
+        },
+        "scripted_statuses": [
+          "sat",
+          "unknown"
+        ]
+      },
+      {
+        "name": "negative_unknown_positive_sat",
+        "result": {
+          "negative_reason": "scripted_unknown",
+          "negative_status": "unknown",
+          "positive_reason": "scripted_sat",
+          "positive_status": "sat",
+          "status": "UNKNOWN",
+          "truth": null
+        },
+        "scripted_statuses": [
+          "unknown",
+          "sat"
+        ]
+      },
+      {
+        "name": "ordinary_true",
+        "result": {
+          "negative_reason": "scripted_unsat",
+          "negative_status": "unsat",
+          "positive_reason": "scripted_sat",
+          "positive_status": "sat",
+          "status": "TRUE",
+          "truth": true
+        },
+        "scripted_statuses": [
+          "unsat",
+          "sat"
+        ]
+      },
+      {
+        "name": "ordinary_false",
+        "result": {
+          "negative_reason": "scripted_sat",
+          "negative_status": "sat",
+          "positive_reason": "scripted_unsat",
+          "positive_status": "unsat",
+          "status": "FALSE",
+          "truth": false
+        },
+        "scripted_statuses": [
+          "sat",
+          "unsat"
+        ]
+      }
+    ],
+    "evidence_level": "scripted_status_channel_test_only"
+  },
+  "capture_control": {
+    "correct": {
+      "decision": {
+        "negative_reason": "",
+        "negative_status": "unsat",
+        "positive_reason": "",
+        "positive_status": "sat",
+        "status": "TRUE",
+        "truth": true
+      },
+      "formula": {
+        "length": 85,
+        "sha256": "f6cc493c0a56e0dc576e501a3d92e666812b9c18e8c6578a8d5474db1e1cbc48"
+      }
+    },
+    "naive_textual_control": {
+      "decision": {
+        "negative_reason": "",
+        "negative_status": "sat",
+        "positive_reason": "",
+        "positive_status": "unsat",
+        "status": "FALSE",
+        "truth": false
+      },
+      "formula": {
+        "length": 56,
+        "sha256": "5d4324dc580f00ef6e9730dcb27ca2fe244689d28f4b4ae94efc32cacb6bffbc"
+      }
+    },
+    "note": "The false control is deliberate and is not an implementation failure."
+  },
+  "coverage_channels": {
+    "case_count": 4,
+    "cases": [
+      {
+        "backend_call_count": 1,
+        "name": "coverage_unknown_is_not_invalid_bound",
+        "result": {
+          "coverage": [
+            {
+              "holds": null,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "scripted_unknown",
+                "status": "unknown"
+              }
+            }
+          ],
+          "formula": "Out_L(1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "UNKNOWN",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        },
+        "scripted_statuses": [
+          "unknown"
+        ]
+      },
+      {
+        "backend_call_count": 1,
+        "name": "coverage_error_is_not_invalid_bound",
+        "result": {
+          "coverage": [
+            {
+              "holds": null,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "16f1b1eb8eafac736fbe8d51c01cd05057d1be2502e21cf4b2cd90b8f227b400"
+              },
+              "raw": {
+                "reason": "scripted_backend_error",
+                "status": "backend_error"
+              }
+            }
+          ],
+          "formula": "Out_L(1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "BACKEND_ERROR",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        },
+        "scripted_statuses": [
+          "backend_error"
+        ]
+      },
+      {
+        "backend_call_count": 0,
+        "name": "zero_search_limit_makes_no_backend_call",
+        "result": {
+          "coverage": [],
+          "formula": "Out_L(1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "unknown_bound_promise",
+          "search_limit": 0,
+          "selected_bound": null,
+          "status": "SEARCH_LIMIT",
+          "supplied_bound": null,
+          "translation": null,
+          "truth": null
+        },
+        "scripted_statuses": []
+      },
+      {
+        "backend_call_count": 4,
+        "name": "unknown_bound_then_decisive_truth",
+        "result": {
+          "coverage": [
+            {
+              "holds": false,
+              "layer": 0,
+              "not_coverage": {
+                "length": 961,
+                "sha256": "760b7349c1110a2846e14e9e0ef5e24942079fe15ba3a6f21dc01898d2871b9e"
+              },
+              "raw": {
+                "reason": "scripted_sat",
+                "status": "sat"
+              }
+            },
+            {
+              "holds": true,
+              "layer": 1,
+              "not_coverage": {
+                "length": 2593,
+                "sha256": "abbbcf8a07b9227a36d440871cec14873737eab340008ef0ec6f565973fd8ec1"
+              },
+              "raw": {
+                "reason": "scripted_unsat",
+                "status": "unsat"
+              }
+            }
+          ],
+          "formula": "Out_L(1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "unknown_bound_promise",
+          "negative_reason": "scripted_unsat",
+          "negative_status": "unsat",
+          "positive_reason": "scripted_unknown",
+          "positive_status": "unknown",
+          "search_limit": 3,
+          "selected_bound": 1,
+          "status": "TRUE",
+          "supplied_bound": null,
+          "translation": {
+            "length": 2782,
+            "sha256": "41c6e1c9c3cb06aca52862327bfa05a6af9381cfd567ba64d792b01a3bfc7a9c"
+          },
+          "truth": true
+        },
+        "scripted_statuses": [
+          "sat",
+          "unsat",
+          "unsat",
+          "unknown"
+        ]
+      }
+    ],
+    "evidence_level": "scripted_status_channel_test_only"
+  },
+  "environment": {
+    "python": "3.12.12",
+    "z3": "5.5.0"
+  },
+  "finite_semantics": {
+    "common_bound_games": 234,
+    "edge_probability": "1/4",
+    "evidence_level": "finite_implementation_check_not_general_proof",
+    "exhaustive_two_state_games": 256,
+    "fixed_seed": 20261206,
+    "games": 768,
+    "infinite_rank_points": 2191,
+    "outcome_layer_assertions": 1556,
+    "outcome_predicate_assertions": 3112,
+    "pseudorandom_four_state_games": 512,
+    "rank_assertions": 9388,
+    "rank_relation_assertions": 3112
+  },
+  "invalid_inputs": {
+    "all_sentence_errors_preceded_coverage": true,
+    "game_case_count": 6,
+    "game_cases": [
+      {
+        "error": "r must be a positive integer",
+        "error_type": "InputError",
+        "name": "zero_dimension",
+        "rejected": true
+      },
+      {
+        "error": "Predicate 'Out_L' is not pure LIA",
+        "error_type": "InputError",
+        "name": "non_lia_game_predicate",
+        "rejected": true
+      },
+      {
+        "error": "C may use only canonical source variables x1..xr",
+        "error_type": "InputError",
+        "name": "noncanonical_game_variable",
+        "rejected": true
+      },
+      {
+        "error": "General multiplication is outside LIA",
+        "error_type": "InputError",
+        "name": "game_general_multiplication",
+        "rejected": true
+      },
+      {
+        "error": "equiv requires a literal modulus q >= 2",
+        "error_type": "InputError",
+        "name": "game_bad_equivalence",
+        "rejected": true
+      },
+      {
+        "error": "Game JSON must have exactly r, C, T_L, T_R",
+        "error_type": "InputError",
+        "name": "game_json_extra_field",
+        "rejected": true
+      }
+    ],
+    "sentence_case_count": 15,
+    "sentence_cases": [
+      {
+        "backend_call_count": 0,
+        "formula": "NoSuch(1)",
+        "name": "unknown_predicate",
+        "result": {
+          "coverage": [],
+          "error": "Unknown object predicate 'NoSuch'",
+          "formula": "NoSuch(1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "INVALID_INPUT",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        }
+      },
+      {
+        "backend_call_count": 0,
+        "formula": "Out_L()",
+        "name": "outcome_arity_zero",
+        "result": {
+          "coverage": [],
+          "error": "Out_L expects 1 terms, got 0",
+          "formula": "Out_L()",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "INVALID_INPUT",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        }
+      },
+      {
+        "backend_call_count": 0,
+        "formula": "Out_L(1,2)",
+        "name": "outcome_arity_two",
+        "result": {
+          "coverage": [],
+          "error": "Out_L expects 1 terms, got 2",
+          "formula": "Out_L(1,2)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "INVALID_INPUT",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        }
+      },
+      {
+        "backend_call_count": 0,
+        "formula": "Rank_L(1)",
+        "name": "rank_arity",
+        "result": {
+          "coverage": [],
+          "error": "Rank_L expects 2 terms, got 1",
+          "formula": "Rank_L(1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "INVALID_INPUT",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        }
+      },
+      {
+        "backend_call_count": 0,
+        "formula": "M_L(0,0,0)",
+        "name": "move_arity",
+        "result": {
+          "coverage": [],
+          "error": "M_L expects 2 terms, got 3",
+          "formula": "M_L(0,0,0)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "INVALID_INPUT",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        }
+      },
+      {
+        "backend_call_count": 0,
+        "formula": "equiv(1,1,1)",
+        "name": "equivalence_modulus_one",
+        "result": {
+          "coverage": [],
+          "error": "equiv requires a literal modulus q >= 2",
+          "formula": "equiv(1,1,1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "INVALID_INPUT",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        }
+      },
+      {
+        "backend_call_count": 0,
+        "formula": "forall q. equiv(q,1,1)",
+        "name": "equivalence_nonliteral_modulus",
+        "result": {
+          "coverage": [],
+          "error": "equiv requires a literal modulus q >= 2",
+          "formula": "forall q. equiv(q,1,1)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "INVALID_INPUT",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        }
+      },
+      {
+        "backend_call_count": 0,
+        "formula": "exists u. u*u = 1",
+        "name": "general_multiplication_in_term",
+        "result": {
+          "coverage": [],
+          "error": "General multiplication is outside LIA",
+          "formula": "exists u. u*u = 1",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "INVALID_INPUT",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        }
+      },
+      {
+        "backend_call_count": 0,
+        "formula": "forall u. Out_L(u*u)",
+        "name": "general_multiplication_in_atom",
+        "result": {
+          "coverage": [],
+          "error": "General multiplication is outside LIA",
+          "formula": "forall u. Out_L(u*u)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "INVALID_INPUT",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        }
+      },
+      {
+        "backend_call_count": 0,
+        "formula": "Out_L(1",
+        "name": "unclosed_atom",
+        "result": {
+          "coverage": [],
+          "error": "Expected ')' at 7, found '<eof>'",
+          "formula": "Out_L(1",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "INVALID_INPUT",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        }
+      },
+      {
+        "backend_call_count": 0,
+        "formula": "",
+        "name": "empty_formula",
+        "result": {
+          "coverage": [],
+          "error": "Formula must be a nonempty string",
+          "formula": "",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "INVALID_INPUT",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        }
+      },
+      {
+        "backend_call_count": 0,
+        "formula": "Out_L(u)",
+        "name": "free_variable",
+        "result": {
+          "coverage": [],
+          "error": "Object sentence must be closed; free variables: ['u']",
+          "formula": "Out_L(u)",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "INVALID_INPUT",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        }
+      },
+      {
+        "backend_call_count": 0,
+        "formula": "true",
+        "name": "negative_bound",
+        "result": {
+          "coverage": [],
+          "error": "bound must be a nonnegative integer or null",
+          "formula": "true",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": null,
+          "selected_bound": null,
+          "status": "INVALID_INPUT",
+          "supplied_bound": -1,
+          "translation": null,
+          "truth": null
+        }
+      },
+      {
+        "backend_call_count": 0,
+        "formula": "true",
+        "name": "negative_search_limit",
+        "result": {
+          "coverage": [],
+          "error": "search_limit must be a nonnegative integer or null",
+          "formula": "true",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "unknown_bound_promise",
+          "search_limit": -1,
+          "selected_bound": null,
+          "status": "INVALID_INPUT",
+          "supplied_bound": null,
+          "translation": null,
+          "truth": null
+        }
+      },
+      {
+        "backend_call_count": 0,
+        "formula": "true",
+        "name": "bound_and_search_limit",
+        "result": {
+          "coverage": [],
+          "error": "search_limit is available only in unknown-bound mode",
+          "formula": "true",
+          "game": {
+            "C": "0 <= x1 & x1 <= 3",
+            "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+            "T_R": "(x1 = 2 | x1 = 3) & y1 = 0",
+            "r": 1
+          },
+          "mode": "known_bound",
+          "search_limit": 1,
+          "selected_bound": null,
+          "status": "INVALID_INPUT",
+          "supplied_bound": 1,
+          "translation": null,
+          "truth": null
+        }
+      }
+    ]
+  },
+  "schema": "L3-C-PBR-R3-SELFTEST-V1",
+  "scope": "implementation and adversarial tests; not a general proof or external review",
+  "self_test": "PASS",
+  "status_boundary": {
+    "external_refereeing_not_performed": true,
+    "local_L3_not_awarded": true,
+    "paper_originality_not_established": true,
+    "round_3_mathematical_completion_not_inferred": true
+  },
+  "summary": {
+    "actual_timeout_observed": true,
+    "analytic_cases": 38,
+    "backend_channel_cases": 12,
+    "coverage_channel_cases": 4,
+    "finite_common_bound_games": 234,
+    "finite_games": 768,
+    "invalid_game_cases": 6,
+    "invalid_sentence_cases": 15
+  }
+}

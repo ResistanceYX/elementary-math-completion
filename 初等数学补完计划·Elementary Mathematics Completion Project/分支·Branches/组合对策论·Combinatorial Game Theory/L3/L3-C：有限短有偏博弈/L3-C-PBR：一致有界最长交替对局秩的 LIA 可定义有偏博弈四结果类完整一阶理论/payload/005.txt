@@ -1,0 +1,1533 @@
+#!/usr/bin/env python3
+"""Uniform LIA decider for bounded-rank partizan games (L3-C-PBR).
+
+Despite the .txt suffix, this is executable Python. It implements the frozen
+Round 1 specification and the Round 2 formulas without textual substitution.
+
+Game JSON schema (canonical source/target variables are x1..xr and y1..yr):
+  {"r": 1, "C": "0 <= x1 & x1 <= 3",
+   "T_L": "(x1 = 1 | x1 = 3) & y1 = 0",
+   "T_R": "(x1 = 2 | x1 = 3) & y1 = 0"}
+
+Examples:
+  python3 this_file.txt --game game.json --bound 1 --formula "Out_L(1)"
+  python3 this_file.txt --game game.json --formula "forall u. Out_L(u+1) <-> u = 0"
+  python3 this_file.txt --game game.json --search-limit 5 --formula "true"
+  python3 this_file.txt --self-test --log result.json
+
+Object predicates:
+  Out_L, Out_R, Out_N, Out_P: r state terms
+  C, A, B:                  r state terms
+  M_L, M_R:                 2r terms (source vector followed by target vector)
+  Rank_L, Rank_R:           r state terms followed by one rank term
+  equiv(q,t,u):             q divisibility of t-u, with literal q >= 2
+
+No claim is made about runtime complexity or recognition of the rank promise.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import platform
+import random
+import re
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable, Iterable
+
+import z3
+
+
+# ----------------------------- Terms and formulas -----------------------------
+
+
+class Term:
+    pass
+
+
+@dataclass(frozen=True)
+class Const(Term):
+    value: int
+
+
+@dataclass(frozen=True)
+class Var(Term):
+    name: str
+
+
+@dataclass(frozen=True)
+class Neg(Term):
+    body: Term
+
+
+@dataclass(frozen=True)
+class Add(Term):
+    left: Term
+    right: Term
+
+
+@dataclass(frozen=True)
+class Sub(Term):
+    left: Term
+    right: Term
+
+
+@dataclass(frozen=True)
+class Mul(Term):
+    left: Term
+    right: Term
+
+
+class Formula:
+    pass
+
+
+@dataclass(frozen=True)
+class BoolConst(Formula):
+    value: bool
+
+
+@dataclass(frozen=True)
+class Rel(Formula):
+    op: str
+    left: Term
+    right: Term
+
+
+@dataclass(frozen=True)
+class Pred(Formula):
+    name: str
+    args: tuple[Term, ...]
+
+
+@dataclass(frozen=True)
+class Not(Formula):
+    body: Formula
+
+
+@dataclass(frozen=True)
+class Connective(Formula):
+    op: str
+    left: Formula
+    right: Formula
+
+
+@dataclass(frozen=True)
+class Quant(Formula):
+    kind: str
+    variable: str
+    body: Formula
+
+
+@dataclass(frozen=True)
+class Token:
+    kind: str
+    value: str
+    position: int
+
+
+class ParseError(ValueError):
+    pass
+
+
+class InputError(ValueError):
+    pass
+
+
+TOKEN_RE = re.compile(
+    r"\s*(?:(?P<number>\d+)|(?P<id>[A-Za-z_][A-Za-z0-9_]*)|"
+    r"(?P<symbol><->|->|<=|>=|!=|[=<>+\-*!&|(),.]))"
+)
+RESERVED = {"forall", "exists", "not", "and", "or", "true", "false"}
+
+
+def tokenize(text: str) -> list[Token]:
+    tokens: list[Token] = []
+    position = 0
+    while position < len(text):
+        match = TOKEN_RE.match(text, position)
+        if match is None:
+            if text[position:].strip() == "":
+                break
+            raise ParseError(f"Unexpected character at {position}: {text[position]!r}")
+        kind = match.lastgroup
+        assert kind is not None
+        value = match.group(kind)
+        tokens.append(Token(kind, value, match.start(kind)))
+        position = match.end()
+    tokens.append(Token("eof", "<eof>", len(text)))
+    return tokens
+
+
+class Parser:
+    def __init__(self, text: str) -> None:
+        self.tokens = tokenize(text)
+        self.index = 0
+
+    def current(self) -> Token:
+        return self.tokens[self.index]
+
+    def peek(self, value: str) -> bool:
+        return self.current().value == value
+
+    def advance(self) -> Token:
+        token = self.current()
+        self.index += 1
+        return token
+
+    def accept(self, value: str) -> bool:
+        if self.peek(value):
+            self.advance()
+            return True
+        return False
+
+    def expect(self, value: str) -> None:
+        if not self.peek(value):
+            token = self.current()
+            raise ParseError(
+                f"Expected {value!r} at {token.position}, found {token.value!r}"
+            )
+        self.advance()
+
+    def parse(self) -> Formula:
+        result = self.parse_iff()
+        if self.current().kind != "eof":
+            token = self.current()
+            raise ParseError(f"Trailing input at {token.position}: {token.value!r}")
+        return result
+
+    def parse_iff(self) -> Formula:
+        left = self.parse_imp()
+        while self.accept("<->"):
+            left = Connective("<->", left, self.parse_imp())
+        return left
+
+    def parse_imp(self) -> Formula:
+        left = self.parse_or()
+        if self.accept("->"):
+            return Connective("->", left, self.parse_imp())
+        return left
+
+    def parse_or(self) -> Formula:
+        left = self.parse_and()
+        while self.peek("|") or self.peek("or"):
+            self.advance()
+            left = Connective("|", left, self.parse_and())
+        return left
+
+    def parse_and(self) -> Formula:
+        left = self.parse_unary_formula()
+        while self.peek("&") or self.peek("and"):
+            self.advance()
+            left = Connective("&", left, self.parse_unary_formula())
+        return left
+
+    def parse_unary_formula(self) -> Formula:
+        if self.peek("!") or self.peek("not"):
+            self.advance()
+            return Not(self.parse_unary_formula())
+        if self.peek("forall") or self.peek("exists"):
+            kind = self.advance().value
+            variable = self.current()
+            if variable.kind != "id" or variable.value in RESERVED:
+                raise ParseError(f"Expected variable after {kind} at {variable.position}")
+            self.advance()
+            self.expect(".")
+            return Quant(kind, variable.value, self.parse_iff())
+        if self.peek("("):
+            saved = self.index
+            self.advance()  # Consume before trying the parenthesized formula.
+            try:
+                body = self.parse_iff()
+                self.expect(")")
+                return body
+            except ParseError:
+                self.index = saved  # Backtrack to a parenthesized term in an atom.
+        return self.parse_atom()
+
+    def parse_atom(self) -> Formula:
+        token = self.current()
+        if token.kind == "id" and token.value in {"true", "false"}:
+            self.advance()
+            return BoolConst(token.value == "true")
+        if (
+            token.kind == "id"
+            and token.value not in RESERVED
+            and self.tokens[self.index + 1].value == "("
+        ):
+            name = self.advance().value
+            self.expect("(")
+            args: list[Term] = []
+            if not self.peek(")"):
+                args.append(self.parse_term())
+                while self.accept(","):
+                    args.append(self.parse_term())
+            self.expect(")")
+            return Pred(name, tuple(args))
+        left = self.parse_term()
+        if self.current().value not in {"=", "<=", "<", ">=", ">", "!="}:
+            found = self.current()
+            raise ParseError(f"Expected a relation at {found.position}, found {found.value!r}")
+        op = self.advance().value
+        return Rel(op, left, self.parse_term())
+
+    def parse_term(self) -> Term:
+        left = self.parse_product()
+        while self.peek("+") or self.peek("-"):
+            op = self.advance().value
+            right = self.parse_product()
+            left = Add(left, right) if op == "+" else Sub(left, right)
+        return left
+
+    def parse_product(self) -> Term:
+        left = self.parse_unary_term()
+        while self.accept("*"):
+            left = Mul(left, self.parse_unary_term())
+        return left
+
+    def parse_unary_term(self) -> Term:
+        if self.accept("-"):
+            return Neg(self.parse_unary_term())
+        token = self.current()
+        if token.kind == "number":
+            self.advance()
+            return Const(int(token.value))
+        if token.kind == "id" and token.value not in RESERVED:
+            self.advance()
+            return Var(token.value)
+        if self.accept("("):
+            term = self.parse_term()
+            self.expect(")")
+            return term
+        raise ParseError(f"Expected a term at {token.position}, found {token.value!r}")
+
+
+def parse_formula(text: str) -> Formula:
+    if not isinstance(text, str) or not text.strip():
+        raise ParseError("Formula must be a nonempty string")
+    return Parser(text).parse()
+
+
+def term_variables(term: Term) -> set[str]:
+    if isinstance(term, Const):
+        return set()
+    if isinstance(term, Var):
+        return {term.name}
+    if isinstance(term, Neg):
+        return term_variables(term.body)
+    if isinstance(term, (Add, Sub, Mul)):
+        return term_variables(term.left) | term_variables(term.right)
+    raise TypeError(type(term))
+
+
+def free_variables(formula: Formula) -> set[str]:
+    if isinstance(formula, BoolConst):
+        return set()
+    if isinstance(formula, Rel):
+        return term_variables(formula.left) | term_variables(formula.right)
+    if isinstance(formula, Pred):
+        result: set[str] = set()
+        for arg in formula.args:
+            result |= term_variables(arg)
+        return result
+    if isinstance(formula, Not):
+        return free_variables(formula.body)
+    if isinstance(formula, Connective):
+        return free_variables(formula.left) | free_variables(formula.right)
+    if isinstance(formula, Quant):
+        return free_variables(formula.body) - {formula.variable}
+    raise TypeError(type(formula))
+
+
+def validate_term_lia(term: Term) -> None:
+    if isinstance(term, Const):
+        if type(term.value) is not int:
+            raise InputError("Integer constants must be integers")
+        return
+    if isinstance(term, Var):
+        return
+    if isinstance(term, Neg):
+        validate_term_lia(term.body)
+        return
+    if isinstance(term, (Add, Sub)):
+        validate_term_lia(term.left)
+        validate_term_lia(term.right)
+        return
+    if isinstance(term, Mul):
+        validate_term_lia(term.left)
+        validate_term_lia(term.right)
+        if constant_value(term.left) is None and constant_value(term.right) is None:
+            raise InputError("General multiplication is outside LIA")
+        return
+    raise TypeError(type(term))
+
+
+def validate_equivalence_predicate(formula: Pred) -> None:
+    if len(formula.args) != 3:
+        raise InputError("equiv expects modulus and two terms")
+    for arg in formula.args:
+        validate_term_lia(arg)
+    modulus = formula.args[0]
+    if not isinstance(modulus, Const) or type(modulus.value) is not int or modulus.value < 2:
+        raise InputError("equiv requires a literal modulus q >= 2")
+
+
+def validate_pure_lia(formula: Formula) -> None:
+    if isinstance(formula, BoolConst):
+        return
+    if isinstance(formula, Rel):
+        validate_term_lia(formula.left)
+        validate_term_lia(formula.right)
+        return
+    if isinstance(formula, Pred):
+        if formula.name != "equiv":
+            raise InputError(f"Predicate {formula.name!r} is not pure LIA")
+        validate_equivalence_predicate(formula)
+        return
+    if isinstance(formula, Not):
+        validate_pure_lia(formula.body)
+        return
+    if isinstance(formula, Connective):
+        validate_pure_lia(formula.left)
+        validate_pure_lia(formula.right)
+        return
+    if isinstance(formula, Quant):
+        validate_pure_lia(formula.body)
+        return
+    raise TypeError(type(formula))
+
+
+def validate_object_syntax(formula: Formula, r: int) -> None:
+    """Reject every syntactic/arity error before the first coverage query."""
+    if isinstance(formula, BoolConst):
+        return
+    if isinstance(formula, Rel):
+        validate_term_lia(formula.left)
+        validate_term_lia(formula.right)
+        return
+    if isinstance(formula, Pred):
+        name = formula.name
+        if name == "equiv":
+            validate_equivalence_predicate(formula)
+            return
+        for arg in formula.args:
+            validate_term_lia(arg)
+        expected = None
+        if name.startswith("Out_") and name[4:] in {"L", "R", "N", "P"}:
+            expected = r
+        elif name in {"C", "A", "B"}:
+            expected = r
+        elif name in {"M_L", "M_R"}:
+            expected = 2 * r
+        elif name in {"Rank_L", "Rank_R"}:
+            expected = r + 1
+        if expected is None:
+            raise InputError(f"Unknown object predicate {name!r}")
+        if len(formula.args) != expected:
+            raise InputError(f"{name} expects {expected} terms, got {len(formula.args)}")
+        return
+    if isinstance(formula, Not):
+        validate_object_syntax(formula.body, r)
+        return
+    if isinstance(formula, Connective):
+        validate_object_syntax(formula.left, r)
+        validate_object_syntax(formula.right, r)
+        return
+    if isinstance(formula, Quant):
+        validate_object_syntax(formula.body, r)
+        return
+    raise TypeError(type(formula))
+
+
+# -------------------------- LIA compilation and games --------------------------
+
+
+def mk_and(items: Iterable) -> object:
+    values = list(items)
+    if not values:
+        return z3.BoolVal(True)
+    return values[0] if len(values) == 1 else z3.And(*values)
+
+
+def mk_or(items: Iterable) -> object:
+    values = list(items)
+    if not values:
+        return z3.BoolVal(False)
+    return values[0] if len(values) == 1 else z3.Or(*values)
+
+
+class Fresh:
+    def __init__(self) -> None:
+        self.counter = 0
+
+    def variable(self, prefix: str = "v"):
+        name = f"__pbr_{prefix}_{self.counter}"
+        self.counter += 1
+        return z3.Int(name)
+
+    def vector(self, prefix: str, size: int) -> tuple:
+        return tuple(self.variable(prefix) for _ in range(size))
+
+
+def constant_value(term: Term) -> int | None:
+    if isinstance(term, Const):
+        if type(term.value) is not int:
+            raise InputError("Integer constants must be Python integers")
+        return term.value
+    if isinstance(term, Neg):
+        value = constant_value(term.body)
+        return None if value is None else -value
+    return None
+
+
+def compile_term(term: Term, environment: dict[str, object]):
+    if isinstance(term, Const):
+        if type(term.value) is not int:
+            raise InputError("Integer constants must be Python integers")
+        return z3.IntVal(term.value)
+    if isinstance(term, Var):
+        if term.name not in environment:
+            raise InputError(f"Unbound variable {term.name!r}")
+        return environment[term.name]
+    if isinstance(term, Neg):
+        return -compile_term(term.body, environment)
+    if isinstance(term, Add):
+        return compile_term(term.left, environment) + compile_term(term.right, environment)
+    if isinstance(term, Sub):
+        return compile_term(term.left, environment) - compile_term(term.right, environment)
+    if isinstance(term, Mul):
+        left_constant = constant_value(term.left)
+        right_constant = constant_value(term.right)
+        if left_constant is not None:
+            return left_constant * compile_term(term.right, environment)
+        if right_constant is not None:
+            return compile_term(term.left, environment) * right_constant
+        raise InputError("General multiplication is outside LIA")
+    raise TypeError(type(term))
+
+
+def compile_pure(formula: Formula, environment: dict[str, object], fresh: Fresh):
+    if isinstance(formula, BoolConst):
+        return z3.BoolVal(formula.value)
+    if isinstance(formula, Rel):
+        left = compile_term(formula.left, environment)
+        right = compile_term(formula.right, environment)
+        return {
+            "=": lambda: left == right,
+            "!=": lambda: left != right,
+            "<=": lambda: left <= right,
+            "<": lambda: left < right,
+            ">=": lambda: left >= right,
+            ">": lambda: left > right,
+        }[formula.op]()
+    if isinstance(formula, Pred) and formula.name == "equiv":
+        if len(formula.args) != 3 or not isinstance(formula.args[0], Const):
+            raise InputError("equiv requires three arguments and a literal modulus")
+        modulus = formula.args[0].value
+        if type(modulus) is not int or modulus < 2:
+            raise InputError("equiv requires a literal modulus q >= 2")
+        difference = compile_term(formula.args[1], environment) - compile_term(
+            formula.args[2], environment
+        )
+        return difference % modulus == 0
+    if isinstance(formula, Pred):
+        raise InputError(f"Predicate {formula.name!r} is not pure LIA")
+    if isinstance(formula, Not):
+        return z3.Not(compile_pure(formula.body, environment, fresh))
+    if isinstance(formula, Connective):
+        left = compile_pure(formula.left, environment, fresh)
+        right = compile_pure(formula.right, environment, fresh)
+        if formula.op == "&":
+            return z3.And(left, right)
+        if formula.op == "|":
+            return z3.Or(left, right)
+        if formula.op == "->":
+            return z3.Implies(left, right)
+        if formula.op == "<->":
+            return left == right
+        raise InputError(f"Unknown connective {formula.op!r}")
+    if isinstance(formula, Quant):
+        variable = fresh.variable("q")
+        extended = dict(environment)
+        extended[formula.variable] = variable
+        body = compile_pure(formula.body, extended, fresh)
+        return z3.Exists([variable], body) if formula.kind == "exists" else z3.ForAll([variable], body)
+    raise TypeError(type(formula))
+
+
+@dataclass(frozen=True)
+class Game:
+    r: int
+    c: Formula
+    tl: Formula
+    tr: Formula
+    c_text: str
+    tl_text: str
+    tr_text: str
+
+    @classmethod
+    def from_strings(cls, r: int, c: str, tl: str, tr: str) -> "Game":
+        if type(r) is not int or r < 1:
+            raise InputError("r must be a positive integer")
+        c_ast, tl_ast, tr_ast = (parse_formula(text) for text in (c, tl, tr))
+        for ast in (c_ast, tl_ast, tr_ast):
+            validate_pure_lia(ast)
+        xs = {f"x{i}" for i in range(1, r + 1)}
+        ys = {f"y{i}" for i in range(1, r + 1)}
+        if not free_variables(c_ast) <= xs:
+            raise InputError("C may use only canonical source variables x1..xr")
+        if not free_variables(tl_ast) <= xs | ys:
+            raise InputError("T_L may use only x1..xr and y1..yr")
+        if not free_variables(tr_ast) <= xs | ys:
+            raise InputError("T_R may use only x1..xr and y1..yr")
+        return cls(r, c_ast, tl_ast, tr_ast, c, tl, tr)
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "Game":
+        if not isinstance(data, dict):
+            raise InputError("Game input must be a JSON object")
+        required = {"r", "C", "T_L", "T_R"}
+        if set(data) != required:
+            raise InputError("Game JSON must have exactly r, C, T_L, T_R")
+        if not all(isinstance(data[key], str) for key in ("C", "T_L", "T_R")):
+            raise InputError("C, T_L and T_R must be strings")
+        return cls.from_strings(data["r"], data["C"], data["T_L"], data["T_R"])
+
+    def public_dict(self) -> dict:
+        return {"r": self.r, "C": self.c_text, "T_L": self.tl_text, "T_R": self.tr_text}
+
+    def legal(self, state: tuple, fresh: Fresh):
+        if len(state) != self.r:
+            raise InputError("State arity mismatch")
+        environment = {f"x{i}": state[i - 1] for i in range(1, self.r + 1)}
+        return compile_pure(self.c, environment, fresh)
+
+    def move(self, player: str, source: tuple, target: tuple, fresh: Fresh):
+        if player not in {"L", "R"} or len(source) != self.r or len(target) != self.r:
+            raise InputError("Move arity or player mismatch")
+        environment: dict[str, object] = {}
+        for i in range(1, self.r + 1):
+            environment[f"x{i}"] = source[i - 1]
+            environment[f"y{i}"] = target[i - 1]
+        transition = self.tl if player == "L" else self.tr
+        return mk_and(
+            [self.legal(source, fresh), compile_pure(transition, environment, fresh),
+             self.legal(target, fresh)]
+        )
+
+
+class LayerBuilder:
+    def __init__(self, game: Game, fresh: Fresh) -> None:
+        self.game = game
+        self.fresh = fresh
+        self.rank_cache: dict = {}
+        self.outcome_cache: dict = {}
+
+    def rank(self, i: int, player: str, state: tuple):
+        key = (i, player, tuple(str(value) for value in state))
+        if key in self.rank_cache:
+            return self.rank_cache[key]
+        if i < 0:
+            raise InputError("Rank layer must be nonnegative")
+        legal = self.game.legal(state, self.fresh)
+        target = self.fresh.vector("m", self.game.r)
+        move = self.game.move(player, state, target, self.fresh)
+        if i == 0:
+            result = mk_and([legal, z3.Not(z3.Exists(list(target), move))])
+        else:
+            opposite = "R" if player == "L" else "L"
+            successor = self.rank(i - 1, opposite, target)
+            result = mk_and(
+                [legal, z3.ForAll(list(target), z3.Implies(move, successor))]
+            )
+        self.rank_cache[key] = result
+        return result
+
+    def layer(self, i: int, kind: str, state: tuple):
+        key = (i, kind, tuple(str(value) for value in state))
+        if key in self.outcome_cache:
+            return self.outcome_cache[key]
+        if i < 0 or kind not in {"A", "B"}:
+            raise InputError("Invalid outcome layer")
+        if i == 0:
+            result = z3.BoolVal(False) if kind == "A" else self.rank(0, "R", state)
+        else:
+            target = self.fresh.vector("o", self.game.r)
+            if kind == "A":
+                result = mk_and(
+                    [self.rank(i, "L", state),
+                     z3.Exists(list(target), mk_and(
+                         [self.game.move("L", state, target, self.fresh),
+                          self.layer(i - 1, "B", target)]))]
+                )
+            else:
+                result = mk_and(
+                    [self.rank(i, "R", state),
+                     z3.ForAll(list(target), z3.Implies(
+                         self.game.move("R", state, target, self.fresh),
+                         self.layer(i - 1, "A", target)))]
+                )
+        self.outcome_cache[key] = result
+        return result
+
+    def exact_rank(self, i: int, player: str, state: tuple):
+        if i == 0:
+            return self.rank(0, player, state)
+        return mk_and([self.rank(i, player, state), z3.Not(self.rank(i - 1, player, state))])
+
+    def outcome(self, bound: int, name: str, state: tuple):
+        a = self.layer(bound, "A", state)
+        b = self.layer(bound, "B", state)
+        bits = {
+            "L": (a, b), "R": (z3.Not(a), z3.Not(b)),
+            "N": (a, z3.Not(b)), "P": (z3.Not(a), b),
+        }
+        if name not in bits:
+            raise InputError(f"Unknown outcome {name!r}")
+        first, second = bits[name]
+        return mk_and([self.game.legal(state, self.fresh), first, second])
+
+    def rank_relation(self, bound: int, player: str, state: tuple, rank_value):
+        return mk_or(
+            mk_and([rank_value == j, self.exact_rank(j, player, state)])
+            for j in range(bound + 1)
+        )
+
+    def coverage(self, i: int):
+        state = self.fresh.vector("cov", self.game.r)
+        implication = z3.Implies(
+            self.game.legal(state, self.fresh),
+            mk_and([self.rank(i, "L", state), self.rank(i, "R", state)]),
+        )
+        return z3.ForAll(list(state), implication)
+
+
+class ObjectTranslator:
+    def __init__(self, game: Game, bound: int, fresh: Fresh, layers: LayerBuilder) -> None:
+        self.game = game
+        self.bound = bound
+        self.fresh = fresh
+        self.layers = layers
+
+    def translate(self, formula: Formula, environment: dict[str, object] | None = None):
+        env = {} if environment is None else environment
+        if isinstance(formula, (BoolConst, Rel)):
+            return compile_pure(formula, env, self.fresh)
+        if isinstance(formula, Pred) and formula.name == "equiv":
+            return compile_pure(formula, env, self.fresh)
+        if isinstance(formula, Not):
+            return z3.Not(self.translate(formula.body, env))
+        if isinstance(formula, Connective):
+            left = self.translate(formula.left, env)
+            right = self.translate(formula.right, env)
+            if formula.op == "&":
+                return z3.And(left, right)
+            if formula.op == "|":
+                return z3.Or(left, right)
+            if formula.op == "->":
+                return z3.Implies(left, right)
+            if formula.op == "<->":
+                return left == right
+            raise InputError(f"Unknown connective {formula.op!r}")
+        if isinstance(formula, Quant):
+            variable = self.fresh.variable("obj")
+            extended = dict(env)
+            extended[formula.variable] = variable
+            body = self.translate(formula.body, extended)
+            return z3.Exists([variable], body) if formula.kind == "exists" else z3.ForAll([variable], body)
+        if not isinstance(formula, Pred):
+            raise TypeError(type(formula))
+
+        name = formula.name
+        values = [compile_term(arg, env) for arg in formula.args]
+        r = self.game.r
+        if name.startswith("Out_") and name[4:] in {"L", "R", "N", "P"}:
+            self.require_arity(name, values, r)
+            state = self.fresh.vector("out", r)
+            body = self.layers.outcome(self.bound, name[4:], state)
+            return self.state_bridge(values, state, body)
+        if name in {"C", "A", "B"}:
+            self.require_arity(name, values, r)
+            state = self.fresh.vector("def", r)
+            if name == "C":
+                body = self.game.legal(state, self.fresh)
+            else:
+                body = self.layers.layer(self.bound, name, state)
+            return self.state_bridge(values, state, body)
+        if name in {"M_L", "M_R"}:
+            self.require_arity(name, values, 2 * r)
+            source = self.fresh.vector("src", r)
+            target = self.fresh.vector("tgt", r)
+            body = self.game.move(name[2:], source, target, self.fresh)
+            equations = [variable == value for variable, value in zip(source + target, values)]
+            return z3.Exists(list(source + target), mk_and(equations + [body]))
+        if name in {"Rank_L", "Rank_R"}:
+            self.require_arity(name, values, r + 1)
+            state = self.fresh.vector("rnk", r)
+            rank_variable = self.fresh.variable("val")
+            body = self.layers.rank_relation(
+                self.bound, name[5:], state, rank_variable
+            )
+            equations = [variable == value for variable, value in zip(state, values[:r])]
+            equations.append(rank_variable == values[r])
+            return z3.Exists(list(state) + [rank_variable], mk_and(equations + [body]))
+        raise InputError(f"Unknown object predicate {name!r}")
+
+    @staticmethod
+    def require_arity(name: str, values: list, expected: int) -> None:
+        if len(values) != expected:
+            raise InputError(f"{name} expects {expected} terms, got {len(values)}")
+
+    def state_bridge(self, values: list, state: tuple, body):
+        equations = [variable == value for variable, value in zip(state, values)]
+        return z3.Exists(list(state), mk_and(equations + [body]))
+
+
+# --------------------------- Backend and uniform modes ---------------------------
+
+
+class Backend:
+    def __init__(self, default_timeout_ms: int | None = None) -> None:
+        if default_timeout_ms is not None and (
+            type(default_timeout_ms) is not int or default_timeout_ms < 0
+        ):
+            raise InputError("timeout_ms must be a nonnegative integer or null")
+        self.default_timeout_ms = default_timeout_ms
+
+    def check(self, formula, timeout_ms: int | None = None) -> dict:
+        timeout = self.default_timeout_ms if timeout_ms is None else timeout_ms
+        if timeout is not None and (type(timeout) is not int or timeout < 0):
+            raise InputError("timeout must be a nonnegative integer or null")
+        solver = z3.Solver()
+        if timeout:
+            solver.set("timeout", timeout)
+        solver.add(formula)
+        try:
+            answer = solver.check()
+            if answer == z3.sat:
+                status = "sat"
+            elif answer == z3.unsat:
+                status = "unsat"
+            else:
+                status = "unknown"
+            reason = solver.reason_unknown() if status == "unknown" else ""
+            return {"status": status, "reason": reason}
+        except z3.Z3Exception as exc:
+            return {"status": "backend_error", "reason": f"{type(exc).__name__}: {exc}"}
+
+
+def formula_digest(formula) -> dict:
+    text = formula.sexpr()
+    return {"length": len(text), "sha256": hashlib.sha256(text.encode()).hexdigest()}
+
+
+def decide_with_backend(backend, sentence, timeout_ms: int | None = None) -> dict:
+    """Always retain both raw checks; only a definite unsat side fixes truth."""
+    negative = backend.check(z3.Not(sentence), timeout_ms)
+    positive = backend.check(sentence, timeout_ms)
+    ns, ps = negative["status"], positive["status"]
+    if (ns == "unsat" and ps == "unsat") or (ns == "sat" and ps == "sat"):
+        status, truth = "BACKEND_ERROR", None
+    elif ns == "unsat":
+        status, truth = "TRUE", True
+    elif ps == "unsat":
+        status, truth = "FALSE", False
+    elif "backend_error" in {ns, ps}:
+        status, truth = "BACKEND_ERROR", None
+    else:
+        status, truth = "UNKNOWN", None
+    return {
+        "status": status, "truth": truth,
+        "negative_status": ns, "negative_reason": negative.get("reason", ""),
+        "positive_status": ps, "positive_reason": positive.get("reason", ""),
+    }
+
+
+class PBRDecider:
+    def __init__(self, game: Game, backend=None, timeout_ms: int | None = None) -> None:
+        self.game = game
+        self.backend = Backend() if backend is None else backend
+        if timeout_ms is not None and (type(timeout_ms) is not int or timeout_ms < 0):
+            raise InputError("timeout_ms must be a nonnegative integer or null")
+        self.timeout_ms = timeout_ms
+
+    def coverage(self, i: int, layers: LayerBuilder) -> tuple[bool | None, dict]:
+        sentence = layers.coverage(i)
+        raw = self.backend.check(z3.Not(sentence), self.timeout_ms)
+        if raw["status"] == "unsat":
+            holds: bool | None = True
+        elif raw["status"] == "sat":
+            holds = False
+        else:
+            holds = None
+        record = {
+            "layer": i, "holds": holds, "not_coverage": formula_digest(z3.Not(sentence)),
+            "raw": raw,
+        }
+        return holds, record
+
+    def run(
+        self,
+        formula_text: str,
+        bound: int | None = None,
+        search_limit: int | None = None,
+    ) -> dict:
+        result = {
+            "game": self.game.public_dict(), "formula": formula_text,
+            "mode": "known_bound" if bound is not None else "unknown_bound_promise",
+            "supplied_bound": bound, "search_limit": search_limit,
+            "selected_bound": None, "coverage": [], "translation": None,
+            "status": "UNKNOWN", "truth": None,
+        }
+        try:
+            sentence = parse_formula(formula_text)
+            validate_object_syntax(sentence, self.game.r)
+            variables = sorted(free_variables(sentence))
+            if variables:
+                raise InputError(f"Object sentence must be closed; free variables: {variables}")
+            if bound is not None and (type(bound) is not int or bound < 0):
+                raise InputError("bound must be a nonnegative integer or null")
+            if search_limit is not None and (
+                type(search_limit) is not int or search_limit < 0
+            ):
+                raise InputError("search_limit must be a nonnegative integer or null")
+            if bound is not None and search_limit is not None:
+                raise InputError("search_limit is available only in unknown-bound mode")
+
+            fresh = Fresh()
+            layers = LayerBuilder(self.game, fresh)
+            translator = ObjectTranslator(self.game, 0, fresh, layers)
+
+            if bound is not None:
+                holds, record = self.coverage(bound, layers)
+                result["coverage"].append(record)
+                if holds is False:
+                    result["status"] = "INVALID_BOUND"
+                    return result
+                if holds is None:
+                    result["status"] = (
+                        "BACKEND_ERROR" if record["raw"]["status"] == "backend_error" else "UNKNOWN"
+                    )
+                    return result
+                selected = bound
+            else:
+                i = 0
+                while search_limit is None or i < search_limit:
+                    holds, record = self.coverage(i, layers)
+                    result["coverage"].append(record)
+                    if holds is True:
+                        selected = i
+                        break
+                    if holds is None:
+                        result["status"] = (
+                            "BACKEND_ERROR" if record["raw"]["status"] == "backend_error" else "UNKNOWN"
+                        )
+                        return result
+                    i += 1
+                else:
+                    result["status"] = "SEARCH_LIMIT"
+                    return result
+
+            result["selected_bound"] = selected
+            translator.bound = selected
+            translated = translator.translate(sentence)
+            result["translation"] = formula_digest(translated)
+            decision = decide_with_backend(self.backend, translated, self.timeout_ms)
+            result.update(decision)
+            return result
+        except (ParseError, InputError) as exc:
+            result["status"] = "INVALID_INPUT"
+            result["truth"] = None
+            result["error"] = str(exc)
+            return result
+
+
+def decide_game(
+    game: Game,
+    formula: str,
+    bound: int | None = None,
+    search_limit: int | None = None,
+    timeout_ms: int | None = None,
+    backend=None,
+) -> dict:
+    try:
+        decider = PBRDecider(game, backend=backend, timeout_ms=timeout_ms)
+    except InputError as exc:
+        return {
+            "game": game.public_dict(), "formula": formula, "status": "INVALID_INPUT",
+            "truth": None, "error": str(exc), "coverage": [], "selected_bound": None,
+        }
+    return decider.run(formula, bound=bound, search_limit=search_limit)
+
+
+# ----------------------- Independent finite-state semantics -----------------------
+
+
+def direct_finite_ranks(states: tuple[int, ...], ml: set, mr: set) -> dict:
+    """Use only bounded alternating-path existence, not the candidate layers."""
+    successors = {"L": ml, "R": mr}
+    opposite = {"L": "R", "R": "L"}
+    memo: dict = {}
+
+    def has_path(state: int, player: str, length: int) -> bool:
+        if length == 0:
+            return True
+        key = (state, player, length)
+        if key not in memo:
+            memo[key] = any(
+                has_path(target, opposite[player], length - 1)
+                for source, target in successors[player]
+                if source == state
+            )
+        return memo[key]
+
+    cap = 2 * len(states) + 1
+    result = {}
+    for state in states:
+        for player in ("L", "R"):
+            if has_path(state, player, cap):
+                result[state, player] = None
+            else:
+                result[state, player] = max(
+                    length for length in range(cap) if has_path(state, player, length)
+                )
+    return result
+
+
+def direct_finite_winning(state: int, player: str, ml: set, mr: set, memo: dict) -> bool:
+    key = (state, player)
+    if key in memo:
+        return memo[key]
+    moves = [y for x, y in (ml if player == "L" else mr) if x == state]
+    if player == "L":
+        answer = any(direct_finite_winning(y, "R", ml, mr, memo) for y in moves)
+    else:
+        answer = all(direct_finite_winning(y, "L", ml, mr, memo) for y in moves)
+    memo[key] = answer
+    return answer
+
+
+def outcome_from_bits(a: bool, b: bool) -> str:
+    return {(True, True): "L", (False, False): "R", (True, False): "N", (False, True): "P"}[a, b]
+
+
+def finite_game(states: tuple[int, ...], ml: set, mr: set) -> Game:
+    c = " | ".join(f"x1 = {state}" for state in states) if states else "false"
+
+    def relation(edges: set) -> str:
+        return " | ".join(f"(x1 = {x} & y1 = {y})" for x, y in sorted(edges)) or "false"
+
+    return Game.from_strings(1, c, relation(ml), relation(mr))
+
+
+def closed_value_proven(expression, value: bool) -> bool:
+    """Decide a closed ground-layer formula; simplification alone is incomplete."""
+    if z3.simplify(expression).eq(z3.BoolVal(value)):
+        return True
+    solver = z3.Solver()
+    solver.add(expression != z3.BoolVal(value))
+    return solver.check() == z3.unsat
+
+
+def finite_regression(random_cases: int = 512) -> dict:
+    """Finite implementation evidence only; no general theorem is inferred."""
+    cases: list[tuple[tuple[int, ...], set, set]] = []
+    binary_edges = [(x, y) for x in (0, 1) for y in (0, 1)]
+    for lm in range(16):
+        for rm in range(16):
+            ml = {edge for bit, edge in enumerate(binary_edges) if lm & (1 << bit)}
+            mr = {edge for bit, edge in enumerate(binary_edges) if rm & (1 << bit)}
+            cases.append(((0, 1), ml, mr))
+    rng = random.Random(20261206)
+    quaternary_edges = [(x, y) for x in range(4) for y in range(4)]
+    for _ in range(random_cases):
+        ml = {edge for edge in quaternary_edges if rng.random() < 0.25}
+        mr = {edge for edge in quaternary_edges if rng.random() < 0.25}
+        cases.append((tuple(range(4)), ml, mr))
+
+    totals = {
+        "games": 0, "common_bound_games": 0, "infinite_rank_points": 0,
+        "rank_assertions": 0, "outcome_layer_assertions": 0,
+        "outcome_predicate_assertions": 0, "rank_relation_assertions": 0,
+    }
+
+    def check(expression, expected: bool, counter: str) -> None:
+        totals[counter] += 1
+        if not closed_value_proven(expression, expected):
+            raise AssertionError(f"Finite semantic mismatch or inconclusive check in {counter}")
+
+    for states, ml, mr in cases:
+        totals["games"] += 1
+        game = finite_game(states, ml, mr)
+        fresh = Fresh()
+        layers = LayerBuilder(game, fresh)
+        ranks = direct_finite_ranks(states, ml, mr)
+        cap = 2 * len(states) + 1
+        for state in states:
+            for player in ("L", "R"):
+                rank = ranks[state, player]
+                point = (z3.IntVal(state),)
+                if rank is None:
+                    totals["infinite_rank_points"] += 1
+                    check(layers.rank(cap, player, point), False, "rank_assertions")
+                    continue
+                check(layers.exact_rank(rank, player, point), True, "rank_assertions")
+                check(layers.rank(rank, player, point), True, "rank_assertions")
+                if rank > 0:
+                    check(layers.rank(rank - 1, player, point), False, "rank_assertions")
+
+        finite_values = [value for value in ranks.values() if value is not None]
+        if len(finite_values) != 2 * len(states):
+            continue
+        totals["common_bound_games"] += 1
+        bound = max(finite_values)
+        for state in states:
+            memo: dict = {}
+            a = direct_finite_winning(state, "L", ml, mr, memo)
+            b = direct_finite_winning(state, "R", ml, mr, memo)
+            outcome = outcome_from_bits(a, b)
+            point = (z3.IntVal(state),)
+            check(layers.layer(bound, "A", point), a, "outcome_layer_assertions")
+            check(layers.layer(bound, "B", point), b, "outcome_layer_assertions")
+            for name in ("L", "R", "N", "P"):
+                check(
+                    layers.outcome(bound, name, point), name == outcome,
+                    "outcome_predicate_assertions",
+                )
+            for player in ("L", "R"):
+                rank = ranks[state, player]
+                check(
+                    layers.rank_relation(bound, player, point, z3.IntVal(rank)),
+                    True, "rank_relation_assertions",
+                )
+                check(
+                    layers.rank_relation(bound, player, point, z3.IntVal(bound + 1)),
+                    False, "rank_relation_assertions",
+                )
+    totals["fixed_seed"] = 20261206
+    totals["exhaustive_two_state_games"] = 256
+    totals["pseudorandom_four_state_games"] = random_cases
+    totals["edge_probability"] = "1/4"
+    totals["evidence_level"] = "finite_implementation_check_not_general_proof"
+    return totals
+
+
+# ----------------------------- Analytic game suite -----------------------------
+
+
+def analytic_games() -> dict[str, Game]:
+    games = {
+        "A0": Game.from_strings(1, "false", "false", "false"),
+        "A1": Game.from_strings(1, "x1 >= 0", "false", "false"),
+        "A2": Game.from_strings(
+            1, "0 <= x1 & x1 <= 3",
+            "(x1 = 1 | x1 = 3) & y1 = 0",
+            "(x1 = 2 | x1 = 3) & y1 = 0",
+        ),
+        "A3": Game.from_strings(
+            1, "0 <= x1 & x1 <= 2",
+            "(x1 = 1 & y1 = 0) | (x1 = 2 & y1 = 1)",
+            "(x1 = 1 & y1 = 0) | (x1 = 2 & y1 = 1)",
+        ),
+        "A4": Game.from_strings(
+            2,
+            "(x1 = 0 & x2 = 0) | (x1 = 1 & x2 >= 0) | (x1 = 2 & x2 = 0)",
+            "x1 = 1 & x2 >= 0 & y1 = 2 & y2 = 0",
+            "x1 = 0 & x2 = 0 & y1 = 1 & y2 >= 0",
+        ),
+        "A5": Game.from_strings(
+            1, "0 <= x1 & x1 <= 1",
+            "(x1 = 0 & y1 = 1) | (x1 = 1 & y1 = 0)", "false",
+        ),
+        "A6": Game.from_strings(
+            1, "x1 >= 0",
+            "x1 >= 1 & equiv(2,x1,1) & y1 = x1 - 1",
+            "x1 >= 2 & equiv(2,x1,0) & y1 = x1 - 1",
+        ),
+        "A7": Game.from_strings(
+            1, "x1 = -1 | x1 >= 0",
+            "(x1 >= 1 & equiv(2,x1,1) & y1 = x1 - 1) | "
+            "(x1 = -1 & y1 >= 0 & equiv(2,y1,0))",
+            "x1 >= 2 & equiv(2,x1,0) & y1 = x1 - 1",
+        ),
+        "A8": Game.from_strings(1, "x1 = 0", "x1 = 0 & y1 = 0", "x1 = 0 & y1 = 0"),
+    }
+    return games
+
+
+# ------------------------- Adversarial self-test driver -------------------------
+
+
+class ScriptedBackend:
+    """Status-channel oracle only; it never supplies mathematical evidence."""
+
+    def __init__(self, answers: list) -> None:
+        self.answers = list(answers)
+        self.calls: list[dict] = []
+
+    def check(self, formula, timeout_ms: int | None = None) -> dict:
+        self.calls.append({"digest": formula_digest(formula), "timeout_ms": timeout_ms})
+        if not self.answers:
+            raise AssertionError("Unexpected backend call")
+        answer = self.answers.pop(0)
+        if isinstance(answer, str):
+            return {"status": answer, "reason": f"scripted_{answer}"}
+        return {"status": answer[0], "reason": answer[1]}
+
+
+def state_specification(state: int, outcome: str, rank_l: int, rank_r: int) -> str:
+    clauses = [f"Out_{outcome}({state})", f"Rank_L({state},{rank_l})",
+               f"Rank_R({state},{rank_r})"]
+    clauses.extend(f"not Out_{name}({state})" for name in "LRNP" if name != outcome)
+    return "(" + " & ".join(clauses) + ")"
+
+
+def analytic_regression(games: dict[str, Game]) -> dict:
+    records: list[dict] = []
+
+    def case(
+        name: str,
+        game: str,
+        formula: str,
+        status: str,
+        truth: bool | None,
+        bound: int | None = None,
+        search_limit: int | None = None,
+        selected_bound: int | None = None,
+    ) -> None:
+        result = decide_game(games[game], formula, bound=bound, search_limit=search_limit)
+        assert result["status"] == status, (name, result)
+        assert result["truth"] is truth, (name, result)
+        if truth is not None:
+            assert result["translation"] is not None, (name, result)
+        else:
+            assert result["translation"] is None, (name, result)
+        if selected_bound is not None:
+            assert result["selected_bound"] == selected_bound, (name, result)
+        records.append({"name": name, "game": game, "result": result})
+
+    # A0: empty legal-state set, but nonempty integer first-order domain.
+    case("A0_no_legal_states", "A0", "forall x. not C(x)", "TRUE", True, 0, selected_bound=0)
+    case("A0_empty_outcomes", "A0", "exists x. Out_P(x)", "FALSE", False, 0, selected_bound=0)
+    case("A0_nonempty_integer_domain", "A0", "exists x. x = x", "TRUE", True, 0, selected_bound=0)
+    case("A0_empty_rank_relations", "A0", "forall x. forall u. not Rank_L(x,u)",
+         "TRUE", True, 0, selected_bound=0)
+
+    # A1: all states are terminal and previous-player wins.
+    case("A1_all_previous_player", "A1", "forall x. (x >= 0 -> Out_P(x))",
+         "TRUE", True, 0, selected_bound=0)
+    case("A1_exact_zero_ranks", "A1",
+         "forall x. (x >= 0 -> (Rank_L(x,0) & Rank_R(x,0)))",
+         "TRUE", True, None, 1, 0)
+    case("A1_no_left_outcome", "A1", "exists x. Out_L(x)", "FALSE", False, 0, selected_bound=0)
+
+    # A2: complete outcome/rank table, not merely four positive examples.
+    a2_table = [(0, "P", 0, 0), (1, "L", 1, 0), (2, "R", 0, 1), (3, "N", 1, 1)]
+    for state, outcome, rank_l, rank_r in a2_table:
+        case(f"A2_state_{state}_full_specification", "A2",
+             state_specification(state, outcome, rank_l, rank_r),
+             "TRUE", True, 1, selected_bound=1)
+    case("A2_unknown_bound_finds_one", "A2", "Out_L(1)", "TRUE", True,
+         None, 3, 1)
+
+    # A3: nonterminal P at state 2 and the complete three-state table.
+    a3_table = [(0, "P", 0, 0), (1, "N", 1, 1), (2, "P", 2, 2)]
+    for state, outcome, rank_l, rank_r in a3_table:
+        case(f"A3_state_{state}_full_specification", "A3",
+             state_specification(state, outcome, rank_l, rank_r),
+             "TRUE", True, 2, selected_bound=2)
+    case("A3_state_two_has_a_move", "A3", "M_L(2,1) & M_R(2,1) & Out_P(2)",
+         "TRUE", True, 2, selected_bound=2)
+
+    # A4: infinite Right branching, two-dimensional terms and relations.
+    case("A4_root_previous_player", "A4", "Out_P(0,0)", "TRUE", True, 2, selected_bound=2)
+    case("A4_all_intermediates_left", "A4", "forall n. (n >= 0 -> Out_L(1,n))",
+         "TRUE", True, 2, selected_bound=2)
+    case("A4_root_exact_right_rank", "A4", "Rank_R(0,0,2) & not Rank_R(0,0,1)",
+         "TRUE", True, 2, selected_bound=2)
+    case("A4_all_right_successors", "A4", "forall n. (n >= 0 -> M_R(0,0,1,n))",
+         "TRUE", True, None, 4, 2)
+    case("A4_illegal_state_has_no_outcome", "A4", "Out_P(0,1)", "FALSE", False, 2, selected_bound=2)
+
+    # A5: two-way Left edges do not create an infinite strictly alternating play.
+    case("A5_left_outcomes_despite_union_cycle", "A5",
+         "forall x. ((0 <= x & x <= 1) -> Out_L(x))", "TRUE", True, 1, selected_bound=1)
+    case("A5_exact_alternating_ranks", "A5",
+         "Rank_L(0,1) & Rank_R(0,0) & Rank_L(1,1) & Rank_R(1,0)",
+         "TRUE", True, 1, selected_bound=1)
+
+    # A6--A8: outside the promise, never turn truncated search into a truth value.
+    case("A6_bound_three_invalid", "A6", "true", "INVALID_BOUND", None, 3)
+    case("A6_search_limit", "A6", "true", "SEARCH_LIMIT", None, None, 4)
+    case("A7_termination_is_not_bounded_rank", "A7", "true", "SEARCH_LIMIT", None, None, 4)
+    case("A8_self_loops_search_limit", "A8", "true", "SEARCH_LIMIT", None, None, 3)
+
+    # A9: a locally true atom cannot bypass failed common coverage.
+    case("A9_invalid_bound_precedes_local_truth", "A2", "Out_L(1)",
+         "INVALID_BOUND", None, 0)
+
+    # A10: actual object atoms, compound terms, canonical names and quantifier shadowing.
+    case("A10_capture_result_atom", "A2", "forall y. (Out_L(y+1) <-> y = 0)",
+         "TRUE", True, 1, selected_bound=1)
+    case("A10_capture_rank_atom", "A2",
+         "forall y1. (Rank_R(y1+2,1) <-> (y1 = 0 | y1 = 1))",
+         "TRUE", True, 1, selected_bound=1)
+    case("A10_same_name_shadowing_true", "A2", "forall u. exists u. Out_L(u)",
+         "TRUE", True, 1, selected_bound=1)
+    case("A10_same_name_shadowing_false", "A2", "exists u. forall u. Out_L(u)",
+         "FALSE", False, 1, selected_bound=1)
+
+    # A11: guards, exhaustion, pairwise disjointness and quantifier alternation.
+    outcome_union = "Out_L(x) | Out_R(x) | Out_N(x) | Out_P(x)"
+    case("A11_exact_legal_coverage", "A2",
+         f"forall x. ((0 <= x & x <= 3) <-> ({outcome_union}))",
+         "TRUE", True, 1, selected_bound=1)
+    pairs = [("L", "R"), ("L", "N"), ("L", "P"),
+             ("R", "N"), ("R", "P"), ("N", "P")]
+    disjoint = " & ".join(f"not (Out_{a}(x) & Out_{b}(x))" for a, b in pairs)
+    case("A11_pairwise_disjoint", "A2", f"forall x. ({disjoint})",
+         "TRUE", True, 1, selected_bound=1)
+    illegal_guard = " & ".join(f"not Out_{name}(x)" for name in "LRNP")
+    case("A11_illegal_states_excluded", "A2",
+         f"forall x. ((x < 0 | x > 3) -> ({illegal_guard}))",
+         "TRUE", True, 1, selected_bound=1)
+    case("A11_rank_relation_legal_guard", "A2",
+         "forall x. forall u. ((x < 0 | x > 3) -> (not Rank_L(x,u) & not Rank_R(x,u)))",
+         "TRUE", True, 1, selected_bound=1)
+    case("A11_quantifier_alternation_false", "A2",
+         "forall u. exists v. (v = u & Out_L(v))", "FALSE", False, 1, selected_bound=1)
+    case("A11_compound_term_probe", "A2", "forall u. (Out_L(u+1) <-> u = 0)",
+         "TRUE", True, 1, selected_bound=1)
+
+    for record in records:
+        result = record["result"]
+        if result["status"] == "INVALID_BOUND":
+            assert result["coverage"] and result["coverage"][-1]["holds"] is False
+        if result["status"] == "SEARCH_LIMIT":
+            assert result["coverage"]
+            assert all(item["holds"] is False for item in result["coverage"])
+    return {"case_count": len(records), "cases": records}
+
+
+def capture_control_probe() -> dict:
+    """Compare correct alpha-renaming with the known false textual-substitution control."""
+    external = z3.Int("capture_y")
+    template = parse_formula("exists y. y = x")
+    correct_body = compile_pure(template, {"x": external + 1}, Fresh())
+    correct = z3.ForAll([external], correct_body)
+    naive = z3.Exists([external], external == external + 1)
+    backend = Backend()
+    correct_result = decide_with_backend(backend, correct)
+    naive_result = decide_with_backend(backend, naive)
+    assert correct_result["status"] == "TRUE" and correct_result["truth"] is True
+    assert naive_result["status"] == "FALSE" and naive_result["truth"] is False
+    return {
+        "correct": {"formula": formula_digest(correct), "decision": correct_result},
+        "naive_textual_control": {"formula": formula_digest(naive), "decision": naive_result},
+        "note": "The false control is deliberate and is not an implementation failure.",
+    }
+
+
+def backend_channel_regression() -> dict:
+    combinations = [
+        ("negative_unsat_positive_unknown", ["unsat", "unknown"], "TRUE", True),
+        ("negative_unknown_positive_unsat", ["unknown", "unsat"], "FALSE", False),
+        ("both_unknown", ["unknown", "unknown"], "UNKNOWN", None),
+        ("negative_error_positive_unknown", ["backend_error", "unknown"], "BACKEND_ERROR", None),
+        ("decisive_true_other_error", ["unsat", "backend_error"], "TRUE", True),
+        ("decisive_false_other_error", ["backend_error", "unsat"], "FALSE", False),
+        ("both_unsat_inconsistent", ["unsat", "unsat"], "BACKEND_ERROR", None),
+        ("both_sat_inconsistent", ["sat", "sat"], "BACKEND_ERROR", None),
+        ("negative_sat_positive_unknown", ["sat", "unknown"], "UNKNOWN", None),
+        ("negative_unknown_positive_sat", ["unknown", "sat"], "UNKNOWN", None),
+        ("ordinary_true", ["unsat", "sat"], "TRUE", True),
+        ("ordinary_false", ["sat", "unsat"], "FALSE", False),
+    ]
+    records = []
+    sentence = z3.BoolVal(True)
+    for name, answers, status, truth in combinations:
+        backend = ScriptedBackend(answers)
+        result = decide_with_backend(backend, sentence)
+        assert result["status"] == status and result["truth"] is truth, (name, result)
+        assert len(backend.calls) == 2 and not backend.answers
+        records.append({"name": name, "scripted_statuses": answers, "result": result})
+    return {"case_count": len(records), "cases": records,
+            "evidence_level": "scripted_status_channel_test_only"}
+
+
+def coverage_channel_regression(games: dict[str, Game]) -> dict:
+    records = []
+
+    def run(name: str, answers: list, bound: int | None, search_limit: int | None,
+            status: str, truth: bool | None, expected_calls: int) -> None:
+        backend = ScriptedBackend(answers)
+        result = decide_game(games["A2"], "Out_L(1)", bound=bound,
+                             search_limit=search_limit, backend=backend)
+        assert result["status"] == status and result["truth"] is truth, (name, result)
+        assert len(backend.calls) == expected_calls and not backend.answers, (name, result)
+        if status in {"UNKNOWN", "BACKEND_ERROR", "SEARCH_LIMIT"}:
+            assert result["translation"] is None
+        records.append({"name": name, "scripted_statuses": answers, "result": result,
+                        "backend_call_count": len(backend.calls)})
+
+    run("coverage_unknown_is_not_invalid_bound", ["unknown"], 1, None, "UNKNOWN", None, 1)
+    run("coverage_error_is_not_invalid_bound", ["backend_error"], 1, None,
+        "BACKEND_ERROR", None, 1)
+    run("zero_search_limit_makes_no_backend_call", [], None, 0, "SEARCH_LIMIT", None, 0)
+    run("unknown_bound_then_decisive_truth", ["sat", "unsat", "unsat", "unknown"],
+        None, 3, "TRUE", True, 4)
+    assert records[-1]["result"]["selected_bound"] == 1
+    return {"case_count": len(records), "cases": records,
+            "evidence_level": "scripted_status_channel_test_only"}
+
+
+def invalid_input_regression(games: dict[str, Game]) -> dict:
+    bad_sentences = [
+        ("unknown_predicate", "NoSuch(1)", 1, None),
+        ("outcome_arity_zero", "Out_L()", 1, None),
+        ("outcome_arity_two", "Out_L(1,2)", 1, None),
+        ("rank_arity", "Rank_L(1)", 1, None),
+        ("move_arity", "M_L(0,0,0)", 1, None),
+        ("equivalence_modulus_one", "equiv(1,1,1)", 1, None),
+        ("equivalence_nonliteral_modulus", "forall q. equiv(q,1,1)", 1, None),
+        ("general_multiplication_in_term", "exists u. u*u = 1", 1, None),
+        ("general_multiplication_in_atom", "forall u. Out_L(u*u)", 1, None),
+        ("unclosed_atom", "Out_L(1", 1, None),
+        ("empty_formula", "", 1, None),
+        ("free_variable", "Out_L(u)", 1, None),
+        ("negative_bound", "true", -1, None),
+        ("negative_search_limit", "true", None, -1),
+        ("bound_and_search_limit", "true", 1, 1),
+    ]
+    records = []
+    for name, formula, bound, search_limit in bad_sentences:
+        backend = ScriptedBackend([])
+        result = decide_game(games["A2"], formula, bound=bound,
+                             search_limit=search_limit, backend=backend)
+        assert result["status"] == "INVALID_INPUT" and result["truth"] is None, (name, result)
+        assert result["coverage"] == [] and not backend.calls, (name, result)
+        records.append({"name": name, "formula": formula, "result": result,
+                        "backend_call_count": 0})
+
+    bad_games = [
+        ("zero_dimension", lambda: Game.from_strings(0, "true", "true", "true")),
+        ("non_lia_game_predicate", lambda: Game.from_strings(1, "Out_L(x1)", "false", "false")),
+        ("noncanonical_game_variable", lambda: Game.from_strings(1, "z1 = 0", "false", "false")),
+        ("game_general_multiplication", lambda: Game.from_strings(1, "x1*x1 = 0", "false", "false")),
+        ("game_bad_equivalence", lambda: Game.from_strings(1, "equiv(1,x1,0)", "false", "false")),
+        ("game_json_extra_field", lambda: Game.from_dict(
+            {"r": 1, "C": "true", "T_L": "false", "T_R": "false", "extra": 0})),
+    ]
+    game_records = []
+    for name, constructor in bad_games:
+        try:
+            constructor()
+        except (ParseError, InputError) as exc:
+            game_records.append({"name": name, "rejected": True,
+                                 "error_type": type(exc).__name__, "error": str(exc)})
+        else:
+            raise AssertionError(f"Invalid game accepted: {name}")
+    return {"sentence_case_count": len(records), "sentence_cases": records,
+            "game_case_count": len(game_records), "game_cases": game_records,
+            "all_sentence_errors_preceded_coverage": True}
+
+
+def actual_timeout_probe(games: dict[str, Game]) -> dict:
+    """One real 1 ms backend probe; its observed result is never replaced by a script."""
+    result = decide_game(games["A6"], "true", bound=24, timeout_ms=1)
+    assert result["status"] in {"UNKNOWN", "BACKEND_ERROR", "INVALID_BOUND"}, result
+    assert result["truth"] is None and result["translation"] is None, result
+    reasons = " ".join(item["raw"].get("reason", "") for item in result["coverage"])
+    observed = result["status"] == "UNKNOWN" and "timeout" in reasons.lower()
+    return {"probe": "A6, known bound 24, solver timeout 1 ms", "result": result,
+            "timeout_observed": observed,
+            "note": "A fast non-timeout result would be retained rather than fabricated."}
+
+
+def run_self_test(random_cases: int = 512) -> dict:
+    if type(random_cases) is not int or random_cases < 0:
+        raise InputError("random_cases must be a nonnegative integer")
+    games = analytic_games()
+    log = {
+        "schema": "L3-C-PBR-R3-SELFTEST-V1",
+        "environment": {"python": platform.python_version(), "z3": z3.get_version_string()},
+        "scope": "implementation and adversarial tests; not a general proof or external review",
+        "analytic": analytic_regression(games),
+        "capture_control": capture_control_probe(),
+        "backend_channels": backend_channel_regression(),
+        "coverage_channels": coverage_channel_regression(games),
+        "invalid_inputs": invalid_input_regression(games),
+        "finite_semantics": finite_regression(random_cases=random_cases),
+        "actual_timeout": actual_timeout_probe(games),
+    }
+    log["summary"] = {
+        "analytic_cases": log["analytic"]["case_count"],
+        "backend_channel_cases": log["backend_channels"]["case_count"],
+        "coverage_channel_cases": log["coverage_channels"]["case_count"],
+        "invalid_sentence_cases": log["invalid_inputs"]["sentence_case_count"],
+        "invalid_game_cases": log["invalid_inputs"]["game_case_count"],
+        "finite_games": log["finite_semantics"]["games"],
+        "finite_common_bound_games": log["finite_semantics"]["common_bound_games"],
+        "actual_timeout_observed": log["actual_timeout"]["timeout_observed"],
+    }
+    log["self_test"] = "PASS"
+    log["status_boundary"] = {
+        "round_3_mathematical_completion_not_inferred": True,
+        "local_L3_not_awarded": True,
+        "external_refereeing_not_performed": True,
+        "paper_originality_not_established": True,
+    }
+    return log
+
+
+def write_json(path: str | Path, data: dict) -> None:
+    text = json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+    Path(path).write_text(text, encoding="utf-8")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--game", help="JSON file containing exactly r, C, T_L and T_R")
+    parser.add_argument("--formula", help="closed object-language sentence")
+    parser.add_argument("--bound", type=int, help="known common alternating-rank bound")
+    parser.add_argument("--search-limit", type=int, help="number of coverage layers in promise mode")
+    parser.add_argument("--timeout-ms", type=int, help="per-call Z3 timeout; 0 means no timeout")
+    parser.add_argument("--self-test", action="store_true", help="run the full adversarial suite")
+    parser.add_argument("--finite-random-cases", type=int, default=512,
+                        help="pseudorandom four-state cases in self-test (default: 512)")
+    parser.add_argument("--log", help="write deterministic JSON to this path")
+    args = parser.parse_args(argv)
+
+    if args.self_test:
+        if args.game is not None or args.formula is not None:
+            parser.error("--self-test cannot be combined with --game or --formula")
+        log = run_self_test(random_cases=args.finite_random_cases)
+        if args.log:
+            write_json(args.log, log)
+            print(json.dumps({"self_test": log["self_test"], "summary": log["summary"]},
+                             ensure_ascii=False, sort_keys=True))
+        else:
+            print(json.dumps(log, ensure_ascii=False, sort_keys=True, indent=2))
+        return 0
+
+    if args.game is None or args.formula is None:
+        parser.error("provide --game and --formula, or use --self-test")
+    try:
+        data = json.loads(Path(args.game).read_text(encoding="utf-8"))
+        game = Game.from_dict(data)
+        result = decide_game(game, args.formula, bound=args.bound,
+                             search_limit=args.search_limit, timeout_ms=args.timeout_ms)
+    except (OSError, json.JSONDecodeError, ParseError, InputError) as exc:
+        result = {"status": "INVALID_INPUT", "truth": None, "coverage": [],
+                  "selected_bound": None, "translation": None,
+                  "error": f"{type(exc).__name__}: {exc}"}
+    if args.log:
+        write_json(args.log, result)
+    print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
