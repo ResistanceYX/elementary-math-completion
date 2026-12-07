@@ -1,0 +1,194 @@
+{
+  "date": "2026-12-06",
+  "direction_en": "Full First-Order Theory of Four Outcome Classes for Fixed Finite Partizan Subtraction Games",
+  "direction_zh": "固定有限有偏减法集博弈的四结果类完整一阶理论",
+  "environment": {
+    "python": "3.12.12",
+    "z3": "5.5.0"
+  },
+  "independent_clean_reruns": [
+    {
+      "byte_identical_to_frozen_log": true,
+      "round": "ROUND_2",
+      "sha256": "55d8c6ec7b9d14500ef5bab496a95c05f3186d7a159947a975021eb0051f1ecf"
+    },
+    {
+      "byte_identical_to_frozen_log": true,
+      "round": "ROUND_3",
+      "sha256": "09a5af6336e08248dc82c728bbd308a6ee7c51949b275032089b00586de01608"
+    },
+    {
+      "byte_identical_to_frozen_log": true,
+      "round": "ROUND_4",
+      "sha256": "bd7c24be4c6e5e703e2bcccf05cdb4ca3d197c545a782c7d28d3da56213329b4"
+    }
+  ],
+  "integrity": {
+    "bytecode_writes_disabled_for_reruns": true,
+    "generated_pycache_removed": true,
+    "pre_round_5_historical_files_unchanged": 99
+  },
+  "internal_code": "L3-C-PS",
+  "pre_round_5_artifacts": [
+    {
+      "bytes": 20186,
+      "path": "形式规格与候选定理·Formal Specification and Candidate Theorems.md",
+      "role": "FROZEN_FORMAL_SPECIFICATION",
+      "sha256": "a041d775c05f8db58df10ebb584da6a087d9ac63049bff61df09880b491fccbf"
+    },
+    {
+      "bytes": 21060,
+      "path": "第一轮文献与形式化审计·Round 1 Literature and Formalization Audit.md",
+      "role": "LITERATURE_AND_FORMALIZATION_BOUNDARY",
+      "sha256": "0fc9892bc5cde6608c8075fe0878ce0f926950f8e58a6d2b6eaf14dab0029122"
+    },
+    {
+      "bytes": 31641,
+      "path": "第二轮完整证明·Round 2 Complete Proof.md",
+      "role": "GENERAL_MATHEMATICAL_PROOF",
+      "sha256": "12369d7327af21a75dd8bb146359386e280ddbb2e71de6bedc86469b8e35c6c1"
+    },
+    {
+      "bytes": 20163,
+      "path": "第三轮统一判定器实现与验证·Round 3 Uniform Decider Implementation and Verification.md",
+      "role": "UNIFORM_IMPLEMENTATION_RECORD",
+      "sha256": "75ad9ae0833b244499fdedb1e7bc479eec4c37426a6f54dc79c1524cd1d61e6c"
+    },
+    {
+      "bytes": 17742,
+      "path": "第四轮对抗性证明与实现审计·Round 4 Adversarial Proof and Implementation Audit.md",
+      "role": "ADVERSARIAL_AUDIT_RECORD",
+      "sha256": "900fa3fa106f3b0959e94d573b0fb20c938c8bd5ccd5b713f6e8bdc889934bf6"
+    },
+    {
+      "bytes": 8841,
+      "path": "验证·Verification/第一轮核验记录·Round 1 Verification Log.json",
+      "role": "FINITE_VERIFICATION_EVIDENCE",
+      "sha256": "d8096e56ae7d1577ed9a02597ecc2d11f300ff6101cfa0b808837b1f09db610b"
+    },
+    {
+      "bytes": 13335,
+      "path": "验证·Verification/第二轮独立语义与翻译核验器·Round 2 Independent Semantic and Translation Auditor.txt",
+      "role": "FINITE_VERIFICATION_EVIDENCE",
+      "sha256": "bdbeb05e4580586fd778c9e2fdb1c324bc0f7a4915617b132494a33a316444d6"
+    },
+    {
+      "bytes": 16208,
+      "path": "验证·Verification/第二轮独立语义与翻译核验记录·Round 2 Independent Semantic and Translation Audit Log.json",
+      "role": "FINITE_VERIFICATION_EVIDENCE",
+      "sha256": "55d8c6ec7b9d14500ef5bab496a95c05f3186d7a159947a975021eb0051f1ecf"
+    },
+    {
+      "bytes": 39590,
+      "path": "验证·Verification/第三轮统一判定器与对抗测试·Round 3 Uniform Decider and Adversarial Tests.txt",
+      "role": "FINITE_VERIFICATION_EVIDENCE",
+      "sha256": "caad34e2799ebc83be74018966d414d841446bc738fe999751a14099937cd980"
+    },
+    {
+      "bytes": 808509,
+      "path": "验证·Verification/第三轮统一判定器与对抗测试记录·Round 3 Uniform Decider and Adversarial Test Log.json",
+      "role": "FINITE_VERIFICATION_EVIDENCE",
+      "sha256": "09a5af6336e08248dc82c728bbd308a6ee7c51949b275032089b00586de01608"
+    },
+    {
+      "bytes": 27064,
+      "path": "验证·Verification/第四轮对抗性复核器·Round 4 Adversarial Auditor.txt",
+      "role": "FINITE_VERIFICATION_EVIDENCE",
+      "sha256": "8be1f6a8e78b68630ade4e2c0dd204662d1067f96a62f03d0ff92d00b072074f"
+    },
+    {
+      "bytes": 1679767,
+      "path": "验证·Verification/第四轮对抗性复核记录·Round 4 Adversarial Audit Log.json",
+      "role": "FINITE_VERIFICATION_EVIDENCE",
+      "sha256": "bd7c24be4c6e5e703e2bcccf05cdb4ca3d197c545a782c7d28d3da56213329b4"
+    },
+    {
+      "bytes": 1680430,
+      "path": "验证·Verification/第四轮250毫秒压力测试中间记录·Round 4 250ms Stress Intermediate Log.json",
+      "role": "FINITE_VERIFICATION_EVIDENCE",
+      "sha256": "66cfe7a93e3f6cd1852cfd3973e93e506405b439e31da49a7bb81c700ef7357c"
+    }
+  ],
+  "schema": "PS-R5-FINAL-COMPREHENSIVE-AUDIT-1",
+  "scoped_l3_decision": {
+    "finite_implementation_and_adversarial_evidence": [
+      "第三轮统一判定器实现与验证·Round 3 Uniform Decider Implementation and Verification.md",
+      "第四轮对抗性证明与实现审计·Round 4 Adversarial Proof and Implementation Audit.md"
+    ],
+    "general_proof": "第二轮完整证明·Round 2 Complete Proof.md",
+    "language": "First-order language over natural numbers with 0, 1, addition, strict order, and four unary outcome predicates L, R, N, P",
+    "not_extended_to": [
+      "entire L3-C",
+      "B1 global L3",
+      "L4",
+      "Conway values or canonical forms",
+      "partizan disjunctive sums",
+      "variable heap lists",
+      "infinite rulesets",
+      "misere or loopy play",
+      "strategy synthesis"
+    ],
+    "object": "Single heaps n in natural numbers with fixed finite positive-integer partizan subtraction sets, either or both possibly empty",
+    "result": "SCOPED_L3_PASS",
+    "supported_conclusions": [
+      "paired recurrence and uniqueness",
+      "sound finite repeated-window certificates",
+      "exact Presburger definitions of all four outcome predicates",
+      "capture-avoiding truth-preserving translation",
+      "decidable complete first-order theory",
+      "uniform terminating meta-algorithm for every valid ruleset pair and closed sentence"
+    ]
+  },
+  "status": {
+    "entire_l3_c": "L3_C_NOT_CLOSED",
+    "external_peer_review": "EXTERNAL_PEER_REVIEW_NOT_CONDUCTED",
+    "l4": "L4_NOT_CLAIMED",
+    "packaging": "ROUND_6_PACKAGING_NOT_STARTED",
+    "paper_originality": "PAPER_ORIGINALITY_NOT_ESTABLISHED",
+    "paper_q3_plus": "PAPER_Q3_PLUS_STANDALONE_NOT_SUPPORTED",
+    "round_5": "ROUND_5_COMPLETE",
+    "scoped_l3": "L3_C_PS_SCOPED_L3_PASS",
+    "zip": "ZIP_NOT_CREATED"
+  },
+  "verification_summary": {
+    "overlapping_test_counts_are_not_advertised_as_unique_theorem_evidence": true,
+    "round_2": {
+      "direct_semantic_comparisons": 2112,
+      "naive_capture_truth": true,
+      "ordered_rule_pairs": 64,
+      "predicate_checks": 8448,
+      "result": "PASS",
+      "targeted_sentences": 8
+    },
+    "round_3": {
+      "direct_semantic_comparisons": 2112,
+      "false": 1557,
+      "forged_certificates_rejected": 13,
+      "malformed_inputs_rejected": 9,
+      "ordered_rule_pairs": 64,
+      "ordinary_unknown": 0,
+      "predicate_checks": 8448,
+      "sentences": 2326,
+      "timeout_probe": "UNKNOWN",
+      "true": 769
+    },
+    "round_4": {
+      "direct_semantic_comparisons": 13262,
+      "false": 1805,
+      "forged_certificates_rejected": 2239,
+      "malformed_inputs_rejected": 22,
+      "ordered_rule_pairs": 320,
+      "parser_roundtrips": 1024,
+      "predicate_checks": 53048,
+      "sentences": 3665,
+      "true": 1860,
+      "unknown": 0,
+      "valid_nonminimal_certificates": 638
+    },
+    "round_4_intermediate_stress": {
+      "log_sha256": "66cfe7a93e3f6cd1852cfd3973e93e506405b439e31da49a7bb81c700ef7357c",
+      "solver_timeout_ms": 250,
+      "unknown_results_preserved": 3
+    }
+  }
+}

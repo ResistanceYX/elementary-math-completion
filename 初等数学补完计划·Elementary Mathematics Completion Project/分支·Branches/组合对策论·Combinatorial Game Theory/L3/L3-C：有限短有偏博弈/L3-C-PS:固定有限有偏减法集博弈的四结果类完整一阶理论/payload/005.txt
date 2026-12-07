@@ -1,0 +1,390 @@
+#!/usr/bin/env python3
+"""Round 2 finite adversarial auditor for L3-C-PS.
+
+The direct game solver uses alternating-play semantics only. The certificate
+and predicate paths are checked against it. No finite result is promoted to a
+general theorem. Z3 statuses are recorded verbatim; unknown is never converted
+to a Boolean answer.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import itertools
+import json
+import platform
+from pathlib import Path
+
+import z3
+
+OUTCOME = {
+    (True, True): "L",
+    (False, False): "R",
+    (True, False): "N",
+    (False, True): "P",
+}
+
+
+def direct_outcome(sl: frozenset[int], sr: frozenset[int], n: int) -> str:
+    """Return the outcome by direct left_wins(position, player-to-move)."""
+    memo: dict[tuple[int, str], bool] = {}
+
+    def left_wins(k: int, turn: str) -> bool:
+        key = (k, turn)
+        if key in memo:
+            return memo[key]
+        legal = [s for s in (sl if turn == "L" else sr) if s <= k]
+        if turn == "L":
+            answer = bool(legal) and any(left_wins(k - s, "R") for s in legal)
+        else:
+            answer = (not legal) or all(left_wins(k - s, "L") for s in legal)
+        memo[key] = answer
+        return answer
+
+    return OUTCOME[(left_wins(n, "L"), left_wins(n, "R"))]
+
+
+def recurrent_sequence(
+    sl: frozenset[int], sr: frozenset[int], last: int
+) -> tuple[list[str], list[bool], list[bool]]:
+    outcomes: list[str] = []
+    av: list[bool] = []
+    bv: list[bool] = []
+    for n in range(last + 1):
+        a = any(bv[n - s] for s in sl if s <= n)
+        b = all(av[n - s] for s in sr if s <= n)
+        av.append(a)
+        bv.append(b)
+        outcomes.append(OUTCOME[(a, b)])
+    return outcomes, av, bv
+
+
+def make_certificate(sl: frozenset[int], sr: frozenset[int]) -> dict:
+    if not sl and not sr:
+        return {"M": 0, "N": 0, "p": 1, "table": ["P"], "special": "BOTH_EMPTY"}
+
+    m = max(sl | sr)
+    outcomes, _, _ = recurrent_sequence(sl, sr, m - 1)
+    seen: dict[tuple[str, ...], int] = {}
+    i = 0
+    while True:
+        assert len(outcomes) == i + m
+        window = tuple(outcomes[i : i + m])
+        if window in seen:
+            n = seen[window]
+            p = i - n
+            assert len(outcomes) == n + p + m
+            return {
+                "M": m,
+                "N": n,
+                "p": p,
+                "table": outcomes,
+                "special": None,
+                "repeated_windows": [list(window), list(window)],
+            }
+        seen[window] = i
+        next_outcome, _, _ = recurrent_sequence(sl, sr, i + m)
+        outcomes.append(next_outcome[-1])
+        i += 1
+        assert i <= 4**m, "Window bound exceeded without a repetition"
+
+
+def check_certificate(
+    sl: frozenset[int], sr: frozenset[int], certificate: dict
+) -> None:
+    """Finite certificate checker; soundness is proved separately in Round 2."""
+    n = certificate["N"]
+    p = certificate["p"]
+    m = certificate["M"]
+    table = certificate["table"]
+    assert isinstance(n, int) and n >= 0
+    assert isinstance(p, int) and p >= 1
+
+    if certificate["special"] == "BOTH_EMPTY":
+        assert not sl and not sr and n == 0 and p == 1 and table == ["P"]
+        return
+
+    assert sl or sr
+    assert m == max(sl | sr)
+    assert len(table) == n + p + m
+    recomputed, _, _ = recurrent_sequence(sl, sr, len(table) - 1)
+    assert table == recomputed
+    assert table[n : n + m] == table[n + p : n + p + m]
+
+
+def predicate_formula_value(certificate: dict, position: int, outcome: str) -> bool:
+    """Evaluate the frozen finite-prefix-plus-residue predicate on one point."""
+    n = certificate["N"]
+    p = certificate["p"]
+    table = certificate["table"]
+    if position < n:
+        return table[position] == outcome
+    residue = (position - n) % p
+    return table[n + residue] == outcome
+
+
+def forall_nat(variables: list[z3.IntRef], body: z3.BoolRef) -> z3.BoolRef:
+    return z3.ForAll(variables, z3.Implies(z3.And([v >= 0 for v in variables]), body))
+
+
+def exists_nat(variables: list[z3.IntRef], body: z3.BoolRef) -> z3.BoolRef:
+    return z3.Exists(variables, z3.And(z3.And([v >= 0 for v in variables]), body))
+
+
+class Translation:
+    """Capture-avoiding translation for the symmetric game S_L=S_R={1}."""
+
+    def __init__(self) -> None:
+        self.counter = 0
+
+    def fresh(self, stem: str) -> z3.IntRef:
+        self.counter += 1
+        return z3.Int(f"__r2_{stem}_{self.counter}")
+
+    def atom(self, outcome: str, term: z3.ArithRef) -> z3.BoolRef:
+        # For S_L=S_R={1}: N is odd, P is even, and L/R are empty.
+        if outcome in ("L", "R"):
+            return z3.BoolVal(False)
+        q = self.fresh("modulus")
+        if outcome == "N":
+            return exists_nat([q], term == 2 * q + 1)
+        if outcome == "P":
+            return exists_nat([q], term == 2 * q)
+        raise ValueError(outcome)
+
+
+def closed_truth(formula: z3.BoolRef) -> tuple[bool | None, str, str]:
+    """Return a Boolean only from an unsat side; preserve both raw statuses."""
+    negative = z3.Solver()
+    negative.set(timeout=10000)
+    negative.add(z3.Not(formula))
+    negative_status = str(negative.check())
+
+    positive = z3.Solver()
+    positive.set(timeout=10000)
+    positive.add(formula)
+    positive_status = str(positive.check())
+
+    if negative_status == "unsat":
+        return True, negative_status, positive_status
+    if positive_status == "unsat":
+        return False, negative_status, positive_status
+    return None, negative_status, positive_status
+
+
+def build_sentence_suite() -> list[tuple[str, z3.BoolRef, bool]]:
+    tr = Translation()
+    suite: list[tuple[str, z3.BoolRef, bool]] = []
+
+    q = z3.Int("q_capture")
+    suite.append(("forall_q_N_q_plus_1", forall_nat([q], tr.atom("N", q + 1)), False))
+
+    q = z3.Int("q_exists")
+    suite.append(("exists_q_N_q_plus_1", exists_nat([q], tr.atom("N", q + 1)), True))
+
+    x = z3.Int("x_partition")
+    suite.append(
+        (
+            "four_outcome_partition",
+            forall_nat(
+                [x],
+                z3.Or([tr.atom(o, x) for o in ("L", "R", "N", "P")]),
+            ),
+            True,
+        )
+    )
+
+    x = z3.Int("x_exclusive")
+    suite.append(
+        (
+            "P_and_N_exclusive",
+            forall_nat([x], z3.Not(z3.And(tr.atom("P", x), tr.atom("N", x)))),
+            True,
+        )
+    )
+
+    x = z3.Int("x_successor")
+    y = z3.Int("y_successor")
+    suite.append(
+        (
+            "every_successor_is_N",
+            forall_nat([x], exists_nat([y], z3.And(y == x + 1, tr.atom("N", y)))),
+            False,
+        )
+    )
+
+    x = z3.Int("x_period")
+    suite.append(
+        (
+            "N_has_period_two",
+            forall_nat([x], tr.atom("N", x) == tr.atom("N", x + 2)),
+            True,
+        )
+    )
+
+    x = z3.Int("x_compound")
+    y = z3.Int("y_compound")
+    suite.append(
+        (
+            "compound_term_two_x_shift",
+            forall_nat(
+                [x, y],
+                tr.atom("N", x + x + y + 1) == tr.atom("N", y + 1),
+            ),
+            True,
+        )
+    )
+
+    x = z3.Int("x_no_partizan")
+    suite.append(
+        (
+            "symmetric_game_has_no_L_or_R",
+            forall_nat([x], z3.Not(z3.Or(tr.atom("L", x), tr.atom("R", x)))),
+            True,
+        )
+    )
+    return suite
+
+
+def main() -> None:
+    universe = (1, 2, 3)
+    subsets = [frozenset(c) for size in range(4) for c in itertools.combinations(universe, size)]
+    rule_pairs = list(itertools.product(subsets, repeat=2))
+
+    direct_comparisons = 0
+    predicate_comparisons = 0
+    examples = []
+    maximum_certificate_index = 0
+
+    for sl, sr in rule_pairs:
+        certificate = make_certificate(sl, sr)
+        check_certificate(sl, sr, certificate)
+        maximum_certificate_index = max(maximum_certificate_index, certificate["N"] + certificate["p"])
+
+        last = max(32, certificate["N"] + certificate["p"] + certificate["M"] + 12)
+        recurrent, _, _ = recurrent_sequence(sl, sr, last)
+        for position in range(last + 1):
+            direct = direct_outcome(sl, sr, position)
+            assert recurrent[position] == direct, (sl, sr, position)
+            direct_comparisons += 1
+            for outcome in ("L", "R", "N", "P"):
+                value = predicate_formula_value(certificate, position, outcome)
+                assert value == (direct == outcome), (sl, sr, position, outcome)
+                predicate_comparisons += 1
+
+        examples.append(
+            {
+                "S_L": sorted(sl),
+                "S_R": sorted(sr),
+                "M": certificate["M"],
+                "N": certificate["N"],
+                "p": certificate["p"],
+                "last_direct_position": last,
+                "certificate_check": "PASS",
+            }
+        )
+
+    public = next(
+        row for row in examples if row["S_L"] == [1, 2] and row["S_R"] == [1, 3]
+    )
+    public_outcomes, _, _ = recurrent_sequence(frozenset({1, 2}), frozenset({1, 3}), 7)
+    assert public_outcomes == list("PNLNLLLL")
+
+    # Nonminimal repetitions for S_L=S_R={1}; all are checked against direct semantics.
+    nonminimal = []
+    symmetric = frozenset({1})
+    symmetric_sequence, _, _ = recurrent_sequence(symmetric, symmetric, 60)
+    for n, p in ((0, 2), (1, 2), (0, 4)):
+        assert symmetric_sequence[n] == symmetric_sequence[n + p]
+        for position in range(n, 51):
+            assert symmetric_sequence[position] == direct_outcome(symmetric, symmetric, position)
+            assert symmetric_sequence[position] == symmetric_sequence[position + p]
+        nonminimal.append({"N": n, "p": p, "finite_positions_checked": 51 - n})
+
+    # Alpha-renamed rendering of the naive captured formula. The outer variable
+    # is unused after capture; the inner equation is q+1=2q+1, witnessed by q=0.
+    outer = z3.Int("outer_after_capture")
+    inner = z3.Int("inner_after_capture")
+    naive_captured = forall_nat(
+        [outer],
+        exists_nat([inner], inner + 1 == 2 * inner + 1),
+    )
+    naive_truth, naive_not_status, naive_positive_status = closed_truth(naive_captured)
+    assert naive_truth is True
+
+    sentence_records = []
+    for name, formula, expected in build_sentence_suite():
+        truth, not_status, positive_status = closed_truth(formula)
+        sentence_records.append(
+            {
+                "name": name,
+                "expected": expected,
+                "truth": truth,
+                "negation_query_status": not_status,
+                "positive_query_status": positive_status,
+                "result": "PASS" if truth is expected else "FAIL",
+            }
+        )
+        assert truth is expected, (name, truth, not_status, positive_status)
+
+    source = Path(__file__).resolve()
+    log = {
+        "schema": "L3-C-PS-R2-independent-semantic-translation-audit-v1",
+        "date": "2026-12-06",
+        "evidence_level": "FINITE_COMPUTATION_NOT_GENERAL_PROOF",
+        "auditor_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+        "environment": {
+            "python": platform.python_version(),
+            "z3": z3.get_version_string(),
+        },
+        "exhaustive_small_rules": {
+            "universe": list(universe),
+            "subsets_per_player": len(subsets),
+            "ordered_rule_pairs": len(rule_pairs),
+            "direct_semantic_position_comparisons": direct_comparisons,
+            "four_predicate_point_checks": predicate_comparisons,
+            "certificate_checks": len(rule_pairs),
+            "maximum_N_plus_p": maximum_certificate_index,
+            "result": "PASS",
+        },
+        "public_example": {
+            "S_L": [1, 2],
+            "S_R": [1, 3],
+            "outcomes_0_to_7": public_outcomes,
+            "N": public["N"],
+            "p": public["p"],
+            "result": "PASS",
+        },
+        "nonminimal_repetitions": nonminimal,
+        "naive_captured_formula": {
+            "truth": naive_truth,
+            "negation_query_status": naive_not_status,
+            "positive_query_status": naive_positive_status,
+            "expected": True,
+            "result": "PASS",
+        },
+        "capture_avoiding_and_nested_sentences": sentence_records,
+        "examples": examples,
+        "limitations": [
+            "The direct game solver is an independent semantic path, not an external reviewer.",
+            "Finite position agreement does not prove an infinite universal statement.",
+            "The general theorem is established separately by the Round 2 mathematical proof.",
+            "No Z3 unknown status is converted to TRUE or FALSE.",
+        ],
+        "overall_result": "R2_FINITE_ADVERSARIAL_PASS",
+    }
+    destination = source.parent / "第二轮独立语义与翻译核验记录·Round 2 Independent Semantic and Translation Audit Log.json"
+    destination.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({
+        "result": log["overall_result"],
+        "rule_pairs": len(rule_pairs),
+        "direct_comparisons": direct_comparisons,
+        "predicate_comparisons": predicate_comparisons,
+        "sentences": len(sentence_records),
+        "naive_capture_truth": naive_truth,
+        "log": str(destination),
+    }, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
