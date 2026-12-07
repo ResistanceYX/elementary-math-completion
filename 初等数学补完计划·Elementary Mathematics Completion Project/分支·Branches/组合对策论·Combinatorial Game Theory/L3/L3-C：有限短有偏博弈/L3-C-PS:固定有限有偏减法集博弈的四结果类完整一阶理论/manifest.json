@@ -1,0 +1,156 @@
+{
+  "archive_root": "PS_L3",
+  "date": "2026-12-06",
+  "direction_en": "Full First-Order Theory of Four Outcome Classes for Fixed Finite Partizan Subtraction Games",
+  "direction_zh": "固定有限有偏减法集博弈的四结果类完整一阶理论",
+  "package_round": "ROUND_6",
+  "path_policy": "All ZIP member paths are short ASCII paths; manifest.json maps payload files to original UTF-8 relative paths.",
+  "research_file_count": 15,
+  "research_files": [
+    {
+      "bytes": 20186,
+      "id": "001",
+      "original_path": "形式规格与候选定理·Formal Specification and Candidate Theorems.md",
+      "payload_path": "payload/001.md",
+      "round": "ROUND_1",
+      "sha256": "a041d775c05f8db58df10ebb584da6a087d9ac63049bff61df09880b491fccbf"
+    },
+    {
+      "bytes": 21060,
+      "id": "002",
+      "original_path": "第一轮文献与形式化审计·Round 1 Literature and Formalization Audit.md",
+      "payload_path": "payload/002.md",
+      "round": "ROUND_1",
+      "sha256": "0fc9892bc5cde6608c8075fe0878ce0f926950f8e58a6d2b6eaf14dab0029122"
+    },
+    {
+      "bytes": 8841,
+      "id": "003",
+      "original_path": "验证·Verification/第一轮核验记录·Round 1 Verification Log.json",
+      "payload_path": "payload/003.json",
+      "round": "ROUND_1",
+      "sha256": "d8096e56ae7d1577ed9a02597ecc2d11f300ff6101cfa0b808837b1f09db610b"
+    },
+    {
+      "bytes": 31641,
+      "id": "004",
+      "original_path": "第二轮完整证明·Round 2 Complete Proof.md",
+      "payload_path": "payload/004.md",
+      "round": "ROUND_2",
+      "sha256": "12369d7327af21a75dd8bb146359386e280ddbb2e71de6bedc86469b8e35c6c1"
+    },
+    {
+      "bytes": 13335,
+      "id": "005",
+      "original_path": "验证·Verification/第二轮独立语义与翻译核验器·Round 2 Independent Semantic and Translation Auditor.txt",
+      "payload_path": "payload/005.txt",
+      "round": "ROUND_2",
+      "sha256": "bdbeb05e4580586fd778c9e2fdb1c324bc0f7a4915617b132494a33a316444d6"
+    },
+    {
+      "bytes": 16208,
+      "id": "006",
+      "original_path": "验证·Verification/第二轮独立语义与翻译核验记录·Round 2 Independent Semantic and Translation Audit Log.json",
+      "payload_path": "payload/006.json",
+      "round": "ROUND_2",
+      "sha256": "55d8c6ec7b9d14500ef5bab496a95c05f3186d7a159947a975021eb0051f1ecf"
+    },
+    {
+      "bytes": 20163,
+      "id": "007",
+      "original_path": "第三轮统一判定器实现与验证·Round 3 Uniform Decider Implementation and Verification.md",
+      "payload_path": "payload/007.md",
+      "round": "ROUND_3",
+      "sha256": "75ad9ae0833b244499fdedb1e7bc479eec4c37426a6f54dc79c1524cd1d61e6c"
+    },
+    {
+      "bytes": 39590,
+      "id": "008",
+      "original_path": "验证·Verification/第三轮统一判定器与对抗测试·Round 3 Uniform Decider and Adversarial Tests.txt",
+      "payload_path": "payload/008.txt",
+      "round": "ROUND_3",
+      "sha256": "caad34e2799ebc83be74018966d414d841446bc738fe999751a14099937cd980"
+    },
+    {
+      "bytes": 808509,
+      "id": "009",
+      "original_path": "验证·Verification/第三轮统一判定器与对抗测试记录·Round 3 Uniform Decider and Adversarial Test Log.json",
+      "payload_path": "payload/009.json",
+      "round": "ROUND_3",
+      "sha256": "09a5af6336e08248dc82c728bbd308a6ee7c51949b275032089b00586de01608"
+    },
+    {
+      "bytes": 17742,
+      "id": "010",
+      "original_path": "第四轮对抗性证明与实现审计·Round 4 Adversarial Proof and Implementation Audit.md",
+      "payload_path": "payload/010.md",
+      "round": "ROUND_4",
+      "sha256": "900fa3fa106f3b0959e94d573b0fb20c938c8bd5ccd5b713f6e8bdc889934bf6"
+    },
+    {
+      "bytes": 27064,
+      "id": "011",
+      "original_path": "验证·Verification/第四轮对抗性复核器·Round 4 Adversarial Auditor.txt",
+      "payload_path": "payload/011.txt",
+      "round": "ROUND_4",
+      "sha256": "8be1f6a8e78b68630ade4e2c0dd204662d1067f96a62f03d0ff92d00b072074f"
+    },
+    {
+      "bytes": 1679767,
+      "id": "012",
+      "original_path": "验证·Verification/第四轮对抗性复核记录·Round 4 Adversarial Audit Log.json",
+      "payload_path": "payload/012.json",
+      "round": "ROUND_4",
+      "sha256": "bd7c24be4c6e5e703e2bcccf05cdb4ca3d197c545a782c7d28d3da56213329b4"
+    },
+    {
+      "bytes": 1680430,
+      "id": "013",
+      "original_path": "验证·Verification/第四轮250毫秒压力测试中间记录·Round 4 250ms Stress Intermediate Log.json",
+      "payload_path": "payload/013.json",
+      "round": "ROUND_4",
+      "sha256": "66cfe7a93e3f6cd1852cfd3973e93e506405b439e31da49a7bb81c700ef7357c"
+    },
+    {
+      "bytes": 13871,
+      "id": "014",
+      "original_path": "第五轮综合终审与局部L3判定·Round 5 Final Comprehensive Audit and Scoped L3 Decision.md",
+      "payload_path": "payload/014.md",
+      "round": "ROUND_5",
+      "sha256": "ed777a6f1f19ada40c1d4646059974c0725bdd3ab36b7a76a4d83f8a50889313"
+    },
+    {
+      "bytes": 7742,
+      "id": "015",
+      "original_path": "验证·Verification/第五轮综合终审与证据清单·Round 5 Final Comprehensive Audit and Evidence Manifest.json",
+      "payload_path": "payload/015.json",
+      "round": "ROUND_5",
+      "sha256": "e17be92e47f057f5f667c8077cb41c206b0eeb971f7632abc469d63976fb791b"
+    }
+  ],
+  "restoration": "python3 restore.py --target restored",
+  "schema": "PS-L3-SHORT-PATH-DELIVERY-1",
+  "status": {
+    "external_peer_review": "EXTERNAL_PEER_REVIEW_NOT_CONDUCTED",
+    "paper_originality": "PAPER_ORIGINALITY_NOT_ESTABLISHED",
+    "scoped_l3": "L3_C_PS_SCOPED_L3_PASS"
+  },
+  "utilities": [
+    {
+      "bytes": 2458,
+      "path": "README.md",
+      "sha256": "28af7a21e3e0d95bde102fcce4383fccd7113068d19053f9263874f8371f4001"
+    },
+    {
+      "bytes": 3133,
+      "path": "restore.py",
+      "sha256": "e6dd714db7039a8d108702a199ec7b68d5a6eb5b4183f3fbcaf1d448f3851c39"
+    },
+    {
+      "bytes": 5057,
+      "path": "verify.py",
+      "sha256": "053fd9af1bd601790b485d8cc46716d45be198ed90b67a01c430ecd50a2b0f62"
+    }
+  ],
+  "verification": "python3 verify.py --restored restored --rerun"
+}
