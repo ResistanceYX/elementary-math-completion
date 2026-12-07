@@ -1,0 +1,752 @@
+{
+  "candidate_theorems_proved": false,
+  "completed_local_L3_count_unchanged": 7,
+  "component_checks": {
+    "certificates": [
+      {
+        "N": 0,
+        "S": [
+          1
+        ],
+        "exhaustive_complete_plays": 10,
+        "exhaustive_path_positions": 10,
+        "finite_periodic_evaluation_points": 97,
+        "max_grundy_observed": 1,
+        "observed_through": 96,
+        "p": 2,
+        "rank_dp_points": 97,
+        "window_width": 1
+      },
+      {
+        "N": 0,
+        "S": [
+          2
+        ],
+        "exhaustive_complete_plays": 10,
+        "exhaustive_path_positions": 10,
+        "finite_periodic_evaluation_points": 97,
+        "max_grundy_observed": 1,
+        "observed_through": 96,
+        "p": 4,
+        "rank_dp_points": 97,
+        "window_width": 2
+      },
+      {
+        "N": 0,
+        "S": [
+          1,
+          2
+        ],
+        "exhaustive_complete_plays": 143,
+        "exhaustive_path_positions": 10,
+        "finite_periodic_evaluation_points": 97,
+        "max_grundy_observed": 2,
+        "observed_through": 96,
+        "p": 3,
+        "rank_dp_points": 97,
+        "window_width": 2
+      },
+      {
+        "N": 0,
+        "S": [
+          3
+        ],
+        "exhaustive_complete_plays": 10,
+        "exhaustive_path_positions": 10,
+        "finite_periodic_evaluation_points": 97,
+        "max_grundy_observed": 1,
+        "observed_through": 96,
+        "p": 6,
+        "rank_dp_points": 97,
+        "window_width": 3
+      },
+      {
+        "N": 0,
+        "S": [
+          1,
+          3
+        ],
+        "exhaustive_complete_plays": 59,
+        "exhaustive_path_positions": 10,
+        "finite_periodic_evaluation_points": 97,
+        "max_grundy_observed": 1,
+        "observed_through": 96,
+        "p": 2,
+        "rank_dp_points": 97,
+        "window_width": 3
+      },
+      {
+        "N": 0,
+        "S": [
+          2,
+          3
+        ],
+        "exhaustive_complete_plays": 35,
+        "exhaustive_path_positions": 10,
+        "finite_periodic_evaluation_points": 97,
+        "max_grundy_observed": 2,
+        "observed_through": 96,
+        "p": 5,
+        "rank_dp_points": 97,
+        "window_width": 3
+      },
+      {
+        "N": 0,
+        "S": [
+          1,
+          2,
+          3
+        ],
+        "exhaustive_complete_plays": 326,
+        "exhaustive_path_positions": 10,
+        "finite_periodic_evaluation_points": 97,
+        "max_grundy_observed": 3,
+        "observed_through": 96,
+        "p": 4,
+        "rank_dp_points": 97,
+        "window_width": 3
+      },
+      {
+        "N": 0,
+        "S": [
+          4
+        ],
+        "exhaustive_complete_plays": 10,
+        "exhaustive_path_positions": 10,
+        "finite_periodic_evaluation_points": 97,
+        "max_grundy_observed": 1,
+        "observed_through": 96,
+        "p": 8,
+        "rank_dp_points": 97,
+        "window_width": 4
+      },
+      {
+        "N": 0,
+        "S": [
+          1,
+          4
+        ],
+        "exhaustive_complete_plays": 35,
+        "exhaustive_path_positions": 10,
+        "finite_periodic_evaluation_points": 97,
+        "max_grundy_observed": 2,
+        "observed_through": 96,
+        "p": 5,
+        "rank_dp_points": 97,
+        "window_width": 4
+      },
+      {
+        "N": 0,
+        "S": [
+          2,
+          4
+        ],
+        "exhaustive_complete_plays": 24,
+        "exhaustive_path_positions": 10,
+        "finite_periodic_evaluation_points": 97,
+        "max_grundy_observed": 2,
+        "observed_through": 96,
+        "p": 6,
+        "rank_dp_points": 97,
+        "window_width": 4
+      },
+      {
+        "N": 0,
+        "S": [
+          1,
+          2,
+          4
+        ],
+        "exhaustive_complete_plays": 223,
+        "exhaustive_path_positions": 10,
+        "finite_periodic_evaluation_points": 97,
+        "max_grundy_observed": 2,
+        "observed_through": 96,
+        "p": 3,
+        "rank_dp_points": 97,
+        "window_width": 4
+      },
+      {
+        "N": 0,
+        "S": [
+          3,
+          4
+        ],
+        "exhaustive_complete_plays": 21,
+        "exhaustive_path_positions": 10,
+        "finite_periodic_evaluation_points": 97,
+        "max_grundy_observed": 2,
+        "observed_through": 96,
+        "p": 7,
+        "rank_dp_points": 97,
+        "window_width": 4
+      },
+      {
+        "N": 0,
+        "S": [
+          1,
+          3,
+          4
+        ],
+        "exhaustive_complete_plays": 104,
+        "exhaustive_path_positions": 10,
+        "finite_periodic_evaluation_points": 97,
+        "max_grundy_observed": 3,
+        "observed_through": 96,
+        "p": 7,
+        "rank_dp_points": 97,
+        "window_width": 4
+      },
+      {
+        "N": 0,
+        "S": [
+          2,
+          3,
+          4
+        ],
+        "exhaustive_complete_plays": 59,
+        "exhaustive_path_positions": 10,
+        "finite_periodic_evaluation_points": 97,
+        "max_grundy_observed": 2,
+        "observed_through": 96,
+        "p": 6,
+        "rank_dp_points": 97,
+        "window_width": 4
+      },
+      {
+        "N": 0,
+        "S": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "exhaustive_complete_plays": 432,
+        "exhaustive_path_positions": 10,
+        "finite_periodic_evaluation_points": 97,
+        "max_grundy_observed": 4,
+        "observed_through": 96,
+        "p": 5,
+        "rank_dp_points": 97,
+        "window_width": 4
+      }
+    ],
+    "component_limit": 96,
+    "evidence_limit": "Repeated windows and all comparisons are finite observations, not general periodicity or rank proofs.",
+    "exhaustive_complete_plays": 1501,
+    "exhaustive_path_positions": 150,
+    "exhaustive_path_rank_mismatches": 0,
+    "finite_repeated_window_candidates": 15,
+    "periodic_evaluation_mismatches": 0,
+    "rank_dp_mismatches": 0,
+    "rulesets": 15
+  },
+  "date": "2026-12-07",
+  "evidence_level": "FINITE_COMPUTED_PLUS_SELECTED_GENERAL_Z3_CLOSURE_CHECKS",
+  "failures": [],
+  "general_decision_procedure_implemented": false,
+  "implementation_sha256": "3a00a1f67c636124e5d778aca74fd519cc21406e06d292c945ba63c56519e6bd",
+  "local_L3_awarded": false,
+  "preserved_counterexamples": {
+    "non_successor_closed_stay_in_C_alternative_semantics": {
+      "C": "x_0=1 and x_1=0",
+      "closure_witness": {
+        "component": 0,
+        "position": [
+          1,
+          0
+        ],
+        "subtraction": 1,
+        "target": [
+          0,
+          0
+        ]
+      },
+      "conclusion": "Deleting out-of-C successors changes both mex and longest play; this alternative semantics is rejected by the target input contract.",
+      "rank_candidate": 1,
+      "rules": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "source": [
+        1,
+        0
+      ],
+      "stay_in_C_grundy": 0,
+      "stay_in_C_rank": 0,
+      "stay_in_C_successors": [],
+      "xor_candidate": 1
+    },
+    "out_of_scope_coupled_move": {
+      "component_rules": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "conclusion": "A simultaneous two-coordinate subtraction is not a disjunctive sum of the two one-coordinate games.",
+      "move_vectors": [
+        [
+          1,
+          1
+        ]
+      ],
+      "records": [
+        {
+          "coupled_grundy": 0,
+          "coupled_rank": 0,
+          "position": [
+            1,
+            0
+          ],
+          "rank_candidate": 1,
+          "rank_mismatch": true,
+          "xor_candidate": 1,
+          "xor_mismatch": true
+        },
+        {
+          "coupled_grundy": 1,
+          "coupled_rank": 1,
+          "position": [
+            1,
+            1
+          ],
+          "rank_candidate": 2,
+          "rank_mismatch": true,
+          "xor_candidate": 0,
+          "xor_mismatch": true
+        }
+      ]
+    }
+  },
+  "product_checks": {
+    "edges": 15699,
+    "evidence_limit": "Direct recursive product semantics is exact on each tested finite starting box; it is not a general proof for all inputs.",
+    "exhaustive_complete_plays": 2277,
+    "exhaustive_path_positions": 812,
+    "exhaustive_path_sum_limit": 5,
+    "finite_closure_box": 9,
+    "finite_closure_moves": 29185,
+    "finite_closure_positions": 8862,
+    "instances": 85,
+    "mismatch_counts": {
+      "exhaustive_path_rank": 0,
+      "finite_closure": 0,
+      "grundy_xor": 0,
+      "rank_formula": 0,
+      "winning_move_semantics": 0,
+      "winning_recursion_vs_xor": 0
+    },
+    "per_constraint": {
+      "box": {
+        "edges": 256,
+        "instances": 8,
+        "path_positions": 120,
+        "positions": 128
+      },
+      "first_even_sum_le": {
+        "edges": 328,
+        "instances": 12,
+        "path_positions": 144,
+        "positions": 192
+      },
+      "sum_even": {
+        "edges": 960,
+        "instances": 5,
+        "path_positions": 36,
+        "positions": 384
+      },
+      "sum_le": {
+        "edges": 234,
+        "instances": 12,
+        "path_positions": 180,
+        "positions": 180
+      },
+      "true": {
+        "edges": 13921,
+        "instances": 46,
+        "path_positions": 330,
+        "positions": 4400
+      },
+      "zero": {
+        "edges": 0,
+        "instances": 2,
+        "path_positions": 2,
+        "positions": 2
+      }
+    },
+    "positions": 5286,
+    "product_box": 7
+  },
+  "schema": "L3-A-CDS-R1-FINITE-SEMANTICS-v1",
+  "scope_limits": [
+    "No finite test count is used as a general theorem proof.",
+    "No full first-order sentence translator or Presburger decision procedure is implemented in Round 1.",
+    "Non-successor-closed inputs are invalid for the target theory, not silently assigned stay-in-C semantics.",
+    "Coupled vector moves, negative coordinates, loopy play, partizan play and misere play are outside scope.",
+    "No priority, publication, complexity or general multidimensional subtraction-game claim is made."
+  ],
+  "status": "R1_FINITE_SEMANTIC_BASELINE_PASS",
+  "z3_checks": {
+    "invalid_diagonal_not_closed": {
+      "closure_checks": [
+        {
+          "component": 0,
+          "subtraction": 1,
+          "violation_query": "sat"
+        },
+        {
+          "component": 1,
+          "subtraction": 1,
+          "violation_query": "sat"
+        }
+      ],
+      "constraint": {
+        "kind": "diagonal"
+      },
+      "nonempty_query": "sat",
+      "rules": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    "invalid_empty": {
+      "closure_checks": [
+        {
+          "component": 0,
+          "subtraction": 1,
+          "violation_query": "unsat"
+        },
+        {
+          "component": 1,
+          "subtraction": 1,
+          "violation_query": "unsat"
+        }
+      ],
+      "constraint": {
+        "kind": "false"
+      },
+      "nonempty_query": "unsat",
+      "rules": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    "invalid_nonempty_not_closed": {
+      "closure_checks": [
+        {
+          "component": 0,
+          "subtraction": 1,
+          "violation_query": "sat"
+        },
+        {
+          "component": 1,
+          "subtraction": 1,
+          "violation_query": "unsat"
+        }
+      ],
+      "constraint": {
+        "kind": "singleton",
+        "point": [
+          1,
+          0
+        ]
+      },
+      "nonempty_query": "sat",
+      "rules": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    "scope": "Selected general closure and nonempty checks only; not the future unified input checker.",
+    "solver": "Z3",
+    "timeout_ms_per_query": 10000,
+    "unknown_queries": [],
+    "valid_representatives": [
+      {
+        "closure_checks": [
+          {
+            "component": 0,
+            "subtraction": 1,
+            "violation_query": "unsat"
+          },
+          {
+            "component": 0,
+            "subtraction": 2,
+            "violation_query": "unsat"
+          }
+        ],
+        "constraint": {
+          "kind": "true"
+        },
+        "nonempty_query": "sat",
+        "rules": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "closure_checks": [
+          {
+            "component": 0,
+            "subtraction": 1,
+            "violation_query": "unsat"
+          },
+          {
+            "component": 1,
+            "subtraction": 1,
+            "violation_query": "unsat"
+          },
+          {
+            "component": 1,
+            "subtraction": 2,
+            "violation_query": "unsat"
+          }
+        ],
+        "constraint": {
+          "kind": "true"
+        },
+        "nonempty_query": "sat",
+        "rules": [
+          [
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "closure_checks": [
+          {
+            "component": 0,
+            "subtraction": 2,
+            "violation_query": "unsat"
+          },
+          {
+            "component": 1,
+            "subtraction": 2,
+            "violation_query": "unsat"
+          },
+          {
+            "component": 1,
+            "subtraction": 4,
+            "violation_query": "unsat"
+          },
+          {
+            "component": 2,
+            "subtraction": 2,
+            "violation_query": "unsat"
+          }
+        ],
+        "constraint": {
+          "kind": "true"
+        },
+        "nonempty_query": "sat",
+        "rules": [
+          [
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      {
+        "closure_checks": [
+          {
+            "component": 0,
+            "subtraction": 1,
+            "violation_query": "unsat"
+          },
+          {
+            "component": 1,
+            "subtraction": 1,
+            "violation_query": "unsat"
+          },
+          {
+            "component": 1,
+            "subtraction": 2,
+            "violation_query": "unsat"
+          }
+        ],
+        "constraint": {
+          "k": 4,
+          "kind": "sum_le"
+        },
+        "nonempty_query": "sat",
+        "rules": [
+          [
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "closure_checks": [
+          {
+            "component": 0,
+            "subtraction": 1,
+            "violation_query": "unsat"
+          },
+          {
+            "component": 0,
+            "subtraction": 2,
+            "violation_query": "unsat"
+          },
+          {
+            "component": 1,
+            "subtraction": 1,
+            "violation_query": "unsat"
+          },
+          {
+            "component": 1,
+            "subtraction": 3,
+            "violation_query": "unsat"
+          }
+        ],
+        "constraint": {
+          "k": 3,
+          "kind": "box"
+        },
+        "nonempty_query": "sat",
+        "rules": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      {
+        "closure_checks": [
+          {
+            "component": 0,
+            "subtraction": 2,
+            "violation_query": "unsat"
+          },
+          {
+            "component": 1,
+            "subtraction": 2,
+            "violation_query": "unsat"
+          },
+          {
+            "component": 1,
+            "subtraction": 4,
+            "violation_query": "unsat"
+          }
+        ],
+        "constraint": {
+          "kind": "sum_even"
+        },
+        "nonempty_query": "sat",
+        "rules": [
+          [
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      {
+        "closure_checks": [
+          {
+            "component": 0,
+            "subtraction": 2,
+            "violation_query": "unsat"
+          },
+          {
+            "component": 1,
+            "subtraction": 1,
+            "violation_query": "unsat"
+          },
+          {
+            "component": 1,
+            "subtraction": 3,
+            "violation_query": "unsat"
+          }
+        ],
+        "constraint": {
+          "k": 6,
+          "kind": "first_even_sum_le"
+        },
+        "nonempty_query": "sat",
+        "rules": [
+          [
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      {
+        "closure_checks": [
+          {
+            "component": 0,
+            "subtraction": 1,
+            "violation_query": "unsat"
+          },
+          {
+            "component": 1,
+            "subtraction": 1,
+            "violation_query": "unsat"
+          },
+          {
+            "component": 1,
+            "subtraction": 2,
+            "violation_query": "unsat"
+          }
+        ],
+        "constraint": {
+          "kind": "zero"
+        },
+        "nonempty_query": "sat",
+        "rules": [
+          [
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ],
+    "version": "5.5.0"
+  }
+}

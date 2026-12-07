@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-07",
+  "round": 1,
+  "scope": "L3-A-CDS literature, duplication and access boundary record",
+  "scholar_csv_files": [
+    "subtraction_periodicity.csv",
+    "sg_disjunctive_sums.csv",
+    "presburger_decidability.csv",
+    "lia_impartial_games.csv",
+    "constrained_disjunctive_sums.csv"
+  ],
+  "scholar_rows_per_file": 10,
+  "scholar_total_rows": 50,
+  "scholar_note": "Rows may overlap across queries. The search is targeted, not an exhaustive systematic review.",
+  "web_queries": [
+    "\"subtraction games\" \"disjunctive sums\" Presburger first-order theory",
+    "\"LIA-definable\" impartial games disjunctive sums Grundy",
+    "site:github.com/openai subtraction games Grundy Presburger",
+    "site:github.com/anthropics subtraction games Grundy Presburger"
+  ],
+  "web_observations": [
+    "The two general queries returned adjacent material on Sprague-Grundy sums, LIA-definable impartial games, exact slow Nim and multidimensional subtraction games; no result was identified as the exact complete first-order theory specified for this project.",
+    "The two site-restricted GitHub queries returned no search result. This is not proof that no public, private, renamed or unindexed implementation exists.",
+    "No claim of world-first, institutional-first or exhaustive duplication clearance is made."
+  ],
+  "source_access": [
+    {
+      "title": "On computational hardness of multidimensional subtraction games",
+      "url": "https://www.mdpi.com/1999-4893/14/3/71",
+      "access_status": "FULL_TEXT_VISIBLE_IN_SEARCH_CONTEXT",
+      "used_for": "Model boundary: general finite difference-vector games, coupled coordinates, possible negative entries, hardness statements and the separate semilinearity conjecture."
+    },
+    {
+      "title": "On Remoteness Functions of Exact Slow k-NIM with k+1 Piles",
+      "url": "https://arxiv.org/abs/2304.06498",
+      "access_status": "ACCESS_INITIATED_METADATA_AND_ABSTRACT_AVAILABLE_NO_FULL_TEXT_AUDIT_CLAIM",
+      "used_for": "Adjacent-model and terminology boundary only; remoteness is not identified with longest-play rank."
+    },
+    {
+      "title": "Decidability and Undecidability Results for LIA-Definable Impartial Combinatorial Games",
+      "url": "https://arxiv.org/abs/2606.25276",
+      "access_status": "ACCESS_INITIATED_METADATA_AND_ABSTRACT_AVAILABLE_NO_FULL_TEXT_AUDIT_CLAIM",
+      "used_for": "General LIA-definable-game context; no inference that its broad positive or negative results directly cover this restricted subclass."
+    },
+    {
+      "title": "Aperiodic subtraction games",
+      "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v18i2p19",
+      "access_status": "ACCESS_INITIATED_METADATA_AND_ABSTRACT_AVAILABLE_NO_FULL_TEXT_AUDIT_CLAIM",
+      "used_for": "Terminology warning: broader subtraction-game variants must not be conflated with fixed finite subtraction sets."
+    }
+  ],
+  "citation_policy": "Sources whose full text was not retained are cited only for metadata or abstract-level observations, never for detailed theorem-by-theorem attribution.",
+  "status": "ROUND_1_ACCESS_BOUNDARY_RECORDED"
+}
