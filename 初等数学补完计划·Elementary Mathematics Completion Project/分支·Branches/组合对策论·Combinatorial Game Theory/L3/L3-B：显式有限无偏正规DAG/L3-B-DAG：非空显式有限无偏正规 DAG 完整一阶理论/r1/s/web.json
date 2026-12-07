@@ -1,0 +1,106 @@
+{
+  "schema": "L3-B-DAG/R1-web-search-log-v1",
+  "retrieved_on": "2026-12-07",
+  "curation": "人工整理实际检索与打开结果；本文件不是原始搜索响应的替代品，不把超时或无结果解释为不存在。",
+  "searches": [
+    {
+      "record": "games-and-model-checking",
+      "queries": [
+        "2026 \"Grundy\" \"first-order theory\" \"DAG\" finite model checking",
+        "2026 \"finite model checking\" \"combinatorial games\" Grundy"
+      ],
+      "status": "RETURNED",
+      "relevant_sources": [
+        {
+          "source_id": "web_search:1530#8",
+          "title": "Reasoning about Games via a First-order Modal Model Checking Approach",
+          "url": "https://arxiv.org/pdf/1402.1377",
+          "role": "相邻的一阶模态游戏模型检查；不是本方向冻结的无偏正规 DAG 四组关系及完整一阶理论。"
+        }
+      ],
+      "boundary": "检索结果不能证明同型成果不存在，只用于发现相邻工作和调整原创性预期。"
+    },
+    {
+      "record": "finite-model-theory-boundary",
+      "queries": [
+        "finite model theory first-order model checking explicit finite structure Trakhtenbrot theorem"
+      ],
+      "status": "RETURNED",
+      "relevant_sources": [
+        {
+          "source_id": "web_search:1535#0",
+          "title": "Finite Model Theory lecture notes",
+          "url": "https://courses.grainger.illinois.edu/cs474/fa2021/fa2020Notes/FMT.pdf",
+          "role": "区分给定有限结构的检查、有限可满足性与有限有效性。"
+        },
+        {
+          "source_id": "web_search:1535#9",
+          "title": "Elements of Finite Model Theory",
+          "url": "https://homepages.inf.ed.ac.uk/libkin/fmt/fmt.pdf",
+          "role": "有限模型论基础文献。"
+        },
+        {
+          "source_id": "web_search:1535#6",
+          "title": "Trakhtenbrot's Theorem in Coq",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7324044/",
+          "role": "有限一阶可满足性边界；不直接给出 DAG 类理论的结论。"
+        },
+        {
+          "source_id": "web_search:1535#11",
+          "title": "Trakhtenbrot’s Theorem in Coq: Finite Model Theory through the Constructive Lens",
+          "url": "https://cris.bgu.ac.il/en/publications/trakhtenbrots-theorem-in-coq-finite-model-theory-through-the-cons/",
+          "role": "出版信息交叉核对。"
+        },
+        {
+          "source_id": "web_search:1535#10",
+          "title": "Trakhtenbrot's Theorem in Coq, A Constructive Approach to Finite Model Theory",
+          "url": "https://arxiv.org/html/2004.07390v1",
+          "role": "可访问的预印本版本。"
+        }
+      ]
+    },
+    {
+      "record": "organization-targeted-search-timeout",
+      "query": null,
+      "status": "TIMEOUT",
+      "note": "较早的 OpenAI／Anthropic GitHub 定向复杂查询超时；压缩后不复原或编造其完整查询字符串。"
+    },
+    {
+      "record": "organization-targeted-search-retry",
+      "queries": [
+        "site:github.com/openai Sprague Grundy",
+        "site:github.com/anthropics Sprague Grundy"
+      ],
+      "status": "NO_RESULT",
+      "boundary": "仅表示本次简化查询未返回结果；不证明相关组织、项目、分支、不同术语页面或未索引页面不存在。"
+    }
+  ],
+  "opened_sources": [
+    {
+      "source_id": "fetch_urls:1539#0",
+      "url": "https://arxiv.org/abs/1402.1377",
+      "status": "OPENED",
+      "use": "摘要明确其使用 first-order CTL／GAL、完美信息扩展式博弈、Nash 与子博弈精炼均衡及模型检查器，故列为相邻而非同型对象。"
+    },
+    {
+      "source_id": "fetch_urls:1539#1",
+      "url": "https://courses.grainger.illinois.edu/cs474/fa2021/fa2020Notes/FMT.pdf",
+      "status": "OPENED",
+      "use": "读取有限模型论、Trakhtenbrot 定理及有限有效性边界的讲义内容。"
+    },
+    {
+      "source_id": "fetch_urls:1539#2",
+      "url": "https://arxiv.org/abs/2004.07390",
+      "status": "OPENED",
+      "use": "摘要明确 FSAT 在含至少二元关系符号的词汇上不可判定，同时单项式一阶逻辑有可判定分支；支持防止过度概括。"
+    }
+  ],
+  "scholar_csv_files": [
+    "finite_model_checking.csv",
+    "grundy_dag.csv",
+    "games_first_order.csv",
+    "finite_model_theory_boundaries.csv",
+    "dag_rank_optimal_moves.csv"
+  ],
+  "scholar_boundary": "Scholar CSV 保存每次查询返回的前 10 条记录；dag_rank_optimal_moves.csv 的结果大多偏题，只保留为低相关性检索证据。"
+}
