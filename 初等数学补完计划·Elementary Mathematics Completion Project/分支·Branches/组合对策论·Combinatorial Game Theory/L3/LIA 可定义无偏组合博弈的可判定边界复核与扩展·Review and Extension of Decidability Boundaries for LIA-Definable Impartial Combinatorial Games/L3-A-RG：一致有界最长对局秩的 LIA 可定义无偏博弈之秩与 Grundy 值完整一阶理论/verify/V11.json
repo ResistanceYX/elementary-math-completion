@@ -1,0 +1,16 @@
+{
+  "byte_identical": true,
+  "bytes": 29341,
+  "clean_report_sha256": "12f06b11b977dbb99da54b889ffe4ce0dee3e53615eb2d52eeacf19aad05118e",
+  "date": "2026-12-06",
+  "failed_checks": 0,
+  "formal_report_file": "第五轮独立终审计记录·Round 5 Independent Final Audit Log.json",
+  "formal_report_sha256": "12f06b11b977dbb99da54b889ffe4ce0dee3e53615eb2d52eeacf19aad05118e",
+  "passed_checks": 35,
+  "python_version": "3.12.12",
+  "real_backend_queries": 56,
+  "schema": "UBR-RG-R5-clean-reproduction-v1",
+  "scope": "Fresh-process short-path reproduction; not external review / 短路径全新进程复现，不是外部审稿",
+  "total_checks": 35,
+  "z3_version": "5.5.0"
+}

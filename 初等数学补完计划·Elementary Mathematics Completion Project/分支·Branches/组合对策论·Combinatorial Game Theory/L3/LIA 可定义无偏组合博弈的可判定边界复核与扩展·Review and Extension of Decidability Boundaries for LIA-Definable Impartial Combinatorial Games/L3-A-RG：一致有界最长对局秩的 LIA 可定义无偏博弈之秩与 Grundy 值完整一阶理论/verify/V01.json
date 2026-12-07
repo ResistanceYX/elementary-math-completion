@@ -1,0 +1,19 @@
+{
+  "game": {
+    "name": "A9_two_state",
+    "state": ["x"],
+    "prime": ["y"],
+    "C": ["and", ["le", ["const", 0], ["var", "x"]], ["le", ["var", "x"], ["const", 1]]],
+    "E": ["eq", ["var", "x"], ["const", 0]],
+    "actions": [
+      {
+        "name": "only_move",
+        "T": ["and", ["eq", ["var", "x"], ["const", 1]], ["eq", ["var", "y"], ["const", 0]]]
+      }
+    ]
+  },
+  "mode": "known",
+  "bound": 1,
+  "sentence": ["grundy", [["const", 1]], ["const", 1]],
+  "timeout_ms": 20000
+}

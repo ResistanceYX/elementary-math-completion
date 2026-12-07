@@ -1,0 +1,3965 @@
+{
+  "summary": {
+    "validator_version": "R4.0",
+    "python_version": "3.12.12",
+    "z3_version": "5.5.0",
+    "source_sha256": "ae6bac6198f538c086cb629ce7478a5f319bc57d6ff99bc974688ee7b497d49d",
+    "total_checks": 170,
+    "passed_checks": 170,
+    "failed_checks": 0,
+    "real_backend_queries": 215,
+    "real_backend_raw_status_counts": {
+      "sat": 59,
+      "unsat": 156
+    },
+    "analytic_games": 11,
+    "a5_states": 5,
+    "full_first_order_sentences": 20,
+    "backend_and_syntax_probes": 20,
+    "pure_presburger_anchors": 4,
+    "finite_graphs": 0,
+    "exhaustive_three_state_graphs": 0,
+    "seeded_four_state_graphs": 0,
+    "finite_random_seed": 20261206,
+    "scope": "Project-internal finite regression; not external review or a general proof / 项目内有限回归，不是外部审稿或一般证明"
+  },
+  "failures": [],
+  "records": [
+    {
+      "name": "A0_empty_NF",
+      "family": "A0_A10_NF",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A0_empty_Cov_0",
+      "family": "A0_A10_COVERAGE",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A0_empty_rank_disjoint",
+      "family": "DISJOINTNESS",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A0_empty_grundy_disjoint",
+      "family": "DISJOINTNESS",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A1_all_terminal_NF",
+      "family": "A0_A10_NF",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A1_all_terminal_Cov_0",
+      "family": "A0_A10_COVERAGE",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A1_all_terminal_rank_disjoint",
+      "family": "DISJOINTNESS",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A1_all_terminal_grundy_disjoint",
+      "family": "DISJOINTNESS",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A2_unit_chain_NF",
+      "family": "A0_A10_NF",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A2_unit_chain_Cov_0",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A2_unit_chain_Cov_1",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A2_unit_chain_Cov_2",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A2_unit_chain_Cov_3",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A2_unit_chain_rank_disjoint",
+      "family": "DISJOINTNESS",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A2_unit_chain_grundy_disjoint",
+      "family": "DISJOINTNESS",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A3_shortcut_chain_NF",
+      "family": "A0_A10_NF",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A3_shortcut_chain_Cov_0",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A3_shortcut_chain_Cov_1",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A3_shortcut_chain_Cov_2",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A3_shortcut_chain_Cov_3",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A3_shortcut_chain_rank_disjoint",
+      "family": "DISJOINTNESS",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A3_shortcut_chain_grundy_disjoint",
+      "family": "DISJOINTNESS",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A4_infinite_losing_root_NF",
+      "family": "A0_A10_NF",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A4_infinite_losing_root_Cov_0",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A4_infinite_losing_root_Cov_1",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A4_infinite_losing_root_Cov_2",
+      "family": "A0_A10_COVERAGE",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A4_infinite_losing_root_rank_disjoint",
+      "family": "DISJOINTNESS",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A4_infinite_losing_root_grundy_disjoint",
+      "family": "DISJOINTNESS",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A5_mex_gap_NF",
+      "family": "A0_A10_NF",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A5_mex_gap_Cov_0",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A5_mex_gap_Cov_1",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A5_mex_gap_Cov_2",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A5_mex_gap_Cov_3",
+      "family": "A0_A10_COVERAGE",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A5_mex_gap_rank_disjoint",
+      "family": "DISJOINTNESS",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A5_mex_gap_grundy_disjoint",
+      "family": "DISJOINTNESS",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A6_terminating_infinite_root_rank_NF",
+      "family": "A0_A10_NF",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A6_terminating_infinite_root_rank_Cov_0",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A6_terminating_infinite_root_rank_Cov_1",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A6_terminating_infinite_root_rank_Cov_2",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A6_terminating_infinite_root_rank_Cov_3",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A6_terminating_infinite_root_rank_rank_disjoint",
+      "family": "DISJOINTNESS",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A6_terminating_infinite_root_rank_grundy_disjoint",
+      "family": "DISJOINTNESS",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A7_nonterminal_dead_NF",
+      "family": "A0_A10_NF",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A8_self_loop_NF",
+      "family": "A0_A10_NF",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A8_self_loop_Cov_0",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A8_self_loop_Cov_1",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A8_self_loop_Cov_2",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A8_self_loop_Cov_3",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A8_self_loop_rank_disjoint",
+      "family": "DISJOINTNESS",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A8_self_loop_grundy_disjoint",
+      "family": "DISJOINTNESS",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A9_two_state_NF",
+      "family": "A0_A10_NF",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A9_two_state_Cov_0",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A9_two_state_Cov_1",
+      "family": "A0_A10_COVERAGE",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A9_two_state_rank_disjoint",
+      "family": "DISJOINTNESS",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A9_two_state_grundy_disjoint",
+      "family": "DISJOINTNESS",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "B0_infinite_positive_mex_NF",
+      "family": "A0_A10_NF",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "B0_infinite_positive_mex_Cov_0",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "B0_infinite_positive_mex_Cov_1",
+      "family": "A0_A10_COVERAGE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "B0_infinite_positive_mex_Cov_2",
+      "family": "A0_A10_COVERAGE",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "B0_infinite_positive_mex_rank_disjoint",
+      "family": "DISJOINTNESS",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "B0_infinite_positive_mex_grundy_disjoint",
+      "family": "DISJOINTNESS",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A0_empty_rank_relation",
+      "family": "A0_EMPTY",
+      "observed": [
+        "FALSE",
+        false,
+        0
+      ],
+      "expected": [
+        "FALSE",
+        false,
+        0
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A0_empty",
+        "mode": "KNOWN_BOUND",
+        "status": "FALSE",
+        "truth": false,
+        "layer": 0,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "FALSE",
+          "truth": false,
+          "raw_status": "sat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 11,
+        "translation_quantifiers": 2,
+        "translation_sha256": "2b1938a0f1d9c5c0fe43b3c55a1784c198793f9f27a0077fae08dbf81b40d955"
+      }
+    },
+    {
+      "name": "A0_empty_grundy_relation",
+      "family": "A0_EMPTY",
+      "observed": [
+        "FALSE",
+        false,
+        0
+      ],
+      "expected": [
+        "FALSE",
+        false,
+        0
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A0_empty",
+        "mode": "UNKNOWN_BOUND",
+        "status": "FALSE",
+        "truth": false,
+        "layer": 0,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "FALSE",
+          "truth": false,
+          "raw_status": "sat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 11,
+        "translation_quantifiers": 2,
+        "translation_sha256": "2b1938a0f1d9c5c0fe43b3c55a1784c198793f9f27a0077fae08dbf81b40d955"
+      }
+    },
+    {
+      "name": "A1_terminal_base",
+      "family": "A1_TERMINAL",
+      "observed": [
+        "TRUE",
+        true,
+        0
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        0
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A1_all_terminal",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 0,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 39,
+        "translation_quantifiers": 1,
+        "translation_sha256": "b901d5dbfdd222c75db2e04784f767f3f055e9d37ae0ccbeba64db552f23f6ff"
+      }
+    },
+    {
+      "name": "A2_unit_chain_invalid_bound",
+      "family": "OUTSIDE_CLASS",
+      "observed": [
+        "INVALID_BOUND",
+        null,
+        0
+      ],
+      "expected": [
+        "INVALID_BOUND",
+        null,
+        0
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A2_unit_chain",
+        "mode": "KNOWN_BOUND",
+        "status": "INVALID_BOUND",
+        "truth": null,
+        "layer": 0,
+        "stage": "COVERAGE",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "FALSE",
+          "truth": false,
+          "raw_status": "sat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": null
+      }
+    },
+    {
+      "name": "A2_unit_chain_search_limit",
+      "family": "OUTSIDE_CLASS",
+      "observed": [
+        "SEARCH_LIMIT",
+        null,
+        4
+      ],
+      "expected": [
+        "SEARCH_LIMIT",
+        null,
+        4
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A2_unit_chain",
+        "mode": "UNKNOWN_BOUND",
+        "status": "SEARCH_LIMIT",
+        "truth": null,
+        "layer": 4,
+        "stage": "COVERAGE",
+        "reason": "No coverage found in layers 0..3 / 所检层内未找到覆盖",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": null,
+        "final": null
+      }
+    },
+    {
+      "name": "A3_shortcut_chain_invalid_bound",
+      "family": "OUTSIDE_CLASS",
+      "observed": [
+        "INVALID_BOUND",
+        null,
+        0
+      ],
+      "expected": [
+        "INVALID_BOUND",
+        null,
+        0
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A3_shortcut_chain",
+        "mode": "KNOWN_BOUND",
+        "status": "INVALID_BOUND",
+        "truth": null,
+        "layer": 0,
+        "stage": "COVERAGE",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "FALSE",
+          "truth": false,
+          "raw_status": "sat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": null
+      }
+    },
+    {
+      "name": "A3_shortcut_chain_search_limit",
+      "family": "OUTSIDE_CLASS",
+      "observed": [
+        "SEARCH_LIMIT",
+        null,
+        4
+      ],
+      "expected": [
+        "SEARCH_LIMIT",
+        null,
+        4
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A3_shortcut_chain",
+        "mode": "UNKNOWN_BOUND",
+        "status": "SEARCH_LIMIT",
+        "truth": null,
+        "layer": 4,
+        "stage": "COVERAGE",
+        "reason": "No coverage found in layers 0..3 / 所检层内未找到覆盖",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": null,
+        "final": null
+      }
+    },
+    {
+      "name": "A2_local_rank_3",
+      "family": "LOCAL_RANK",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A2_not_covered_at_2",
+      "family": "LOCAL_RANK",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A4_root_rank_grundy",
+      "family": "A4_INFINITE_BRANCH",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A4_middle_7_rank_grundy",
+      "family": "A4_INFINITE_BRANCH",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A4_terminal_rank_grundy",
+      "family": "A4_INFINITE_BRANCH",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A4_all_infinite_middle_values",
+      "family": "FULL_FIRST_ORDER",
+      "observed": [
+        "TRUE",
+        true,
+        2
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        2
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A4_infinite_losing_root",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 2,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 4111,
+        "translation_quantifiers": 65,
+        "translation_sha256": "ecf27c70106a3affd02295e03b4b798ce183ffcd3e5da86af270306720bee266"
+      }
+    },
+    {
+      "name": "A4_unknown_bound_root_losing",
+      "family": "ALGORITHMS",
+      "observed": [
+        "TRUE",
+        true,
+        2
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        2
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A4_infinite_losing_root",
+        "mode": "UNKNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 2,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 647,
+        "translation_quantifiers": 10,
+        "translation_sha256": "50513b7b825b8a7e01d8a54caf9215301d8128be067820e1becfb7bfc2b0ee0e"
+      }
+    },
+    {
+      "name": "A5_state_0_rank_0_g_0",
+      "family": "A5_MEX",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A5_state_1_rank_1_g_1",
+      "family": "A5_MEX",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A5_state_2_rank_2_g_2",
+      "family": "A5_MEX",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A5_state_3_rank_3_g_1",
+      "family": "A5_MEX",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A5_state_4_rank_3_g_0",
+      "family": "A5_MEX",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A5_nonterminal_zero_loses",
+      "family": "A5_MEX",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A5_mex_gap",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 3,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 823,
+        "translation_quantifiers": 9,
+        "translation_sha256": "66148507e4c8d6e65d0ffd6c6bb449d1322fb75c2f75bc021e523d68f8cd9803"
+      }
+    },
+    {
+      "name": "A5_gap_state_wins",
+      "family": "A5_MEX",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A5_mex_gap",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 3,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 9642,
+        "translation_quantifiers": 108,
+        "translation_sha256": "13edd4c2dc41e627f33eeadab775d49dc14983a1659778019c87bca2363ff6ea"
+      }
+    },
+    {
+      "name": "A6_rank_layer_exact_0",
+      "family": "A6_INFINITE_ROOT_RANK",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A6_rank_layer_exact_1",
+      "family": "A6_INFINITE_ROOT_RANK",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A6_rank_layer_exact_2",
+      "family": "A6_INFINITE_ROOT_RANK",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A6_rank_layer_exact_3",
+      "family": "A6_INFINITE_ROOT_RANK",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A6_root_excluded",
+      "family": "A6_INFINITE_ROOT_RANK",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A6_search_limit",
+      "family": "A10_SEARCH_LIMIT",
+      "observed": [
+        "SEARCH_LIMIT",
+        null,
+        4
+      ],
+      "expected": [
+        "SEARCH_LIMIT",
+        null,
+        4
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A6_terminating_infinite_root_rank",
+        "mode": "UNKNOWN_BOUND",
+        "status": "SEARCH_LIMIT",
+        "truth": null,
+        "layer": 4,
+        "stage": "COVERAGE",
+        "reason": "No coverage found in layers 0..3 / 所检层内未找到覆盖",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": null,
+        "final": null
+      }
+    },
+    {
+      "name": "A7_invalid_game",
+      "family": "A7_NF",
+      "observed": [
+        "INVALID_GAME",
+        null,
+        0
+      ],
+      "expected": [
+        "INVALID_GAME",
+        null,
+        0
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A7_nonterminal_dead",
+        "mode": "KNOWN_BOUND",
+        "status": "INVALID_GAME",
+        "truth": null,
+        "layer": 0,
+        "stage": "NF",
+        "reason": "",
+        "nf": {
+          "status": "FALSE",
+          "truth": false,
+          "raw_status": "sat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": null,
+        "final": null
+      }
+    },
+    {
+      "name": "A8_empty_rank_layer_0",
+      "family": "A8_LOOP",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A8_empty_rank_layer_1",
+      "family": "A8_LOOP",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A8_empty_rank_layer_2",
+      "family": "A8_LOOP",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A8_empty_rank_layer_3",
+      "family": "A8_LOOP",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "A8_search_limit",
+      "family": "A8_LOOP",
+      "observed": [
+        "SEARCH_LIMIT",
+        null,
+        4
+      ],
+      "expected": [
+        "SEARCH_LIMIT",
+        null,
+        4
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A8_self_loop",
+        "mode": "UNKNOWN_BOUND",
+        "status": "SEARCH_LIMIT",
+        "truth": null,
+        "layer": 4,
+        "stage": "COVERAGE",
+        "reason": "No coverage found in layers 0..3 / 所检层内未找到覆盖",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": null,
+        "final": null
+      }
+    },
+    {
+      "name": "A9_local_truth_cannot_bypass_bound",
+      "family": "A9_BOUND",
+      "observed": [
+        "INVALID_BOUND",
+        null,
+        0
+      ],
+      "expected": [
+        "INVALID_BOUND",
+        null,
+        0
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A9_two_state",
+        "mode": "KNOWN_BOUND",
+        "status": "INVALID_BOUND",
+        "truth": null,
+        "layer": 0,
+        "stage": "COVERAGE",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "FALSE",
+          "truth": false,
+          "raw_status": "sat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": null
+      }
+    },
+    {
+      "name": "A9_valid_bound_true",
+      "family": "A9_BOUND",
+      "observed": [
+        "TRUE",
+        true,
+        1
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        1
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A9_two_state",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 1,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 286,
+        "translation_quantifiers": 5,
+        "translation_sha256": "8e8056b57435d3df0116809624cd2e16c61d40c7fb3a6004599afdbe056921d6"
+      }
+    },
+    {
+      "name": "A9_unknown_bound",
+      "family": "A9_BOUND",
+      "observed": [
+        "TRUE",
+        true,
+        1
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        1
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A9_two_state",
+        "mode": "UNKNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 1,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 286,
+        "translation_quantifiers": 5,
+        "translation_sha256": "8e8056b57435d3df0116809624cd2e16c61d40c7fb3a6004599afdbe056921d6"
+      }
+    },
+    {
+      "name": "A10_capture_grundy",
+      "family": "A10_CAPTURE",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "decision": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "fresh_rename_present": true,
+        "free_variables": [],
+        "translation_sha256": "7cb74829c14cd8d09c475051d100761cc8a7d4dfac5453936272cd64c1778d9a"
+      }
+    },
+    {
+      "name": "A10_capture_rank",
+      "family": "A10_CAPTURE",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "decision": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "fresh_rename_present": true,
+        "free_variables": [],
+        "translation_sha256": "a2122b573630e49492768f855293fbb27a82e8e8f9582ca08b501f05594c8d3d"
+      }
+    },
+    {
+      "name": "B0_positive_mex",
+      "family": "B0_POSITIVE_MEX",
+      "observed": [
+        "TRUE",
+        true,
+        2
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        2
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "B0_infinite_positive_mex",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 2,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 4682,
+        "translation_quantifiers": 64,
+        "translation_sha256": "58f33f95be2058e7e969f6464aef27c7ada341895ec9f604c202243fcb5d9279"
+      }
+    },
+    {
+      "name": "B0_unknown_bound",
+      "family": "B0_POSITIVE_MEX",
+      "observed": [
+        "TRUE",
+        true,
+        2
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        2
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "B0_infinite_positive_mex",
+        "mode": "UNKNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 2,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 4682,
+        "translation_quantifiers": 64,
+        "translation_sha256": "58f33f95be2058e7e969f6464aef27c7ada341895ec9f604c202243fcb5d9279"
+      }
+    },
+    {
+      "name": "B1_capture_avoiding_true",
+      "family": "B1_CAPTURE",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "B1_captured_false",
+      "family": "B1_CAPTURE",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "B1_fresh_rename_present",
+      "family": "B1_CAPTURE",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "B2_true_anchor",
+      "family": "B2_POLARITY",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "B2_false_anchor",
+      "family": "B2_POLARITY",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "FO_rank_total_on_legal",
+      "family": "FULL_FIRST_ORDER",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A5_mex_gap",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 3,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 926,
+        "translation_quantifiers": 11,
+        "translation_sha256": "5f5a0184fae6564fe36d1d1473e1b9ba48b47039c7523cba173fc26a1d748404"
+      }
+    },
+    {
+      "name": "FO_rank_total_on_legal_pure_and_free_variables",
+      "family": "TRANSLATION_CERTIFICATE",
+      "observed": [
+        true,
+        null
+      ],
+      "expected": [
+        true,
+        null
+      ],
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "FO_grundy_total_on_legal",
+      "family": "FULL_FIRST_ORDER",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A5_mex_gap",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 3,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 10495,
+        "translation_quantifiers": 119,
+        "translation_sha256": "5a684e1bf95b78d90a3c301e5ca560859f1dc2249beb1a6c9677253421f542a5"
+      }
+    },
+    {
+      "name": "FO_grundy_total_on_legal_pure_and_free_variables",
+      "family": "TRANSLATION_CERTIFICATE",
+      "observed": [
+        true,
+        null
+      ],
+      "expected": [
+        true,
+        null
+      ],
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "FO_rank_functional",
+      "family": "FULL_FIRST_ORDER",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A5_mex_gap",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 3,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 1834,
+        "translation_quantifiers": 21,
+        "translation_sha256": "87ebe9da718de6098806b56c9a22bb6ce659eb83f053473dccdd053bf3dfe0d1"
+      }
+    },
+    {
+      "name": "FO_rank_functional_pure_and_free_variables",
+      "family": "TRANSLATION_CERTIFICATE",
+      "observed": [
+        true,
+        null
+      ],
+      "expected": [
+        true,
+        null
+      ],
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "FO_grundy_functional",
+      "family": "FULL_FIRST_ORDER",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A5_mex_gap",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 3,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 20972,
+        "translation_quantifiers": 237,
+        "translation_sha256": "465e1d61593fcedecadd4bd76a36cbb8e4264e5515d2ba3008d94a22a28bab3d"
+      }
+    },
+    {
+      "name": "FO_grundy_functional_pure_and_free_variables",
+      "family": "TRANSLATION_CERTIFICATE",
+      "observed": [
+        true,
+        null
+      ],
+      "expected": [
+        true,
+        null
+      ],
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "FO_rank_legal_nonnegative",
+      "family": "FULL_FIRST_ORDER",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A5_mex_gap",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 3,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 930,
+        "translation_quantifiers": 11,
+        "translation_sha256": "de80dacb4e6f9812ba15b089a71e65cb3727106baf856de634aa614866e2a4be"
+      }
+    },
+    {
+      "name": "FO_rank_legal_nonnegative_pure_and_free_variables",
+      "family": "TRANSLATION_CERTIFICATE",
+      "observed": [
+        true,
+        null
+      ],
+      "expected": [
+        true,
+        null
+      ],
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "FO_grundy_legal_nonnegative",
+      "family": "FULL_FIRST_ORDER",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A5_mex_gap",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 3,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 10499,
+        "translation_quantifiers": 119,
+        "translation_sha256": "08c1200b6e6ee0c158c2e1bf3eb5bdab908e2adcb0c6b6e95ed2f52296e69c5c"
+      }
+    },
+    {
+      "name": "FO_grundy_legal_nonnegative_pure_and_free_variables",
+      "family": "TRANSLATION_CERTIFICATE",
+      "observed": [
+        true,
+        null
+      ],
+      "expected": [
+        true,
+        null
+      ],
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "FO_win_definition",
+      "family": "FULL_FIRST_ORDER",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A5_mex_gap",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 3,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 20132,
+        "translation_quantifiers": 227,
+        "translation_sha256": "baff57f6b0fcd047c4772b004719c886ab9324e7de2beb5bdc1043f3fbc6f7ed"
+      }
+    },
+    {
+      "name": "FO_win_definition_pure_and_free_variables",
+      "family": "TRANSLATION_CERTIFICATE",
+      "observed": [
+        true,
+        null
+      ],
+      "expected": [
+        true,
+        null
+      ],
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "FO_lose_definition",
+      "family": "FULL_FIRST_ORDER",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A5_mex_gap",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 3,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 11307,
+        "translation_quantifiers": 127,
+        "translation_sha256": "888538df94a7656efbf97df648682b375662522e28bac646fd00e6786ff034d5"
+      }
+    },
+    {
+      "name": "FO_lose_definition_pure_and_free_variables",
+      "family": "TRANSLATION_CERTIFICATE",
+      "observed": [
+        true,
+        null
+      ],
+      "expected": [
+        true,
+        null
+      ],
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "FO_rank_exact_two",
+      "family": "FULL_FIRST_ORDER",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A5_mex_gap",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 3,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 918,
+        "translation_quantifiers": 10,
+        "translation_sha256": "4ff710d292f2cf1481be0c112e70a1606921458473e573573af892e6a5f175d2"
+      }
+    },
+    {
+      "name": "FO_rank_exact_two_pure_and_free_variables",
+      "family": "TRANSLATION_CERTIFICATE",
+      "observed": [
+        true,
+        null
+      ],
+      "expected": [
+        true,
+        null
+      ],
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "FO_rank_exact_three",
+      "family": "FULL_FIRST_ORDER",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A5_mex_gap",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 3,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 922,
+        "translation_quantifiers": 10,
+        "translation_sha256": "5fd41e9756fc7b4f681c13d7ee13ea31beee2bbdc6f49bd62b30dba29b73a6e0"
+      }
+    },
+    {
+      "name": "FO_rank_exact_three_pure_and_free_variables",
+      "family": "TRANSLATION_CERTIFICATE",
+      "observed": [
+        true,
+        null
+      ],
+      "expected": [
+        true,
+        null
+      ],
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "FO_grundy_zero_exact",
+      "family": "FULL_FIRST_ORDER",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A5_mex_gap",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 3,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 10491,
+        "translation_quantifiers": 118,
+        "translation_sha256": "05e8713c817219b826ad40209baf04eb6cbbbfa2636043ddec6ecc9f84d03878"
+      }
+    },
+    {
+      "name": "FO_grundy_zero_exact_pure_and_free_variables",
+      "family": "TRANSLATION_CERTIFICATE",
+      "observed": [
+        true,
+        null
+      ],
+      "expected": [
+        true,
+        null
+      ],
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "FO_grundy_one_exact",
+      "family": "FULL_FIRST_ORDER",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A5_mex_gap",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 3,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 10491,
+        "translation_quantifiers": 118,
+        "translation_sha256": "0bc74b7148ccc71050cccff9e269a4eafc61eac7de7a97de1e49a7791476bbd1"
+      }
+    },
+    {
+      "name": "FO_grundy_one_exact_pure_and_free_variables",
+      "family": "TRANSLATION_CERTIFICATE",
+      "observed": [
+        true,
+        null
+      ],
+      "expected": [
+        true,
+        null
+      ],
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "FO_grundy_two_exact",
+      "family": "FULL_FIRST_ORDER",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A5_mex_gap",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 3,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 10487,
+        "translation_quantifiers": 118,
+        "translation_sha256": "b9191ec818b3497537e75b28ac2f6c0d26206caae93b8ef1228ad3fde23e585b"
+      }
+    },
+    {
+      "name": "FO_grundy_two_exact_pure_and_free_variables",
+      "family": "TRANSLATION_CERTIFICATE",
+      "observed": [
+        true,
+        null
+      ],
+      "expected": [
+        true,
+        null
+      ],
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "FO_nested_terms_quantifier_alternation",
+      "family": "FULL_FIRST_ORDER",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A5_mex_gap",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 3,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 1045,
+        "translation_quantifiers": 12,
+        "translation_sha256": "d97232fc2c2a7de38458ee68f6c89688006473f5f7e100c3d147216b4786630f"
+      }
+    },
+    {
+      "name": "FO_nested_terms_quantifier_alternation_pure_and_free_variables",
+      "family": "TRANSLATION_CERTIFICATE",
+      "observed": [
+        true,
+        null
+      ],
+      "expected": [
+        true,
+        null
+      ],
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "FO_shadowed_quantifier",
+      "family": "FULL_FIRST_ORDER",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A5_mex_gap",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 3,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 840,
+        "translation_quantifiers": 11,
+        "translation_sha256": "8a3674813357111bdc77c6f1ce53455b3af126546fdd604b79734866c28b5e3b"
+      }
+    },
+    {
+      "name": "FO_shadowed_quantifier_pure_and_free_variables",
+      "family": "TRANSLATION_CERTIFICATE",
+      "observed": [
+        true,
+        null
+      ],
+      "expected": [
+        true,
+        null
+      ],
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "FO_definitional_NF",
+      "family": "FULL_FIRST_ORDER",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A5_mex_gap",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 3,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 93,
+        "translation_quantifiers": 2,
+        "translation_sha256": "194748a920a9bb345973ad459eed64d6b04b2541db0593dd81cefc9c34a2d5bd"
+      }
+    },
+    {
+      "name": "FO_definitional_NF_pure_and_free_variables",
+      "family": "TRANSLATION_CERTIFICATE",
+      "observed": [
+        true,
+        null
+      ],
+      "expected": [
+        true,
+        null
+      ],
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "FO_definitional_moves",
+      "family": "FULL_FIRST_ORDER",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A5_mex_gap",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 3,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 224,
+        "translation_quantifiers": 0,
+        "translation_sha256": "cbcac512810b45e0930114be658c80a0e477f31d18dab39beb231908935a3562"
+      }
+    },
+    {
+      "name": "FO_definitional_moves_pure_and_free_variables",
+      "family": "TRANSLATION_CERTIFICATE",
+      "observed": [
+        true,
+        null
+      ],
+      "expected": [
+        true,
+        null
+      ],
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "FO_congruence_on_value_one",
+      "family": "FULL_FIRST_ORDER",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A5_mex_gap",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 3,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 10487,
+        "translation_quantifiers": 118,
+        "translation_sha256": "d43bc3bbaee532796499973ebe1b2ce75791ab68ee9e0b1df27ea43de3598e7a"
+      }
+    },
+    {
+      "name": "FO_congruence_on_value_one_pure_and_free_variables",
+      "family": "TRANSLATION_CERTIFICATE",
+      "observed": [
+        true,
+        null
+      ],
+      "expected": [
+        true,
+        null
+      ],
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "FO_false_all_losing",
+      "family": "FULL_FIRST_ORDER",
+      "observed": [
+        "FALSE",
+        false,
+        3
+      ],
+      "expected": [
+        "FALSE",
+        false,
+        3
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A5_mex_gap",
+        "mode": "KNOWN_BOUND",
+        "status": "FALSE",
+        "truth": false,
+        "layer": 3,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "FALSE",
+          "truth": false,
+          "raw_status": "sat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 10494,
+        "translation_quantifiers": 118,
+        "translation_sha256": "e28d4000b682ba3572273cb517cf2a4950a4f1c051acc115f33c076972418fee"
+      }
+    },
+    {
+      "name": "FO_false_all_losing_pure_and_free_variables",
+      "family": "TRANSLATION_CERTIFICATE",
+      "observed": [
+        true,
+        null
+      ],
+      "expected": [
+        true,
+        null
+      ],
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "FO_rank_grundy_separation",
+      "family": "FULL_FIRST_ORDER",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A5_mex_gap",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 3,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 11396,
+        "translation_quantifiers": 126,
+        "translation_sha256": "7e01b152ad1658661335307fdb5f469318c44eb937d2db5debe3393a4737a534"
+      }
+    },
+    {
+      "name": "FO_rank_grundy_separation_pure_and_free_variables",
+      "family": "TRANSLATION_CERTIFICATE",
+      "observed": [
+        true,
+        null
+      ],
+      "expected": [
+        true,
+        null
+      ],
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "BACKEND_unsat_to_true",
+      "family": "BACKEND_DISCIPLINE",
+      "observed": [
+        "TRUE",
+        true
+      ],
+      "expected": [
+        "TRUE",
+        true
+      ],
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "BACKEND_unsat_to_true"
+      }
+    },
+    {
+      "name": "BACKEND_sat_to_false",
+      "family": "BACKEND_DISCIPLINE",
+      "observed": [
+        "FALSE",
+        false
+      ],
+      "expected": [
+        "FALSE",
+        false
+      ],
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "BACKEND_sat_to_false"
+      }
+    },
+    {
+      "name": "BACKEND_unknown_stays_unknown",
+      "family": "BACKEND_DISCIPLINE",
+      "observed": [
+        "UNKNOWN",
+        null
+      ],
+      "expected": [
+        "UNKNOWN",
+        null
+      ],
+      "pass": true,
+      "detail": {
+        "status": "UNKNOWN",
+        "truth": null,
+        "raw_status": "unknown",
+        "reason": "timeout",
+        "backend": "BACKEND_unknown_stays_unknown"
+      }
+    },
+    {
+      "name": "BACKEND_error_stays_error",
+      "family": "BACKEND_DISCIPLINE",
+      "observed": [
+        "BACKEND_ERROR",
+        null
+      ],
+      "expected": [
+        "BACKEND_ERROR",
+        null
+      ],
+      "pass": true,
+      "detail": {
+        "status": "BACKEND_ERROR",
+        "truth": null,
+        "raw_status": "error",
+        "reason": "injected",
+        "backend": "BACKEND_error_stays_error"
+      }
+    },
+    {
+      "name": "BACKEND_malformed_response",
+      "family": "BACKEND_DISCIPLINE",
+      "observed": [
+        "BACKEND_ERROR",
+        null
+      ],
+      "expected": [
+        "BACKEND_ERROR",
+        null
+      ],
+      "pass": true,
+      "detail": {
+        "status": "BACKEND_ERROR",
+        "truth": null,
+        "raw_status": "error",
+        "reason": "Malformed backend response / 后端响应格式错误",
+        "backend": "BACKEND_malformed_response"
+      }
+    },
+    {
+      "name": "BACKEND_exception",
+      "family": "BACKEND_DISCIPLINE",
+      "observed": [
+        "BACKEND_ERROR",
+        null
+      ],
+      "expected": [
+        "BACKEND_ERROR",
+        null
+      ],
+      "pass": true,
+      "detail": {
+        "status": "BACKEND_ERROR",
+        "truth": null,
+        "raw_status": "error",
+        "reason": "RuntimeError: injected",
+        "backend": "BACKEND_exception"
+      }
+    },
+    {
+      "name": "BACKEND_unrecognised_status",
+      "family": "BACKEND_DISCIPLINE",
+      "observed": [
+        "BACKEND_ERROR",
+        null
+      ],
+      "expected": [
+        "BACKEND_ERROR",
+        null
+      ],
+      "pass": true,
+      "detail": {
+        "status": "BACKEND_ERROR",
+        "truth": null,
+        "raw_status": "perhaps",
+        "reason": "unrecognised status",
+        "backend": "BACKEND_unrecognised_status"
+      }
+    },
+    {
+      "name": "ALG_unknown_at_nf",
+      "family": "BACKEND_DISCIPLINE",
+      "observed": [
+        "UNKNOWN",
+        null,
+        1
+      ],
+      "expected": [
+        "UNKNOWN",
+        null,
+        1
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A9_two_state",
+        "mode": "KNOWN_BOUND",
+        "status": "UNKNOWN",
+        "truth": null,
+        "layer": 1,
+        "stage": "NF",
+        "reason": "injected",
+        "nf": {
+          "status": "UNKNOWN",
+          "truth": null,
+          "raw_status": "unknown",
+          "reason": "injected",
+          "backend": "unknown_nf"
+        },
+        "coverage": null,
+        "final": null
+      }
+    },
+    {
+      "name": "ALG_unknown_at_coverage",
+      "family": "BACKEND_DISCIPLINE",
+      "observed": [
+        "UNKNOWN",
+        null,
+        1
+      ],
+      "expected": [
+        "UNKNOWN",
+        null,
+        1
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A9_two_state",
+        "mode": "KNOWN_BOUND",
+        "status": "UNKNOWN",
+        "truth": null,
+        "layer": 1,
+        "stage": "COVERAGE",
+        "reason": "injected",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "SequenceBackend"
+        },
+        "coverage": {
+          "status": "UNKNOWN",
+          "truth": null,
+          "raw_status": "unknown",
+          "reason": "injected",
+          "backend": "SequenceBackend"
+        },
+        "final": null
+      }
+    },
+    {
+      "name": "ALG_unknown_at_final",
+      "family": "BACKEND_DISCIPLINE",
+      "observed": [
+        "UNKNOWN",
+        null,
+        1
+      ],
+      "expected": [
+        "UNKNOWN",
+        null,
+        1
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A9_two_state",
+        "mode": "KNOWN_BOUND",
+        "status": "UNKNOWN",
+        "truth": null,
+        "layer": 1,
+        "stage": "FINAL",
+        "reason": "injected",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "SequenceBackend"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "SequenceBackend"
+        },
+        "final": {
+          "status": "UNKNOWN",
+          "truth": null,
+          "raw_status": "unknown",
+          "reason": "injected",
+          "backend": "SequenceBackend"
+        },
+        "translation_nodes": 286,
+        "translation_quantifiers": 5,
+        "translation_sha256": "8e8056b57435d3df0116809624cd2e16c61d40c7fb3a6004599afdbe056921d6"
+      }
+    },
+    {
+      "name": "ALG_unknown_during_search",
+      "family": "BACKEND_DISCIPLINE",
+      "observed": [
+        "UNKNOWN",
+        null,
+        1
+      ],
+      "expected": [
+        "UNKNOWN",
+        null,
+        1
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A9_two_state",
+        "mode": "UNKNOWN_BOUND",
+        "status": "UNKNOWN",
+        "truth": null,
+        "layer": 1,
+        "stage": "COVERAGE",
+        "reason": "injected",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "SequenceBackend"
+        },
+        "coverage": {
+          "status": "UNKNOWN",
+          "truth": null,
+          "raw_status": "unknown",
+          "reason": "injected",
+          "backend": "SequenceBackend"
+        },
+        "final": null
+      }
+    },
+    {
+      "name": "SYNTAX_invalid_game_node",
+      "family": "SYNTAX_DISCIPLINE",
+      "observed": [
+        "INVALID_GAME",
+        null,
+        null
+      ],
+      "expected": [
+        "INVALID_GAME",
+        null,
+        null
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "bad_free_variable",
+        "mode": "KNOWN_BOUND",
+        "status": "INVALID_GAME",
+        "truth": null,
+        "layer": null,
+        "stage": "SYNTAX",
+        "reason": "Unknown formula node / 未知公式节点: Var(name='z')",
+        "nf": null,
+        "coverage": null,
+        "final": null
+      }
+    },
+    {
+      "name": "SYNTAX_no_backend_query",
+      "family": "SYNTAX_DISCIPLINE",
+      "observed": 0,
+      "expected": 0,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "SYNTAX_bad_arity",
+      "family": "SYNTAX_DISCIPLINE",
+      "observed": [
+        "INVALID_GAME",
+        null,
+        null
+      ],
+      "expected": [
+        "INVALID_GAME",
+        null,
+        null
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "A9_two_state",
+        "mode": "KNOWN_BOUND",
+        "status": "INVALID_GAME",
+        "truth": null,
+        "layer": null,
+        "stage": "SYNTAX",
+        "reason": "Object atom arity mismatch / 对象原子元数不符",
+        "nf": null,
+        "coverage": null,
+        "final": null
+      }
+    },
+    {
+      "name": "SYNTAX_arity_no_backend_query",
+      "family": "SYNTAX_DISCIPLINE",
+      "observed": 0,
+      "expected": 0,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "JSON_known_valid",
+      "family": "JSON_INPUT",
+      "observed": [
+        "TRUE",
+        true,
+        1
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        1
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "JSON_A9",
+        "mode": "KNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 1,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 230,
+        "translation_quantifiers": 5,
+        "translation_sha256": "458c5222f12bb17409d7cafa28199b64d16a589e9b8d34192f803eebd7226d19"
+      }
+    },
+    {
+      "name": "JSON_invalid_bound",
+      "family": "JSON_INPUT",
+      "observed": [
+        "INVALID_BOUND",
+        null,
+        0
+      ],
+      "expected": [
+        "INVALID_BOUND",
+        null,
+        0
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "JSON_A9",
+        "mode": "KNOWN_BOUND",
+        "status": "INVALID_BOUND",
+        "truth": null,
+        "layer": 0,
+        "stage": "COVERAGE",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "FALSE",
+          "truth": false,
+          "raw_status": "sat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": null
+      }
+    },
+    {
+      "name": "JSON_unknown_valid",
+      "family": "JSON_INPUT",
+      "observed": [
+        "TRUE",
+        true,
+        1
+      ],
+      "expected": [
+        "TRUE",
+        true,
+        1
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": "JSON_A9",
+        "mode": "UNKNOWN_BOUND",
+        "status": "TRUE",
+        "truth": true,
+        "layer": 1,
+        "stage": "FINAL",
+        "reason": "",
+        "nf": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "coverage": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "final": {
+          "status": "TRUE",
+          "truth": true,
+          "raw_status": "unsat",
+          "reason": "",
+          "backend": "Z3"
+        },
+        "translation_nodes": 230,
+        "translation_quantifiers": 5,
+        "translation_sha256": "458c5222f12bb17409d7cafa28199b64d16a589e9b8d34192f803eebd7226d19"
+      }
+    },
+    {
+      "name": "JSON_bad_formula",
+      "family": "JSON_INPUT",
+      "observed": [
+        "INVALID_GAME",
+        null,
+        null
+      ],
+      "expected": [
+        "INVALID_GAME",
+        null,
+        null
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": null,
+        "mode": null,
+        "status": "INVALID_GAME",
+        "truth": null,
+        "layer": null,
+        "stage": "SYNTAX",
+        "reason": "ValueError: Invalid JSON array / JSON 数组无效: ['rank', [['const', 1]]]",
+        "nf": null,
+        "coverage": null,
+        "final": null
+      }
+    },
+    {
+      "name": "JSON_extra_field",
+      "family": "JSON_INPUT",
+      "observed": [
+        "INVALID_GAME",
+        null,
+        null
+      ],
+      "expected": [
+        "INVALID_GAME",
+        null,
+        null
+      ],
+      "pass": true,
+      "detail": {
+        "validator_version": "R4.0",
+        "game": null,
+        "mode": null,
+        "status": "INVALID_GAME",
+        "truth": null,
+        "layer": null,
+        "stage": "SYNTAX",
+        "reason": "ValueError: Request fields invalid / 请求字段无效",
+        "nf": null,
+        "coverage": null,
+        "final": null
+      }
+    },
+    {
+      "name": "PURE_successor_exists",
+      "family": "PURE_PRESBURGER",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "PURE_not_every_integer_even",
+      "family": "PURE_PRESBURGER",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "PURE_mod_two_partition",
+      "family": "PURE_PRESBURGER",
+      "observed": "TRUE",
+      "expected": "TRUE",
+      "pass": true,
+      "detail": {
+        "status": "TRUE",
+        "truth": true,
+        "raw_status": "unsat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    },
+    {
+      "name": "PURE_negative_scaling",
+      "family": "PURE_PRESBURGER",
+      "observed": "FALSE",
+      "expected": "FALSE",
+      "pass": true,
+      "detail": {
+        "status": "FALSE",
+        "truth": false,
+        "raw_status": "sat",
+        "reason": "",
+        "backend": "Z3"
+      }
+    }
+  ]
+}

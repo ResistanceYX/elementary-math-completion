@@ -1,0 +1,1232 @@
+{
+  "failures": [],
+  "records": [
+    {
+      "expected": [
+        "BinOp(left=Name(id='index', ctx=Load()), op=Sub(), right=Constant(value=1))"
+      ],
+      "family": "STATIC_DEPENDENCY",
+      "name": "rank_layer_strictly_decreases",
+      "observed": [
+        "BinOp(left=Name(id='index', ctx=Load()), op=Sub(), right=Constant(value=1))"
+      ],
+      "passed": true
+    },
+    {
+      "expected": [
+        "BinOp(left=Name(id='index', ctx=Load()), op=Sub(), right=Constant(value=1))"
+      ],
+      "family": "STATIC_DEPENDENCY",
+      "name": "grundy_layer_strictly_decreases",
+      "observed": [
+        "BinOp(left=Name(id='index', ctx=Load()), op=Sub(), right=Constant(value=1))"
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "backend": "Z3-R5-audit",
+        "raw_status": "unsat",
+        "reason": "",
+        "status": "TRUE",
+        "truth": true
+      },
+      "expected": [
+        "TRUE",
+        true
+      ],
+      "family": "EMPTY_ACTIONS",
+      "name": "terminal_NF",
+      "observed": [
+        "TRUE",
+        true
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "backend": "Z3-R5-audit",
+        "raw_status": "unsat",
+        "reason": "",
+        "status": "TRUE",
+        "truth": true
+      },
+      "expected": [
+        "TRUE",
+        true
+      ],
+      "family": "EMPTY_ACTIONS",
+      "name": "terminal_coverage_0",
+      "observed": [
+        "TRUE",
+        true
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "backend": "Z3-R5-audit",
+        "raw_status": "unsat",
+        "reason": "",
+        "status": "TRUE",
+        "truth": true
+      },
+      "expected": [
+        "TRUE",
+        true
+      ],
+      "family": "EMPTY_ACTIONS",
+      "name": "terminal_has_no_moves",
+      "observed": [
+        "TRUE",
+        true
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "final": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "game": "R5_empty_actions_terminal",
+        "layer": 0,
+        "mode": "KNOWN_BOUND",
+        "nf": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "reason": "",
+        "stage": "FINAL",
+        "status": "TRUE",
+        "translation_nodes": 55,
+        "translation_quantifiers": 1,
+        "translation_sha256": "f952db6c62200b9650e7c6fe2827cc33e7395cd081ac8f2e40c368ddecd7f242",
+        "truth": true,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "TRUE",
+        true,
+        0
+      ],
+      "family": "EMPTY_ACTIONS",
+      "name": "terminal_full_sentence",
+      "observed": [
+        "TRUE",
+        true,
+        0
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "final": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "sat",
+          "reason": "",
+          "status": "FALSE",
+          "truth": false
+        },
+        "game": "R5_empty_actions_terminal",
+        "layer": 0,
+        "mode": "KNOWN_BOUND",
+        "nf": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "reason": "",
+        "stage": "FINAL",
+        "status": "FALSE",
+        "translation_nodes": 2,
+        "translation_quantifiers": 1,
+        "translation_sha256": "8462ec71d2b9cb974e99c4b45cf71e3c46869bf988b53c400761f6915d7e54b6",
+        "truth": false,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "FALSE",
+        false,
+        0
+      ],
+      "family": "EMPTY_ACTIONS",
+      "name": "terminal_no_winner",
+      "observed": [
+        "FALSE",
+        false,
+        0
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "final": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "game": "R5_empty_actions_empty",
+        "layer": 0,
+        "mode": "KNOWN_BOUND",
+        "nf": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "reason": "",
+        "stage": "FINAL",
+        "status": "TRUE",
+        "translation_nodes": 11,
+        "translation_quantifiers": 1,
+        "translation_sha256": "cf4cf3c3d8e1250036bd3bd8cab9878453357ee120a84954ef233fdb9dacbe1c",
+        "truth": true,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "TRUE",
+        true,
+        0
+      ],
+      "family": "EMPTY_ACTIONS",
+      "name": "empty_rank_relation",
+      "observed": [
+        "TRUE",
+        true,
+        0
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "final": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "sat",
+          "reason": "",
+          "status": "FALSE",
+          "truth": false
+        },
+        "game": "R5_empty_actions_empty",
+        "layer": 0,
+        "mode": "KNOWN_BOUND",
+        "nf": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "reason": "",
+        "stage": "FINAL",
+        "status": "FALSE",
+        "translation_nodes": 2,
+        "translation_quantifiers": 1,
+        "translation_sha256": "8462ec71d2b9cb974e99c4b45cf71e3c46869bf988b53c400761f6915d7e54b6",
+        "truth": false,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "FALSE",
+        false,
+        0
+      ],
+      "family": "EMPTY_ACTIONS",
+      "name": "empty_legal_relation",
+      "observed": [
+        "FALSE",
+        false,
+        0
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "backend": "Z3-R5-audit",
+        "raw_status": "unsat",
+        "reason": "",
+        "status": "TRUE",
+        "truth": true
+      },
+      "expected": [
+        "TRUE",
+        true
+      ],
+      "family": "NONMINIMAL_BOUND",
+      "name": "A9_rank_relation_invariant_1_3",
+      "observed": [
+        "TRUE",
+        true
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "backend": "Z3-R5-audit",
+        "raw_status": "unsat",
+        "reason": "",
+        "status": "TRUE",
+        "truth": true
+      },
+      "expected": [
+        "TRUE",
+        true
+      ],
+      "family": "NONMINIMAL_BOUND",
+      "name": "A9_grundy_relation_invariant_1_3",
+      "observed": [
+        "TRUE",
+        true
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "final": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "game": "A9_two_state",
+        "layer": 1,
+        "mode": "KNOWN_BOUND",
+        "nf": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "reason": "",
+        "stage": "FINAL",
+        "status": "TRUE",
+        "translation_nodes": 459,
+        "translation_quantifiers": 7,
+        "translation_sha256": "6ace95fbc29b778b7b8694f53c7428a125722bd9d40f74e1f70ecd04f0cb100c",
+        "truth": true,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "TRUE",
+        true,
+        1
+      ],
+      "family": "NONMINIMAL_BOUND",
+      "name": "A9_sentence_at_minimal_1",
+      "observed": [
+        "TRUE",
+        true,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "final": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "game": "A9_two_state",
+        "layer": 3,
+        "mode": "KNOWN_BOUND",
+        "nf": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "reason": "",
+        "stage": "FINAL",
+        "status": "TRUE",
+        "translation_nodes": 6523,
+        "translation_quantifiers": 127,
+        "translation_sha256": "aad42844fad639f97c6c9195b4e91bef266d9b781b1b5333bc6d386e7e1cb99c",
+        "truth": true,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "family": "NONMINIMAL_BOUND",
+      "name": "A9_sentence_at_nonminimal_3",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "final": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "game": "A9_two_state",
+        "layer": 1,
+        "mode": "UNKNOWN_BOUND",
+        "nf": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "reason": "",
+        "stage": "FINAL",
+        "status": "TRUE",
+        "translation_nodes": 459,
+        "translation_quantifiers": 7,
+        "translation_sha256": "a4c75ef8eebe264d4d3b2f87d92fd557577a9cf277a33303e98b21b03cd05981",
+        "truth": true,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "TRUE",
+        true,
+        1
+      ],
+      "family": "NONMINIMAL_BOUND",
+      "name": "A9_unknown_mode_still_uses_first_cover",
+      "observed": [
+        "TRUE",
+        true,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "final": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "game": "A5_mex_gap",
+        "layer": 3,
+        "mode": "KNOWN_BOUND",
+        "nf": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "reason": "",
+        "stage": "FINAL",
+        "status": "TRUE",
+        "translation_nodes": 11418,
+        "translation_quantifiers": 129,
+        "translation_sha256": "a4a374d4fe3c769e68495abae52f24d8c93f0620df185475ecd7619c092c8e9d",
+        "truth": true,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "family": "NONMINIMAL_BOUND",
+      "name": "A5_full_sentence_minimal_3",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "final": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "game": "A5_mex_gap",
+        "layer": 4,
+        "mode": "KNOWN_BOUND",
+        "nf": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "reason": "",
+        "stage": "FINAL",
+        "status": "TRUE",
+        "translation_nodes": 41730,
+        "translation_quantifiers": 470,
+        "translation_sha256": "8a00aa2a1f8ae7e56bd1387922de1be39fc98313ca1a098396ee19af9d46df53",
+        "truth": true,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "TRUE",
+        true,
+        4
+      ],
+      "family": "NONMINIMAL_BOUND",
+      "name": "A5_full_sentence_nonminimal_4",
+      "observed": [
+        "TRUE",
+        true,
+        4
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "backend": "Z3-R5-audit",
+        "raw_status": "unsat",
+        "reason": "",
+        "status": "TRUE",
+        "truth": true
+      },
+      "expected": [
+        "TRUE",
+        true
+      ],
+      "family": "ILLEGAL_STATE_EXCLUSION",
+      "name": "A9_relations_imply_legal",
+      "observed": [
+        "TRUE",
+        true
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "final": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "game": "A9_two_state",
+        "layer": 1,
+        "mode": "KNOWN_BOUND",
+        "nf": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "reason": "",
+        "stage": "FINAL",
+        "status": "TRUE",
+        "translation_nodes": 1357,
+        "translation_quantifiers": 22,
+        "translation_sha256": "6a3c08c9248a7100bf37b184a3b0fb25a710947dcef7a6657e8a1a8421dc149b",
+        "truth": true,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "TRUE",
+        true,
+        1
+      ],
+      "family": "ILLEGAL_STATE_EXCLUSION",
+      "name": "A9_two_illegal_points",
+      "observed": [
+        "TRUE",
+        true,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "final": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "game": "A9_two_state",
+        "layer": 1,
+        "mode": "KNOWN_BOUND",
+        "nf": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "reason": "",
+        "stage": "FINAL",
+        "status": "TRUE",
+        "translation_nodes": 505,
+        "translation_quantifiers": 7,
+        "translation_sha256": "1de23f26ebc10d3f8256f063921247c6fbc57aa77bf5f77e500d380c146ec123",
+        "truth": true,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "TRUE",
+        true,
+        1
+      ],
+      "family": "ILLEGAL_STATE_EXCLUSION",
+      "name": "A9_negative_large_and_illegal_values",
+      "observed": [
+        "TRUE",
+        true,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "final": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "game": "A9_two_state",
+        "layer": 1,
+        "mode": "KNOWN_BOUND",
+        "nf": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "reason": "",
+        "stage": "FINAL",
+        "status": "TRUE",
+        "translation_nodes": 462,
+        "translation_quantifiers": 8,
+        "translation_sha256": "92cf607f436f9a64ba1ea7ecc56f5d652316d32b730864dcae97362f1fb75aed",
+        "truth": true,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "TRUE",
+        true,
+        1
+      ],
+      "family": "NESTED_CAPTURE",
+      "name": "two_external_binders_true",
+      "observed": [
+        "TRUE",
+        true,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "final": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "sat",
+          "reason": "",
+          "status": "FALSE",
+          "truth": false
+        },
+        "game": "A9_two_state",
+        "layer": 1,
+        "mode": "KNOWN_BOUND",
+        "nf": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "reason": "",
+        "stage": "FINAL",
+        "status": "FALSE",
+        "translation_nodes": 332,
+        "translation_quantifiers": 7,
+        "translation_sha256": "6b7cec02ddafeea930a6991b1af5a4f4924a4f559aa4fd81c1da2afca7040c63",
+        "truth": false,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "FALSE",
+        false,
+        1
+      ],
+      "family": "NESTED_CAPTURE",
+      "name": "two_external_binders_false_control",
+      "observed": [
+        "FALSE",
+        false,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "expected": true,
+      "family": "NESTED_CAPTURE",
+      "name": "fresh_rename_present",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": [
+        true,
+        [],
+        true
+      ],
+      "family": "NESTED_CAPTURE",
+      "name": "pure_closed_and_unique_binders",
+      "observed": [
+        true,
+        [],
+        true
+      ],
+      "passed": true
+    },
+    {
+      "expected": [
+        "u",
+        "y",
+        "z"
+      ],
+      "family": "NESTED_CAPTURE",
+      "name": "open_formula_free_variables_preserved",
+      "observed": [
+        "u",
+        "y",
+        "z"
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "final": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "sat",
+          "reason": "",
+          "status": "FALSE",
+          "truth": false
+        },
+        "game": "A5_mex_gap",
+        "layer": 3,
+        "mode": "KNOWN_BOUND",
+        "nf": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "reason": "",
+        "stage": "FINAL",
+        "status": "FALSE",
+        "translation_nodes": 21040,
+        "translation_quantifiers": 235,
+        "translation_sha256": "7bb2c5710655563c2188a615838b5fdd7762e3acdff14db565eac9e093af2f72",
+        "truth": false,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "FALSE",
+        false,
+        3
+      ],
+      "family": "FULL_THEORY",
+      "name": "A5_rank3_zero_is_not_winning",
+      "observed": [
+        "FALSE",
+        false,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "final": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "game": "A5_mex_gap",
+        "layer": 3,
+        "mode": "KNOWN_BOUND",
+        "nf": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "reason": "",
+        "stage": "FINAL",
+        "status": "TRUE",
+        "translation_nodes": 21040,
+        "translation_quantifiers": 235,
+        "translation_sha256": "6aae9cc115cad49977bd541deb724ec5776af55662ab4d0075be19af07c95563",
+        "truth": true,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "family": "FULL_THEORY",
+      "name": "A5_rank3_one_is_winning",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "final": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "game": "A5_mex_gap",
+        "layer": 3,
+        "mode": "KNOWN_BOUND",
+        "nf": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "reason": "",
+        "stage": "FINAL",
+        "status": "TRUE",
+        "translation_nodes": 11411,
+        "translation_quantifiers": 129,
+        "translation_sha256": "b49860ceb9ab55560db368ee98c9b7048848a4a8b3bdd1e48453ad9839fbb95c",
+        "truth": true,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "TRUE",
+        true,
+        3
+      ],
+      "family": "FULL_THEORY",
+      "name": "A5_values_bounded_by_rank_and_three",
+      "observed": [
+        "TRUE",
+        true,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": null,
+        "final": null,
+        "game": "A9_two_state",
+        "layer": null,
+        "mode": "KNOWN_BOUND",
+        "nf": null,
+        "reason": "Object atom arity mismatch / 对象原子元数不符",
+        "stage": "SYNTAX",
+        "status": "INVALID_GAME",
+        "truth": null,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "INVALID_GAME",
+        null,
+        "SYNTAX"
+      ],
+      "family": "ARITY_AND_SYNTAX",
+      "name": "rank_wrong_arity",
+      "observed": [
+        "INVALID_GAME",
+        null,
+        "SYNTAX"
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": null,
+        "final": null,
+        "game": "A9_two_state",
+        "layer": null,
+        "mode": "KNOWN_BOUND",
+        "nf": null,
+        "reason": "Move atom arity mismatch / 迁移原子元数不符",
+        "stage": "SYNTAX",
+        "status": "INVALID_GAME",
+        "truth": null,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "INVALID_GAME",
+        null,
+        "SYNTAX"
+      ],
+      "family": "ARITY_AND_SYNTAX",
+      "name": "move_wrong_arity",
+      "observed": [
+        "INVALID_GAME",
+        null,
+        "SYNTAX"
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": null,
+        "final": null,
+        "game": "A9_two_state",
+        "layer": null,
+        "mode": "KNOWN_BOUND",
+        "nf": null,
+        "reason": "Object input is not a sentence / 对象输入不是闭句: ['x']",
+        "stage": "SYNTAX",
+        "status": "INVALID_GAME",
+        "truth": null,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "INVALID_GAME",
+        null,
+        "SYNTAX"
+      ],
+      "family": "ARITY_AND_SYNTAX",
+      "name": "open_sentence",
+      "observed": [
+        "INVALID_GAME",
+        null,
+        "SYNTAX"
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": null,
+        "final": null,
+        "game": "bad",
+        "layer": null,
+        "mode": "KNOWN_BOUND",
+        "nf": null,
+        "reason": "Object atom arity mismatch / 对象原子元数不符",
+        "stage": "SYNTAX",
+        "status": "INVALID_GAME",
+        "truth": null,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "INVALID_GAME",
+        null,
+        "SYNTAX"
+      ],
+      "family": "ARITY_AND_SYNTAX",
+      "name": "json_wrong_rank_arity",
+      "observed": [
+        "INVALID_GAME",
+        null,
+        "SYNTAX"
+      ],
+      "passed": true
+    },
+    {
+      "expected": 55,
+      "family": "ARITY_AND_SYNTAX",
+      "name": "all_syntax_failures_precede_backend",
+      "observed": 55,
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": {
+          "backend": "R5-injected-sequence",
+          "raw_status": "sat",
+          "reason": "",
+          "status": "FALSE",
+          "truth": false
+        },
+        "final": null,
+        "game": "A9_two_state",
+        "layer": 1,
+        "mode": "KNOWN_BOUND",
+        "nf": {
+          "backend": "R5-injected-sequence",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "reason": "",
+        "stage": "COVERAGE",
+        "status": "INVALID_BOUND",
+        "truth": null,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "INVALID_BOUND",
+        null,
+        "COVERAGE",
+        2
+      ],
+      "family": "OUTPUT_ORDER",
+      "name": "invalid_bound_preempts_final",
+      "observed": [
+        "INVALID_BOUND",
+        null,
+        "COVERAGE",
+        2
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": {
+          "backend": "R5-injected-sequence",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "final": {
+          "backend": "R5-injected-sequence",
+          "raw_status": "unknown",
+          "reason": "injected",
+          "status": "UNKNOWN",
+          "truth": null
+        },
+        "game": "A9_two_state",
+        "layer": 1,
+        "mode": "KNOWN_BOUND",
+        "nf": {
+          "backend": "R5-injected-sequence",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "reason": "injected",
+        "stage": "FINAL",
+        "status": "UNKNOWN",
+        "translation_nodes": 1,
+        "translation_quantifiers": 0,
+        "translation_sha256": "1d7cba95446bb5a7594f7a1362385c7387ad914d2e95ce93f22f46032df2fc63",
+        "truth": null,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "UNKNOWN",
+        null,
+        "FINAL",
+        3
+      ],
+      "family": "OUTPUT_ORDER",
+      "name": "unknown_final_has_no_truth",
+      "observed": [
+        "UNKNOWN",
+        null,
+        "FINAL",
+        3
+      ],
+      "passed": true
+    },
+    {
+      "detail": {
+        "coverage": null,
+        "final": null,
+        "game": "A9_two_state",
+        "layer": 0,
+        "mode": "UNKNOWN_BOUND",
+        "nf": {
+          "backend": "Z3-R5-audit",
+          "raw_status": "unsat",
+          "reason": "",
+          "status": "TRUE",
+          "truth": true
+        },
+        "reason": "No coverage found in layers 0..-1 / 所检层内未找到覆盖",
+        "stage": "COVERAGE",
+        "status": "SEARCH_LIMIT",
+        "truth": null,
+        "validator_version": "R4.0"
+      },
+      "expected": [
+        "SEARCH_LIMIT",
+        null,
+        "COVERAGE",
+        0
+      ],
+      "family": "OUTPUT_ORDER",
+      "name": "zero_layer_search_limit",
+      "observed": [
+        "SEARCH_LIMIT",
+        null,
+        "COVERAGE",
+        0
+      ],
+      "passed": true
+    }
+  ],
+  "summary": {
+    "auditor_version": "R5.0",
+    "failed_checks": 0,
+    "passed_checks": 35,
+    "python_version": "3.12.12",
+    "r4_source_file": "一致有界秩与Grundy值完整理论判定器·Bounded-Rank Grundy Full-Theory Decider.txt",
+    "r4_source_sha256": "ae6bac6198f538c086cb629ce7478a5f319bc57d6ff99bc974688ee7b497d49d",
+    "real_backend_queries": 56,
+    "real_backend_raw_status_counts": {
+      "sat": 5,
+      "unsat": 51
+    },
+    "scope": "Project-internal targeted final audit; not external review or a general proof / 项目内定点终审，不是外部审稿或一般证明",
+    "total_checks": 35,
+    "z3_version": "5.5.0"
+  }
+}

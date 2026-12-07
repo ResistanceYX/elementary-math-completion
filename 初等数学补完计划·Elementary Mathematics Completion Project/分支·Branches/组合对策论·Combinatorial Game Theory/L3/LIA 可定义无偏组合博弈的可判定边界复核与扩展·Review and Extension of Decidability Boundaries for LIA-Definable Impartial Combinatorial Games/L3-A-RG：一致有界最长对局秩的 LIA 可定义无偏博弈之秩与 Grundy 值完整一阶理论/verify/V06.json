@@ -1,0 +1,40 @@
+{
+  "clean_process_full_report_byte_identical": true,
+  "clean_full_report_sha256": "28b2e61aae3f16a1520142addab7213cf4f54a2d6b75d3007542b05fe684e376",
+  "clean_source_sha256": "ae6bac6198f538c086cb629ce7478a5f319bc57d6ff99bc974688ee7b497d49d",
+  "clean_summary": {
+    "validator_version": "R4.0",
+    "python_version": "3.12.12",
+    "z3_version": "5.5.0",
+    "source_sha256": "ae6bac6198f538c086cb629ce7478a5f319bc57d6ff99bc974688ee7b497d49d",
+    "total_checks": 1594,
+    "passed_checks": 1594,
+    "failed_checks": 0,
+    "real_backend_queries": 927,
+    "real_backend_raw_status_counts": {
+      "sat": 59,
+      "unsat": 868
+    },
+    "analytic_games": 11,
+    "a5_states": 5,
+    "full_first_order_sentences": 20,
+    "backend_and_syntax_probes": 20,
+    "pure_presburger_anchors": 4,
+    "finite_graphs": 712,
+    "exhaustive_three_state_graphs": 512,
+    "seeded_four_state_graphs": 200,
+    "finite_random_seed": 20261206,
+    "scope": "Project-internal finite regression; not external review or a general proof / 项目内有限回归，不是外部审稿或一般证明"
+  },
+  "example_request": {
+    "status": "TRUE",
+    "truth": true,
+    "layer": 1,
+    "stage": "FINAL"
+  },
+  "example_raw_statuses": {
+    "nf": "unsat",
+    "coverage": "unsat",
+    "final": "unsat"
+  }
+}

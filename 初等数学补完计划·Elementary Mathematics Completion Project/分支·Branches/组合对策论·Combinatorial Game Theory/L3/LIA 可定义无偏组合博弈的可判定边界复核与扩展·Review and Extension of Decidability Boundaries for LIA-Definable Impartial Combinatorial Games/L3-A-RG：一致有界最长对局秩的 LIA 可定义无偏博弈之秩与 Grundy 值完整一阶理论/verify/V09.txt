@@ -1,0 +1,315 @@
+#!/usr/bin/env python3
+"""第五轮独立终审计器 / Round 5 independent final auditor.
+
+只读载入第四轮冻结源码，不修改其公式、算法或测试册。
+Loads the frozen Round 4 source read-only; no theorem or regression is edited.
+"""
+
+import argparse
+import ast
+import hashlib
+import importlib.util
+import json
+import platform
+import sys
+from importlib.machinery import SourceFileLoader
+from pathlib import Path
+
+import z3
+
+VERSION = "R5.0"
+TIMEOUT_MS = 120_000
+EXPECTED_R4_SHA256 = "ae6bac6198f538c086cb629ce7478a5f319bc57d6ff99bc974688ee7b497d49d"
+SOURCE = Path(__file__).with_name("一致有界秩与Grundy值完整理论判定器·Bounded-Rank Grundy Full-Theory Decider.txt")
+
+
+def load_r4():
+    digest = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
+    if digest != EXPECTED_R4_SHA256:
+        raise RuntimeError(f"Frozen Round 4 source hash mismatch: {digest}")
+    loader = SourceFileLoader("ubr_rg_r4_frozen", str(SOURCE))
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[loader.name] = module
+    loader.exec_module(module)
+    return module
+
+
+rg = load_r4()
+x, y, z, u, v = (rg.Var(name) for name in ("x", "y", "z", "u", "v"))
+
+
+class AuditedBackend:
+    name = "Z3-R5-audit"
+
+    def __init__(self):
+        self.inner = rg.Z3Backend()
+        self.calls = 0
+        self.raw_counts = {}
+
+    def check_negated(self, expression, timeout_ms):
+        self.calls += 1
+        answer = self.inner.check_negated(expression, timeout_ms)
+        self.raw_counts[answer.status] = self.raw_counts.get(answer.status, 0) + 1
+        return answer
+
+
+class StubBackend:
+    def __init__(self, responses):
+        self.name = "R5-injected-sequence"
+        self.responses = iter(responses)
+        self.calls = 0
+
+    def check_negated(self, expression, timeout_ms):
+        self.calls += 1
+        try:
+            response = next(self.responses)
+        except StopIteration as exc:
+            raise AssertionError("Unexpected extra backend call") from exc
+        if isinstance(response, Exception):
+            raise response
+        return response
+
+
+class Audit:
+    def __init__(self):
+        self.backend = AuditedBackend()
+        self.records = []
+
+    def check(self, family, name, observed, expected, detail=None):
+        record = {
+            "family": family,
+            "name": name,
+            "passed": observed == expected,
+            "observed": observed,
+            "expected": expected,
+        }
+        if detail is not None:
+            record["detail"] = detail
+        self.records.append(record)
+        return record["passed"]
+
+    def pure(self, family, name, formula, expected):
+        decision = rg.decide_pure(formula, self.backend, TIMEOUT_MS)
+        status = "TRUE" if expected else "FALSE"
+        self.check(family, name, (decision.status, decision.truth), (status, expected), decision.as_dict())
+
+    def known(self, family, name, game, bound, sentence, expected, layer=None):
+        result = rg.decide_known_bound(game, bound, sentence, self.backend, TIMEOUT_MS)
+        status = "TRUE" if expected else "FALSE"
+        expected_layer = bound if layer is None else layer
+        self.check(
+            family, name, (result["status"], result["truth"], result["layer"]),
+            (status, expected, expected_layer), result,
+        )
+
+    def run(self):
+        games = rg.make_games()
+        a5, a9 = games["A5_mex_gap"], games["A9_two_state"]
+
+        # 静态依赖审计：源码递归参数必须严格下降。
+        tree = ast.parse(SOURCE.read_text(encoding="utf-8"))
+        functions = {node.name: node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)}
+        for family, function_name in (("rank_layer", "rank_layer"), ("grundy_layer", "grundy_layer")):
+            recursive = [
+                node for node in ast.walk(functions[function_name])
+                if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == function_name
+            ]
+            shapes = [ast.dump(node.args[1], include_attributes=False) for node in recursive]
+            expected_shape = ast.dump(
+                ast.BinOp(left=ast.Name(id="index", ctx=ast.Load()), op=ast.Sub(), right=ast.Constant(value=1)),
+                include_attributes=False,
+            )
+            self.check("STATIC_DEPENDENCY", family + "_strictly_decreases", shapes, [expected_shape])
+
+        # 空动作表：T 是空析取，非空全终端与空合法状态集都必须可走完整算法。
+        terminal = rg.Game(
+            "R5_empty_actions_terminal", ("x",), ("y",),
+            rg.And(rg.Ge(x, rg.ZERO), rg.Le(x, rg.Const(2))), rg.Bool(True), (),
+        )
+        empty = rg.Game("R5_empty_actions_empty", ("x",), ("y",), rg.Bool(False), rg.Bool(False), ())
+        self.pure("EMPTY_ACTIONS", "terminal_NF", rg.normal_form(terminal), True)
+        self.pure("EMPTY_ACTIONS", "terminal_coverage_0", rg.coverage(terminal, 0), True)
+        self.pure(
+            "EMPTY_ACTIONS", "terminal_has_no_moves",
+            rg.ForAll("x", rg.ForAll("y", rg.Not(rg.legal_move(terminal)))), True,
+        )
+        terminal_sentence = rg.ForAll("x", rg.Imp(
+            rg.CAtom((x,)),
+            rg.conjunction((rg.Rank((x,), rg.ZERO), rg.Grundy((x,), rg.ZERO), rg.Lose((x,)), rg.Not(rg.Win((x,))))),
+        ))
+        self.known("EMPTY_ACTIONS", "terminal_full_sentence", terminal, 0, terminal_sentence, True)
+        self.known("EMPTY_ACTIONS", "terminal_no_winner", terminal, 0, rg.Exists("x", rg.Win((x,))), False)
+        self.known("EMPTY_ACTIONS", "empty_rank_relation", empty, 0, rg.Not(rg.Exists("x", rg.Rank((x,), rg.ZERO))), True)
+        self.known("EMPTY_ACTIONS", "empty_legal_relation", empty, 0, rg.Exists("x", rg.CAtom((x,))), False)
+
+        # 非最小上界：额外层不得改变全局关系或对象句真值；未知模式仍选首个覆盖层。
+        for label, relation in (("rank", rg.rank_relation), ("grundy", rg.grundy_relation)):
+            invariant = rg.ForAll("x", rg.ForAll(rg.VALUE_VARIABLE, rg.Iff(relation(a9, 1), relation(a9, 3))))
+            self.pure("NONMINIMAL_BOUND", "A9_" + label + "_relation_invariant_1_3", invariant, True)
+        capture = rg.Exists("y", rg.And(
+            rg.Eq(y, rg.ZERO),
+            rg.And(
+                rg.Grundy((rg.Add(y, rg.ONE),), rg.ONE),
+                rg.Rank((rg.Add(y, rg.ONE),), rg.ONE),
+            ),
+        ))
+        self.known("NONMINIMAL_BOUND", "A9_sentence_at_minimal_1", a9, 1, capture, True)
+        self.known("NONMINIMAL_BOUND", "A9_sentence_at_nonminimal_3", a9, 3, capture, True)
+        unknown = rg.decide_unknown_bound(a9, capture, 4, self.backend, TIMEOUT_MS)
+        self.check(
+            "NONMINIMAL_BOUND", "A9_unknown_mode_still_uses_first_cover",
+            (unknown["status"], unknown["truth"], unknown["layer"]), ("TRUE", True, 1), unknown,
+        )
+
+        bounded_values = rg.ForAll("x", rg.Imp(
+            rg.CAtom((x,)),
+            rg.Exists("u", rg.Exists("v", rg.And(
+                rg.Rank((x,), u), rg.And(rg.Grundy((x,), v), rg.And(rg.Ge(v, rg.ZERO), rg.Le(v, u))),
+            ))),
+        ))
+        self.known("NONMINIMAL_BOUND", "A5_full_sentence_minimal_3", a5, 3, bounded_values, True)
+        self.known("NONMINIMAL_BOUND", "A5_full_sentence_nonminimal_4", a5, 4, bounded_values, True)
+
+        # 非法状态与越界值不进入任一博弈关系。
+        legal_guard = rg.ForAll("x", rg.ForAll(rg.VALUE_VARIABLE, rg.Imp(
+            rg.Or(rg.rank_relation(a9, 1), rg.grundy_relation(a9, 1)),
+            rg.And(rg.Ge(x, rg.ZERO), rg.Le(x, rg.ONE)),
+        )))
+        self.pure("ILLEGAL_STATE_EXCLUSION", "A9_relations_imply_legal", legal_guard, True)
+        illegal_atoms = []
+        for point in (-1, 2):
+            term = rg.Const(point)
+            illegal_atoms.extend((
+                rg.Not(rg.Rank((term,), rg.ZERO)), rg.Not(rg.Grundy((term,), rg.ZERO)),
+                rg.Not(rg.Win((term,))), rg.Not(rg.Lose((term,))),
+            ))
+        self.known("ILLEGAL_STATE_EXCLUSION", "A9_two_illegal_points", a9, 1, rg.conjunction(illegal_atoms), True)
+        bad_values = rg.Not(rg.disjunction((
+            rg.Rank((rg.ONE,), rg.Const(-1)), rg.Grundy((rg.ONE,), rg.Const(2)), rg.Rank((rg.Const(2),), rg.ZERO),
+        )))
+        self.known("ILLEGAL_STATE_EXCLUSION", "A9_negative_large_and_illegal_values", a9, 1, bad_values, True)
+
+        # 多层量词、嵌套项和实际对象原子的捕捉规避。
+        nested_capture = rg.ForAll("z", rg.Exists("y", rg.And(
+            rg.Eq(y, rg.Sub(z, z)),
+            rg.And(
+                rg.Grundy((rg.Add(y, rg.ONE),), rg.ONE),
+                rg.Rank((rg.Add(y, rg.ONE),), rg.ONE),
+            ),
+        )))
+        nested_false = rg.ForAll("z", rg.Exists("y", rg.And(
+            rg.Eq(y, rg.Sub(z, z)), rg.Grundy((rg.Add(y, rg.ONE),), rg.ZERO),
+        )))
+        self.known("NESTED_CAPTURE", "two_external_binders_true", a9, 1, nested_capture, True)
+        self.known("NESTED_CAPTURE", "two_external_binders_false_control", a9, 1, nested_false, False)
+        translated = rg.translate(a9, 1, nested_capture)
+        self.check("NESTED_CAPTURE", "fresh_rename_present", "__rg4_fresh_" in repr(translated), True)
+        try:
+            rg.validate_formula(translated, allow_object=False)
+            pure = True
+        except Exception:
+            pure = False
+        compilation = rg.compile_pure(translated)
+        self.check("NESTED_CAPTURE", "pure_closed_and_unique_binders", (
+            pure, sorted(rg.free_variables(translated)), len(compilation.binders) == len(set(compilation.binders)),
+        ), (True, [], True))
+        open_formula = rg.And(
+            rg.Rank((rg.Add(y, z),), u), rg.Grundy((rg.Add(y, z),), u),
+        )
+        open_translated = rg.translate(a9, 1, open_formula)
+        self.check(
+            "NESTED_CAPTURE", "open_formula_free_variables_preserved",
+            sorted(rg.free_variables(open_translated)), ["u", "y", "z"],
+        )
+
+        # 任意对象句：总值存在、值域、秩—Grundy 分离及真假对照。
+        self.known("FULL_THEORY", "A5_rank3_zero_is_not_winning", a5, 3, rg.Exists("x", rg.And(
+            rg.Rank((x,), rg.Const(3)), rg.And(rg.Grundy((x,), rg.ZERO), rg.Win((x,))),
+        )), False)
+        self.known("FULL_THEORY", "A5_rank3_one_is_winning", a5, 3, rg.Exists("x", rg.And(
+            rg.Rank((x,), rg.Const(3)), rg.And(rg.Grundy((x,), rg.ONE), rg.Win((x,))),
+        )), True)
+        self.known("FULL_THEORY", "A5_values_bounded_by_rank_and_three", a5, 3, rg.ForAll("x", rg.ForAll("u", rg.ForAll("v", rg.Imp(
+            rg.And(rg.Rank((x,), u), rg.Grundy((x,), v)),
+            rg.And(rg.Ge(v, rg.ZERO), rg.And(rg.Le(v, u), rg.Le(v, rg.Const(3)))),
+        )))), True)
+
+        # 错误元数、开公式和 JSON 缺陷必须在后端前拒绝。
+        before = self.backend.calls
+        invalid_cases = (
+            ("rank_wrong_arity", rg.Rank((), rg.ZERO)),
+            ("move_wrong_arity", rg.MAtom((rg.ZERO, rg.ONE), (rg.ZERO,))),
+            ("open_sentence", rg.Rank((x,), rg.ZERO)),
+        )
+        for name, sentence in invalid_cases:
+            result = rg.decide_known_bound(a9, 1, sentence, self.backend, TIMEOUT_MS)
+            self.check("ARITY_AND_SYNTAX", name, (result["status"], result["truth"], result["stage"]),
+                       ("INVALID_GAME", None, "SYNTAX"), result)
+        request = {
+            "game": {
+                "name": "bad", "state": ["x"], "prime": ["y"],
+                "C": ["true"], "E": ["true"], "actions": [],
+            },
+            "mode": "known", "bound": 0,
+            "sentence": ["rank", [["var", "x"], ["var", "x"]], ["const", 0]],
+        }
+        result = rg.decide_request(request)
+        self.check("ARITY_AND_SYNTAX", "json_wrong_rank_arity", (result["status"], result["truth"], result["stage"]),
+                   ("INVALID_GAME", None, "SYNTAX"), result)
+        self.check("ARITY_AND_SYNTAX", "all_syntax_failures_precede_backend", self.backend.calls, before)
+
+        # 覆盖失败先于最终真值；最终 unknown 与零层截断均不赋布尔值。
+        stub = StubBackend((rg.RawAnswer("unsat"), rg.RawAnswer("sat")))
+        result = rg.decide_known_bound(a9, 1, rg.Bool(True), stub, TIMEOUT_MS)
+        self.check("OUTPUT_ORDER", "invalid_bound_preempts_final", (
+            result["status"], result["truth"], result["stage"], stub.calls,
+        ), ("INVALID_BOUND", None, "COVERAGE", 2), result)
+        stub = StubBackend((rg.RawAnswer("unsat"), rg.RawAnswer("unsat"), rg.RawAnswer("unknown", "injected")))
+        result = rg.decide_known_bound(a9, 1, rg.Bool(True), stub, TIMEOUT_MS)
+        self.check("OUTPUT_ORDER", "unknown_final_has_no_truth", (
+            result["status"], result["truth"], result["stage"], stub.calls,
+        ), ("UNKNOWN", None, "FINAL", 3), result)
+        result = rg.decide_unknown_bound(a9, rg.Bool(True), 0, self.backend, TIMEOUT_MS)
+        self.check("OUTPUT_ORDER", "zero_layer_search_limit", (
+            result["status"], result["truth"], result["stage"], result["layer"],
+        ), ("SEARCH_LIMIT", None, "COVERAGE", 0), result)
+
+        return self.records
+
+    def report(self):
+        records = self.run()
+        failures = [record for record in records if not record["passed"]]
+        return {
+            "summary": {
+                "auditor_version": VERSION,
+                "python_version": platform.python_version(),
+                "z3_version": z3.get_version_string(),
+                "r4_source_file": SOURCE.name,
+                "r4_source_sha256": EXPECTED_R4_SHA256,
+                "total_checks": len(records),
+                "passed_checks": len(records) - len(failures),
+                "failed_checks": len(failures),
+                "real_backend_queries": self.backend.calls,
+                "real_backend_raw_status_counts": dict(sorted(self.backend.raw_counts.items())),
+                "scope": "Project-internal targeted final audit; not external review or a general proof / 项目内定点终审，不是外部审稿或一般证明",
+            },
+            "failures": failures,
+            "records": records,
+        }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    report = Audit().report()
+    text = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    if args.output:
+        args.output.write_text(text, encoding="utf-8")
+    print(json.dumps(report["summary"], ensure_ascii=False, sort_keys=True))
+    return 1 if report["failures"] else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

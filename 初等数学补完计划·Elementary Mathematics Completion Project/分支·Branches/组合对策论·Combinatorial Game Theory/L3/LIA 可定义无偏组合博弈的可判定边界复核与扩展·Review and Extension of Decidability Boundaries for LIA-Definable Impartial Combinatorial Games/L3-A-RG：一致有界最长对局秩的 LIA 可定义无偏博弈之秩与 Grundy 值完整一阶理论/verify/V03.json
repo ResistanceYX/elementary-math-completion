@@ -1,0 +1,68 @@
+{
+  "purpose": "Preserve implementation failures and backend timeout evidence; no mathematical conclusion was changed.",
+  "events": [
+    {
+      "event": "initial_test_game_constructor_failure",
+      "backend_queries_before_failure": 0,
+      "error": "ValueError: Actions must be a tuple / 动作表必须是 tuple",
+      "cause": "Three one-action test games used an Action object instead of a one-element tuple.",
+      "fix": "Changed only the three test-game constructors to one-element tuples; no formula or theorem changed."
+    },
+    {
+      "event": "default_z3_backend_quick_regression",
+      "source_sha256": "1279fc191c0c1d228aac0c0a86b3ca8fb1f63e4f7c2b2155ba6771881e22f772",
+      "timeout_ms_per_query": 20000,
+      "total_checks": 170,
+      "passed_checks": 169,
+      "failed_checks": 1,
+      "real_backend_queries": 215,
+      "raw_status_counts": {"sat": 59, "unsat": 155, "unknown": 1},
+      "failed_check": "A3_shortcut_chain_grundy_disjoint",
+      "failed_status": "UNKNOWN",
+      "failed_reason": "timeout"
+    },
+    {
+      "event": "single_query_extended_retry",
+      "query": "A3_shortcut_chain_grundy_disjoint",
+      "timeout_ms": 120000,
+      "elapsed_seconds": 120.264,
+      "formula_nodes": 12356,
+      "quantifiers": 352,
+      "raw_status": "unknown",
+      "reason": "timeout",
+      "decision_status": "UNKNOWN",
+      "truth": null
+    },
+    {
+      "event": "presburger_quantifier_elimination_probe",
+      "query": "A3_shortcut_chain_grundy_disjoint",
+      "strategy": "z3.Then('qe', 'smt')",
+      "elapsed_seconds": 0.301,
+      "raw_status": "unsat",
+      "interpretation": "The negated disjointness query is unsatisfiable; the original formula is TRUE."
+    },
+    {
+      "event": "final_quick_regression_with_presburger_strategy",
+      "source_sha256": "98db51f427893d6ab2c832ce42aeafb191c7ddbc886aa1356018147ba06c3558",
+      "total_checks": 170,
+      "passed_checks": 170,
+      "failed_checks": 0,
+      "real_backend_queries": 215,
+      "raw_status_counts": {"sat": 59, "unsat": 156}
+    },
+    {
+      "event": "summary_metadata_count_correction",
+      "previous_source_sha256": "98db51f427893d6ab2c832ce42aeafb191c7ddbc886aa1356018147ba06c3558",
+      "corrected_source_sha256": "ae6bac6198f538c086cb629ce7478a5f319bc57d6ff99bc974688ee7b497d49d",
+      "issue": "The summary field backend_and_syntax_probes was hard-coded as 21, while the actual records numbered 20.",
+      "actual_family_counts": {"BACKEND_DISCIPLINE": 11, "SYNTAX_DISCIPLINE": 4, "JSON_INPUT": 5},
+      "fix": "Compute the field from the actual record-count delta; no AST, formula, algorithm, backend strategy, or expected result changed.",
+      "final_quick_checks": "170/170",
+      "final_full_checks": "1594/1594",
+      "final_real_backend_queries": 927,
+      "final_raw_status_counts": {"sat": 59, "unsat": 868},
+      "final_clean_report_byte_identical": true
+    }
+  ],
+  "discipline": "The initial UNKNOWN and extended-timeout UNKNOWN were not converted to Boolean truth. The final pass uses a different real backend strategy and is logged separately."
+}
