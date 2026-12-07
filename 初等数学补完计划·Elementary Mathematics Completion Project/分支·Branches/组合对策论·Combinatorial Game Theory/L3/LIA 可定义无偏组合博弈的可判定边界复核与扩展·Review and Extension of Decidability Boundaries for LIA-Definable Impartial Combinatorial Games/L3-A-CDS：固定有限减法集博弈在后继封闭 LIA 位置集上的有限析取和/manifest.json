@@ -1,0 +1,271 @@
+{
+  "archive_root": "CDS_L3",
+  "date": "2026-12-07",
+  "formal_name_en": "Complete First-Order Theories of Finite Disjunctive Sums of Fixed Finite Subtraction Games on Successor-Closed LIA Position Sets: Rank, Grundy Values, Outcomes, and Winning Moves",
+  "formal_name_zh": "固定有限减法集博弈在后继封闭 LIA 位置集上的有限析取和之秩、Grundy 值、胜负与制胜迁移完整一阶理论",
+  "helpers": {
+    "README.md": {
+      "bytes": 2258,
+      "sha256": "9d83f62d800538fee1fd02dd4195d0972c9ff3d8033c497c8925ee2c69b6aee1"
+    },
+    "restore.py": {
+      "bytes": 2238,
+      "sha256": "3f6875c5ddfe84ad63bcb2e001574cee8ee95430d19eefb1fb28d8221d68e97b"
+    },
+    "verify.py": {
+      "bytes": 3551,
+      "sha256": "b792b51aad5529550e363a28065fec29a86a79d25655e765b3d92f2c0903b58d"
+    }
+  },
+  "max_member_path_length": 22,
+  "research_file_count": 33,
+  "research_files": [
+    {
+      "archive_path": "r1/spec.md",
+      "bytes": 11715,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/形式规格与候选定理·Formal Specification and Candidate Theorems.md",
+      "round": 1,
+      "sha256": "187a57ab333647f3245021462da18e365fa670cf5acc141ae8330e34163cf7a4"
+    },
+    {
+      "archive_path": "r1/audit.md",
+      "bytes": 10963,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/第一轮文献与形式化审计·Round 1 Literature and Formalization Audit.md",
+      "round": 1,
+      "sha256": "0755d178b34ec56f32e2f32ec5f0ca94ce78e435badc03e85198dc0179b15f49"
+    },
+    {
+      "archive_path": "r1/report.md",
+      "bytes": 6451,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/第一轮完成报告·Round 1 Completion Report.md",
+      "round": 1,
+      "sha256": "f4fca2d8c21a66097d9af2d35a1b493709f23b905f18524cf74825ffe9c01ee5"
+    },
+    {
+      "archive_path": "r1/base.py",
+      "bytes": 26632,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/验证·Verification/第一轮独立语义与有限模型检查基线·Round 1 Independent Semantics and Finite Model-Checking Baseline.py",
+      "round": 1,
+      "sha256": "3a00a1f67c636124e5d778aca74fd519cc21406e06d292c945ba63c56519e6bd"
+    },
+    {
+      "archive_path": "r1/log.json",
+      "bytes": 17005,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/验证·Verification/第一轮独立语义与有限模型检查日志·Round 1 Independent Semantics and Finite Model-Checking Log.json",
+      "round": 1,
+      "sha256": "7a4bacc7b5c6933d94df2ee561f2a92b92192efae79b6973ff7fc071e74e0626"
+    },
+    {
+      "archive_path": "r1/rerun.json",
+      "bytes": 17005,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/验证·Verification/第一轮独立语义与有限模型检查复跑日志·Round 1 Independent Semantics and Finite Model-Checking Rerun Log.json",
+      "round": 1,
+      "sha256": "7a4bacc7b5c6933d94df2ee561f2a92b92192efae79b6973ff7fc071e74e0626"
+    },
+    {
+      "archive_path": "r1/in.txt",
+      "bytes": 43197,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/验证·Verification/第一轮输入文件散列基线·Round 1 Input SHA-256.txt",
+      "round": 1,
+      "sha256": "4d307668b56be68a85bc686bf208350a7a0760482f69d35fe457ca9b2fcdd9f0"
+    },
+    {
+      "archive_path": "r1/manifest.txt",
+      "bytes": 2820,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/验证·Verification/第一轮文件散列清单·Round 1 Artifact SHA-256.txt",
+      "round": 1,
+      "sha256": "5483bffa4a6687fde1fee9132dc89c2540f0ee62e5a9d467e24d3e450ebbb497"
+    },
+    {
+      "archive_path": "r1/web.json",
+      "bytes": 3148,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/验证·Verification/学术检索·Scholar Search/第一轮网络检索与访问边界·Round 1 Web Search and Access Boundaries.json",
+      "round": 1,
+      "sha256": "1e72a057269b32e9a512089db47c8556c2d7a86722460be1aac615d220f1dd69"
+    },
+    {
+      "archive_path": "r1/s/csg.csv",
+      "bytes": 5026,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/验证·Verification/学术检索·Scholar Search/constrained_disjunctive_sums.csv",
+      "round": 1,
+      "sha256": "e239dbc01baaeca1728c6a3ed04816f50807dc34bc895bf78d8a2eb53e47c292"
+    },
+    {
+      "archive_path": "r1/s/lia.csv",
+      "bytes": 5789,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/验证·Verification/学术检索·Scholar Search/lia_impartial_games.csv",
+      "round": 1,
+      "sha256": "ff73b2d87871f4e9331fa266040a9b22ad8a49f41b913ac2121a6228efdb64b7"
+    },
+    {
+      "archive_path": "r1/s/pres.csv",
+      "bytes": 5023,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/验证·Verification/学术检索·Scholar Search/presburger_decidability.csv",
+      "round": 1,
+      "sha256": "d82898540d5ea72490acf7c7caa3db71e4ccdea6faa65e6373eff7bb7079b560"
+    },
+    {
+      "archive_path": "r1/s/sg.csv",
+      "bytes": 5200,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/验证·Verification/学术检索·Scholar Search/sg_disjunctive_sums.csv",
+      "round": 1,
+      "sha256": "61bbd8984980786a1d141e0735fa509f9681b9afd666e0656a5ce67d63588467"
+    },
+    {
+      "archive_path": "r1/s/sub.csv",
+      "bytes": 5024,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/验证·Verification/学术检索·Scholar Search/subtraction_periodicity.csv",
+      "round": 1,
+      "sha256": "f1dbc23311957f7743c2076f775abace4fa24409b05fb7ceabb00b9c6772d276"
+    },
+    {
+      "archive_path": "r2/proof.md",
+      "bytes": 24591,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/第二轮一般证明·Round 2 General Proofs.md",
+      "round": 2,
+      "sha256": "a13fd59e98812eda5b2eef788e2780dd34343c4b1a6e2ae158bf1b37632527c5"
+    },
+    {
+      "archive_path": "r2/coverage.md",
+      "bytes": 11252,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/第二轮证明义务覆盖与内部复核·Round 2 Proof-Obligation Coverage and Internal Review.md",
+      "round": 2,
+      "sha256": "0536690e5d61677e8285b1da2974e1104e6da2c416195ed9ca8df10b3a9b31a9"
+    },
+    {
+      "archive_path": "r2/report.md",
+      "bytes": 3816,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/第二轮完成报告·Round 2 Completion Report.md",
+      "round": 2,
+      "sha256": "a204b426ab13634498a9ff6fad9b7db8f652866fbc6d57760c4197db410b4552"
+    },
+    {
+      "archive_path": "r2/manifest.txt",
+      "bytes": 3552,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/验证·Verification/第二轮文件散列清单·Round 2 Artifact SHA-256.txt",
+      "round": 2,
+      "sha256": "77336b673c0f6d85db3e5d5133cdeccaa85b2cb9c687e4dfb084e2c92933f4d0"
+    },
+    {
+      "archive_path": "r3/interface.md",
+      "bytes": 3456,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/第三轮接口规格·Round 3 Interface Specification.md",
+      "round": 3,
+      "sha256": "a75e6fc68aa518c894cac81d141f6506087f393bad9c2deb284a90fc0da0affb"
+    },
+    {
+      "archive_path": "r3/decide.py",
+      "bytes": 36570,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/验证·Verification/第三轮统一判定器·Round 3 Unified Decision Procedure.py",
+      "round": 3,
+      "sha256": "7cf5bf0dedfa6802529c519968f42c2ed261114c0059a7c6b0f45c8e09577fc1"
+    },
+    {
+      "archive_path": "r3/verify.py",
+      "bytes": 16632,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/验证·Verification/第三轮对抗验证·Round 3 Adversarial Verification.py",
+      "round": 3,
+      "sha256": "d2a8ae5ce0beed42c4956cb7e56a9f0dbf00282ec0c7c5671e15dc5106a8ee0c"
+    },
+    {
+      "archive_path": "r3/log.json",
+      "bytes": 47136,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/验证·Verification/第三轮对抗验证日志·Round 3 Adversarial Verification Log.json",
+      "round": 3,
+      "sha256": "109573824d025eb071c1c075ba04a575172cbb467aee36c6419ca8331746c5ce"
+    },
+    {
+      "archive_path": "r3/rerun.json",
+      "bytes": 47136,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/验证·Verification/第三轮对抗验证复跑日志·Round 3 Adversarial Verification Rerun Log.json",
+      "round": 3,
+      "sha256": "109573824d025eb071c1c075ba04a575172cbb467aee36c6419ca8331746c5ce"
+    },
+    {
+      "archive_path": "r3/report.md",
+      "bytes": 6083,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/第三轮实现与对抗验证报告·Round 3 Implementation and Adversarial Verification Report.md",
+      "round": 3,
+      "sha256": "ba7ab0fd2119d7b7ad0cb126be42bee943989245c57d764d2befae9d34547d15"
+    },
+    {
+      "archive_path": "r3/manifest.txt",
+      "bytes": 4760,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/验证·Verification/第三轮文件散列清单·Round 3 Artifact SHA-256.txt",
+      "round": 3,
+      "sha256": "8e8c9d2946e6adbd2e13b2dadc5366d6268add21dfccce8bf65513f87d0d64f0"
+    },
+    {
+      "archive_path": "r4/matrix.md",
+      "bytes": 5379,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/第四轮证明—实现联合终审矩阵·Round 4 Proof-Implementation Joint Audit Matrix.md",
+      "round": 4,
+      "sha256": "23e236a2391fa234f23e73c31f50bd95c3e3ddc32c1a2804469f00af81c709e3"
+    },
+    {
+      "archive_path": "r4/verdict.md",
+      "bytes": 12088,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/第四轮综合终审与局部L3判定·Round 4 Final Comprehensive Audit and Scoped L3 Decision.md",
+      "round": 4,
+      "sha256": "f9b7db27594a6a78dc42898247fbbb03b4cd47a93a180d36f56b4b1ca10e38fb"
+    },
+    {
+      "archive_path": "r4/genealogy.md",
+      "bytes": 3750,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/第四轮项目谱系更新·Round 4 Project Genealogy Update.md",
+      "round": 4,
+      "sha256": "5a1b7637c71cdc01644fb9c8acd6f979337768da33d97bf411df1966ba6e20bd"
+    },
+    {
+      "archive_path": "r4/audit.py",
+      "bytes": 14656,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/验证·Verification/第四轮综合终审与变异验证·Round 4 Comprehensive Audit and Mutation Verification.py",
+      "round": 4,
+      "sha256": "b761a976d472755a0d148c22e92bebb8f00f65c740a3cc4d93e328cb93d3553d"
+    },
+    {
+      "archive_path": "r4/replay.json",
+      "bytes": 47136,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/验证·Verification/第四轮第三轮重放日志·Round 4 Third-Round Replay Log.json",
+      "round": 4,
+      "sha256": "109573824d025eb071c1c075ba04a575172cbb467aee36c6419ca8331746c5ce"
+    },
+    {
+      "archive_path": "r4/log.json",
+      "bytes": 24000,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/验证·Verification/第四轮综合终审日志·Round 4 Comprehensive Audit Log.json",
+      "round": 4,
+      "sha256": "52a2f7e737b55c7395341647e3254abf5fcb6e17b7aa0773184ce1fc05147b9f"
+    },
+    {
+      "archive_path": "r4/rerun.json",
+      "bytes": 24000,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/验证·Verification/第四轮综合终审复跑日志·Round 4 Comprehensive Audit Rerun Log.json",
+      "round": 4,
+      "sha256": "52a2f7e737b55c7395341647e3254abf5fcb6e17b7aa0773184ce1fc05147b9f"
+    },
+    {
+      "archive_path": "r4/manifest.txt",
+      "bytes": 7118,
+      "original_path": "未来工作·Future Work/固定有限减法集博弈在后继封闭LIA位置集上的有限析取和之秩Grundy值胜负与制胜迁移完整一阶理论/验证·Verification/第四轮文件散列清单·Round 4 Artifact SHA-256.txt",
+      "round": 4,
+      "sha256": "febd37af4a595488a370b87348cb06aa8754d55ef7c07b287dd147c43ad73273"
+    }
+  ],
+  "round_file_counts": {
+    "1": 14,
+    "2": 4,
+    "3": 7,
+    "4": 8
+  },
+  "schema": "L3-A-CDS-FINAL-DELIVERY-v1",
+  "scope": {
+    "B1": "NOT_CLOSED",
+    "L3_A": "NOT_CLOSED",
+    "L4": "NOT_CLAIMED",
+    "external_independent_review": "NOT_CLAIMED",
+    "local_L3": "L3_A_CDS_SCOPED_L3_PASS",
+    "paper_originality": "NOT_ESTABLISHED"
+  },
+  "source_direction_root_sha256": "6dd6a93f16a2d6b7050d1a06b50a727f13e6d45391dbadbfe7eed3f07a329299"
+}
