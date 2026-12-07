@@ -1,0 +1,248 @@
+{
+  "archive_root": "MPS_L3",
+  "date": "2026-12-07",
+  "direction_en": "Full First-Order Theory of Four Outcome Classes for Fixed Finite Partizan Subtraction Games under Misère Play",
+  "direction_zh": "固定有限有偏减法集博弈在misère玩法下的四结果类完整一阶理论",
+  "package_round": "ROUND_5",
+  "path_policy": "All ZIP member paths are short ASCII paths; manifest.json maps payload files to original UTF-8 relative paths.",
+  "research_file_count": 30,
+  "research_files": [
+    {
+      "bytes": 19230,
+      "id": "001",
+      "original_path": "形式规格与候选定理·Formal Specification and Candidate Theorems.md",
+      "payload_path": "payload/001.md",
+      "sha256": "99f6ad88d26962e6982033938119b063641db30b3d5c8bfbe3037c8c26e0edb5"
+    },
+    {
+      "bytes": 23981,
+      "id": "002",
+      "original_path": "第一轮文献与形式化审计·Round 1 Literature and Formalization Audit.md",
+      "payload_path": "payload/002.md",
+      "sha256": "0bc6fc30256e25beb211befda4fe79c295cfb567d5c9f7239b64e0ca8fc16bed"
+    },
+    {
+      "bytes": 11025,
+      "id": "003",
+      "original_path": "验证·Verification/第一轮最小语义基线·Round 1 Minimal Semantic Baseline.txt",
+      "payload_path": "payload/003.txt",
+      "sha256": "3019fdae3590c6f887e021c6189fbf314cde728c00ffacf03fc102ef8fefe85d"
+    },
+    {
+      "bytes": 86305,
+      "id": "004",
+      "original_path": "验证·Verification/第一轮最小语义基线日志·Round 1 Minimal Semantic Baseline Log.json",
+      "payload_path": "payload/004.json",
+      "sha256": "d6b5d149a72243441b03a461d0e0d7f06698708eebc93a2ec4644209fb2fc90c"
+    },
+    {
+      "bytes": 26672,
+      "id": "005",
+      "original_path": "验证·Verification/第一轮历史文件散列基线·Round 1 Historical SHA-256.txt",
+      "payload_path": "payload/005.txt",
+      "sha256": "0a71d474d13c47599492f3bf6b890b2b3cef9a91b1a12d5dab6484eee275469b"
+    },
+    {
+      "bytes": 2731,
+      "id": "006",
+      "original_path": "验证·Verification/第一轮文件散列清单·Round 1 File SHA-256.txt",
+      "payload_path": "payload/006.txt",
+      "sha256": "522357acc3c199f9f16f35fa3e858cc948ee2b682d6c840e54075f002091a4e7"
+    },
+    {
+      "bytes": 5055,
+      "id": "007",
+      "original_path": "验证·Verification/学术检索·Scholar Search/misere_games_presburger.csv",
+      "payload_path": "payload/007.csv",
+      "sha256": "d710d84c6063e2420ee617931ec96cda12c66182fbc783c3fec9ce5b71794bc9"
+    },
+    {
+      "bytes": 3428,
+      "id": "008",
+      "original_path": "验证·Verification/学术检索·Scholar Search/misere_outcome_presburger.csv",
+      "payload_path": "payload/008.csv",
+      "sha256": "b73e0b5221e517ec5eea5d6b4b006472b31c44490fa8d7af8733766ef3c0f362"
+    },
+    {
+      "bytes": 5010,
+      "id": "009",
+      "original_path": "验证·Verification/学术检索·Scholar Search/misere_partizan_subtraction.csv",
+      "payload_path": "payload/009.csv",
+      "sha256": "218880876ca365db3e9bfdb580329ac640cfd3e3400b42fa606bb193aaff30e1"
+    },
+    {
+      "bytes": 4753,
+      "id": "010",
+      "original_path": "验证·Verification/学术检索·Scholar Search/misere_subtraction_periodicity.csv",
+      "payload_path": "payload/010.csv",
+      "sha256": "4da056c9636bf25c5e966156365d269dcd2aab8f03802a81414343233dc0f785"
+    },
+    {
+      "bytes": 5313,
+      "id": "011",
+      "original_path": "验证·Verification/学术检索·Scholar Search/normal_partizan_subtraction.csv",
+      "payload_path": "payload/011.csv",
+      "sha256": "7cf68f0a3d9c1c770c636020c31e3018289ea3918f9cd8aa4c2f3932ae504b4e"
+    },
+    {
+      "bytes": 4975,
+      "id": "012",
+      "original_path": "验证·Verification/学术检索·Scholar Search/partizan_misere_first_order.csv",
+      "payload_path": "payload/012.csv",
+      "sha256": "f005c880fe159c0bede85e37caae5299c1dba6a8984a51a9ffab9274b53a018b"
+    },
+    {
+      "bytes": 584059,
+      "id": "013",
+      "original_path": "验证·Verification/文献全文·Literature Full Text/Liang-2026-A-Finite-Automaton-Approach.pdf",
+      "payload_path": "payload/013.pdf",
+      "sha256": "5ff792cb77f1d25e7ad61daff7f9b9eab611ce13583debe5511de597cc589b09"
+    },
+    {
+      "bytes": 130676,
+      "id": "014",
+      "original_path": "验证·Verification/文献全文·Literature Full Text/Liang-2026-A-Finite-Automaton-Approach.txt",
+      "payload_path": "payload/014.txt",
+      "sha256": "7802bc5737574e88b486927e3c5b47eb8c5d7c666d7cd7c8adf84600ebca9ad6"
+    },
+    {
+      "bytes": 35268,
+      "id": "015",
+      "original_path": "第二轮完整证明·Round 2 Complete Proof.md",
+      "payload_path": "payload/015.md",
+      "sha256": "a11c7c20a39b7874605841d35dbfdea87885db12ea6fdfc6c21a321d35bcbb45"
+    },
+    {
+      "bytes": 12536,
+      "id": "016",
+      "original_path": "第二轮证明与计算审计·Round 2 Proof and Computation Audit.md",
+      "payload_path": "payload/016.md",
+      "sha256": "0a888280b39bd7173796ded2a2b8e3a22b6a1b6e1d441e71752c71f2d6c98735"
+    },
+    {
+      "bytes": 22334,
+      "id": "017",
+      "original_path": "验证·Verification/第二轮独立语义与翻译核验器·Round 2 Independent Semantic and Translation Auditor.txt",
+      "payload_path": "payload/017.txt",
+      "sha256": "b283ddfffb40a8882116721526f85c803db1a5f507f2d0e9b044d1f50506a4fa"
+    },
+    {
+      "bytes": 20555,
+      "id": "018",
+      "original_path": "验证·Verification/第二轮独立语义与翻译核验记录·Round 2 Independent Semantic and Translation Audit Log.json",
+      "payload_path": "payload/018.json",
+      "sha256": "dc5fce2bf12c5f213ebdb739012faae93891b6a7efa96ac9ef81f1b58cb49b4f"
+    },
+    {
+      "bytes": 30631,
+      "id": "019",
+      "original_path": "验证·Verification/第二轮输入文件散列基线·Round 2 Input SHA-256.txt",
+      "payload_path": "payload/019.txt",
+      "sha256": "27b0de1f5b2fbde9409c89aca92b5c49623544fa1dc8d99014c14ab020c5abf8"
+    },
+    {
+      "bytes": 1489,
+      "id": "020",
+      "original_path": "验证·Verification/第二轮文件散列清单·Round 2 File SHA-256.txt",
+      "payload_path": "payload/020.txt",
+      "sha256": "2b469648d84bae6bf60595bf0118dfec0592797acd73c4015925e9b15d3deee4"
+    },
+    {
+      "bytes": 19502,
+      "id": "021",
+      "original_path": "第三轮统一判定器实现与验证·Round 3 Uniform Decider Implementation and Verification.md",
+      "payload_path": "payload/021.md",
+      "sha256": "e2be78626e3a3e6c0d87b30160a7cccd38103fe45fdc1bb4c25121c1b4b931dc"
+    },
+    {
+      "bytes": 57556,
+      "id": "022",
+      "original_path": "验证·Verification/第三轮统一判定器与对抗测试·Round 3 Uniform Decider and Adversarial Tests.txt",
+      "payload_path": "payload/022.txt",
+      "sha256": "a4d00511b35dda2997ff52108bd3942c33900be31b50e3e1758b6aaef08bd1f5"
+    },
+    {
+      "bytes": 1152377,
+      "id": "023",
+      "original_path": "验证·Verification/第三轮统一判定器与对抗测试记录·Round 3 Uniform Decider and Adversarial Test Log.json",
+      "payload_path": "payload/023.json",
+      "sha256": "4e1d7d8bb14f273c053eba0160b0cbb1691a3210160e67c3387672b106d2a5b9"
+    },
+    {
+      "bytes": 31670,
+      "id": "024",
+      "original_path": "验证·Verification/第三轮输入文件散列基线·Round 3 Input SHA-256.txt",
+      "payload_path": "payload/024.txt",
+      "sha256": "97d9a25f69d104a3ca7e63a7798e54368f08a3070ea9921cc79f3e4221eb6c1a"
+    },
+    {
+      "bytes": 945,
+      "id": "025",
+      "original_path": "验证·Verification/第三轮文件散列清单·Round 3 File SHA-256.txt",
+      "payload_path": "payload/025.txt",
+      "sha256": "4b5c925def065f5e227f24d83be482af38c729243e4ea926bc2758691a71f0bf"
+    },
+    {
+      "bytes": 22585,
+      "id": "026",
+      "original_path": "第四轮综合终审与局部L3判定·Round 4 Final Comprehensive Audit and Scoped L3 Decision.md",
+      "payload_path": "payload/026.md",
+      "sha256": "7bef99337e3323ce6a4782f4b31c73af20fabd9290235e32e41782ed7937e541"
+    },
+    {
+      "bytes": 28298,
+      "id": "027",
+      "original_path": "验证·Verification/第四轮对抗性复核器·Round 4 Adversarial Auditor.txt",
+      "payload_path": "payload/027.txt",
+      "sha256": "656ed35670d4347c82a9362499e13777150c587a71abf4caafb3d0d8cb21ba59"
+    },
+    {
+      "bytes": 1844343,
+      "id": "028",
+      "original_path": "验证·Verification/第四轮对抗性复核记录·Round 4 Adversarial Audit Log.json",
+      "payload_path": "payload/028.json",
+      "sha256": "5e70b0ab4570a2d95df065ec8bdc0ccab3593318760713b5dfeebd1c6ddfd59a"
+    },
+    {
+      "bytes": 32999,
+      "id": "029",
+      "original_path": "验证·Verification/第四轮输入文件散列基线·Round 4 Input SHA-256.txt",
+      "payload_path": "payload/029.txt",
+      "sha256": "a10efb882a5b7df6632d4b1e292898ce05338996399c0ef47986f5c375bba1e5"
+    },
+    {
+      "bytes": 1267,
+      "id": "030",
+      "original_path": "验证·Verification/第四轮文件散列清单·Round 4 File SHA-256.txt",
+      "payload_path": "payload/030.txt",
+      "sha256": "439b617814e620b74d2b087e2e2bc60b4e4c37da581068aede6c657faa55a40b"
+    }
+  ],
+  "restoration": "python3 restore.py --target restored",
+  "schema": "MPS-L3-SHORT-PATH-DELIVERY-1",
+  "status": {
+    "external_peer_review": "EXTERNAL_PEER_REVIEW_NOT_CONDUCTED",
+    "l3_d": "L3_D_NOT_CLOSED",
+    "l4": "L4_NOT_CLAIMED",
+    "paper_originality": "PAPER_ORIGINALITY_NOT_ESTABLISHED",
+    "scoped_l3": "L3_D_MPS_SCOPED_L3_PASS"
+  },
+  "utilities": [
+    {
+      "bytes": 2501,
+      "path": "README.md",
+      "sha256": "8ba57a9e89acdbe8add8e1d55273abe8bae56c8c7a18e157fa72f35e082ee6a5"
+    },
+    {
+      "bytes": 3133,
+      "path": "restore.py",
+      "sha256": "e6dd714db7039a8d108702a199ec7b68d5a6eb5b4183f3fbcaf1d448f3851c39"
+    },
+    {
+      "bytes": 5058,
+      "path": "verify.py",
+      "sha256": "b3fffd96f453bd879af1e1199613c0c140dc788b9749a65d7403f7e608f02f2d"
+    }
+  ],
+  "verification": "python3 verify.py --restored restored --rerun"
+}
