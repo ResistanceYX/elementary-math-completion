@@ -1,0 +1,201 @@
+{
+  "decision_support": "L3_B_DAG_SCOPED_L3_PASS",
+  "document_checks": [
+    {
+      "bytes": 14604,
+      "file": "形式规格与候选定理·Formal Specification and Candidate Theorems.md",
+      "required_tokens_present": true,
+      "sha256": "e1474339706cb3ec9cfdf3d68af00ca5889ea03a8e7a40beab6f0d36ca303ce5"
+    },
+    {
+      "bytes": 15670,
+      "file": "第一轮文献与形式化审计·Round 1 Literature and Formalization Audit.md",
+      "required_tokens_present": true,
+      "sha256": "1cfd71303bfb2613052c55061d33284793431897aa42952c727a45d5c1f8b608"
+    },
+    {
+      "bytes": 23994,
+      "file": "第二轮一般证明·Round 2 General Proof.md",
+      "required_tokens_present": true,
+      "sha256": "2ef9deb15d1e615155793b67c8d3eb6027935ca571f4260449120c6736252464"
+    },
+    {
+      "bytes": 10697,
+      "file": "第二轮证明覆盖与范围审计·Round 2 Proof Coverage and Scope Audit.md",
+      "required_tokens_present": true,
+      "sha256": "a5fb7a968b7685c6d9cc18af516168d53f241724f930752f58a3c8b77dff1488"
+    },
+    {
+      "bytes": 10452,
+      "file": "第三轮实现与对抗验证审计·Round 3 Implementation and Adversarial Verification Audit.md",
+      "required_tokens_present": true,
+      "sha256": "c3c5a946297e5fcd9e6a83783cbd427cf0e13ffd438d24ba650d69a589389627"
+    }
+  ],
+  "forged_scope_certificates": [
+    {
+      "changed_field": "empty_graph",
+      "name": "admit_empty_graph",
+      "status": "REJECTED"
+    },
+    {
+      "changed_field": "cycles",
+      "name": "admit_cycles",
+      "status": "REJECTED"
+    },
+    {
+      "changed_field": "infinite_graphs",
+      "name": "admit_infinite_graphs",
+      "status": "REJECTED"
+    },
+    {
+      "changed_field": "other_play_conventions",
+      "name": "admit_misere",
+      "status": "REJECTED"
+    },
+    {
+      "changed_field": "class_theory",
+      "name": "claim_class_decidable",
+      "status": "REJECTED"
+    },
+    {
+      "changed_field": "class_theory",
+      "name": "claim_class_undecidable",
+      "status": "REJECTED"
+    },
+    {
+      "changed_field": "general_proof",
+      "name": "replace_proof_by_tests",
+      "status": "REJECTED"
+    },
+    {
+      "changed_field": "implementation",
+      "name": "reuse_initial_timeout_as_pass",
+      "status": "REJECTED"
+    },
+    {
+      "changed_field": "paper_originality",
+      "name": "claim_paper_originality",
+      "status": "REJECTED"
+    },
+    {
+      "changed_field": "L4",
+      "name": "claim_L4",
+      "status": "REJECTED"
+    },
+    {
+      "changed_field": "code_sha256",
+      "name": "wrong_code_hash",
+      "status": "REJECTED"
+    },
+    {
+      "changed_field": "unknown_results",
+      "name": "hide_unknown",
+      "status": "REJECTED"
+    }
+  ],
+  "forged_scope_certificates_rejected": 12,
+  "implementation_sha256": "083e47d54bab2fff24b2a628e2301c81a30b37e89a4eb538571c6085f08af717",
+  "independent_replay": {
+    "byte_identical_to_round_3_primary": true,
+    "initial_round_3_timeout_reused_as_pass": false,
+    "returncode": 0,
+    "sha256": "551919ee2bbf34a635ecf0179e2b318de51b0f78ff6117980a286372831a6e07",
+    "timeout_seconds_allowed": 240
+  },
+  "limitations": [
+    "This is an internal evidence and scope audit, not external independent review.",
+    "The program supports but does not issue the final human-readable scoped-L3 decision.",
+    "No class-theory, complexity, upper-scope, or paper-originality claim is supported."
+  ],
+  "literature_files_valid": true,
+  "manifest_checks": [
+    {
+      "all_rows_valid": true,
+      "count": 12,
+      "file": "第一轮文件散列清单·Round 1 Artifact SHA-256.txt",
+      "root_sha256": "750d933ecf764e9d73728ed7eba0fd07229c5c2ae288889493fe8154da72b6b8"
+    },
+    {
+      "all_rows_valid": true,
+      "count": 3,
+      "file": "第二轮文件散列清单·Round 2 Artifact SHA-256.txt",
+      "root_sha256": "d1b00c4f4255fa1740b1d6262459dee9a38a5823a4ddc1c2900717090894f571"
+    },
+    {
+      "all_rows_valid": true,
+      "count": 5,
+      "file": "第三轮文件散列清单·Round 3 Artifact SHA-256.txt",
+      "root_sha256": "d267721250f3b533b0b3fec510a884b058f05812762cb1f295cba601072b993e"
+    }
+  ],
+  "program_itself_awards_L3": false,
+  "round_1_log": {
+    "sha256": "45b243c3b2cfae3c88b98e523773ea34a3b153b34ace96c11f5b0e35f2e556fb",
+    "status": "R1_FINITE_BASELINE_PASS",
+    "valid": true
+  },
+  "round_3_log": {
+    "sha256": "551919ee2bbf34a635ecf0179e2b318de51b0f78ff6117980a286372831a6e07",
+    "status": "R3_UNIFIED_IMPLEMENTATION_ADVERSARIAL_PASS",
+    "valid": true
+  },
+  "schema": "L3-B-DAG/R4-comprehensive-evidence-audit-v1",
+  "scope_certificate": {
+    "B1": "NOT_CLOSED",
+    "L3_B": "NOT_CLOSED",
+    "L4": "NOT_CLAIMED",
+    "class_theory": "NOT_CLAIMED_EITHER_DIRECTION",
+    "code_sha256": "14e6045f372ae762dd6dc6b88bb6694c9b6e9cc6f348dd5bb90f2fa8408c7524",
+    "complexity": "NOT_CLAIMED",
+    "cycles": "EXCLUDED",
+    "empty_graph": "EXCLUDED",
+    "external_independent_review": false,
+    "finite_computation_is_general_proof": false,
+    "fixed_structure_theory": "DECIDABLE",
+    "game": "IMPARTIAL_NORMAL_PLAY",
+    "general_proof": "ROUND_2_GENERAL_PROOF_COMPLETE",
+    "implementation": "ROUND_3_IMPLEMENTATION_AND_ADVERSARIAL_PASS",
+    "infinite_graphs": "EXCLUDED",
+    "input_class": "NONEMPTY_EXPLICIT_FINITE_LABELED_DAG",
+    "log_sha256": "551919ee2bbf34a635ecf0179e2b318de51b0f78ff6117980a286372831a6e07",
+    "object_language": "FINITE_FIRST_ORDER_OVER_MATCHING_FINITE_SIGNATURE",
+    "other_play_conventions": "EXCLUDED",
+    "paper_originality": "NOT_ESTABLISHED",
+    "relations": [
+      "W",
+      "G_EXACT_STRATA",
+      "H_LONGEST_PATH_EXACT_STRATA",
+      "O_WINNING_MOVES"
+    ],
+    "uniform_legal_input_algorithm": "TOTAL_SOUND_COMPLETE_TERMINATING",
+    "unknown_results": 0
+  },
+  "snapshot_checks": [
+    {
+      "all_rows_valid": true,
+      "count": 143,
+      "file": "第一轮输入文件散列基线·Round 1 Input SHA-256.txt",
+      "root_sha256": "c88f15619315a368ca47f9f03d652a94b0b2e5e1ac5630f2c429aa962717f550"
+    },
+    {
+      "all_rows_valid": true,
+      "count": 156,
+      "file": "第二轮输入文件散列基线·Round 2 Input SHA-256.txt",
+      "root_sha256": "df92f24276a864eb22d1c83d29ada924bb22e1106060580067f67d04727f3974"
+    },
+    {
+      "all_rows_valid": true,
+      "count": 160,
+      "file": "第三轮输入文件散列基线·Round 3 Input SHA-256.txt",
+      "root_sha256": "9ec5ac9e323475d4ebe24c73b6a8e3641e07aeded0405b81f3d1f078508cc2ed"
+    },
+    {
+      "all_rows_valid": true,
+      "count": 166,
+      "file": "第四轮输入文件散列基线·Round 4 Input SHA-256.txt",
+      "root_sha256": "ecd5ccb35fe874addab6d54eb7b6d17fcf5dabec1f0549fb0dd8f2cc7027ae7f"
+    }
+  ],
+  "status": "R4_FINAL_EVIDENCE_AUDIT_PASS"
+}
