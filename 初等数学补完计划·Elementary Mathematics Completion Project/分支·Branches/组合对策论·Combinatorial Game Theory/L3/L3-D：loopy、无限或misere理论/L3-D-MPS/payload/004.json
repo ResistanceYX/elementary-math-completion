@@ -1,0 +1,4029 @@
+{
+  "analytic_examples": [
+    {
+      "S_L": [],
+      "S_R": [],
+      "misere_0_to_11": "NNNNNNNNNNNN",
+      "normal_0_to_11": "PPPPPPPPPPPP"
+    },
+    {
+      "S_L": [],
+      "S_R": [
+        1
+      ],
+      "misere_0_to_11": "NLLLLLLLLLLL",
+      "normal_0_to_11": "PRRRRRRRRRRR"
+    },
+    {
+      "S_L": [
+        1
+      ],
+      "S_R": [],
+      "misere_0_to_11": "NRRRRRRRRRRR",
+      "normal_0_to_11": "PLLLLLLLLLLL"
+    },
+    {
+      "S_L": [
+        1
+      ],
+      "S_R": [
+        1
+      ],
+      "misere_0_to_11": "NPNPNPNPNPNP",
+      "normal_0_to_11": "PNPNPNPNPNPN"
+    },
+    {
+      "S_L": [
+        2
+      ],
+      "S_R": [
+        2
+      ],
+      "misere_0_to_11": "NNPPNNPPNNPP",
+      "normal_0_to_11": "PPNNPPNNPPNN"
+    },
+    {
+      "S_L": [
+        1
+      ],
+      "S_R": [
+        2
+      ],
+      "misere_0_to_11": "NRPNRPNRPNRP",
+      "normal_0_to_11": "PLNPLNPLNPLN"
+    },
+    {
+      "S_L": [
+        1
+      ],
+      "S_R": [
+        1,
+        2
+      ],
+      "misere_0_to_11": "NPNRRRRRRRRR",
+      "normal_0_to_11": "PNRRRRRRRRRR"
+    }
+  ],
+  "capture_control": {
+    "N_positions": "even naturals for S_L=S_R={1}",
+    "actual": false,
+    "actual_counterexample_outer_q": 0,
+    "correct": false,
+    "correct_translation": "forall q. exists z. z=q+1 and exists r. z=2r",
+    "naive": true,
+    "naive_translation": "forall q. exists q. q+1=2q",
+    "naive_witness_shadowed_inner_q": 1,
+    "object_sentence": "forall q. N(q+1)"
+  },
+  "conventions": [
+    "misere",
+    "normal"
+  ],
+  "final_statuses": [
+    "ROUND_1_FINITE_BASELINE_PASS",
+    "FINITE_COMPUTATION_NOT_PROMOTED_TO_GENERAL_THEOREM",
+    "CANDIDATE_PROOF_PENDING",
+    "L3_NOT_AWARDED"
+  ],
+  "finite_period_extension_checks": 11642,
+  "general_theorem_proved": false,
+  "horizon_per_ruleset_pair_and_convention": 96,
+  "l3_awarded": false,
+  "no_global_outcome_renaming_pairs": 37,
+  "nonminimal_repetition_checks": [
+    {
+      "N": 0,
+      "finite_checks": 27,
+      "p": 3
+    },
+    {
+      "N": 1,
+      "finite_checks": 26,
+      "p": 3
+    },
+    {
+      "N": 0,
+      "finite_checks": 24,
+      "p": 6
+    },
+    {
+      "N": 2,
+      "finite_checks": 22,
+      "p": 6
+    }
+  ],
+  "nonreduction_witness": {
+    "S_L": [
+      1
+    ],
+    "S_R": [
+      1,
+      2
+    ],
+    "conclusion": "NO_POINTWISE_OR_GLOBAL_OUTCOME_RENAMING_FOR_THIS_RULESET",
+    "misere_0_to_11": "NPNRRRRRRRRR",
+    "misere_outcomes": [
+      "N",
+      "R"
+    ],
+    "normal_0_to_11": "PNRRRRRRRRRR",
+    "normal_outcomes": [
+      "R",
+      "R"
+    ],
+    "same_normal_outcome_positions": [
+      2,
+      3
+    ]
+  },
+  "outcome_counts": {
+    "misere": {
+      "L": 2141,
+      "N": 1098,
+      "P": 764,
+      "R": 2141
+    },
+    "normal": {
+      "L": 2273,
+      "N": 817,
+      "P": 781,
+      "R": 2273
+    }
+  },
+  "paired_vs_direct_outcome_comparisons": 12288,
+  "pointwise_normal_to_misere_failures": 37,
+  "records": [
+    {
+      "S_L": [],
+      "S_R": [],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 0,
+        "N": 0,
+        "p": 1,
+        "special_case": "BOTH_RULESETS_EMPTY",
+        "window": []
+      },
+      "misere_prefix_24": "NNNNNNNNNNNNNNNNNNNNNNNN",
+      "misere_sha256": "4ce0adfbcc3eabf3efdd330aa458a3618bc8a07d276704b28031c2ee5892d534",
+      "normal_certificate": {
+        "M": 0,
+        "N": 0,
+        "p": 1,
+        "special_case": "BOTH_RULESETS_EMPTY",
+        "window": []
+      },
+      "normal_prefix_24": "PPPPPPPPPPPPPPPPPPPPPPPP",
+      "normal_sha256": "fdb3751814bbd4ab5f591eb905ab7723e262376eccb53e3fbce6b6b54aca74bd",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [],
+      "S_R": [
+        1
+      ],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 1,
+        "N": 1,
+        "p": 1,
+        "pigeonhole_bound": 4,
+        "repeated_at": [
+          1,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "L"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "misere_prefix_24": "NLLLLLLLLLLLLLLLLLLLLLLL",
+      "misere_sha256": "fe32093a477ff2a1165427cd21b3efd5c81838e5654c9b4d98330fd984caa8cc",
+      "normal_certificate": {
+        "M": 1,
+        "N": 1,
+        "p": 1,
+        "pigeonhole_bound": 4,
+        "repeated_at": [
+          1,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "R"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "normal_prefix_24": "PRRRRRRRRRRRRRRRRRRRRRRR",
+      "normal_sha256": "d55b8fbbd88b5c0b0f436e04dec3d7f1456f455541d4b690dd1df3c2a7a4d0e4",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "L"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [],
+      "S_R": [
+        2
+      ],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 2,
+        "N": 2,
+        "p": 1,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          2,
+          3
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 4
+      },
+      "misere_prefix_24": "NNLLLLLLLLLLLLLLLLLLLLLL",
+      "misere_sha256": "d27810e1911b402379cbdc3b18b42da06635f4e1d4c31462f756c3ac7f32cbce",
+      "normal_certificate": {
+        "M": 2,
+        "N": 2,
+        "p": 1,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          2,
+          3
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 4
+      },
+      "normal_prefix_24": "PPRRRRRRRRRRRRRRRRRRRRRR",
+      "normal_sha256": "bd3532f8c0e7659033d296d98bbf846cdcc42916776b8adaaf62a64e96e1bd4b",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "L"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [],
+      "S_R": [
+        1,
+        2
+      ],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 2,
+        "N": 1,
+        "p": 1,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          1,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "misere_prefix_24": "NLLLLLLLLLLLLLLLLLLLLLLL",
+      "misere_sha256": "fe32093a477ff2a1165427cd21b3efd5c81838e5654c9b4d98330fd984caa8cc",
+      "normal_certificate": {
+        "M": 2,
+        "N": 1,
+        "p": 1,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          1,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "normal_prefix_24": "PRRRRRRRRRRRRRRRRRRRRRRR",
+      "normal_sha256": "d55b8fbbd88b5c0b0f436e04dec3d7f1456f455541d4b690dd1df3c2a7a4d0e4",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "L"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [],
+      "S_R": [
+        3
+      ],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 3,
+        "N": 3,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          3,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "misere_prefix_24": "NNNLLLLLLLLLLLLLLLLLLLLL",
+      "misere_sha256": "e3ee79187365672d416d0f3dfd690bdd35c37e90773eedfa49379189482fa1d7",
+      "normal_certificate": {
+        "M": 3,
+        "N": 3,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          3,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "normal_prefix_24": "PPPRRRRRRRRRRRRRRRRRRRRR",
+      "normal_sha256": "06a020f6152da014ea5cd8592f398764bfde7fde359b218fca7f1516c04ad35a",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "L"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [],
+      "S_R": [
+        1,
+        3
+      ],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 3,
+        "N": 1,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          1,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "misere_prefix_24": "NLLLLLLLLLLLLLLLLLLLLLLL",
+      "misere_sha256": "fe32093a477ff2a1165427cd21b3efd5c81838e5654c9b4d98330fd984caa8cc",
+      "normal_certificate": {
+        "M": 3,
+        "N": 1,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          1,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "normal_prefix_24": "PRRRRRRRRRRRRRRRRRRRRRRR",
+      "normal_sha256": "d55b8fbbd88b5c0b0f436e04dec3d7f1456f455541d4b690dd1df3c2a7a4d0e4",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "L"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [],
+      "S_R": [
+        2,
+        3
+      ],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 3,
+        "N": 2,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          2,
+          3
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 4
+      },
+      "misere_prefix_24": "NNLLLLLLLLLLLLLLLLLLLLLL",
+      "misere_sha256": "d27810e1911b402379cbdc3b18b42da06635f4e1d4c31462f756c3ac7f32cbce",
+      "normal_certificate": {
+        "M": 3,
+        "N": 2,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          2,
+          3
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 4
+      },
+      "normal_prefix_24": "PPRRRRRRRRRRRRRRRRRRRRRR",
+      "normal_sha256": "bd3532f8c0e7659033d296d98bbf846cdcc42916776b8adaaf62a64e96e1bd4b",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "L"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [],
+      "S_R": [
+        1,
+        2,
+        3
+      ],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 3,
+        "N": 1,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          1,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "misere_prefix_24": "NLLLLLLLLLLLLLLLLLLLLLLL",
+      "misere_sha256": "fe32093a477ff2a1165427cd21b3efd5c81838e5654c9b4d98330fd984caa8cc",
+      "normal_certificate": {
+        "M": 3,
+        "N": 1,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          1,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "normal_prefix_24": "PRRRRRRRRRRRRRRRRRRRRRRR",
+      "normal_sha256": "d55b8fbbd88b5c0b0f436e04dec3d7f1456f455541d4b690dd1df3c2a7a4d0e4",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "L"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1
+      ],
+      "S_R": [],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 1,
+        "N": 1,
+        "p": 1,
+        "pigeonhole_bound": 4,
+        "repeated_at": [
+          1,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "R"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "misere_prefix_24": "NRRRRRRRRRRRRRRRRRRRRRRR",
+      "misere_sha256": "9b48b29c5d34ef294015bf22e90a45b34a35695b688294c4ef3f9f3013a59201",
+      "normal_certificate": {
+        "M": 1,
+        "N": 1,
+        "p": 1,
+        "pigeonhole_bound": 4,
+        "repeated_at": [
+          1,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "L"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "normal_prefix_24": "PLLLLLLLLLLLLLLLLLLLLLLL",
+      "normal_sha256": "0e8df977513b3c9ac8c2855b699eed92f74b7d44ba15f7e94fa5f376fadaa1e3",
+      "normal_to_misere_images": {
+        "L": [
+          "R"
+        ],
+        "N": [],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1
+      ],
+      "S_R": [
+        1
+      ],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 1,
+        "N": 0,
+        "p": 2,
+        "pigeonhole_bound": 4,
+        "repeated_at": [
+          0,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "N"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "misere_prefix_24": "NPNPNPNPNPNPNPNPNPNPNPNP",
+      "misere_sha256": "d2dde4a59ba5c0d950ecf5af608fe2fefd3853bffb14b613fabd70b31f7fdfaa",
+      "normal_certificate": {
+        "M": 1,
+        "N": 0,
+        "p": 2,
+        "pigeonhole_bound": 4,
+        "repeated_at": [
+          0,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "P"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "normal_prefix_24": "PNPNPNPNPNPNPNPNPNPNPNPN",
+      "normal_sha256": "3df5f5a0b5ef3302f9f28a7bb3a6e883131bb3cfa476376baa5897d0ad7ccbeb",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1
+      ],
+      "S_R": [
+        2
+      ],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 2,
+        "N": 0,
+        "p": 3,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          0,
+          3
+        ],
+        "special_case": null,
+        "window": [
+          "N",
+          "R"
+        ],
+        "window_count_before_repeat": 4
+      },
+      "misere_prefix_24": "NRPNRPNRPNRPNRPNRPNRPNRP",
+      "misere_sha256": "a0c839498ba9f80cd4a13104ea03f9c864d174ebbc34f95b9eae5189174f2638",
+      "normal_certificate": {
+        "M": 2,
+        "N": 0,
+        "p": 3,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          0,
+          3
+        ],
+        "special_case": null,
+        "window": [
+          "P",
+          "L"
+        ],
+        "window_count_before_repeat": 4
+      },
+      "normal_prefix_24": "PLNPLNPLNPLNPLNPLNPLNPLN",
+      "normal_sha256": "80907f4b6aa6e0ec6fae7b9e5568534050a8b4c51e3474136445bdd3609484f1",
+      "normal_to_misere_images": {
+        "L": [
+          "R"
+        ],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1
+      ],
+      "S_R": [
+        1,
+        2
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 2,
+        "N": 3,
+        "p": 1,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          3,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "misere_prefix_24": "NPNRRRRRRRRRRRRRRRRRRRRR",
+      "misere_sha256": "331e942f8b34b92358eb61232f5221dd84275b425b19c84c561ffc6cad7006f2",
+      "normal_certificate": {
+        "M": 2,
+        "N": 2,
+        "p": 1,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          2,
+          3
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 4
+      },
+      "normal_prefix_24": "PNRRRRRRRRRRRRRRRRRRRRRR",
+      "normal_sha256": "46d258aa805aa631f22578cfaccd95d48ae91ef927ed4369f4349a42eace78aa",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "N",
+          "R"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1
+      ],
+      "S_R": [
+        3
+      ],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 4,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "N",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "misere_prefix_24": "NRRPNRRPNRRPNRRPNRRPNRRP",
+      "misere_sha256": "c698d9345723920fc12f754bca96f1f9675ccfa48fe5e30c85de7b1082c602e3",
+      "normal_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 4,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "P",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "normal_prefix_24": "PLLNPLLNPLLNPLLNPLLNPLLN",
+      "normal_sha256": "5a2185cf95f41e5ee8a19b101a37ae6e6cbaf0efb7d0a2d9e3a7c9ba406836ab",
+      "normal_to_misere_images": {
+        "L": [
+          "R"
+        ],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1
+      ],
+      "S_R": [
+        1,
+        3
+      ],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 2,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "N",
+          "P",
+          "N"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "misere_prefix_24": "NPNPNPNPNPNPNPNPNPNPNPNP",
+      "misere_sha256": "d2dde4a59ba5c0d950ecf5af608fe2fefd3853bffb14b613fabd70b31f7fdfaa",
+      "normal_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 2,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "P",
+          "N",
+          "P"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "normal_prefix_24": "PNPNPNPNPNPNPNPNPNPNPNPN",
+      "normal_sha256": "3df5f5a0b5ef3302f9f28a7bb3a6e883131bb3cfa476376baa5897d0ad7ccbeb",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1
+      ],
+      "S_R": [
+        2,
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 4,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          4,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "misere_prefix_24": "NRPNRRRRRRRRRRRRRRRRRRRR",
+      "misere_sha256": "071b10a1c0e4818688970ae70c627f7504b9a6fd128720c3515e68ba5d014913",
+      "normal_certificate": {
+        "M": 3,
+        "N": 6,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          6,
+          7
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 8
+      },
+      "normal_prefix_24": "PLNRPNRRRRRRRRRRRRRRRRRR",
+      "normal_sha256": "bb2cb85b42e2ccc2a2da5952c4a8fb6fe61f372d54bf8e79e44c53167df72c0b",
+      "normal_to_misere_images": {
+        "L": [
+          "R"
+        ],
+        "N": [
+          "P",
+          "R"
+        ],
+        "P": [
+          "N",
+          "R"
+        ],
+        "R": [
+          "N",
+          "R"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1
+      ],
+      "S_R": [
+        1,
+        2,
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 3,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          3,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "misere_prefix_24": "NPNRRRRRRRRRRRRRRRRRRRRR",
+      "misere_sha256": "331e942f8b34b92358eb61232f5221dd84275b425b19c84c561ffc6cad7006f2",
+      "normal_certificate": {
+        "M": 3,
+        "N": 2,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          2,
+          3
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 4
+      },
+      "normal_prefix_24": "PNRRRRRRRRRRRRRRRRRRRRRR",
+      "normal_sha256": "46d258aa805aa631f22578cfaccd95d48ae91ef927ed4369f4349a42eace78aa",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "N",
+          "R"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        2
+      ],
+      "S_R": [],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 2,
+        "N": 2,
+        "p": 1,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          2,
+          3
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 4
+      },
+      "misere_prefix_24": "NNRRRRRRRRRRRRRRRRRRRRRR",
+      "misere_sha256": "8fc0d9c4967163ec5c5e2f7224da1088abc749c9c8c0253dbc75060219ed1e6a",
+      "normal_certificate": {
+        "M": 2,
+        "N": 2,
+        "p": 1,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          2,
+          3
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 4
+      },
+      "normal_prefix_24": "PPLLLLLLLLLLLLLLLLLLLLLL",
+      "normal_sha256": "cade26643121147cf07d482e1e43a07db85dd18eeb9ccab9792af6a209cc1e76",
+      "normal_to_misere_images": {
+        "L": [
+          "R"
+        ],
+        "N": [],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        2
+      ],
+      "S_R": [
+        1
+      ],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 2,
+        "N": 0,
+        "p": 3,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          0,
+          3
+        ],
+        "special_case": null,
+        "window": [
+          "N",
+          "L"
+        ],
+        "window_count_before_repeat": 4
+      },
+      "misere_prefix_24": "NLPNLPNLPNLPNLPNLPNLPNLP",
+      "misere_sha256": "45e75f712e1a94d5f68823da51ee1d565f925a6986143057f5485248bad25872",
+      "normal_certificate": {
+        "M": 2,
+        "N": 0,
+        "p": 3,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          0,
+          3
+        ],
+        "special_case": null,
+        "window": [
+          "P",
+          "R"
+        ],
+        "window_count_before_repeat": 4
+      },
+      "normal_prefix_24": "PRNPRNPRNPRNPRNPRNPRNPRN",
+      "normal_sha256": "af6ee6f6ea84234f845c34674f660980377453f9dfb681664b161e3a593a6504",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "L"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        2
+      ],
+      "S_R": [
+        2
+      ],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 2,
+        "N": 0,
+        "p": 4,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          0,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "N",
+          "N"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "misere_prefix_24": "NNPPNNPPNNPPNNPPNNPPNNPP",
+      "misere_sha256": "6967e1e6355426b09bc7fef617bd6ed80ca5c8f71c0da1e5d5a462ce2c42d32d",
+      "normal_certificate": {
+        "M": 2,
+        "N": 0,
+        "p": 4,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          0,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "P",
+          "P"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "normal_prefix_24": "PPNNPPNNPPNNPPNNPPNNPPNN",
+      "normal_sha256": "33138f65a4292eaf083e0df24b608f73ee9846c4974a9ec100ca30ea15d17016",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        2
+      ],
+      "S_R": [
+        1,
+        2
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 2,
+        "N": 8,
+        "p": 1,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          8,
+          9
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 10
+      },
+      "misere_prefix_24": "NLPNNPRNRRRRRRRRRRRRRRRR",
+      "misere_sha256": "d905d2b74c4ea054f0b7776c9dea07c708f0c63f94761df5731bd62223e0b467",
+      "normal_certificate": {
+        "M": 2,
+        "N": 3,
+        "p": 1,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          3,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "normal_prefix_24": "PRNRRRRRRRRRRRRRRRRRRRRR",
+      "normal_sha256": "549d06305b128243201b33a3d1f14ab37f0331c0ee2ad05c48c6c4f14efc881a",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "L",
+          "N",
+          "P",
+          "R"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        2
+      ],
+      "S_R": [
+        3
+      ],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 5,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "N",
+          "N",
+          "R"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "misere_prefix_24": "NNRPPNNRPPNNRPPNNRPPNNRP",
+      "misere_sha256": "503a52c06b0eaa9791c1ca692110b88b1a2370397a674211a6e8c70543d3a250",
+      "normal_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 5,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "P",
+          "P",
+          "L"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "normal_prefix_24": "PPLNNPPLNNPPLNNPPLNNPPLN",
+      "normal_sha256": "80744b6261c827bf95544e5495bc3a213b7b692ce639b8a7377e038ebf631180",
+      "normal_to_misere_images": {
+        "L": [
+          "R"
+        ],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        2
+      ],
+      "S_R": [
+        1,
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 10,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          10,
+          11
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 12
+      },
+      "misere_prefix_24": "NLPNLRNPRNRRRRRRRRRRRRRR",
+      "misere_sha256": "7d409c0e711cdef49204fadc905e93ef15afc0c87c0023bb410c8976a804b1c9",
+      "normal_certificate": {
+        "M": 3,
+        "N": 3,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          3,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "normal_prefix_24": "PRNRRRRRRRRRRRRRRRRRRRRR",
+      "normal_sha256": "549d06305b128243201b33a3d1f14ab37f0331c0ee2ad05c48c6c4f14efc881a",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "L",
+          "N",
+          "P",
+          "R"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        2
+      ],
+      "S_R": [
+        2,
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 10,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          10,
+          11
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 12
+      },
+      "misere_prefix_24": "NNPPNNRPRNRRRRRRRRRRRRRR",
+      "misere_sha256": "bdba93b6dfb91deab521d7e357f2bb9c419e66f919ee81a95e1129be25178a63",
+      "normal_certificate": {
+        "M": 3,
+        "N": 8,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          8,
+          9
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 10
+      },
+      "normal_prefix_24": "PPNNRPRNRRRRRRRRRRRRRRRR",
+      "normal_sha256": "6670010b146275024d0c0d908fd28d0576a65674a4904d2c796c945f961669e3",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "N",
+          "R"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        2
+      ],
+      "S_R": [
+        1,
+        2,
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 5,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          5,
+          6
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 7
+      },
+      "misere_prefix_24": "NLPNNRRRRRRRRRRRRRRRRRRR",
+      "misere_sha256": "3cd1b46ed1cca13d1d1d252bf27d95f703581e25aa34f358ff2404a450e221be",
+      "normal_certificate": {
+        "M": 3,
+        "N": 3,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          3,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "normal_prefix_24": "PRNRRRRRRRRRRRRRRRRRRRRR",
+      "normal_sha256": "549d06305b128243201b33a3d1f14ab37f0331c0ee2ad05c48c6c4f14efc881a",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "L",
+          "N",
+          "R"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        2
+      ],
+      "S_R": [],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 2,
+        "N": 1,
+        "p": 1,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          1,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "misere_prefix_24": "NRRRRRRRRRRRRRRRRRRRRRRR",
+      "misere_sha256": "9b48b29c5d34ef294015bf22e90a45b34a35695b688294c4ef3f9f3013a59201",
+      "normal_certificate": {
+        "M": 2,
+        "N": 1,
+        "p": 1,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          1,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "normal_prefix_24": "PLLLLLLLLLLLLLLLLLLLLLLL",
+      "normal_sha256": "0e8df977513b3c9ac8c2855b699eed92f74b7d44ba15f7e94fa5f376fadaa1e3",
+      "normal_to_misere_images": {
+        "L": [
+          "R"
+        ],
+        "N": [],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        2
+      ],
+      "S_R": [
+        1
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 2,
+        "N": 3,
+        "p": 1,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          3,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "misere_prefix_24": "NPNLLLLLLLLLLLLLLLLLLLLL",
+      "misere_sha256": "32e7c00d29db597f0ec5d7cfa1055cf42c2c2464710a491917cf60ad0a4c7974",
+      "normal_certificate": {
+        "M": 2,
+        "N": 2,
+        "p": 1,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          2,
+          3
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 4
+      },
+      "normal_prefix_24": "PNLLLLLLLLLLLLLLLLLLLLLL",
+      "normal_sha256": "01c5be1e03b55c4266c722981fa520e724ce883ba73036d58716645ad3fc454e",
+      "normal_to_misere_images": {
+        "L": [
+          "L",
+          "N"
+        ],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        2
+      ],
+      "S_R": [
+        2
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 2,
+        "N": 8,
+        "p": 1,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          8,
+          9
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 10
+      },
+      "misere_prefix_24": "NRPNNPLNLLLLLLLLLLLLLLLL",
+      "misere_sha256": "d2a00a518563fe7a25f1798b9714fecb760948344f06f9f398f5dde3555c2ef8",
+      "normal_certificate": {
+        "M": 2,
+        "N": 3,
+        "p": 1,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          3,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "normal_prefix_24": "PLNLLLLLLLLLLLLLLLLLLLLL",
+      "normal_sha256": "f7ac708bd4085861981ee32c7e2ba9443bd17df3ac6e764753369a439856ac4a",
+      "normal_to_misere_images": {
+        "L": [
+          "L",
+          "N",
+          "P",
+          "R"
+        ],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        2
+      ],
+      "S_R": [
+        1,
+        2
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 2,
+        "N": 0,
+        "p": 3,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          0,
+          3
+        ],
+        "special_case": null,
+        "window": [
+          "N",
+          "P"
+        ],
+        "window_count_before_repeat": 4
+      },
+      "misere_prefix_24": "NPNNPNNPNNPNNPNNPNNPNNPN",
+      "misere_sha256": "d88a951209fe69933176e68fb8bd86c3a2547b023292da24f50f968fd3c64542",
+      "normal_certificate": {
+        "M": 2,
+        "N": 0,
+        "p": 3,
+        "pigeonhole_bound": 16,
+        "repeated_at": [
+          0,
+          3
+        ],
+        "special_case": null,
+        "window": [
+          "P",
+          "N"
+        ],
+        "window_count_before_repeat": 4
+      },
+      "normal_prefix_24": "PNNPNNPNNPNNPNNPNNPNNPNN",
+      "normal_sha256": "a4034938861cabb8c8b97771e28ad69a8ec741cdfd2e3cfec776fe8aab0012f6",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "N",
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        2
+      ],
+      "S_R": [
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 15,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          15,
+          16
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 17
+      },
+      "misere_prefix_24": "NRRPNNRPLNNPLLNLLLLLLLLL",
+      "misere_sha256": "68dc7f9cc28225c350d6fad348f90bdf96d64c0fc078818fddd75cf663ddd9ac",
+      "normal_certificate": {
+        "M": 3,
+        "N": 4,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          4,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "normal_prefix_24": "PLLNLLLLLLLLLLLLLLLLLLLL",
+      "normal_sha256": "260d445b0f24063484723df43653cdb1fbdb9b5f745699b623f9c38ce72775b4",
+      "normal_to_misere_images": {
+        "L": [
+          "L",
+          "N",
+          "P",
+          "R"
+        ],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        2
+      ],
+      "S_R": [
+        1,
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 5,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          5,
+          6
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 7
+      },
+      "misere_prefix_24": "NPNLNLLLLLLLLLLLLLLLLLLL",
+      "misere_sha256": "8dae976280deda0818c3d3d01a52d3636a93a1bad4d28b4625f3ca17c3e995db",
+      "normal_certificate": {
+        "M": 3,
+        "N": 4,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          4,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "normal_prefix_24": "PNLNLLLLLLLLLLLLLLLLLLLL",
+      "normal_sha256": "65212363cc6dbb552343273e8a3dad9bd127ff4dd2db522f067bdceece909872",
+      "normal_to_misere_images": {
+        "L": [
+          "L",
+          "N"
+        ],
+        "N": [
+          "L",
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        2
+      ],
+      "S_R": [
+        2,
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 4,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "N",
+          "R",
+          "P"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "misere_prefix_24": "NRPNNRPNNRPNNRPNNRPNNRPN",
+      "misere_sha256": "80a4a1aaf8494f1bf1fc1b7b044290d94d7b9331226f8cd1affb55cccefa5cf0",
+      "normal_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 4,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "P",
+          "L",
+          "N"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "normal_prefix_24": "PLNNPLNNPLNNPLNNPLNNPLNN",
+      "normal_sha256": "bb69163c712b4b36b57bf882018c326f1bdf101f82a50f2eee2d9f5633ae1c82",
+      "normal_to_misere_images": {
+        "L": [
+          "R"
+        ],
+        "N": [
+          "N",
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        2
+      ],
+      "S_R": [
+        1,
+        2,
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 4,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          4,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "misere_prefix_24": "NPNNRRRRRRRRRRRRRRRRRRRR",
+      "misere_sha256": "8e63402186a54a65e289ea4bef3db953b75e724dc2a031bcceadf9b97013be94",
+      "normal_certificate": {
+        "M": 3,
+        "N": 3,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          3,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "normal_prefix_24": "PNNRRRRRRRRRRRRRRRRRRRRR",
+      "normal_sha256": "29656717e38aac8d8164af394b62dd7457c7232fd47581aed596c0fbb4f2df56",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "N",
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "N",
+          "R"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        3
+      ],
+      "S_R": [],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 3,
+        "N": 3,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          3,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "misere_prefix_24": "NNNRRRRRRRRRRRRRRRRRRRRR",
+      "misere_sha256": "01a1d1037ad0a35d297dc0cb460b93f78d1cb39cc1517f3103247e442ff47f52",
+      "normal_certificate": {
+        "M": 3,
+        "N": 3,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          3,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "normal_prefix_24": "PPPLLLLLLLLLLLLLLLLLLLLL",
+      "normal_sha256": "43788d2638cfa3aa7aa747d2aff77364f334796aaa000b3e4e4ef50532431eda",
+      "normal_to_misere_images": {
+        "L": [
+          "R"
+        ],
+        "N": [],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        3
+      ],
+      "S_R": [
+        1
+      ],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 4,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "N",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "misere_prefix_24": "NLLPNLLPNLLPNLLPNLLPNLLP",
+      "misere_sha256": "1d3c2a457992ea6bfc2203fc2fd440a60b5a63ae0c856ad37477d88ed75176f5",
+      "normal_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 4,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "P",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "normal_prefix_24": "PRRNPRRNPRRNPRRNPRRNPRRN",
+      "normal_sha256": "e47b8fcd94d5b4fc75d301470611e1889aa956ac676574f96a67fdc100fa7402",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "L"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        3
+      ],
+      "S_R": [
+        2
+      ],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 5,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "N",
+          "N",
+          "L"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "misere_prefix_24": "NNLPPNNLPPNNLPPNNLPPNNLP",
+      "misere_sha256": "4a97e4292ec243b5472bd271f091e84699aeba1f940914c7d9a850aca0af3cfd",
+      "normal_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 5,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "P",
+          "P",
+          "R"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "normal_prefix_24": "PPRNNPPRNNPPRNNPPRNNPPRN",
+      "normal_sha256": "84763ce187506d22174624ce18b8af7a38de025bacf8cdcb54c1f3cbb66e7099",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "L"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        3
+      ],
+      "S_R": [
+        1,
+        2
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 15,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          15,
+          16
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 17
+      },
+      "misere_prefix_24": "NLLPNNLPRNNPRRNRRRRRRRRR",
+      "misere_sha256": "e1e43a1229ab5423aaf211e556b498dff59109dd4b69be11dc04eac09aa0ce71",
+      "normal_certificate": {
+        "M": 3,
+        "N": 4,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          4,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "normal_prefix_24": "PRRNRRRRRRRRRRRRRRRRRRRR",
+      "normal_sha256": "e67df4d187658b431092ec18d96c0f67353b33d986266bb03e7adb794da27cea",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "L",
+          "N",
+          "P",
+          "R"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        3
+      ],
+      "S_R": [
+        3
+      ],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 6,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          6
+        ],
+        "special_case": null,
+        "window": [
+          "N",
+          "N",
+          "N"
+        ],
+        "window_count_before_repeat": 7
+      },
+      "misere_prefix_24": "NNNPPPNNNPPPNNNPPPNNNPPP",
+      "misere_sha256": "1dff90d693777124f2d70b9dd223061636e69c21c1fd2dd0faaeeb37080ca254",
+      "normal_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 6,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          6
+        ],
+        "special_case": null,
+        "window": [
+          "P",
+          "P",
+          "P"
+        ],
+        "window_count_before_repeat": 7
+      },
+      "normal_prefix_24": "PPPNNNPPPNNNPPPNNNPPPNNN",
+      "normal_sha256": "1716b0b2b0eafbbe62123e237f141c70c85a306c890bfa7cd973e3ed763250cf",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        3
+      ],
+      "S_R": [
+        1,
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 6,
+        "p": 2,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          6,
+          8
+        ],
+        "special_case": null,
+        "window": [
+          "N",
+          "P",
+          "N"
+        ],
+        "window_count_before_repeat": 9
+      },
+      "misere_prefix_24": "NLLPNLNPNPNPNPNPNPNPNPNP",
+      "misere_sha256": "2a8cea6c997b2abe25c59b2a678d7173e763272438a48bea1887179f62cf0fdf",
+      "normal_certificate": {
+        "M": 3,
+        "N": 4,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          4,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "normal_prefix_24": "PRRNRRRRRRRRRRRRRRRRRRRR",
+      "normal_sha256": "e67df4d187658b431092ec18d96c0f67353b33d986266bb03e7adb794da27cea",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "L",
+          "N",
+          "P"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        3
+      ],
+      "S_R": [
+        2,
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 18,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          18,
+          19
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 20
+      },
+      "misere_prefix_24": "NNLPPNNNPPRNNRPRRNRRRRRR",
+      "misere_sha256": "0e56ce94f6a1b2f720211daee3174b37a1014a75f02c4ffbc555e00edda34462",
+      "normal_certificate": {
+        "M": 3,
+        "N": 10,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          10,
+          11
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 12
+      },
+      "normal_prefix_24": "PPRNNRPRRNRRRRRRRRRRRRRR",
+      "normal_sha256": "8f2ea201a4260ddb6dd834568a2d3e87bc73b4700754bfb2104a4453d1c8265d",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "L",
+          "N",
+          "P",
+          "R"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        3
+      ],
+      "S_R": [
+        1,
+        2,
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 11,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          11,
+          12
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 13
+      },
+      "misere_prefix_24": "NLLPNNNPRRNRRRRRRRRRRRRR",
+      "misere_sha256": "f9368e9dc3d20c9118fcceff8ea41e1631bce5dc2480a68916dcbe8cbcfae273",
+      "normal_certificate": {
+        "M": 3,
+        "N": 4,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          4,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "normal_prefix_24": "PRRNRRRRRRRRRRRRRRRRRRRR",
+      "normal_sha256": "e67df4d187658b431092ec18d96c0f67353b33d986266bb03e7adb794da27cea",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "L",
+          "N",
+          "P",
+          "R"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        3
+      ],
+      "S_R": [],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 3,
+        "N": 1,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          1,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "misere_prefix_24": "NRRRRRRRRRRRRRRRRRRRRRRR",
+      "misere_sha256": "9b48b29c5d34ef294015bf22e90a45b34a35695b688294c4ef3f9f3013a59201",
+      "normal_certificate": {
+        "M": 3,
+        "N": 1,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          1,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "normal_prefix_24": "PLLLLLLLLLLLLLLLLLLLLLLL",
+      "normal_sha256": "0e8df977513b3c9ac8c2855b699eed92f74b7d44ba15f7e94fa5f376fadaa1e3",
+      "normal_to_misere_images": {
+        "L": [
+          "R"
+        ],
+        "N": [],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        3
+      ],
+      "S_R": [
+        1
+      ],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 2,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "N",
+          "P",
+          "N"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "misere_prefix_24": "NPNPNPNPNPNPNPNPNPNPNPNP",
+      "misere_sha256": "d2dde4a59ba5c0d950ecf5af608fe2fefd3853bffb14b613fabd70b31f7fdfaa",
+      "normal_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 2,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "P",
+          "N",
+          "P"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "normal_prefix_24": "PNPNPNPNPNPNPNPNPNPNPNPN",
+      "normal_sha256": "3df5f5a0b5ef3302f9f28a7bb3a6e883131bb3cfa476376baa5897d0ad7ccbeb",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        3
+      ],
+      "S_R": [
+        2
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 10,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          10,
+          11
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 12
+      },
+      "misere_prefix_24": "NRPNRLNPLNLLLLLLLLLLLLLL",
+      "misere_sha256": "cabe4493db460343d61fd98fb52754645a4d9276e12a12409cc2fa46113375d9",
+      "normal_certificate": {
+        "M": 3,
+        "N": 3,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          3,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "normal_prefix_24": "PLNLLLLLLLLLLLLLLLLLLLLL",
+      "normal_sha256": "f7ac708bd4085861981ee32c7e2ba9443bd17df3ac6e764753369a439856ac4a",
+      "normal_to_misere_images": {
+        "L": [
+          "L",
+          "N",
+          "P",
+          "R"
+        ],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        3
+      ],
+      "S_R": [
+        1,
+        2
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 5,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          5,
+          6
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 7
+      },
+      "misere_prefix_24": "NPNRNRRRRRRRRRRRRRRRRRRR",
+      "misere_sha256": "296251b7b5c32ec6d04a1bc19e1aa1fc317c3e3e92acebc736f127133188d9a7",
+      "normal_certificate": {
+        "M": 3,
+        "N": 4,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          4,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "normal_prefix_24": "PNRNRRRRRRRRRRRRRRRRRRRR",
+      "normal_sha256": "f0994a16a04ffae7f4a523a3907f07a280256dcad7a3e84fa1afb5aed522447d",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "P",
+          "R"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "N",
+          "R"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        3
+      ],
+      "S_R": [
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 6,
+        "p": 2,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          6,
+          8
+        ],
+        "special_case": null,
+        "window": [
+          "N",
+          "P",
+          "N"
+        ],
+        "window_count_before_repeat": 9
+      },
+      "misere_prefix_24": "NRRPNRNPNPNPNPNPNPNPNPNP",
+      "misere_sha256": "12257c0cacd14df8bbd638db4177375855a5e518b643267b6c8ebbfcb57fa312",
+      "normal_certificate": {
+        "M": 3,
+        "N": 4,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          4,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "normal_prefix_24": "PLLNLLLLLLLLLLLLLLLLLLLL",
+      "normal_sha256": "260d445b0f24063484723df43653cdb1fbdb9b5f745699b623f9c38ce72775b4",
+      "normal_to_misere_images": {
+        "L": [
+          "N",
+          "P",
+          "R"
+        ],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        3
+      ],
+      "S_R": [
+        1,
+        3
+      ],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 2,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "N",
+          "P",
+          "N"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "misere_prefix_24": "NPNPNPNPNPNPNPNPNPNPNPNP",
+      "misere_sha256": "d2dde4a59ba5c0d950ecf5af608fe2fefd3853bffb14b613fabd70b31f7fdfaa",
+      "normal_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 2,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "P",
+          "N",
+          "P"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "normal_prefix_24": "PNPNPNPNPNPNPNPNPNPNPNPN",
+      "normal_sha256": "3df5f5a0b5ef3302f9f28a7bb3a6e883131bb3cfa476376baa5897d0ad7ccbeb",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        3
+      ],
+      "S_R": [
+        2,
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 6,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          6,
+          7
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 8
+      },
+      "misere_prefix_24": "NRPNRNRRRRRRRRRRRRRRRRRR",
+      "misere_sha256": "cd682ac873f9ce5d59078e4997fb9826c050bfa94825d6e30b4bd8cfee5cdccb",
+      "normal_certificate": {
+        "M": 3,
+        "N": 4,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          4,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "normal_prefix_24": "PLNNLLLLLLLLLLLLLLLLLLLL",
+      "normal_sha256": "cc8a2e2b16fc2ec41414f48f034779725e262d641f0b01d430beb5043d1f72d8",
+      "normal_to_misere_images": {
+        "L": [
+          "N",
+          "R"
+        ],
+        "N": [
+          "N",
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        3
+      ],
+      "S_R": [
+        1,
+        2,
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 5,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          5,
+          6
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 7
+      },
+      "misere_prefix_24": "NPNRNRRRRRRRRRRRRRRRRRRR",
+      "misere_sha256": "296251b7b5c32ec6d04a1bc19e1aa1fc317c3e3e92acebc736f127133188d9a7",
+      "normal_certificate": {
+        "M": 3,
+        "N": 4,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          4,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "normal_prefix_24": "PNRNRRRRRRRRRRRRRRRRRRRR",
+      "normal_sha256": "f0994a16a04ffae7f4a523a3907f07a280256dcad7a3e84fa1afb5aed522447d",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "P",
+          "R"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "N",
+          "R"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        2,
+        3
+      ],
+      "S_R": [],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 3,
+        "N": 2,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          2,
+          3
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 4
+      },
+      "misere_prefix_24": "NNRRRRRRRRRRRRRRRRRRRRRR",
+      "misere_sha256": "8fc0d9c4967163ec5c5e2f7224da1088abc749c9c8c0253dbc75060219ed1e6a",
+      "normal_certificate": {
+        "M": 3,
+        "N": 2,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          2,
+          3
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 4
+      },
+      "normal_prefix_24": "PPLLLLLLLLLLLLLLLLLLLLLL",
+      "normal_sha256": "cade26643121147cf07d482e1e43a07db85dd18eeb9ccab9792af6a209cc1e76",
+      "normal_to_misere_images": {
+        "L": [
+          "R"
+        ],
+        "N": [],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        2,
+        3
+      ],
+      "S_R": [
+        1
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 4,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          4,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "misere_prefix_24": "NLPNLLLLLLLLLLLLLLLLLLLL",
+      "misere_sha256": "cf5563e6a4856a6463d05c4393efd402c1e968d3df413c5f381fc881dfaf3c1a",
+      "normal_certificate": {
+        "M": 3,
+        "N": 6,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          6,
+          7
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 8
+      },
+      "normal_prefix_24": "PRNLPNLLLLLLLLLLLLLLLLLL",
+      "normal_sha256": "d7366dfe5e4de6b39bdc180c736af06cf3e13260beb99c72404db30aec3849cc",
+      "normal_to_misere_images": {
+        "L": [
+          "L",
+          "N"
+        ],
+        "N": [
+          "L",
+          "P"
+        ],
+        "P": [
+          "L",
+          "N"
+        ],
+        "R": [
+          "L"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        2,
+        3
+      ],
+      "S_R": [
+        2
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 10,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          10,
+          11
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 12
+      },
+      "misere_prefix_24": "NNPPNNLPLNLLLLLLLLLLLLLL",
+      "misere_sha256": "0f7cabb87ddecd7b8086436a454c3ad67ca075804f2ac18018acc9f69588c16e",
+      "normal_certificate": {
+        "M": 3,
+        "N": 8,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          8,
+          9
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 10
+      },
+      "normal_prefix_24": "PPNNLPLNLLLLLLLLLLLLLLLL",
+      "normal_sha256": "beac3101128a7f09f91ec3d7815530cb23a38ccc25bec71091b8964d92dbe8cf",
+      "normal_to_misere_images": {
+        "L": [
+          "L",
+          "N"
+        ],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        2,
+        3
+      ],
+      "S_R": [
+        1,
+        2
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 4,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "N",
+          "L",
+          "P"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "misere_prefix_24": "NLPNNLPNNLPNNLPNNLPNNLPN",
+      "misere_sha256": "0a7df6c044f72fcfdc8ad79c543c4cec1e823120f645d6660a82b8e6fc4f133b",
+      "normal_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 4,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "P",
+          "R",
+          "N"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "normal_prefix_24": "PRNNPRNNPRNNPRNNPRNNPRNN",
+      "normal_sha256": "c63c0b4c64ecda332acd7c9a2e1252ddc7bc65dc27b67399526571163b594774",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "N",
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "L"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        2,
+        3
+      ],
+      "S_R": [
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 18,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          18,
+          19
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 20
+      },
+      "misere_prefix_24": "NNRPPNNNPPLNNLPLLNLLLLLL",
+      "misere_sha256": "256b844292d62eee69a87b37fd7693e960a6613f437bf9a9c0cbfde8981d5d6a",
+      "normal_certificate": {
+        "M": 3,
+        "N": 10,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          10,
+          11
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 12
+      },
+      "normal_prefix_24": "PPLNNLPLLNLLLLLLLLLLLLLL",
+      "normal_sha256": "3135a59402c756b2e859c9e370ad89d17f46c4b75d20e91bc76818dd1d550f20",
+      "normal_to_misere_images": {
+        "L": [
+          "L",
+          "N",
+          "P",
+          "R"
+        ],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        2,
+        3
+      ],
+      "S_R": [
+        1,
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 6,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          6,
+          7
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 8
+      },
+      "misere_prefix_24": "NLPNLNLLLLLLLLLLLLLLLLLL",
+      "misere_sha256": "4322e1de072c75d32268ae8aa22f1c26497653e03d405fc8a51d1bb49ecdee81",
+      "normal_certificate": {
+        "M": 3,
+        "N": 4,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          4,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "normal_prefix_24": "PRNNRRRRRRRRRRRRRRRRRRRR",
+      "normal_sha256": "37dfbd6fe32fb4624e72a90d5a1c0f4873c36b1afcd8c2b498ed374163b701a9",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "N",
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "L",
+          "N"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        2,
+        3
+      ],
+      "S_R": [
+        2,
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 5,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "N",
+          "N",
+          "P"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "misere_prefix_24": "NNPPNNNPPNNNPPNNNPPNNNPP",
+      "misere_sha256": "712e6ab51652a75d9483e3b6798569976be7aad06d46515acb7b0b638c2a12d5",
+      "normal_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 5,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "P",
+          "P",
+          "N"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "normal_prefix_24": "PPNNNPPNNNPPNNNPPNNNPPNN",
+      "normal_sha256": "7091508ddc9108704bfe01822dcb42fea7358c30cbdc119965eb3d05cc18c144",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "N",
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        2,
+        3
+      ],
+      "S_R": [
+        1,
+        2,
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 10,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          10,
+          11
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 12
+      },
+      "misere_prefix_24": "NLPNNNPRNNRRRRRRRRRRRRRR",
+      "misere_sha256": "4d6c97f7342456f6f35250ce9683d80e72fe5d5207d5d295b31eb4ad293cda66",
+      "normal_certificate": {
+        "M": 3,
+        "N": 4,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          4,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "normal_prefix_24": "PRNNRRRRRRRRRRRRRRRRRRRR",
+      "normal_sha256": "37dfbd6fe32fb4624e72a90d5a1c0f4873c36b1afcd8c2b498ed374163b701a9",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "N",
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": [
+          "L",
+          "N",
+          "P",
+          "R"
+        ]
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        2,
+        3
+      ],
+      "S_R": [],
+      "global_renaming_exists": true,
+      "misere_certificate": {
+        "M": 3,
+        "N": 1,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          1,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "R",
+          "R",
+          "R"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "misere_prefix_24": "NRRRRRRRRRRRRRRRRRRRRRRR",
+      "misere_sha256": "9b48b29c5d34ef294015bf22e90a45b34a35695b688294c4ef3f9f3013a59201",
+      "normal_certificate": {
+        "M": 3,
+        "N": 1,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          1,
+          2
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 3
+      },
+      "normal_prefix_24": "PLLLLLLLLLLLLLLLLLLLLLLL",
+      "normal_sha256": "0e8df977513b3c9ac8c2855b699eed92f74b7d44ba15f7e94fa5f376fadaa1e3",
+      "normal_to_misere_images": {
+        "L": [
+          "R"
+        ],
+        "N": [],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        2,
+        3
+      ],
+      "S_R": [
+        1
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 3,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          3,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "misere_prefix_24": "NPNLLLLLLLLLLLLLLLLLLLLL",
+      "misere_sha256": "32e7c00d29db597f0ec5d7cfa1055cf42c2c2464710a491917cf60ad0a4c7974",
+      "normal_certificate": {
+        "M": 3,
+        "N": 2,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          2,
+          3
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 4
+      },
+      "normal_prefix_24": "PNLLLLLLLLLLLLLLLLLLLLLL",
+      "normal_sha256": "01c5be1e03b55c4266c722981fa520e724ce883ba73036d58716645ad3fc454e",
+      "normal_to_misere_images": {
+        "L": [
+          "L",
+          "N"
+        ],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        2,
+        3
+      ],
+      "S_R": [
+        2
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 5,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          5,
+          6
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 7
+      },
+      "misere_prefix_24": "NRPNNLLLLLLLLLLLLLLLLLLL",
+      "misere_sha256": "608cff78ca1968f3625078a380e89f3952cff76fcb4297bd21135971dac60ca7",
+      "normal_certificate": {
+        "M": 3,
+        "N": 3,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          3,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "normal_prefix_24": "PLNLLLLLLLLLLLLLLLLLLLLL",
+      "normal_sha256": "f7ac708bd4085861981ee32c7e2ba9443bd17df3ac6e764753369a439856ac4a",
+      "normal_to_misere_images": {
+        "L": [
+          "L",
+          "N",
+          "R"
+        ],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        2,
+        3
+      ],
+      "S_R": [
+        1,
+        2
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 4,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          4,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "misere_prefix_24": "NPNNLLLLLLLLLLLLLLLLLLLL",
+      "misere_sha256": "2c58d20ffeec395f5ee9891cc98d93905aad996c915fb31d0d09f8bffbd335c0",
+      "normal_certificate": {
+        "M": 3,
+        "N": 3,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          3,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "normal_prefix_24": "PNNLLLLLLLLLLLLLLLLLLLLL",
+      "normal_sha256": "c6c43fe3044e88783c471cdddf3ef72b02d52ee2f8f2f491e6d9410b39ff23fa",
+      "normal_to_misere_images": {
+        "L": [
+          "L",
+          "N"
+        ],
+        "N": [
+          "N",
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        2,
+        3
+      ],
+      "S_R": [
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 11,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          11,
+          12
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 13
+      },
+      "misere_prefix_24": "NRRPNNNPLLNLLLLLLLLLLLLL",
+      "misere_sha256": "4439ef82605baf6e19a97a2c4b284403c2d6f74ff3c0f63c31125029af968740",
+      "normal_certificate": {
+        "M": 3,
+        "N": 4,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          4,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "normal_prefix_24": "PLLNLLLLLLLLLLLLLLLLLLLL",
+      "normal_sha256": "260d445b0f24063484723df43653cdb1fbdb9b5f745699b623f9c38ce72775b4",
+      "normal_to_misere_images": {
+        "L": [
+          "L",
+          "N",
+          "P",
+          "R"
+        ],
+        "N": [
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        2,
+        3
+      ],
+      "S_R": [
+        1,
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 5,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          5,
+          6
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 7
+      },
+      "misere_prefix_24": "NPNLNLLLLLLLLLLLLLLLLLLL",
+      "misere_sha256": "8dae976280deda0818c3d3d01a52d3636a93a1bad4d28b4625f3ca17c3e995db",
+      "normal_certificate": {
+        "M": 3,
+        "N": 4,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          4,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "normal_prefix_24": "PNLNLLLLLLLLLLLLLLLLLLLL",
+      "normal_sha256": "65212363cc6dbb552343273e8a3dad9bd127ff4dd2db522f067bdceece909872",
+      "normal_to_misere_images": {
+        "L": [
+          "L",
+          "N"
+        ],
+        "N": [
+          "L",
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        2,
+        3
+      ],
+      "S_R": [
+        2,
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 10,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          10,
+          11
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 12
+      },
+      "misere_prefix_24": "NRPNNNPLNNLLLLLLLLLLLLLL",
+      "misere_sha256": "0515057a8c481ef97217de3c6cadfa0572583a448e3b73be61422856fb4e08f2",
+      "normal_certificate": {
+        "M": 3,
+        "N": 4,
+        "p": 1,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          4,
+          5
+        ],
+        "special_case": null,
+        "window": [
+          "L",
+          "L",
+          "L"
+        ],
+        "window_count_before_repeat": 6
+      },
+      "normal_prefix_24": "PLNNLLLLLLLLLLLLLLLLLLLL",
+      "normal_sha256": "cc8a2e2b16fc2ec41414f48f034779725e262d641f0b01d430beb5043d1f72d8",
+      "normal_to_misere_images": {
+        "L": [
+          "L",
+          "N",
+          "P",
+          "R"
+        ],
+        "N": [
+          "N",
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    },
+    {
+      "S_L": [
+        1,
+        2,
+        3
+      ],
+      "S_R": [
+        1,
+        2,
+        3
+      ],
+      "global_renaming_exists": false,
+      "misere_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 4,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "N",
+          "P",
+          "N"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "misere_prefix_24": "NPNNNPNNNPNNNPNNNPNNNPNN",
+      "misere_sha256": "81b4793a06ddeb016b2341333d118e650bed3f62f0088efa3438ae09ca353cac",
+      "normal_certificate": {
+        "M": 3,
+        "N": 0,
+        "p": 4,
+        "pigeonhole_bound": 64,
+        "repeated_at": [
+          0,
+          4
+        ],
+        "special_case": null,
+        "window": [
+          "P",
+          "N",
+          "N"
+        ],
+        "window_count_before_repeat": 5
+      },
+      "normal_prefix_24": "PNNNPNNNPNNNPNNNPNNNPNNN",
+      "normal_sha256": "604a41f2a305f648ea293aaa63a591896fd363080e363d81cfea03fd889038e1",
+      "normal_to_misere_images": {
+        "L": [],
+        "N": [
+          "N",
+          "P"
+        ],
+        "P": [
+          "N"
+        ],
+        "R": []
+      },
+      "positions_cross_checked_per_convention": 96
+    }
+  ],
+  "repeated_window_candidates_found": 128,
+  "ruleset_pairs": 64,
+  "ruleset_universe": "all ordered pairs of subsets of {1,2,3}",
+  "schema": "L3-D-MPS-ROUND-1-FINITE-BASELINE-1",
+  "starting_player_winner_evaluations_compared": 24576,
+  "status": "ROUND_1_FINITE_BASELINE_PASS",
+  "symmetric_positions_checked": 1536
+}

@@ -1,0 +1,23 @@
+L3-D-MPS_ROUND_2_FILE_MANIFEST
+created=2026-12-07
+file_count=5
+manifest_self_excluded=true
+root_sha256=48ab8a835447605f5f815d4f7d6eab83f7fedd96ff59096a0e41aec4557cf422
+canonical_record=relative_path NUL byte_count NUL sha256 LF
+canonical_record_order=relative_path UTF-8 ascending
+preexisting_branch_files_verified=127
+preexisting_branch_root_sha256=85854b5c5648d06aa3793dbb5955c49839abe7348a30181b2d03f9585f58f2c8
+preexisting_integrity=PASS
+audit_reproduction=BYTE_IDENTICAL_PASS
+python_cache_artifacts=NONE
+general_proof_present=true
+finite_computation_promoted_to_general_theorem=false
+l3_awarded=false
+round_3_started=false
+
+sha256  byte_count  relative_path
+a11c7c20a39b7874605841d35dbfdea87885db12ea6fdfc6c21a321d35bcbb45     35268  第二轮完整证明·Round 2 Complete Proof.md
+0a888280b39bd7173796ded2a2b8e3a22b6a1b6e1d441e71752c71f2d6c98735     12536  第二轮证明与计算审计·Round 2 Proof and Computation Audit.md
+b283ddfffb40a8882116721526f85c803db1a5f507f2d0e9b044d1f50506a4fa     22334  验证·Verification/第二轮独立语义与翻译核验器·Round 2 Independent Semantic and Translation Auditor.txt
+dc5fce2bf12c5f213ebdb739012faae93891b6a7efa96ac9ef81f1b58cb49b4f     20555  验证·Verification/第二轮独立语义与翻译核验记录·Round 2 Independent Semantic and Translation Audit Log.json
+27b0de1f5b2fbde9409c89aca92b5c49623544fa1dc8d99014c14ab020c5abf8     30631  验证·Verification/第二轮输入文件散列基线·Round 2 Input SHA-256.txt

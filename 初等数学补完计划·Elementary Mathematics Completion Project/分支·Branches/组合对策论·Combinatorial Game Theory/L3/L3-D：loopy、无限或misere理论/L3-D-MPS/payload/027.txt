@@ -1,0 +1,665 @@
+#!/usr/bin/env python3
+"""Round 4 adversarial auditor for L3-D-MPS under direct misère play.
+
+The unchanged Round 3 source and log are hash-checked before loading. The audit
+uses 256 exhaustive ordered rule pairs, 64 deterministic larger pairs, direct
+alternating misère semantics, random bounded ASTs, alpha-renaming, systematic
+certificate forgeries, malformed inputs, and strict backend-response regressions.
+It is finite implementation evidence, not a general proof or external peer review.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import importlib.machinery
+import importlib.util
+import itertools
+import json
+import platform
+import random
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROUND3_SOURCE = HERE / "第三轮统一判定器与对抗测试·Round 3 Uniform Decider and Adversarial Tests.txt"
+ROUND3_LOG = HERE / "第三轮统一判定器与对抗测试记录·Round 3 Uniform Decider and Adversarial Test Log.json"
+EXPECTED_ROUND3_SOURCE_SHA256 = "a4d00511b35dda2997ff52108bd3942c33900be31b50e3e1758b6aaef08bd1f5"
+EXPECTED_ROUND3_LOG_SHA256 = "4e1d7d8bb14f273c053eba0160b0cbb1691a3210160e67c3387672b106d2a5b9"
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def load_round3():
+    actual_source = sha256_file(ROUND3_SOURCE)
+    actual_log = sha256_file(ROUND3_LOG)
+    if actual_source != EXPECTED_ROUND3_SOURCE_SHA256:
+        raise AssertionError("Round 3 source hash changed; stop the audit")
+    if actual_log != EXPECTED_ROUND3_LOG_SHA256:
+        raise AssertionError("Round 3 log hash changed; stop the audit")
+    name = "mps_r3_frozen_decider_for_round4"
+    loader = importlib.machinery.SourceFileLoader(name, str(ROUND3_SOURCE))
+    spec = importlib.util.spec_from_loader(name, loader)
+    if spec is None or spec.loader is None:
+        raise ImportError("Cannot load the frozen Round 3 source")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+sys.dont_write_bytecode = True
+ps = load_round3()
+Const, Var, Add = ps.Const, ps.Var, ps.Add
+Rel, Outcome, Not = ps.Rel, ps.Outcome, ps.Not
+Connective, Quant = ps.Connective, ps.Quant
+OUTCOMES = ps.OUTCOME_NAMES
+
+
+def rule_key(pair) -> tuple:
+    return (sorted(pair[0]), sorted(pair[1]))
+
+
+def exhaustive_corpus() -> list[tuple[frozenset[int], frozenset[int]]]:
+    subsets = [
+        frozenset(values)
+        for size in range(5)
+        for values in itertools.combinations((1, 2, 3, 4), size)
+    ]
+    return list(itertools.product(subsets, repeat=2))
+
+
+def larger_corpus(exhaustive) -> list[tuple[frozenset[int], frozenset[int]]]:
+    rng = random.Random(20261207)
+    excluded = set(exhaustive)
+    pairs = set()
+    manual = [
+        ((1, 4, 6), (2, 3, 7)),
+        ((2, 3, 7), (1, 4, 6)),
+        ((4, 6), (3, 7)),
+        ((3, 7), (4, 6)),
+        ((1, 2, 8), (2, 5, 6)),
+        ((2, 5, 6), (1, 2, 8)),
+    ]
+    for left, right in manual:
+        pair = (frozenset(left), frozenset(right))
+        if pair not in excluded:
+            pairs.add(pair)
+    while len(pairs) < 64:
+        left = frozenset(rng.sample(range(1, 10), rng.randint(0, 4)))
+        right = frozenset(rng.sample(range(1, 10), rng.randint(0, 4)))
+        pair = (left, right)
+        if pair not in excluded:
+            pairs.add(pair)
+    return sorted(pairs, key=rule_key)
+
+
+# -------------------------- Random bounded object ASTs --------------------------
+
+
+def random_term(rng: random.Random, depth: int = 2):
+    if depth > 0 and rng.random() < 0.38:
+        return Add(random_term(rng, depth - 1), random_term(rng, depth - 1))
+    if rng.random() < 0.68:
+        return Var(rng.choice(("x", "y", "q")))
+    return Const(rng.randrange(5))
+
+
+def bounded_quantifier(kind: str, variable: str, bound: int, body):
+    guard = Rel("<", Var(variable), Const(bound))
+    if kind == "forall":
+        return Quant(kind, variable, Connective("->", guard, body))
+    return Quant(kind, variable, Connective("&", guard, body))
+
+
+def random_formula(rng: random.Random, depth: int = 3):
+    if depth == 0 or rng.random() < 0.36:
+        if rng.random() < 0.64:
+            return Outcome(rng.choice(OUTCOMES), random_term(rng))
+        return Rel(rng.choice(("=", "<")), random_term(rng, 1), random_term(rng, 1))
+    choice = rng.choice(("not", "connective", "connective", "quantifier"))
+    if choice == "not":
+        return Not(random_formula(rng, depth - 1))
+    if choice == "connective":
+        return Connective(
+            rng.choice(("&", "|", "->", "<->")),
+            random_formula(rng, depth - 1),
+            random_formula(rng, depth - 1),
+        )
+    variable = rng.choice(("x", "y", "q"))
+    return bounded_quantifier(
+        rng.choice(("forall", "exists")),
+        variable,
+        rng.randrange(2, 5),
+        random_formula(rng, depth - 1),
+    )
+
+
+def close_bounded(formula, rng: random.Random):
+    for variable in sorted(ps.free_variables(formula)):
+        formula = bounded_quantifier(
+            rng.choice(("forall", "exists")), variable, rng.randrange(3, 6), formula
+        )
+    return formula
+
+
+def term_text(term) -> str:
+    if isinstance(term, Const):
+        return str(term.value)
+    if isinstance(term, Var):
+        return term.name
+    if isinstance(term, Add):
+        return f"({term_text(term.left)}+{term_text(term.right)})"
+    raise TypeError(type(term))
+
+
+def formula_text(formula) -> str:
+    if isinstance(formula, Rel):
+        return f"({term_text(formula.left)}{formula.op}{term_text(formula.right)})"
+    if isinstance(formula, Outcome):
+        return f"A_{formula.name}({term_text(formula.term)})"
+    if isinstance(formula, Not):
+        return f"(not {formula_text(formula.body)})"
+    if isinstance(formula, Connective):
+        return f"({formula_text(formula.left)}{formula.op}{formula_text(formula.right)})"
+    if isinstance(formula, Quant):
+        return f"({formula.kind} {formula.variable}.{formula_text(formula.body)})"
+    raise TypeError(type(formula))
+
+
+def alpha_rename(formula):
+    counter = itertools.count()
+
+    def term(term_value, environment):
+        if isinstance(term_value, Const):
+            return term_value
+        if isinstance(term_value, Var):
+            return Var(environment.get(term_value.name, term_value.name))
+        if isinstance(term_value, Add):
+            return Add(term(term_value.left, environment), term(term_value.right, environment))
+        raise TypeError(type(term_value))
+
+    def visit(current, environment):
+        if isinstance(current, Rel):
+            return Rel(current.op, term(current.left, environment), term(current.right, environment))
+        if isinstance(current, Outcome):
+            return Outcome(current.name, term(current.term, environment))
+        if isinstance(current, Not):
+            return Not(visit(current.body, environment))
+        if isinstance(current, Connective):
+            return Connective(
+                current.op, visit(current.left, environment), visit(current.right, environment)
+            )
+        if isinstance(current, Quant):
+            fresh = f"u{next(counter)}"
+            nested = dict(environment)
+            nested[current.variable] = fresh
+            return Quant(current.kind, fresh, visit(current.body, nested))
+        raise TypeError(type(current))
+
+    return visit(formula, {})
+
+
+def extended_certificate(certificate, n: int, p: int):
+    table, _, _ = ps.compute_outcomes(
+        certificate.sl, certificate.sr, n + p + certificate.m - 1
+    )
+    return ps.Certificate(
+        certificate.sl, certificate.sr, certificate.m, n, p, tuple(table)
+    )
+
+
+def periodic_sentence(certificate) -> str:
+    clauses = " & ".join(
+        f"(A_{outcome}(x) <-> A_{outcome}(x+{certificate.p}))"
+        for outcome in OUTCOMES
+    )
+    return f"forall x. (x < {certificate.n}) | ({clauses})"
+
+
+DECISION_COUNT = 0
+
+
+def decision_record(
+    sl, sr, formula_input, expected: str, label: str,
+    timeout_ms: int = 0, allow_unknown: bool = False, **extra
+) -> dict:
+    global DECISION_COUNT
+    DECISION_COUNT += 1
+    if DECISION_COUNT % 100 == 0:
+        print(f"decision progress: {DECISION_COUNT} ({label})", file=sys.stderr, flush=True)
+    result = ps.decide_formula(sl, sr, formula_input, timeout_ms=timeout_ms)
+    record = {
+        "label": label,
+        "expected": expected,
+        "status": result["status"],
+        "negative_status": result["negative_status"],
+        "positive_status": result["positive_status"],
+        "backend_errors": result["backend_errors"],
+        "timeout_ms": timeout_ms,
+        "unknown_allowed_for_operational_stress": allow_unknown,
+        **extra,
+    }
+    if result["status"] == "UNKNOWN" and allow_unknown:
+        return record
+    if result["status"] != expected:
+        raise AssertionError(record)
+    if not allow_unknown and result["backend_errors"]:
+        raise AssertionError(f"Unexpected backend error in a clean audit test: {record}")
+    if (
+        not allow_unknown
+        and "unknown" in {result["negative_status"], result["positive_status"]}
+    ):
+        raise AssertionError(f"Unexpected unknown in a clean audit test: {record}")
+    return record
+
+
+# -------------------------------- Audit driver --------------------------------
+
+
+def run_audit() -> dict:
+    exhaustive = exhaustive_corpus()
+    larger = larger_corpus(exhaustive)
+    corpus = exhaustive + larger
+    categories = ["EXHAUSTIVE_M_LE_4"] * len(exhaustive) + ["LARGER_DETERMINISTIC"] * len(larger)
+
+    certificates = []
+    direct_comparisons = 0
+    predicate_checks = 0
+    valid_nonminimal = 0
+    max_n_plus_p = 0
+
+    for index, ((sl, sr), category) in enumerate(zip(corpus, categories)):
+        certificate = ps.make_certificate(sl, sr)
+        ps.check_certificate(certificate)
+        maximum_position = max(40, certificate.n + certificate.p + certificate.m + 16)
+        outcomes, _, _ = ps.compute_outcomes(sl, sr, maximum_position)
+        for position in range(maximum_position + 1):
+            direct = ps.direct_outcome(sl, sr, position)
+            if direct != outcomes[position]:
+                raise AssertionError((index, position, direct, outcomes[position]))
+            direct_comparisons += 1
+            for outcome in OUTCOMES:
+                represented = ps.predicate_value(certificate, position, outcome)
+                if represented != (direct == outcome):
+                    raise AssertionError((index, position, outcome, represented, direct))
+                predicate_checks += 1
+        if sl or sr:
+            shifted = extended_certificate(certificate, certificate.n + 1, certificate.p)
+            doubled = extended_certificate(certificate, certificate.n, 2 * certificate.p)
+            ps.check_certificate(shifted)
+            ps.check_certificate(doubled)
+            valid_nonminimal += 2
+        public = certificate.public_dict()
+        public.update({"corpus_index": index, "category": category})
+        certificates.append(public)
+        max_n_plus_p = max(max_n_plus_p, certificate.n + certificate.p)
+
+    print(f"direct semantics complete: {direct_comparisons}", file=sys.stderr, flush=True)
+
+    # Six guaranteed-invalid mutations per certificate, plus a same-length window forgery
+    # whenever an actually unequal alternative exists. Valid alternatives are not labelled
+    # forgeries and are never counted as rejected.
+    forged_tests = []
+    valid_alternative_windows = 0
+
+    def expect_certificate_rejection(label: str, certificate, index: int) -> None:
+        try:
+            ps.check_certificate(certificate)
+        except (ps.CertificateError, ValueError):
+            forged_tests.append({"corpus_index": index, "label": label, "rejected": True})
+        else:
+            raise AssertionError(f"Forged certificate accepted at {index}: {label}")
+
+    from dataclasses import replace
+
+    for index, public in enumerate(certificates):
+        original = ps.Certificate(
+            frozenset(public["S_L"]), frozenset(public["S_R"]), public["M"],
+            public["N"], public["p"], tuple(public["outcome_table"]), public["special"],
+        )
+        changed_first = ("P",) + original.table[1:]
+        mutations = [
+            ("position zero changed from N to P", replace(original, table=changed_first)),
+            ("truncated table", replace(original, table=original.table[:-1])),
+            ("extra table entry", replace(original, table=original.table + ("P",))),
+            ("zero period", replace(original, p=0)),
+            ("negative preperiod", replace(original, n=-1)),
+            ("wrong M", replace(original, m=original.m + 1)),
+        ]
+        for label, mutation in mutations:
+            expect_certificate_rejection(label, mutation, index)
+
+        if not original.sl and not original.sr:
+            continue
+        total = original.n + original.p
+        found_unequal = False
+        for alternative_n in range(total):
+            alternative_p = total - alternative_n
+            if alternative_n == original.n or alternative_p < 1:
+                continue
+            first = original.table[alternative_n : alternative_n + original.m]
+            second = original.table[
+                alternative_n + alternative_p : alternative_n + alternative_p + original.m
+            ]
+            if first == second:
+                continue
+            candidate = replace(original, n=alternative_n, p=alternative_p)
+            expect_certificate_rejection(
+                "same-length unequal-window forgery", candidate, index
+            )
+            found_unequal = True
+            break
+        if not found_unequal:
+            valid_alternative_windows += 1
+
+    print(f"certificate forgeries complete: {len(forged_tests)}", file=sys.stderr, flush=True)
+
+    # Ground sentences: one true and one false outcome atom per selected position.
+    ground_tests = []
+    for index, public in enumerate(certificates):
+        sl, sr = corpus[index]
+        certificate = ps.make_certificate(sl, sr)
+        positions = sorted({
+            0,
+            certificate.m,
+            max(0, certificate.n - 1),
+            certificate.n + certificate.p + certificate.m + 9,
+            certificate.n + 2 * certificate.p + certificate.m + 3,
+        })
+        for position in positions:
+            direct = ps.direct_outcome(sl, sr, position)
+            wrong = OUTCOMES[(OUTCOMES.index(direct) + 1 + position % 3) % 4]
+            for outcome, expected in ((direct, "TRUE"), (wrong, "FALSE")):
+                text = f"A_{outcome}({position})"
+                ground_tests.append(decision_record(
+                    sl, sr, text, expected, "ground direct-play differential",
+                    corpus_index=index, formula=text, position=position,
+                ))
+
+    # Random bounded sentences, exact parser round trips, direct semantic evaluation,
+    # and alpha-renaming. Every fourth sentence is also decided after alpha-renaming.
+    rng = random.Random(424242)
+    random_rules = rng.sample(corpus, 64)
+    random_tests = []
+    alpha_decisions = []
+    parser_roundtrips = 0
+    alpha_semantic_comparisons = 0
+
+    for rule_index, (sl, sr) in enumerate(random_rules):
+        for sample_index in range(8):
+            ast = close_bounded(random_formula(rng, depth=2), rng)
+            rendered = formula_text(ast)
+            parsed = ps.parse_formula(rendered)
+            if parsed != ast or ps.free_variables(parsed):
+                raise AssertionError(("Random AST parser round trip failed", rendered))
+            parser_roundtrips += 1
+            semantic = ps.bounded_semantic_value(parsed, sl, sr)
+            expected = "TRUE" if semantic else "FALSE"
+            random_tests.append(decision_record(
+                sl, sr, parsed, expected, "random bounded direct semantic differential",
+                rule_index=rule_index, sample_index=sample_index, formula=rendered,
+                timeout_ms=0, allow_unknown=False,
+            ))
+            renamed = alpha_rename(parsed)
+            renamed_text = formula_text(renamed)
+            renamed_parsed = ps.parse_formula(renamed_text)
+            if renamed_parsed != renamed:
+                raise AssertionError(("Alpha-renamed parser round trip failed", renamed_text))
+            parser_roundtrips += 1
+            renamed_semantic = ps.bounded_semantic_value(renamed_parsed, sl, sr)
+            if renamed_semantic != semantic:
+                raise AssertionError(("Alpha-renaming changed bounded semantics", rendered))
+            alpha_semantic_comparisons += 1
+            if sample_index % 4 == 0:
+                alpha_decisions.append(decision_record(
+                    sl, sr, renamed_parsed, expected, "alpha-renamed unified decision",
+                    rule_index=rule_index, sample_index=sample_index,
+                    formula=renamed_text, original_formula=rendered,
+                    timeout_ms=0, allow_unknown=False,
+                ))
+
+    # Unbounded sentences are justified by the general theorems, never by finite search.
+    periodic_tests = []
+    for index, (sl, sr) in enumerate(larger):
+        certificate = ps.make_certificate(sl, sr)
+        text = periodic_sentence(certificate)
+        periodic_tests.append(decision_record(
+            sl, sr, text, "TRUE", "larger-rule infinite periodicity",
+            larger_corpus_index=index, formula=text,
+        ))
+
+    partition_tests = []
+    pairwise = " | ".join(
+        f"(A_{OUTCOMES[i]}(x) & A_{OUTCOMES[j]}(x))"
+        for i in range(4) for j in range(i + 1, 4)
+    )
+    partition_text = (
+        "forall x. (A_L(x) | A_R(x) | A_N(x) | A_P(x)) "
+        f"& not ({pairwise})"
+    )
+    for index, (sl, sr) in enumerate(exhaustive[::8]):
+        partition_tests.append(decision_record(
+            sl, sr, partition_text, "TRUE", "unbounded four-class partition",
+            exhaustive_sample_index=index, formula=partition_text,
+        ))
+
+    structural_tests = []
+    for index, (sl, sr) in enumerate(corpus):
+        texts = []
+        if sl == sr:
+            texts.append("forall x. A_N(x) <-> not A_P(x)")
+        if not sl and not sr:
+            texts.append("forall x. A_N(x)")
+        if not sl and sr:
+            texts.append("forall x. A_L(x) <-> not A_N(x)")
+        if not sr and sl:
+            texts.append("forall x. A_R(x) <-> not A_N(x)")
+        for text in texts:
+            structural_tests.append(decision_record(
+                sl, sr, text, "TRUE", "unbounded empty/symmetric structural consequence",
+                corpus_index=index, formula=text,
+            ))
+
+    # Rule normalization is extensional and must not change the translated sentence.
+    normalization_tests = []
+    normalization_pairs = [pair for pair in corpus if pair[0] or pair[1]][:16]
+    for index, (sl, sr) in enumerate(normalization_pairs):
+        direct = ps.direct_outcome(sl, sr, 7)
+        text = f"A_{direct}(7)"
+        baseline = ps.decide_formula(sl, sr, text)
+        permuted = ps.decide_formula(
+            list(reversed(sorted(sl))) + list(sl), list(reversed(sorted(sr))) + list(sr), text
+        )
+        if baseline["status"] != "TRUE" or permuted["status"] != "TRUE":
+            raise AssertionError(("Rule normalization changed truth", index))
+        if baseline["translation_sexpr"] != permuted["translation_sexpr"]:
+            raise AssertionError(("Rule normalization changed translation", index))
+        normalization_tests.append({
+            "corpus_pair_index": index, "formula": text,
+            "status": permuted["status"],
+            "negative_status": permuted["negative_status"],
+            "positive_status": permuted["positive_status"],
+            "backend_errors": permuted["backend_errors"],
+            "translation_identical": True,
+        })
+
+    malformed_tests = []
+
+    def reject_input(label: str, left, right, text: str) -> None:
+        try:
+            ps.decide_formula(left, right, text)
+        except (ps.ParseError, ValueError):
+            malformed_tests.append({"label": label, "input": text, "rejected": True})
+        else:
+            raise AssertionError(f"Malformed input accepted: {label}: {text}")
+
+    malformed_formulas = [
+        ("free variable", "A_N(x)"),
+        ("variable multiplication", "forall x. A_N(x*x)"),
+        ("mixed numeral-variable multiplication", "A_N(2*x)"),
+        ("subtraction", "forall x. A_N(x-1)"),
+        ("negative literal", "A_N(-1)"),
+        ("non-strict order symbol", "A_N(1) <= 1"),
+        ("unknown outcome predicate", "A_Q(1)"),
+        ("missing quantifier dot", "forall x A_N(x)"),
+        ("missing quantifier variable", "forall . A_N(1)"),
+        ("reserved quantifier used as variable", "forall forall. A_N(forall)"),
+        ("empty predicate argument", "A_N()"),
+        ("missing right parenthesis", "(A_N(1)"),
+        ("extra right parenthesis", "A_N(1))"),
+        ("missing conjunct", "A_N(1) &"),
+        ("missing implication body", "forall x. (x<2) ->"),
+        ("missing numeral separator", "A_N(1 2)"),
+        ("bare negation", "not"),
+        ("empty formula", ""),
+    ]
+    for label, text in malformed_formulas:
+        reject_input(label, [1], [1], text)
+    for label, left, right in [
+        ("zero subtraction", [0], [1]),
+        ("negative subtraction", [-1], [1]),
+        ("noninteger subtraction", [1.5], [1]),
+        ("Boolean is not accepted as an integer", [True], [1]),
+    ]:
+        reject_input(label, left, right, "A_N(1)")
+
+    # Re-run the frozen strict response-boundary suite, including malformed UNSAT.
+    backend_regressions = ps.backend_response_regressions()
+
+    all_sentences = (
+        ground_tests + random_tests + alpha_decisions + periodic_tests
+        + partition_tests + structural_tests + normalization_tests
+    )
+    operational_unknowns = [
+        test for test in random_tests + alpha_decisions if test["status"] == "UNKNOWN"
+    ]
+    clean_sentences = (
+        ground_tests + periodic_tests + partition_tests + structural_tests + normalization_tests
+    )
+    unknown_clean = [test for test in clean_sentences if test["status"] == "UNKNOWN"]
+    if unknown_clean:
+        raise AssertionError(("Clean tests contain UNKNOWN", unknown_clean[:2]))
+    unknown_any = [test for test in all_sentences if test["status"] == "UNKNOWN"]
+    if unknown_any:
+        raise AssertionError(("Final no-timeout audit contains UNKNOWN", unknown_any[:2]))
+    backend_error_sentences = [test for test in all_sentences if test["backend_errors"]]
+    if backend_error_sentences:
+        raise AssertionError(("Final audit contains backend errors", backend_error_sentences[:2]))
+
+    return {
+        "schema": "MPS-R4-ADVERSARIAL-AUDIT-1",
+        "evidence_level": "FINITE_IMPLEMENTATION_AUDIT_NOT_GENERAL_PROOF",
+        "auditor_sha256": sha256_file(Path(__file__).resolve()),
+        "environment": {"python": platform.python_version(), "z3": ps.z3.get_version_string()},
+        "frozen_round3": {
+            "source_sha256": EXPECTED_ROUND3_SOURCE_SHA256,
+            "log_sha256": EXPECTED_ROUND3_LOG_SHA256,
+            "source_and_log_hashes_match": True,
+        },
+        "corpus": {
+            "exhaustive_subsets_of_1_to_4_ordered_pairs": len(exhaustive),
+            "larger_deterministic_ordered_pairs": len(larger),
+            "total_ordered_pairs": len(corpus),
+            "larger_rules_use_subtractions_1_to_9": True,
+            "maximum_N_plus_p": max_n_plus_p,
+            "maximum_N": max(item["N"] for item in certificates),
+            "maximum_p": max(item["p"] for item in certificates),
+            "maximum_M": max(item["M"] for item in certificates),
+            "certificates": certificates,
+        },
+        "direct_semantics": {
+            "position_comparisons": direct_comparisons,
+            "four_predicate_point_checks": predicate_checks,
+            "valid_shifted_or_doubled_period_certificates": valid_nonminimal,
+            "all_pass": True,
+        },
+        "forged_certificates": {
+            "tests": forged_tests,
+            "total_rejected": len(forged_tests),
+            "guaranteed_mutations_per_certificate": 6,
+            "same_length_unequal_window_rejections": sum(
+                test["label"] == "same-length unequal-window forgery" for test in forged_tests
+            ),
+            "certificates_with_no_unequal_alternative_at_same_N_plus_p": valid_alternative_windows,
+        },
+        "sentence_summary": {
+            "ground": len(ground_tests),
+            "random_bounded": len(random_tests),
+            "alpha_renamed_decisions": len(alpha_decisions),
+            "larger_rule_infinite_periodicity": len(periodic_tests),
+            "unbounded_partition": len(partition_tests),
+            "unbounded_structural": len(structural_tests),
+            "normalization": len(normalization_tests),
+            "total": len(all_sentences),
+            "true_results": sum(test["status"] == "TRUE" for test in all_sentences),
+            "false_results": sum(test["status"] == "FALSE" for test in all_sentences),
+            "unknown_results": len(operational_unknowns),
+            "clean_definite_total": len(clean_sentences),
+            "random_bounded_definite": len(random_tests) - sum(
+                test["status"] == "UNKNOWN" for test in random_tests
+            ),
+            "alpha_renamed_definite": len(alpha_decisions) - sum(
+                test["status"] == "UNKNOWN" for test in alpha_decisions
+            ),
+            "random_operational_timeout_ms": 0,
+            "definite_random_results_with_other_side_unknown": sum(
+                test["status"] != "UNKNOWN"
+                and "unknown" in {test["negative_status"], test["positive_status"]}
+                for test in random_tests + alpha_decisions
+            ),
+        },
+        "ground_tests": ground_tests,
+        "random_bounded_tests": random_tests,
+        "alpha_renamed_tests": alpha_decisions,
+        "periodicity_tests": periodic_tests,
+        "partition_tests": partition_tests,
+        "structural_tests": structural_tests,
+        "normalization_tests": normalization_tests,
+        "random_and_parser_summary": {
+            "parser_roundtrips": parser_roundtrips,
+            "independent_alpha_semantic_comparisons": alpha_semantic_comparisons,
+            "random_seed_for_rule_selection_and_asts": 424242,
+            "larger_corpus_seed": 20261207,
+            "all_quantifiers_in_random_semantic_tests_are_syntactically_bounded": True,
+        },
+        "malformed_inputs": {"tests": malformed_tests, "total_rejected": len(malformed_tests)},
+        "backend_response_regressions": {
+            "tests": backend_regressions,
+            "total": len(backend_regressions),
+            "all_pass": True,
+        },
+        "discipline": {
+            "finite_tests_not_promoted_to_general_proof": True,
+            "operational_unknowns_preserved_not_rewritten": True,
+            "external_peer_review_claimed": False,
+            "paper_originality_established": False,
+            "l3_awarded_by_this_audit": False,
+        },
+        "overall_result": "R4_ADVERSARIAL_AUDIT_PASS",
+    }
+
+
+def main() -> None:
+    output = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE / "第四轮对抗性复核记录·Round 4 Adversarial Audit Log.json"
+    report = run_audit()
+    output.write_text(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(json.dumps({
+        "audit": "PASS",
+        "ordered_rule_pairs": report["corpus"]["total_ordered_pairs"],
+        "direct_semantic_comparisons": report["direct_semantics"]["position_comparisons"],
+        "sentences": report["sentence_summary"]["total"],
+        "forged_certificates_rejected": report["forged_certificates"]["total_rejected"],
+        "malformed_inputs_rejected": report["malformed_inputs"]["total_rejected"],
+        "backend_response_regressions": report["backend_response_regressions"]["total"],
+        "output": str(output),
+    }, ensure_ascii=False, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

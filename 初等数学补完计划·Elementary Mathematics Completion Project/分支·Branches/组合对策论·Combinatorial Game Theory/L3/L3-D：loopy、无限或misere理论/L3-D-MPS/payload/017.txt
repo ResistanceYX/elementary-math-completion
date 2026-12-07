@@ -1,0 +1,610 @@
+#!/usr/bin/env python3
+"""Round 2 finite adversarial auditor for L3-D-MPS.
+
+The direct solver uses alternating misère strategies only. Certificate and
+Presburger-predicate paths are checked against it. Finite checks never replace
+the separately written general proofs. Backend unknown/timeout is never
+converted to a Boolean truth value.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import itertools
+import json
+import platform
+from pathlib import Path
+
+import z3
+
+OUTCOME = {
+    (True, True): "L",
+    (False, False): "R",
+    (True, False): "N",
+    (False, True): "P",
+}
+PAIR = {value: key for key, value in OUTCOME.items()}
+OUTCOMES = ("L", "R", "N", "P")
+
+
+class CertificateError(ValueError):
+    pass
+
+
+class BackendStatusError(RuntimeError):
+    pass
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise CertificateError(message)
+
+
+def direct_outcome(sl: frozenset[int], sr: frozenset[int], n: int) -> str:
+    """Direct left_wins(position, player-to-move), with no outcome recurrence."""
+    memo: dict[tuple[int, str], bool] = {}
+
+    def left_wins(k: int, turn: str) -> bool:
+        key = (k, turn)
+        if key in memo:
+            return memo[key]
+        legal = [s for s in (sl if turn == "L" else sr) if s <= k]
+        if turn == "L":
+            # Misère: Left wins immediately when Left has no legal move.
+            answer = (not legal) or any(left_wins(k - s, "R") for s in legal)
+        else:
+            # Misère: Right wins immediately when Right has no legal move.
+            answer = bool(legal) and all(left_wins(k - s, "L") for s in legal)
+        memo[key] = answer
+        return answer
+
+    return OUTCOME[(left_wins(n, "L"), left_wins(n, "R"))]
+
+
+def recurrent_sequence(
+    sl: frozenset[int], sr: frozenset[int], last: int
+) -> tuple[list[str], list[bool], list[bool]]:
+    outcomes: list[str] = []
+    av: list[bool] = []
+    bv: list[bool] = []
+    for n in range(last + 1):
+        lm = [s for s in sl if s <= n]
+        rm = [s for s in sr if s <= n]
+        a = (not lm) or any(bv[n - s] for s in lm)
+        b = bool(rm) and all(av[n - s] for s in rm)
+        av.append(a)
+        bv.append(b)
+        outcomes.append(OUTCOME[(a, b)])
+    return outcomes, av, bv
+
+
+def make_certificate(sl: frozenset[int], sr: frozenset[int]) -> dict:
+    """Construct a finite repeated-window certificate, not an infinite proof."""
+    if not sl and not sr:
+        return {"M": 0, "N": 0, "p": 1, "table": ["N"], "special": "BOTH_EMPTY"}
+
+    m = max(sl | sr)
+    outcomes, av, bv = recurrent_sequence(sl, sr, m - 1)
+    seen: dict[tuple[str, ...], int] = {}
+    i = 0
+    while True:
+        if len(outcomes) != i + m:
+            raise CertificateError("construction invariant failed")
+        window = tuple(outcomes[i : i + m])
+        if window in seen:
+            n = seen[window]
+            p = i - n
+            if len(outcomes) != n + p + m:
+                raise CertificateError("returned table has wrong length")
+            return {
+                "M": m,
+                "N": n,
+                "p": p,
+                "table": outcomes,
+                "special": None,
+                "repeated_window": list(window),
+                "window_bound": 4**m,
+            }
+        seen[window] = i
+
+        position = i + m
+        lm = [s for s in sl if s <= position]
+        rm = [s for s in sr if s <= position]
+        a = (not lm) or any(bv[position - s] for s in lm)
+        b = bool(rm) and all(av[position - s] for s in rm)
+        av.append(a)
+        bv.append(b)
+        outcomes.append(OUTCOME[(a, b)])
+        i += 1
+        if i > 4**m:
+            raise CertificateError("window pigeonhole bound exceeded")
+
+
+def certificate_from_table(
+    sl: frozenset[int], sr: frozenset[int], n: int, p: int, table: list[str]
+) -> dict:
+    return {
+        "M": max(sl | sr) if sl or sr else 0,
+        "N": n,
+        "p": p,
+        "table": table,
+        "special": "BOTH_EMPTY" if not sl and not sr else None,
+    }
+
+
+def check_certificate(
+    sl: frozenset[int], sr: frozenset[int], certificate: dict
+) -> None:
+    """Independent finite checker; its infinite soundness is proved on paper."""
+    try:
+        n = certificate["N"]
+        p = certificate["p"]
+        m = certificate["M"]
+        table = certificate["table"]
+        special = certificate["special"]
+    except (KeyError, TypeError) as exc:
+        raise CertificateError("missing or malformed certificate field") from exc
+
+    require(type(n) is int and n >= 0, "N must be a natural number")
+    require(type(p) is int and p >= 1, "p must be a positive integer")
+    require(type(m) is int and m >= 0, "M must be a natural number")
+    require(isinstance(table, list) and all(x in OUTCOMES for x in table), "bad table")
+
+    if special == "BOTH_EMPTY":
+        require(not sl and not sr, "empty special used for nonempty rules")
+        require((n, p, m, table) == (0, 1, 0, ["N"]), "bad empty certificate")
+        return
+
+    require(special is None, "unknown special certificate tag")
+    require(sl or sr, "nonempty certificate used for empty rules")
+    require(m == max(sl | sr), "wrong maximum move M")
+    require(len(table) == n + p + m, "table does not contain both full windows")
+
+    # Recompute every entry solely from earlier table entries. This is separate
+    # from recurrent_sequence and from the certificate-construction loop.
+    for position, claimed in enumerate(table):
+        lm = [s for s in sl if s <= position]
+        rm = [s for s in sr if s <= position]
+        if lm:
+            a = any(PAIR[table[position - s]][1] for s in lm)
+        else:
+            a = True
+        if rm:
+            b = all(PAIR[table[position - s]][0] for s in rm)
+        else:
+            b = False
+        require(OUTCOME[(a, b)] == claimed, f"wrong table entry at {position}")
+
+    require(
+        table[n : n + m] == table[n + p : n + p + m],
+        "the two certified windows differ",
+    )
+
+
+def predicate_formula_value(certificate: dict, position: int, outcome: str) -> bool:
+    """Pointwise semantics of finite-prefix-plus-residue Presburger formula."""
+    n = certificate["N"]
+    p = certificate["p"]
+    table = certificate["table"]
+    if position < n:
+        return table[position] == outcome
+    q, residue = divmod(position - n, p)
+    del q
+    return table[n + residue] == outcome
+
+
+def forall_nat(variables: list[z3.IntRef], body: z3.BoolRef) -> z3.BoolRef:
+    return z3.ForAll(variables, z3.Implies(z3.And([v >= 0 for v in variables]), body))
+
+
+def exists_nat(variables: list[z3.IntRef], body: z3.BoolRef) -> z3.BoolRef:
+    return z3.Exists(variables, z3.And(z3.And([v >= 0 for v in variables]), body))
+
+
+class Translation:
+    """Capture-avoiding translation for the symmetric misère game {1},{1}."""
+
+    def __init__(self) -> None:
+        self.counter = 0
+
+    def fresh(self, stem: str) -> z3.IntRef:
+        self.counter += 1
+        return z3.Int(f"__mps_r2_{stem}_{self.counter}")
+
+    def atom(self, outcome: str, term: z3.ArithRef) -> z3.BoolRef:
+        # Under misère S_L=S_R={1}: N is even, P is odd, L/R are empty.
+        if outcome in ("L", "R"):
+            return z3.BoolVal(False)
+        z = self.fresh("bridge")
+        q = self.fresh("modulus")
+        if outcome == "N":
+            return exists_nat([z], z3.And(z == term, exists_nat([q], z == 2 * q)))
+        if outcome == "P":
+            return exists_nat([z], z3.And(z == term, exists_nat([q], z == 2 * q + 1)))
+        raise ValueError(outcome)
+
+
+def classify_statuses(negative_status: str, positive_status: str) -> bool | None:
+    """Only an UNSAT side decides a closed formula; preserve all other states."""
+    if negative_status == "unsat" and positive_status == "unsat":
+        raise BackendStatusError("inconsistent pair of UNSAT statuses")
+    if negative_status == "unsat":
+        return True
+    if positive_status == "unsat":
+        return False
+    return None
+
+
+def closed_truth(formula: z3.BoolRef) -> tuple[bool | None, str, str]:
+    negative = z3.Solver()
+    negative.set(timeout=10000)
+    negative.add(z3.Not(formula))
+    negative_status = str(negative.check())
+
+    positive = z3.Solver()
+    positive.set(timeout=10000)
+    positive.add(formula)
+    positive_status = str(positive.check())
+
+    return (
+        classify_statuses(negative_status, positive_status),
+        negative_status,
+        positive_status,
+    )
+
+
+def build_sentence_suite() -> list[tuple[str, z3.BoolRef, bool]]:
+    tr = Translation()
+    suite: list[tuple[str, z3.BoolRef, bool]] = []
+
+    q = z3.Int("q_capture")
+    suite.append(("forall_q_N_q_plus_1", forall_nat([q], tr.atom("N", q + 1)), False))
+
+    q = z3.Int("q_exists")
+    suite.append(("exists_q_N_q_plus_1", exists_nat([q], tr.atom("N", q + 1)), True))
+
+    suite.append(("zero_is_N_under_misere", tr.atom("N", z3.IntVal(0)), True))
+    suite.append(("zero_is_not_P_under_misere", tr.atom("P", z3.IntVal(0)), False))
+
+    x = z3.Int("x_partition")
+    suite.append(
+        (
+            "four_outcome_partition",
+            forall_nat([x], z3.Or([tr.atom(o, x) for o in OUTCOMES])),
+            True,
+        )
+    )
+
+    x = z3.Int("x_exclusive")
+    suite.append(
+        (
+            "P_and_N_exclusive",
+            forall_nat([x], z3.Not(z3.And(tr.atom("P", x), tr.atom("N", x)))),
+            True,
+        )
+    )
+
+    x = z3.Int("x_successor")
+    y = z3.Int("y_successor")
+    suite.append(
+        (
+            "every_successor_is_N",
+            forall_nat([x], exists_nat([y], z3.And(y == x + 1, tr.atom("N", y)))),
+            False,
+        )
+    )
+
+    x = z3.Int("x_period")
+    suite.append(
+        (
+            "N_has_period_two",
+            forall_nat([x], tr.atom("N", x) == tr.atom("N", x + 2)),
+            True,
+        )
+    )
+
+    x = z3.Int("x_compound")
+    y = z3.Int("y_compound")
+    suite.append(
+        (
+            "compound_term_two_x_shift",
+            forall_nat([x, y], tr.atom("N", x + x + y + 1) == tr.atom("N", y + 1)),
+            True,
+        )
+    )
+
+    x = z3.Int("x_no_partizan")
+    suite.append(
+        (
+            "symmetric_game_has_no_L_or_R",
+            forall_nat([x], z3.Not(z3.Or(tr.atom("L", x), tr.atom("R", x)))),
+            True,
+        )
+    )
+
+    x = z3.Int("x_all_successors_P")
+    suite.append(("all_positive_positions_are_P", forall_nat([x], tr.atom("P", x + 1)), False))
+
+    x = z3.Int("x_all_odd_positions_P")
+    suite.append(("all_odd_positions_are_P", forall_nat([x], tr.atom("P", 2 * x + 1)), True))
+    return suite
+
+
+def status_regression_checks() -> list[dict]:
+    cases = [
+        ("unsat", "sat", True),
+        ("sat", "unsat", False),
+        ("unknown", "sat", None),
+        ("sat", "unknown", None),
+        ("timeout", "sat", None),
+        ("sat", "timeout", None),
+    ]
+    records = []
+    for negative, positive, expected in cases:
+        actual = classify_statuses(negative, positive)
+        if actual is not expected:
+            raise BackendStatusError((negative, positive, expected, actual))
+        records.append(
+            {
+                "negation_query_status": negative,
+                "positive_query_status": positive,
+                "expected_truth": expected,
+                "actual_truth": actual,
+                "result": "PASS",
+            }
+        )
+    try:
+        classify_statuses("unsat", "unsat")
+    except BackendStatusError:
+        records.append({"case": "double_unsat_rejected", "result": "PASS"})
+    else:
+        raise BackendStatusError("double UNSAT was not rejected")
+    return records
+
+
+def malformed_certificate_checks(
+    sl: frozenset[int], sr: frozenset[int], certificate: dict
+) -> list[dict]:
+    tampered: list[tuple[str, dict]] = []
+
+    wrong_initial = dict(certificate)
+    wrong_initial["table"] = list(certificate["table"])
+    wrong_initial["table"][0] = "P" if wrong_initial["table"][0] != "P" else "N"
+    tampered.append(("wrong_terminal_entry", wrong_initial))
+
+    truncated = dict(certificate)
+    truncated["table"] = list(certificate["table"][:-1])
+    tampered.append(("truncated_second_window", truncated))
+
+    wrong_period = dict(certificate)
+    wrong_period["p"] = certificate["p"] + 1
+    tampered.append(("period_and_table_length_mismatch", wrong_period))
+
+    wrong_m = dict(certificate)
+    wrong_m["M"] = certificate["M"] + 1
+    tampered.append(("wrong_M", wrong_m))
+
+    wrong_window = dict(certificate)
+    wrong_window["table"] = list(certificate["table"])
+    wrong_window["N"] = certificate["N"] + certificate["p"]
+    wrong_window["p"] = certificate["p"]
+    tampered.append(("shifted_window_without_valid_prefix", wrong_window))
+
+    # Every entry in this forged table is correct, and its length is correct;
+    # only the claimed repeated windows are different.
+    valid_entries_bad_window = certificate_from_table(
+        sl, sr, 0, certificate["N"], list(certificate["table"][: certificate["N"] + certificate["M"]])
+    )
+    tampered.append(("nonrepeating_window_with_valid_entries", valid_entries_bad_window))
+
+    records = []
+    for name, candidate in tampered:
+        try:
+            check_certificate(sl, sr, candidate)
+        except CertificateError as exc:
+            records.append({"case": name, "rejected": True, "reason": str(exc), "result": "PASS"})
+        else:
+            raise CertificateError(f"tampered certificate accepted: {name}")
+    return records
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--log", type=Path)
+    args = parser.parse_args()
+
+    universe = (1, 2, 3)
+    subsets = [frozenset(c) for size in range(4) for c in itertools.combinations(universe, size)]
+    rule_pairs = list(itertools.product(subsets, repeat=2))
+
+    direct_comparisons = 0
+    predicate_comparisons = 0
+    examples = []
+    maximum_certificate_index = 0
+
+    for sl, sr in rule_pairs:
+        certificate = make_certificate(sl, sr)
+        check_certificate(sl, sr, certificate)
+        maximum_certificate_index = max(maximum_certificate_index, certificate["N"] + certificate["p"])
+
+        last = max(40, certificate["N"] + certificate["p"] + certificate["M"] + 16)
+        recurrent, _, _ = recurrent_sequence(sl, sr, last)
+        for position in range(last + 1):
+            direct = direct_outcome(sl, sr, position)
+            if recurrent[position] != direct:
+                raise AssertionError((sl, sr, position, recurrent[position], direct))
+            direct_comparisons += 1
+            for outcome in OUTCOMES:
+                value = predicate_formula_value(certificate, position, outcome)
+                if value != (direct == outcome):
+                    raise AssertionError((sl, sr, position, outcome, value, direct))
+                predicate_comparisons += 1
+
+        examples.append(
+            {
+                "S_L": sorted(sl),
+                "S_R": sorted(sr),
+                "M": certificate["M"],
+                "N": certificate["N"],
+                "p": certificate["p"],
+                "last_direct_position": last,
+                "certificate_check": "PASS",
+            }
+        )
+
+    # Frozen analytic families, including all terminal and one-sided-empty cases.
+    analytic = []
+    analytic_cases = [
+        (frozenset(), frozenset(), list("N" * 24)),
+        (frozenset(), frozenset({1}), list("N" + "L" * 23)),
+        (frozenset({1}), frozenset(), list("N" + "R" * 23)),
+        (frozenset({1}), frozenset({1}), list("NP" * 12)),
+        (frozenset({2}), frozenset({2}), list("NNPP" * 6)),
+        (frozenset({1}), frozenset({2}), list("NRP" * 8)),
+        (frozenset({1}), frozenset({1, 2}), list("NPN" + "R" * 21)),
+    ]
+    for sl, sr, expected in analytic_cases:
+        certificate = make_certificate(sl, sr)
+        check_certificate(sl, sr, certificate)
+        actual, _, _ = recurrent_sequence(sl, sr, 23)
+        if actual != expected:
+            raise AssertionError((sl, sr, actual, expected))
+        for n, outcome in enumerate(actual):
+            if direct_outcome(sl, sr, n) != outcome:
+                raise AssertionError(("analytic direct mismatch", sl, sr, n))
+        analytic.append(
+            {
+                "S_L": sorted(sl),
+                "S_R": sorted(sr),
+                "outcomes_0_to_23": "".join(actual),
+                "N": certificate["N"],
+                "p": certificate["p"],
+                "result": "PASS",
+            }
+        )
+
+    # Nonminimal repetitions are accepted only after complete independent checks.
+    nonminimal = []
+    sl, sr = frozenset({1}), frozenset({2})
+    sequence, _, _ = recurrent_sequence(sl, sr, 90)
+    for n, p in ((0, 3), (1, 3), (0, 6), (2, 6)):
+        m = max(sl | sr)
+        table = sequence[: n + p + m]
+        certificate = certificate_from_table(sl, sr, n, p, table)
+        check_certificate(sl, sr, certificate)
+        finite_checks = 0
+        for position in range(n, 71):
+            if sequence[position] != sequence[position + p]:
+                raise AssertionError(("nonminimal repetition", n, p, position))
+            if direct_outcome(sl, sr, position) != sequence[position]:
+                raise AssertionError(("nonminimal direct", n, p, position))
+            finite_checks += 1
+        nonminimal.append({"N": n, "p": p, "certificate": "PASS", "finite_checks": finite_checks})
+
+    # Symmetric degeneration: B=1-A and only N/P, checked independently.
+    symmetric_positions = 0
+    for rule in subsets:
+        outcomes, av, bv = recurrent_sequence(rule, rule, 63)
+        for n, outcome in enumerate(outcomes):
+            if bv[n] != (not av[n]) or outcome not in ("N", "P"):
+                raise AssertionError(("symmetric degeneration", rule, n, outcome))
+            if direct_outcome(rule, rule, n) != outcome:
+                raise AssertionError(("symmetric direct", rule, n))
+            symmetric_positions += 1
+
+    public_sl, public_sr = frozenset({1}), frozenset({1, 2})
+    public_certificate = make_certificate(public_sl, public_sr)
+    malformed_records = malformed_certificate_checks(public_sl, public_sr, public_certificate)
+
+    # Alpha-renamed rendering of the naive captured formula. The outer variable
+    # is unused after capture; the inner equation q+1=2q has witness q=1.
+    outer = z3.Int("outer_after_capture")
+    inner = z3.Int("inner_after_capture")
+    naive_captured = forall_nat([outer], exists_nat([inner], inner + 1 == 2 * inner))
+    naive_truth, naive_negative_status, naive_positive_status = closed_truth(naive_captured)
+    if naive_truth is not True:
+        raise AssertionError(("naive capture control", naive_truth))
+
+    sentence_records = []
+    for name, formula, expected in build_sentence_suite():
+        truth, negative_status, positive_status = closed_truth(formula)
+        sentence_records.append(
+            {
+                "name": name,
+                "expected": expected,
+                "truth": truth,
+                "negation_query_status": negative_status,
+                "positive_query_status": positive_status,
+                "result": "PASS" if truth is expected else "FAIL",
+            }
+        )
+        if truth is not expected:
+            raise AssertionError((name, truth, negative_status, positive_status))
+
+    status_records = status_regression_checks()
+    source = Path(__file__).resolve()
+    destination = args.log or source.parent / "第二轮独立语义与翻译核验记录·Round 2 Independent Semantic and Translation Audit Log.json"
+
+    log = {
+        "schema": "L3-D-MPS-R2-independent-semantic-translation-audit-v1",
+        "date": "2026-12-07",
+        "evidence_level": "FINITE_COMPUTATION_NOT_GENERAL_PROOF",
+        "auditor_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+        "environment": {"python": platform.python_version(), "z3": z3.get_version_string()},
+        "exhaustive_small_rules": {
+            "universe": list(universe),
+            "subsets_per_player": len(subsets),
+            "ordered_rule_pairs": len(rule_pairs),
+            "direct_semantic_position_comparisons": direct_comparisons,
+            "four_predicate_point_checks": predicate_comparisons,
+            "certificate_checks": len(rule_pairs),
+            "maximum_N_plus_p": maximum_certificate_index,
+            "result": "PASS",
+        },
+        "analytic_cases": analytic,
+        "nonminimal_repetitions": nonminimal,
+        "symmetric_positions_checked": symmetric_positions,
+        "malformed_certificates": malformed_records,
+        "backend_status_regressions": status_records,
+        "naive_captured_formula": {
+            "truth": naive_truth,
+            "negation_query_status": naive_negative_status,
+            "positive_query_status": naive_positive_status,
+            "expected": True,
+            "result": "PASS",
+        },
+        "capture_avoiding_and_nested_sentences": sentence_records,
+        "examples": examples,
+        "limitations": [
+            "The direct game solver is an independent semantic path, not an external reviewer.",
+            "Finite position agreement does not prove an infinite universal statement.",
+            "Certificate soundness and translation fidelity are proved separately in Round 2.",
+            "No unknown, timeout, malformed, or exceptional status is converted to TRUE or FALSE.",
+            "Prior-art overlap remains; no periodicity or regularity originality is claimed.",
+        ],
+        "general_theorem_proof_substituted_by_computation": False,
+        "l3_awarded": False,
+        "overall_result": "R2_FINITE_ADVERSARIAL_PASS",
+    }
+    destination.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(
+        json.dumps(
+            {
+                "result": log["overall_result"],
+                "rule_pairs": len(rule_pairs),
+                "direct_comparisons": direct_comparisons,
+                "predicate_comparisons": predicate_comparisons,
+                "sentences": len(sentence_records),
+                "malformed_certificates_rejected": len(malformed_records),
+                "naive_capture_truth": naive_truth,
+                "log": str(destination),
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,136 @@
+ROUND_2_PREEXISTING_BRANCH_FILE_BASELINE
+created=2026-12-07
+file_count=127
+root_sha256=85854b5c5648d06aa3793dbb5955c49839abe7348a30181b2d03f9585f58f2c8
+canonical_record=relative_path NUL byte_count NUL sha256 LF
+canonical_record_order=relative_path UTF-8 ascending
+baseline_self_excluded=true
+
+sha256  byte_count  relative_path
+6710d4aa139868d439c5b4aca37ae4f3de1ad11a968648ed6be519267a0311c9     29604  专著·Treatise/公理与定义·Axioms and Definitions.md
+8bf634a2f27f2158e9716b61dfc1b66a3fed8d8d8052e5e4012b6abc0e3b41cf     68633  专著·Treatise/方法目录·Method Catalog.md
+e5be89f38581b8cc4d390eff47f1bc82df5d08e5c96cb66c45fd613e8c918923     46878  专著·Treatise/核心定理 III·Core Theorems III.md
+cd557f839be4f09a9a475f33d678acff82292bcfec10f8f944f70039ce952382     39931  专著·Treatise/核心定理 II·Core Theorems II.md
+3943f673987f35caf41f2883160e781869186a1dc2e2e1ef4b2cbd48c09709bd     29872  专著·Treatise/核心定理 I·Core Theorems I.md
+388d28e733013d8198079d89a8fafa58a8f5a477f32ede7e9f9b1e80d42de242     40166  专著·Treatise/游戏谱系与分类·Game Taxonomy and Classification.md
+59f28fae04006a791023aa30095d0907b548ff3bdda305fd82ab485df42232d2     53092  专著·Treatise/问题图谱与研究边界·Problem Map and Research Boundaries.md
+23f97dd0e2dbf0fe844789ae25159d670fbcdf698f80caeb8db2bd3e20a7bfaa     40350  专著与原始文献·Monographs and Primary Sources.md
+54fe682f5a678195d5d4e9ca9612870a3ae1ea0cadc7544adacd76a4e881a46e     23565  全书复核与边界固化·Whole-Book Review and Boundary Freeze.md
+4e8404ee2bd7ea98b5cd759da9e7c23de17c2d8c586585da6e8c12ddbefee9a2     14210  局部L3成果登记·Scoped L3 Results Register.md
+9c11985694fd305cbfc0379e935fd75bcae457629b52d3bc4f27453764dffec2     14234  施工校准与勘误·Construction Calibration and Corrections.md
+d577aeaccd67bfe91496269ff71cd3a3c20056c884f48e90a2aef51f8d074702     21319  期刊投稿讨论与新对话交接·Journal Submission Discussion and Session Handover.md
+e8fb6533b950f980efdc8c58f1acd679576d83eed97fb7bc9f9a83beec6078a0     34179  未来工作·Future Work/L3逻辑闭合·Logical Closure/L3-A-S完整证明·Complete Proofs.md
+cee24ad36213be3126a92a7f7a8754895f692c2ccc74f888eccb936fc97e6453     24190  未来工作·Future Work/L3逻辑闭合·Logical Closure/候选片段与定理·Candidate Fragments and Theorems.md
+22c9013d858bf8e2232b69894eccf9d2c7b31388791dbfa4164019c1747500f4     18548  未来工作·Future Work/L3逻辑闭合·Logical Closure/敌对复核·Adversarial Review.md
+92b9bf391c38f9da029616ec072613171389f75779c876db1fc5bf35677021a0     24651  未来工作·Future Work/L3逻辑闭合·Logical Closure/文献与形式化审计·Literature and Formalization Audit.md
+49e4969943856e212a6d6cd77a7fe8f5da72fd53df2d78f067510c7f0b357544     25695  未来工作·Future Work/L3逻辑闭合·Logical Closure/第七轮一阶公式翻译器·Round 7 First-Order Formula Translator.md
+338604a8636bb222088346541691b2114945ab52a5b3e3f2476ce5e4fe715b89     14590  未来工作·Future Work/L3逻辑闭合·Logical Closure/第三轮验证与最终登记·Round 3 Verification and Final Registration.md
+e72ff803f3f848d7512b8b3f83c29076477f339b00ce7068df8c213b4203d550     29784  未来工作·Future Work/L3逻辑闭合·Logical Closure/第九轮双后端交叉验证·Round 9 Dual-Backend Cross-Validation.md
+7150b2fe39d3521ab97ba4c71c2aebce7bc6b63d19d929d9e14b2908014535c1     18981  未来工作·Future Work/L3逻辑闭合·Logical Closure/第二轮敌对复核与闭合裁决·Round 2 Adversarial Review and Closure Decision.md
+79c41198d250c224baa611f1de6b42b4743cd0d56a2dc79ad9a6abe2f2e34666     33959  未来工作·Future Work/L3逻辑闭合·Logical Closure/第五轮全链路复核与交接·Round 5 End-to-End Audit and Handoff.md
+0c7c8892dfb4f55846fea8089d21303b21c8b63f77fdb0408b80462bbaf9f830     31585  未来工作·Future Work/L3逻辑闭合·Logical Closure/第八轮求解器接入与真值判定·Round 8 Solver Integration and Truth Decision.md
+f294f48035fa670b1b880a9228c05cf748fe09c5ab8eef4985f1ecd546a36609     23523  未来工作·Future Work/L3逻辑闭合·Logical Closure/第六轮嵌套项复现补档·Round 6 Nested-Term Reproduction Supplement.md
+142ac199e106bcc3e47018bcb25fdedc51c1f27fe9385a70add31512d67ff7a0     44386  未来工作·Future Work/L3逻辑闭合·Logical Closure/第十轮独立翻译复核·Round 10 Independent Translation Audit.md
+9e3c99c6154b51407100e21d9d33c2b2dd2141a27b908eee06ada5a0d6c2a6e2     23549  未来工作·Future Work/L3逻辑闭合·Logical Closure/第四轮Grundy函数符号扩张·Round 4 Grundy Function-Symbol Extension.md
+f45b66ead01d35fce12d0172e7c7f4a894df7dff65c4a661a3394dc0cc749194     34833  未来工作·Future Work/L3逻辑闭合·Logical Closure/验证·Verification/L3-A-S-G一阶翻译器·First-Order Translator.txt
+56803b4665de9f68db7e2e87c624cf221bc10d1e4207d84414ff7a0befaa7a92     24518  未来工作·Future Work/L3逻辑闭合·Logical Closure/验证·Verification/L3-A-S-G双后端交叉验证器·Dual-Backend Cross-Validator.txt
+6f34bf7c94830f5a49289e87db1a896984f4d0069502cc4c94b71c18e7c99c22     17686  未来工作·Future Work/L3逻辑闭合·Logical Closure/验证·Verification/L3-A-S-G嵌套项验证器·Nested-Term Verifier.txt
+a7994412901d06021e83a0a8c8e3b88eaac3bed0292c04a6bc93fd25b121b432     25476  未来工作·Future Work/L3逻辑闭合·Logical Closure/验证·Verification/L3-A-S-G求解器判定器·Solver-Backed Decider.txt
+212a411e10a1b62cfd20586d454cbf6479ff18ff5ea8cf5c5f6a5c22e1993ae7     35093  未来工作·Future Work/L3逻辑闭合·Logical Closure/验证·Verification/L3-A-S-G独立翻译复核器·Independent-Translation Auditor.txt
+c49fd62b0a7fe0ea3ed9438cd8b4909aba3bc787729462aceb9611558f830f5d     13884  未来工作·Future Work/L3逻辑闭合·Logical Closure/验证·Verification/L3-A-S有限验证器·Finite Verifier.txt
+a6e55a1ef23c23ba39b9b8f3f7516080b727bc790a1a55611952d990ecd45b71     51448  未来工作·Future Work/一致有界最长交替对局秩的LIA可定义有偏博弈四结果类完整一阶理论/形式规格与候选定理·Formal Specification and Candidate Theorems.md
+8ada20b43c7baf101757357b799fa070f1183c5fdd56b6f6491259feee05980a     29809  未来工作·Future Work/一致有界最长交替对局秩的LIA可定义有偏博弈四结果类完整一阶理论/第一轮文献与形式化审计·Round 1 Literature and Formalization Audit.md
+1eb2a65869e87f7175faab97acb25466f5232e35c96b359a85826956e939b817     29733  未来工作·Future Work/一致有界最长交替对局秩的LIA可定义有偏博弈四结果类完整一阶理论/第三轮统一判定器实现与验证·Round 3 Uniform Decider Implementation and Verification.md
+1fb82f851d2582714325e687bd0981f56061d284b3f1ac043dc2ed5685d43cf4     58001  未来工作·Future Work/一致有界最长交替对局秩的LIA可定义有偏博弈四结果类完整一阶理论/第二轮完整证明·Round 2 Complete Proof.md
+f74b3a35d56e43f6636bcba4df417367f2256c39e3603deb213ba370f1630f26     24617  未来工作·Future Work/一致有界最长交替对局秩的LIA可定义有偏博弈四结果类完整一阶理论/第五轮综合终审与局部L3判定·Round 5 Final Comprehensive Audit and Scoped L3 Decision.md
+16b6a815b09e9724cb3122955aacedff4fcaba12819207a50080137df267af33     28226  未来工作·Future Work/一致有界最长交替对局秩的LIA可定义有偏博弈四结果类完整一阶理论/第四轮对抗性证明与实现审计·Round 4 Adversarial Proof and Implementation Audit.md
+430962dad3c9f5f21aada1d5a931e479b0d2e0798f3e0f0b750c842dbb5015ea     62047  未来工作·Future Work/一致有界最长交替对局秩的LIA可定义有偏博弈四结果类完整一阶理论/验证·Verification/第三轮统一判定器与对抗测试·Round 3 Uniform Decider and Adversarial Tests.txt
+373cb33a1e710b059953185899378d6466dcda551093ae8edba76dcee79c195d     74273  未来工作·Future Work/一致有界最长交替对局秩的LIA可定义有偏博弈四结果类完整一阶理论/验证·Verification/第三轮统一判定器与对抗测试日志·Round 3 Uniform Decider and Adversarial Test Log.json
+32d62e300d9c860fea8d5e7bb4d56d4f3a4d6e485a605a62a6e04b13632384fb     34663  未来工作·Future Work/一致有界最长交替对局秩的LIA可定义有偏博弈四结果类完整一阶理论/验证·Verification/第五轮综合终审与证据清单·Round 5 Final Comprehensive Audit and Evidence Manifest.json
+707dc48fef73fc4272425c6eee8c0497974c230b47dc91c7418d860b83196618     17695  未来工作·Future Work/一致有界最长交替对局秩的LIA可定义有偏博弈四结果类完整一阶理论/验证·Verification/第五轮综合终审与集成复核器·Round 5 Final Integrated Auditor.txt
+6c68ec37430c88d5841a867a3d5d92c6f6f26512de0907179b28490b359f1175     31840  未来工作·Future Work/一致有界最长交替对局秩的LIA可定义有偏博弈四结果类完整一阶理论/验证·Verification/第四轮对抗性复核器·Round 4 Adversarial Auditor.txt
+1416b3f74e03243b2a81a513acaae4d328a027c5ed6738b84d23d6068b86d212    377499  未来工作·Future Work/一致有界最长交替对局秩的LIA可定义有偏博弈四结果类完整一阶理论/验证·Verification/第四轮对抗性复核记录·Round 4 Adversarial Audit Log.json
+4a2b5319249830a00bb8e78bc11280355b9163196f53f1ecb87ce39ff5918694     39972  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/形式规格与候选定理·Formal Specification and Candidate Theorems.md
+1da528909143d34401b2f693d4de877d67340a48eb06998a8165f4ac9eb71f99     31786  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/第一轮文献与形式化审计·Round 1 Literature and Formalization Audit.md
+c25554fcbb13b6f3ba87a8de011e5338fdc227b2bde6f13bec4030a222ff7eba     47874  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/第三轮独立复核与闭合裁决·Round 3 Independent Reconstruction and Closure Decision.md
+790a177b063478c38d9f1fcd75f13c51ee6295d48731af76e68498e443e6b9b1     65198  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/第二轮完整证明与敌对复核·Round 2 Complete Proofs and Adversarial Review.md
+1e1233cbeece76dc410d9de4a0a80094b7ecd09cfa279df0f3d73b86756635a0     29174  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/第五轮终审计与论文定位·Round 5 Final Audit and Publication Positioning.md
+b6341a2679c072947bc971e1e688300a401478272c808056c964d777c7d04784      7032  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/第六轮交付核验与交接回执·Round 6 Delivery Verification and Handoff Receipt.md
+0ee5b673aa7499ae3a1018318116713296a8b3659f34a57844338055673f1310      6974  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/第六轮交付清单·Round 6 Delivery Manifest.json
+b639f0d1dbe636f0aab5d28d69304bc943cc659ed7f2ebe18f60367fa4796c4c      7206  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/第六轮交付说明·Round 6 Delivery Guide.md
+5228af6875d0c90006bf847ceece8d113c167adb1be009331e3c06503d0e58d3     20947  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/第四轮参考实现与可复现验证·Round 4 Reference Implementation and Reproducible Verification.md
+ae6bac6198f538c086cb629ce7478a5f319bc57d6ff99bc974688ee7b497d49d     75928  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/验证·Verification/一致有界秩与Grundy值完整理论判定器·Bounded-Rank Grundy Full-Theory Decider.txt
+a724692c1d5413f1535cd854950c84af8c0393b3bc698adfbe2296df440c15fd       496  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/验证·Verification/示例请求·A9已知上界·Example Request.json
+5a8b26bd4254c621836118b880aa8766c75d67bd160250f83eb4bd632cf4f6d0       696  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/验证·Verification/示例请求输出·A9已知上界·Example Output.json
+c372176ca508d194d2906eac1dc1a0acfecbc4ece064192e0ac59d0d8a402d78     18182  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/验证·Verification/第五轮历史文件散列基线·Round 5 Historical SHA-256.txt
+236dd374c5c4a3bd629e26a05ed93095235dd01bcd54673a1f6c8a3670299182     15388  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/验证·Verification/第五轮历史零改动核验·Round 5 Historical Integrity Check.txt
+8f9e16f84a2b80b93e9dbae635e6e513ed87b2daccd6c7706ab62f9451da8fb3       682  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/验证·Verification/第五轮清洁复现摘要·Round 5 Clean Reproduction Summary.json
+f8c4ba173df9d1e069e607cba7237e877ae59eab287ead5bdc200186a4113d00     14828  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/验证·Verification/第五轮独立终审计器·Round 5 Independent Final Auditor.txt
+12f06b11b977dbb99da54b889ffe4ce0dee3e53615eb2d52eeacf19aad05118e     29341  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/验证·Verification/第五轮独立终审计记录·Round 5 Independent Final Audit Log.json
+a5a05e93f7024734a43cd0a27eb9828ffa62c7f80c0042e8873e751212f3adde      1496  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/验证·Verification/第六轮交付核验记录·Round 6 Delivery Verification Log.json
+554b501eef76b96ffbfdf16d25dc667c095db9f7c03580b6dc0e0a2e59fd5724      3088  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/验证·Verification/第六轮短路径恢复器·Round 6 Short-Path Restorer.txt
+433f574ad92fa9edf19a82f78c52056baad84fb368ee02971fe17c3c049cf916     13975  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/验证·Verification/第四轮历史文件散列基线·Round 4 Historical SHA-256.txt
+e9b1e7319444db7546a40ab7333db12c4f9242e9b10e81c51b17754136b283a9     11681  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/验证·Verification/第四轮历史零改动核验·Round 4 Historical Integrity Check.txt
+9afe0be2a5399cfe93aa5f31f53b33c0ab1c4803cf1d0431351ce0380e14c6e6      3110  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/验证·Verification/第四轮后端超时与修正记录·Round 4 Backend Timeout and Fix Log.json
+28b2e61aae3f16a1520142addab7213cf4f54a2d6b75d3007542b05fe684e376    928447  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/验证·Verification/第四轮完整回归记录·Round 4 Full Regression Log.json
+a794613486530034ccec88db98a428840967c054e12774342f504668edcc386f     90284  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/验证·Verification/第四轮快速回归记录·Round 4 Quick Regression Log.json
+1d1a34cdd714338946858b63a65f51da92a7ef2b5dc2f77e4c32183aba6f2c3c      1297  未来工作·Future Work/一致有界最长对局秩的LIA可定义无偏博弈之秩与Grundy值完整一阶理论/验证·Verification/第四轮清洁复现摘要·Round 4 Clean Reproduction Summary.json
+b0266f4306c7f9897d2d3f7517f5c328c1b69d628eb278af3fb0672de93c6326     12567  未来工作·Future Work/一致有界深度博弈逻辑闭合·Uniformly Bounded-Depth Game Logical Closure/交付清单与闭合登记·Delivery Manifest and Closure Register.md
+dabfc0e9af4dfeb77c18be14d6da09f98c308671a744d4939b3587d970cb4c83     38712  未来工作·Future Work/一致有界深度博弈逻辑闭合·Uniformly Bounded-Depth Game Logical Closure/形式规格与候选定理·Formal Specification and Candidate Theorems.md
+9c327b4e9af1bed7718e92271cdff58d70db5041cbfb91c5f5a44ad7bc6eed9c     31013  未来工作·Future Work/一致有界深度博弈逻辑闭合·Uniformly Bounded-Depth Game Logical Closure/第一轮文献与形式化审计·Round 1 Literature and Formalization Audit.md
+983c069e7df04e10c59c585248c3b7066e26c43a00c23c0b6851cc6420769ec3     26501  未来工作·Future Work/一致有界深度博弈逻辑闭合·Uniformly Bounded-Depth Game Logical Closure/第三轮可复现验证与闭合后审计·Round 3 Reproducible Verification and Post-Closure Audit.md
+1cb76d65f1655d63652830fbcb2dbccaed293225ef06a663e73cc99b3eabd1f4     60344  未来工作·Future Work/一致有界深度博弈逻辑闭合·Uniformly Bounded-Depth Game Logical Closure/第二轮完整证明、敌对复核与闭合裁决·Round 2 Complete Proofs, Adversarial Review, and Closure Decision.md
+441606e931b7286210722b45defb350ec26160438e1c80b8b9a8a7c7a42f388a     37074  未来工作·Future Work/一致有界深度博弈逻辑闭合·Uniformly Bounded-Depth Game Logical Closure/第五轮最优迁移关系、完整证明与可复现验证·Round 5 Optimal-Move Relation, Complete Proofs, and Reproducible Verification.md
+4554e298b616b6edba64c5d3a87538fb0b1eda424156225f98b7bfd3143e5219     39118  未来工作·Future Work/一致有界深度博弈逻辑闭合·Uniformly Bounded-Depth Game Logical Closure/第四轮深度关系扩张、完整证明与可复现验证·Round 4 Depth-Relation Extension, Complete Proofs, and Reproducible Verification.md
+9b3b630dfd5e585d47fa07a0db9775fe8b544cf516dbe0faaa6b3ce0b654abff     43773  未来工作·Future Work/一致有界深度博弈逻辑闭合·Uniformly Bounded-Depth Game Logical Closure/验证·Verification/一致有界深度博弈完整理论判定器·Bounded-Depth Full-Theory Decider.txt
+4f7951d753a11064f4e8bfe4c0c9e88111458d3ccd186f9398514626a36c019b     65407  未来工作·Future Work/一致有界深度博弈逻辑闭合·Uniformly Bounded-Depth Game Logical Closure/验证·Verification/一致有界深度博弈最优迁移判定器·Bounded-Depth Optimal-Move Decider.txt
+ad6f61daa7115c708dbf55a7ddf62b3fdc98ba3ee67128d625e4c697c35333db     55582  未来工作·Future Work/一致有界深度博弈逻辑闭合·Uniformly Bounded-Depth Game Logical Closure/验证·Verification/一致有界深度博弈深度关系判定器·Bounded-Depth Relation Decider.txt
+8d38219645c8fbb76b8bc7d310ff340ed8bc82d6348eb09f9eb1827dc53ffb66     33230  未来工作·Future Work/一致有界深度博弈逻辑闭合·Uniformly Bounded-Depth Game Logical Closure/验证·Verification/第三轮回归记录·Round 3 Regression Log.txt
+365eb926c34e61b0081ce04776e7b3ddfd3284415ab9c5e9a8e3f8221fdbda08     84602  未来工作·Future Work/一致有界深度博弈逻辑闭合·Uniformly Bounded-Depth Game Logical Closure/验证·Verification/第五轮最优迁移回归记录·Round 5 Optimal-Move Regression Log.txt
+9350fdb4715901fd87b1a94514586d0bec96170f61a2e0b63b4e2d81e4147d86     58904  未来工作·Future Work/一致有界深度博弈逻辑闭合·Uniformly Bounded-Depth Game Logical Closure/验证·Verification/第四轮深度关系回归记录·Round 4 Depth Relation Regression Log.txt
+99f6ad88d26962e6982033938119b063641db30b3d5c8bfbe3037c8c26e0edb5     19230  未来工作·Future Work/固定有限有偏减法集博弈在misère玩法下的四结果类完整一阶理论/形式规格与候选定理·Formal Specification and Candidate Theorems.md
+0bc6fc30256e25beb211befda4fe79c295cfb567d5c9f7239b64e0ca8fc16bed     23981  未来工作·Future Work/固定有限有偏减法集博弈在misère玩法下的四结果类完整一阶理论/第一轮文献与形式化审计·Round 1 Literature and Formalization Audit.md
+d710d84c6063e2420ee617931ec96cda12c66182fbc783c3fec9ce5b71794bc9      5055  未来工作·Future Work/固定有限有偏减法集博弈在misère玩法下的四结果类完整一阶理论/验证·Verification/学术检索·Scholar Search/misere_games_presburger.csv
+b73e0b5221e517ec5eea5d6b4b006472b31c44490fa8d7af8733766ef3c0f362      3428  未来工作·Future Work/固定有限有偏减法集博弈在misère玩法下的四结果类完整一阶理论/验证·Verification/学术检索·Scholar Search/misere_outcome_presburger.csv
+218880876ca365db3e9bfdb580329ac640cfd3e3400b42fa606bb193aaff30e1      5010  未来工作·Future Work/固定有限有偏减法集博弈在misère玩法下的四结果类完整一阶理论/验证·Verification/学术检索·Scholar Search/misere_partizan_subtraction.csv
+4da056c9636bf25c5e966156365d269dcd2aab8f03802a81414343233dc0f785      4753  未来工作·Future Work/固定有限有偏减法集博弈在misère玩法下的四结果类完整一阶理论/验证·Verification/学术检索·Scholar Search/misere_subtraction_periodicity.csv
+7cf68f0a3d9c1c770c636020c31e3018289ea3918f9cd8aa4c2f3932ae504b4e      5313  未来工作·Future Work/固定有限有偏减法集博弈在misère玩法下的四结果类完整一阶理论/验证·Verification/学术检索·Scholar Search/normal_partizan_subtraction.csv
+f005c880fe159c0bede85e37caae5299c1dba6a8984a51a9ffab9274b53a018b      4975  未来工作·Future Work/固定有限有偏减法集博弈在misère玩法下的四结果类完整一阶理论/验证·Verification/学术检索·Scholar Search/partizan_misere_first_order.csv
+5ff792cb77f1d25e7ad61daff7f9b9eab611ce13583debe5511de597cc589b09    584059  未来工作·Future Work/固定有限有偏减法集博弈在misère玩法下的四结果类完整一阶理论/验证·Verification/文献全文·Literature Full Text/Liang-2026-A-Finite-Automaton-Approach.pdf
+7802bc5737574e88b486927e3c5b47eb8c5d7c666d7cd7c8adf84600ebca9ad6    130676  未来工作·Future Work/固定有限有偏减法集博弈在misère玩法下的四结果类完整一阶理论/验证·Verification/文献全文·Literature Full Text/Liang-2026-A-Finite-Automaton-Approach.txt
+0a71d474d13c47599492f3bf6b890b2b3cef9a91b1a12d5dab6484eee275469b     26672  未来工作·Future Work/固定有限有偏减法集博弈在misère玩法下的四结果类完整一阶理论/验证·Verification/第一轮历史文件散列基线·Round 1 Historical SHA-256.txt
+522357acc3c199f9f16f35fa3e858cc948ee2b682d6c840e54075f002091a4e7      2731  未来工作·Future Work/固定有限有偏减法集博弈在misère玩法下的四结果类完整一阶理论/验证·Verification/第一轮文件散列清单·Round 1 File SHA-256.txt
+3019fdae3590c6f887e021c6189fbf314cde728c00ffacf03fc102ef8fefe85d     11025  未来工作·Future Work/固定有限有偏减法集博弈在misère玩法下的四结果类完整一阶理论/验证·Verification/第一轮最小语义基线·Round 1 Minimal Semantic Baseline.txt
+d6b5d149a72243441b03a461d0e0d7f06698708eebc93a2ec4644209fb2fc90c     86305  未来工作·Future Work/固定有限有偏减法集博弈在misère玩法下的四结果类完整一阶理论/验证·Verification/第一轮最小语义基线日志·Round 1 Minimal Semantic Baseline Log.json
+a041d775c05f8db58df10ebb584da6a087d9ac63049bff61df09880b491fccbf     20186  未来工作·Future Work/固定有限有偏减法集博弈的四结果类完整一阶理论/形式规格与候选定理·Formal Specification and Candidate Theorems.md
+0fc9892bc5cde6608c8075fe0878ce0f926950f8e58a6d2b6eaf14dab0029122     21060  未来工作·Future Work/固定有限有偏减法集博弈的四结果类完整一阶理论/第一轮文献与形式化审计·Round 1 Literature and Formalization Audit.md
+75ad9ae0833b244499fdedb1e7bc479eec4c37426a6f54dc79c1524cd1d61e6c     20163  未来工作·Future Work/固定有限有偏减法集博弈的四结果类完整一阶理论/第三轮统一判定器实现与验证·Round 3 Uniform Decider Implementation and Verification.md
+12369d7327af21a75dd8bb146359386e280ddbb2e71de6bedc86469b8e35c6c1     31641  未来工作·Future Work/固定有限有偏减法集博弈的四结果类完整一阶理论/第二轮完整证明·Round 2 Complete Proof.md
+ed777a6f1f19ada40c1d4646059974c0725bdd3ab36b7a76a4d83f8a50889313     13871  未来工作·Future Work/固定有限有偏减法集博弈的四结果类完整一阶理论/第五轮综合终审与局部L3判定·Round 5 Final Comprehensive Audit and Scoped L3 Decision.md
+900fa3fa106f3b0959e94d573b0fb20c938c8bd5ccd5b713f6e8bdc889934bf6     17742  未来工作·Future Work/固定有限有偏减法集博弈的四结果类完整一阶理论/第四轮对抗性证明与实现审计·Round 4 Adversarial Proof and Implementation Audit.md
+d8096e56ae7d1577ed9a02597ecc2d11f300ff6101cfa0b808837b1f09db610b      8841  未来工作·Future Work/固定有限有偏减法集博弈的四结果类完整一阶理论/验证·Verification/第一轮核验记录·Round 1 Verification Log.json
+caad34e2799ebc83be74018966d414d841446bc738fe999751a14099937cd980     39590  未来工作·Future Work/固定有限有偏减法集博弈的四结果类完整一阶理论/验证·Verification/第三轮统一判定器与对抗测试·Round 3 Uniform Decider and Adversarial Tests.txt
+09a5af6336e08248dc82c728bbd308a6ee7c51949b275032089b00586de01608    808509  未来工作·Future Work/固定有限有偏减法集博弈的四结果类完整一阶理论/验证·Verification/第三轮统一判定器与对抗测试记录·Round 3 Uniform Decider and Adversarial Test Log.json
+bdbeb05e4580586fd778c9e2fdb1c324bc0f7a4915617b132494a33a316444d6     13335  未来工作·Future Work/固定有限有偏减法集博弈的四结果类完整一阶理论/验证·Verification/第二轮独立语义与翻译核验器·Round 2 Independent Semantic and Translation Auditor.txt
+55d8c6ec7b9d14500ef5bab496a95c05f3186d7a159947a975021eb0051f1ecf     16208  未来工作·Future Work/固定有限有偏减法集博弈的四结果类完整一阶理论/验证·Verification/第二轮独立语义与翻译核验记录·Round 2 Independent Semantic and Translation Audit Log.json
+e17be92e47f057f5f667c8077cb41c206b0eeb971f7632abc469d63976fb791b      7742  未来工作·Future Work/固定有限有偏减法集博弈的四结果类完整一阶理论/验证·Verification/第五轮综合终审与证据清单·Round 5 Final Comprehensive Audit and Evidence Manifest.json
+66cfe7a93e3f6cd1852cfd3973e93e506405b439e31da49a7bb81c700ef7357c   1680430  未来工作·Future Work/固定有限有偏减法集博弈的四结果类完整一阶理论/验证·Verification/第四轮250毫秒压力测试中间记录·Round 4 250ms Stress Intermediate Log.json
+8be1f6a8e78b68630ade4e2c0dd204662d1067f96a62f03d0ff92d00b072074f     27064  未来工作·Future Work/固定有限有偏减法集博弈的四结果类完整一阶理论/验证·Verification/第四轮对抗性复核器·Round 4 Adversarial Auditor.txt
+bd7c24be4c6e5e703e2bcccf05cdb4ca3d197c545a782c7d28d3da56213329b4   1679767  未来工作·Future Work/固定有限有偏减法集博弈的四结果类完整一阶理论/验证·Verification/第四轮对抗性复核记录·Round 4 Adversarial Audit Log.json
+898de308736f1a6b9eb5980a3f1f17c367a3352cca42ad55c01b37128eb71598     59308  未来工作与新对话任务书·Future Work and New-Session Brief.md
+9c17d02bf5c2dda022f519f5a3a63a136235e3c29ce66e0227c4fcfa00e929d3      4206  验证·Verification/公理与定义独立验算·Axioms and Definitions Independent Checks.py
+3333ebdcc67835a4222a4e1f7f6ad667f5930defb83f733caaf33aa2645832f7      9208  验证·Verification/公理与定义验证记录·Axioms and Definitions Verification Log.md
+30ca092e93991303c28d14831f22acdfb0c53dc7aaeffc741e9d15d0d438d0f9      9670  验证·Verification/方法策略独立验算·Method Strategies Independent Checks.py
+c53dcf53e77ff2b2024d429ec23f3b41ef68ab4d86a348f6e6d42fe1b4a3f1b0     12352  验证·Verification/方法策略验证记录·Method Strategies Verification Log.md
+bd3e0172fbb633060ba16ffa083a070639c5a71fad47f9d1f6dce74f87e08646      4880  验证·Verification/核心定理 I 独立验算·Core Theorems I Independent Checks.py
+2fd6bde8c163c1b7fa50224660902cc9bcbcd38d7206a8a53fe279705f58ceae      9338  验证·Verification/核心定理 I 验证记录·Core Theorems I Verification Log.md
+a281740d8ae63f97817c1354ee64177e2dc39921f0bb62356a1d910915874a0a      9850  验证·Verification/核心定理 II 独立验算·Core Theorems II Independent Checks.py
+b7e276536e0c526ced6151438dfd09cea08687856e71600fc8ff3f4d0024bcfa     12867  验证·Verification/核心定理 II 验证记录·Core Theorems II Verification Log.md
+dd610e63d0a3e91801eb92874e9ffb0f4c414bfea9f900bd8e7b15128f8831ca      9078  验证·Verification/核心定理 III 独立验算·Core Theorems III Independent Checks.py
+809d90fbc6b71455cadd304eff32c06ca7fe02a9bdf6d53a8dd82b196a43cf95     13774  验证·Verification/核心定理 III 验证记录·Core Theorems III Verification Log.md
+74622f22c7e44297ae96b2598662038a9e7c4cdc34c4c6e3f683ba2f415a643a      7008  验证·Verification/游戏谱系独立验算·Game Taxonomy Independent Checks.py
+646c771dfc662636bee06ae2b77c332e735bd583f7c9daba9ecbad0c5a359b0e     12380  验证·Verification/游戏谱系验证记录·Game Taxonomy Verification Log.md
+8f713a840e30f55e2a93dfbf9763eb10fe79a8213bc0d3a9c0f4a24f9b45f3c9      4353  验证·Verification/镜像策略独立验算·Mirror Strategy Independent Checks.py
+d1484d08568d96ee25fd6c8ea09e5dbce1025b095645fb010215b974a4e1b022      9351  验证·Verification/镜像策略验证记录·Mirror Strategy Verification Log.md
+c0d1f96f93a407da144b4ba67ddbc354b1fc4fc2a7313be94b6e12712c955822      9284  验证·Verification/问题图谱独立验算·Problem Map Independent Checks.py
+6c7d3a52b8e63c69efc135d3610d16a79507f4e49876c9c530e5591cb71c45e5     14749  验证·Verification/问题图谱验证记录·Problem Map Verification Log.md

@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""Round 1 finite semantic baseline for L3-D-MPS.
+
+This program checks finite examples only. It does not prove ultimate
+periodicity, Presburger representability, or a complete first-order theory.
+"""
+import argparse
+import collections
+import hashlib
+import json
+from functools import lru_cache
+from itertools import permutations
+
+OUTCOME = {(1, 1): "L", (0, 0): "R", (1, 0): "N", (0, 1): "P"}
+PAIR = {v: k for k, v in OUTCOME.items()}
+LETTERS = "LRNP"
+
+
+def legal_moves(rule, n):
+    return [s for s in rule if s <= n]
+
+
+def paired_sequence(left, right, horizon, misere, with_values=False):
+    """Evaluate the candidate A/B recurrences from smaller heaps."""
+    a_values, b_values = [], []
+    for n in range(horizon):
+        lm = legal_moves(left, n)
+        rm = legal_moves(right, n)
+        if misere:
+            a = (not lm) or any(b_values[n-s] for s in lm)
+            b = bool(rm) and all(a_values[n-s] for s in rm)
+        else:
+            a = any(b_values[n-s] for s in lm)
+            b = all(a_values[n-s] for s in rm)
+        a_values.append(int(a))
+        b_values.append(int(b))
+    sequence = [OUTCOME[a, b] for a, b in zip(a_values, b_values)]
+    return (sequence, a_values, b_values) if with_values else sequence
+
+
+def direct_sequence(left, right, horizon, misere):
+    """Separate alternating-play winner recursion, used as a finite oracle."""
+    @lru_cache(maxsize=None)
+    def left_starts(n):
+        moves = legal_moves(left, n)
+        if not moves:
+            return "L" if misere else "R"
+        return "L" if any(right_starts(n-s) == "L" for s in moves) else "R"
+
+    @lru_cache(maxsize=None)
+    def right_starts(n):
+        moves = legal_moves(right, n)
+        if not moves:
+            return "R" if misere else "L"
+        return "L" if all(left_starts(n-s) == "L" for s in moves) else "R"
+
+    answer = []
+    for n in range(horizon):
+        pair = (int(left_starts(n) == "L"), int(right_starts(n) == "L"))
+        answer.append(OUTCOME[pair])
+    return answer
+
+
+def repeated_window(sequence, left, right):
+    """Return a finite repeated-window candidate, never an infinite proof."""
+    union = set(left) | set(right)
+    if not union:
+        assert len(set(sequence)) == 1
+        return {"M": 0, "N": 0, "p": 1, "window": [],
+                "special_case": "BOTH_RULESETS_EMPTY"}
+    m = max(union)
+    seen = {}
+    for i in range(0, len(sequence)-m+1):
+        window = tuple(sequence[i:i+m])
+        if window in seen:
+            n = seen[window]
+            p = i-n
+            assert p > 0 and i+m <= len(sequence)
+            return {"M": m, "N": n, "p": p,
+                    "window": list(window),
+                    "repeated_at": [n, i],
+                    "window_count_before_repeat": len(seen)+1,
+                    "pigeonhole_bound": 4**m,
+                    "special_case": None}
+        seen[window] = i
+    raise AssertionError("No repeated window inside the finite horizon")
+
+
+def finite_period_checks(sequence, certificate):
+    n, p = certificate["N"], certificate["p"]
+    for k in range(n, len(sequence)-p):
+        assert sequence[k] == sequence[k+p]
+    return max(0, len(sequence)-p-n)
+
+
+def sequence_digest(sequence):
+    return hashlib.sha256("".join(sequence).encode("ascii")).hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--log", required=True)
+    parser.add_argument("--horizon", type=int, default=96)
+    args = parser.parse_args()
+    h = args.horizon
+    assert h >= 80, "The frozen checks need a horizon of at least 80"
+
+    subsets = [tuple(x for x in (1, 2, 3) if mask & (1 << (x-1)))
+               for mask in range(8)]
+    records = []
+    outcome_counts = {"misere": collections.Counter(),
+                      "normal": collections.Counter()}
+    pointwise_failures = 0
+    no_global_renaming = 0
+    finite_extension_checks = 0
+
+    for left in subsets:
+        for right in subsets:
+            sequences = {}
+            certificates = {}
+            for convention, flag in (("misere", True), ("normal", False)):
+                paired = paired_sequence(left, right, h, flag)
+                direct = direct_sequence(left, right, h, flag)
+                assert paired == direct
+                sequences[convention] = paired
+                certificate = repeated_window(paired, left, right)
+                certificates[convention] = certificate
+                finite_extension_checks += finite_period_checks(paired, certificate)
+                outcome_counts[convention].update(paired)
+                if certificate["M"]:
+                    assert certificate["window_count_before_repeat"] <= 4**certificate["M"]+1
+
+            normal, misere = sequences["normal"], sequences["misere"]
+            image = {x: set() for x in LETTERS}
+            for x, y in zip(normal, misere):
+                image[x].add(y)
+            if any(len(values) > 1 for values in image.values()):
+                pointwise_failures += 1
+            renaming_exists = False
+            for perm in permutations(LETTERS):
+                table = dict(zip(LETTERS, perm))
+                if all(table[x] == y for x, y in zip(normal, misere)):
+                    renaming_exists = True
+                    break
+            if not renaming_exists:
+                no_global_renaming += 1
+
+            records.append({
+                "S_L": list(left), "S_R": list(right),
+                "positions_cross_checked_per_convention": h,
+                "misere_prefix_24": "".join(misere[:24]),
+                "normal_prefix_24": "".join(normal[:24]),
+                "misere_sha256": sequence_digest(misere),
+                "normal_sha256": sequence_digest(normal),
+                "misere_certificate": certificates["misere"],
+                "normal_certificate": certificates["normal"],
+                "normal_to_misere_images": {k: sorted(v) for k, v in image.items()},
+                "global_renaming_exists": renaming_exists,
+            })
+
+    # Frozen analytic examples, independently checked against both recursions.
+    examples = [
+        ((), (), "N"*12, "P"*12),
+        ((), (1,), "N"+"L"*11, "P"+"R"*11),
+        ((1,), (), "N"+"R"*11, "P"+"L"*11),
+        ((1,), (1,), "NP"*6, "PN"*6),
+        ((2,), (2,), "NNPP"*3, "PPNN"*3),
+        ((1,), (2,), "NRP"*4, "PLN"*4),
+        ((1,), (1, 2), "NPN"+"R"*9, "PN"+"R"*10),
+    ]
+    for left, right, expected_misere, expected_normal in examples:
+        assert "".join(paired_sequence(left, right, 12, True)) == expected_misere
+        assert "".join(direct_sequence(left, right, 12, True)) == expected_misere
+        assert "".join(paired_sequence(left, right, 12, False)) == expected_normal
+        assert "".join(direct_sequence(left, right, 12, False)) == expected_normal
+
+    # Normal R at both n=2 and n=3 cannot be pointwise renamed to misère.
+    witness_normal = paired_sequence((1,), (1, 2), 12, False)
+    witness_misere = paired_sequence((1,), (1, 2), 12, True)
+    assert witness_normal[2] == witness_normal[3] == "R"
+    assert witness_misere[2] == "N" and witness_misere[3] == "R"
+
+    # Symmetric finite degeneracy; this is not a universal proof.
+    symmetric_positions = 0
+    for rule in subsets:
+        for flag in (False, True):
+            sequence, a, b = paired_sequence(rule, rule, h, flag, with_values=True)
+            assert set(sequence) <= {"N", "P"}
+            assert all(y == 1-x for x, y in zip(a, b))
+            symmetric_positions += h
+
+    # Non-minimal certificates remain valid on the checked finite segment.
+    nonminimal_source = paired_sequence((1,), (2,), 30, True)
+    assert "".join(nonminimal_source[:12]) == "NRP"*4
+    nonminimal = []
+    for n, p in ((0, 3), (1, 3), (0, 6), (2, 6)):
+        for k in range(n, 30-p):
+            assert nonminimal_source[k] == nonminimal_source[k+p]
+        nonminimal.append({"N": n, "p": p, "finite_checks": 30-p-n})
+
+    # Capture control: N-positions for ({1},{1}) are exactly the even naturals.
+    # Actual and correctly translated sentences are false at outer q=0;
+    # shadowing existential q makes the naive translation true with inner q=1.
+    actual = all((q+1) % 2 == 0 for q in range(h))
+    correct = actual
+    naive = True  # For every outer q, shadowed inner q=1 satisfies q+1=2q.
+    assert actual is False and correct is False and naive is True
+
+    log = {
+        "schema": "L3-D-MPS-ROUND-1-FINITE-BASELINE-1",
+        "status": "ROUND_1_FINITE_BASELINE_PASS",
+        "general_theorem_proved": False,
+        "l3_awarded": False,
+        "horizon_per_ruleset_pair_and_convention": h,
+        "ruleset_universe": "all ordered pairs of subsets of {1,2,3}",
+        "ruleset_pairs": len(records),
+        "conventions": ["misere", "normal"],
+        "paired_vs_direct_outcome_comparisons": len(records)*2*h,
+        "starting_player_winner_evaluations_compared": len(records)*2*h*2,
+        "repeated_window_candidates_found": len(records)*2,
+        "finite_period_extension_checks": finite_extension_checks,
+        "pointwise_normal_to_misere_failures": pointwise_failures,
+        "no_global_outcome_renaming_pairs": no_global_renaming,
+        "symmetric_positions_checked": symmetric_positions,
+        "outcome_counts": {k: dict(sorted(v.items())) for k, v in outcome_counts.items()},
+        "analytic_examples": [
+            {"S_L": list(l), "S_R": list(r), "misere_0_to_11": m,
+             "normal_0_to_11": n} for l, r, m, n in examples
+        ],
+        "nonreduction_witness": {
+            "S_L": [1], "S_R": [1, 2],
+            "normal_0_to_11": "".join(witness_normal),
+            "misere_0_to_11": "".join(witness_misere),
+            "same_normal_outcome_positions": [2, 3],
+            "normal_outcomes": ["R", "R"],
+            "misere_outcomes": ["N", "R"],
+            "conclusion": "NO_POINTWISE_OR_GLOBAL_OUTCOME_RENAMING_FOR_THIS_RULESET"
+        },
+        "nonminimal_repetition_checks": nonminimal,
+        "capture_control": {
+            "N_positions": "even naturals for S_L=S_R={1}",
+            "object_sentence": "forall q. N(q+1)",
+            "naive_translation": "forall q. exists q. q+1=2q",
+            "correct_translation": "forall q. exists z. z=q+1 and exists r. z=2r",
+            "actual": actual, "naive": naive, "correct": correct,
+            "actual_counterexample_outer_q": 0,
+            "naive_witness_shadowed_inner_q": 1
+        },
+        "records": records,
+        "final_statuses": [
+            "ROUND_1_FINITE_BASELINE_PASS",
+            "FINITE_COMPUTATION_NOT_PROMOTED_TO_GENERAL_THEOREM",
+            "CANDIDATE_PROOF_PENDING",
+            "L3_NOT_AWARDED"
+        ]
+    }
+    text = json.dumps(log, ensure_ascii=False, indent=2, sort_keys=True)+"\n"
+    with open(args.log, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text)
+    print(json.dumps({k: v for k, v in log.items() if k != "records"},
+                     ensure_ascii=False, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

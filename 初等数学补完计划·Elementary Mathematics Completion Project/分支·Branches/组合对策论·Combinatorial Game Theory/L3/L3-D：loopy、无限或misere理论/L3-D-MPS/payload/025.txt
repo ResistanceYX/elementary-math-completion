@@ -1,0 +1,12 @@
+ROUND=3
+DATE=2026-12-07
+DIRECTION=L3-D-MPS
+FILE_COUNT=4
+ROOT_ALGORITHM=SHA256(UTF-8(path<TAB>bytes<TAB>sha256<LF> for every listed row))
+ROOT_SHA256=0b11ebd1af4ab58d85035f32ef74673f1a16b45c46853e09031efdd4b31a0062
+MANIFEST_SELF_EXCLUDED=True
+
+验证·Verification/第三轮输入文件散列基线·Round 3 Input SHA-256.txt	31670	97d9a25f69d104a3ca7e63a7798e54368f08a3070ea9921cc79f3e4221eb6c1a
+验证·Verification/第三轮统一判定器与对抗测试·Round 3 Uniform Decider and Adversarial Tests.txt	57556	a4d00511b35dda2997ff52108bd3942c33900be31b50e3e1758b6aaef08bd1f5
+验证·Verification/第三轮统一判定器与对抗测试记录·Round 3 Uniform Decider and Adversarial Test Log.json	1152377	4e1d7d8bb14f273c053eba0160b0cbb1691a3210160e67c3387672b106d2a5b9
+第三轮统一判定器实现与验证·Round 3 Uniform Decider Implementation and Verification.md	19502	e2be78626e3a3e6c0d87b30160a7cccd38103fe45fdc1bb4c25121c1b4b931dc

@@ -1,0 +1,1520 @@
+#!/usr/bin/env python3
+"""Uniform misère four-outcome first-order decider, L3-D-MPS Round 3.
+
+Run as a Python program despite the .txt suffix. Positions are natural numbers.
+The player to move wins immediately when that player has no legal subtraction.
+Thus A(0)=True, B(0)=False, and o(0)=N. The object language contains variables,
+numerals, +, =, <, outcome atoms, Boolean connectives, and arbitrary first-order
+quantifier nesting. Numerals and fixed-constant multiplication are Presburger
+shorthand; variable multiplication is rejected.
+
+Examples:
+  python3 this_file.txt --left 1,2 --right 1,3 --formula "forall x. A_L(x+4)"
+  python3 this_file.txt --left 1 --right 1 --formula "forall q. A_N(q+1)"
+  python3 this_file.txt --self-test
+
+A closed sentence returns TRUE or FALSE only from a consistent, definite unsat
+side. Unknown, timeout, malformed responses, missing fields, non-string statuses,
+and exceptions remain non-Boolean UNKNOWN with explicit backend diagnostics.
+The default CLI timeout is zero (no explicitly imposed solver timeout). Finite
+self-tests do not replace the separately proved general theorems.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import itertools
+import json
+import platform
+import re
+from dataclasses import dataclass, replace
+from pathlib import Path
+from typing import Iterable
+
+import z3
+
+OUTCOME_NAMES = ("L", "R", "N", "P")
+OUTCOME_FROM_BITS = {
+    (True, True): "L",
+    (False, False): "R",
+    (True, False): "N",
+    (False, True): "P",
+}
+BITS_FROM_OUTCOME = {value: key for key, value in OUTCOME_FROM_BITS.items()}
+PREDICATE_NAMES = {
+    "L": "L", "R": "R", "N": "N", "P": "P",
+    "A_L": "L", "A_R": "R", "A_N": "N", "A_P": "P",
+}
+
+
+# ----------------------------- Object-language AST -----------------------------
+
+
+class Term:
+    pass
+
+
+@dataclass(frozen=True)
+class Const(Term):
+    value: int
+
+
+@dataclass(frozen=True)
+class Var(Term):
+    name: str
+
+
+@dataclass(frozen=True)
+class Add(Term):
+    left: Term
+    right: Term
+
+
+class Formula:
+    pass
+
+
+@dataclass(frozen=True)
+class Rel(Formula):
+    op: str
+    left: Term
+    right: Term
+
+
+@dataclass(frozen=True)
+class Outcome(Formula):
+    name: str
+    term: Term
+
+
+@dataclass(frozen=True)
+class Not(Formula):
+    body: Formula
+
+
+@dataclass(frozen=True)
+class Connective(Formula):
+    op: str
+    left: Formula
+    right: Formula
+
+
+@dataclass(frozen=True)
+class Quant(Formula):
+    kind: str
+    variable: str
+    body: Formula
+
+
+@dataclass(frozen=True)
+class Token:
+    kind: str
+    value: str
+    position: int
+
+
+class ParseError(ValueError):
+    pass
+
+
+TOKEN_RE = re.compile(
+    r"\s*(?:(?P<number>\d+)|(?P<id>[A-Za-z_][A-Za-z0-9_]*)|"
+    r"(?P<iff><->)|(?P<imp>->)|(?P<symbol>[+<>!=&|(),.]))"
+)
+
+
+def tokenize(text: str) -> list[Token]:
+    tokens: list[Token] = []
+    position = 0
+    while position < len(text):
+        match = TOKEN_RE.match(text, position)
+        if match is None:
+            if text[position:].strip() == "":
+                position = len(text)
+                break
+            raise ParseError(f"Unexpected character at {position}: {text[position]!r}")
+        kind = match.lastgroup
+        assert kind is not None
+        value = match.group(kind)
+        start = match.start(kind)
+        if kind == "iff":
+            kind, value = "symbol", "<->"
+        elif kind == "imp":
+            kind, value = "symbol", "->"
+        tokens.append(Token(kind, value, start))
+        position = match.end()
+    tokens.append(Token("eof", "<eof>", len(text)))
+    return tokens
+
+
+class Parser:
+    def __init__(self, text: str) -> None:
+        self.text = text
+        self.tokens = tokenize(text)
+        self.index = 0
+
+    def current(self) -> Token:
+        return self.tokens[self.index]
+
+    def peek(self, value: str) -> bool:
+        return self.current().value == value
+
+    def advance(self) -> Token:
+        token = self.current()
+        self.index += 1
+        return token
+
+    def accept(self, value: str) -> bool:
+        if self.peek(value):
+            self.advance()
+            return True
+        return False
+
+    def expect(self, value: str) -> Token:
+        if not self.peek(value):
+            token = self.current()
+            raise ParseError(
+                f"Expected {value!r} at {token.position}, found {token.value!r}"
+            )
+        return self.advance()
+
+    def parse(self) -> Formula:
+        formula = self.parse_iff()
+        if self.current().kind != "eof":
+            token = self.current()
+            raise ParseError(f"Trailing input at {token.position}: {token.value!r}")
+        return formula
+
+    def parse_iff(self) -> Formula:
+        left = self.parse_imp()
+        while self.accept("<->"):
+            left = Connective("<->", left, self.parse_imp())
+        return left
+
+    def parse_imp(self) -> Formula:
+        left = self.parse_or()
+        if self.accept("->"):
+            return Connective("->", left, self.parse_imp())
+        return left
+
+    def parse_or(self) -> Formula:
+        left = self.parse_and()
+        while self.peek("|") or self.peek("or"):
+            self.advance()
+            left = Connective("|", left, self.parse_and())
+        return left
+
+    def parse_and(self) -> Formula:
+        left = self.parse_unary()
+        while self.peek("&") or self.peek("and"):
+            self.advance()
+            left = Connective("&", left, self.parse_unary())
+        return left
+
+    def parse_unary(self) -> Formula:
+        if self.peek("!") or self.peek("not"):
+            self.advance()
+            return Not(self.parse_unary())
+        if self.peek("forall") or self.peek("exists"):
+            kind = self.advance().value
+            variable = self.advance()
+            if variable.kind != "id" or variable.value in {
+                "forall", "exists", "not", "and", "or"
+            }:
+                raise ParseError(f"Expected a variable after {kind} at {variable.position}")
+            self.expect(".")
+            return Quant(kind, variable.value, self.parse_iff())
+        if self.peek("("):
+            saved = self.index
+            self.advance()
+            try:
+                body = self.parse_iff()
+                self.expect(")")
+                return body
+            except ParseError:
+                # Backtrack for a parenthesized term at the start of a relation.
+                self.index = saved
+        return self.parse_atom()
+
+    def parse_atom(self) -> Formula:
+        token = self.current()
+        if (
+            token.kind == "id"
+            and token.value in PREDICATE_NAMES
+            and self.tokens[self.index + 1].value == "("
+        ):
+            self.advance()
+            self.expect("(")
+            term = self.parse_term()
+            self.expect(")")
+            return Outcome(PREDICATE_NAMES[token.value], term)
+        left = self.parse_term()
+        if not (self.peek("=") or self.peek("<")):
+            found = self.current()
+            raise ParseError(f"Expected = or < at {found.position}, found {found.value!r}")
+        op = self.advance().value
+        right = self.parse_term()
+        return Rel(op, left, right)
+
+    def parse_term(self) -> Term:
+        left = self.parse_term_primary()
+        while self.accept("+"):
+            left = Add(left, self.parse_term_primary())
+        return left
+
+    def parse_term_primary(self) -> Term:
+        token = self.current()
+        if token.kind == "number":
+            self.advance()
+            return Const(int(token.value))
+        if token.kind == "id" and token.value not in {
+            "forall", "exists", "not", "and", "or"
+        }:
+            self.advance()
+            return Var(token.value)
+        if self.accept("("):
+            term = self.parse_term()
+            self.expect(")")
+            return term
+        raise ParseError(f"Expected a term at {token.position}, found {token.value!r}")
+
+
+def parse_formula(text: str) -> Formula:
+    if not isinstance(text, str) or not text.strip():
+        raise ParseError("The input formula must be a nonempty string")
+    return Parser(text).parse()
+
+
+def term_variables(term: Term) -> set[str]:
+    if isinstance(term, Const):
+        return set()
+    if isinstance(term, Var):
+        return {term.name}
+    if isinstance(term, Add):
+        return term_variables(term.left) | term_variables(term.right)
+    raise TypeError(type(term))
+
+
+def free_variables(formula: Formula) -> set[str]:
+    if isinstance(formula, Rel):
+        return term_variables(formula.left) | term_variables(formula.right)
+    if isinstance(formula, Outcome):
+        return term_variables(formula.term)
+    if isinstance(formula, Not):
+        return free_variables(formula.body)
+    if isinstance(formula, Connective):
+        return free_variables(formula.left) | free_variables(formula.right)
+    if isinstance(formula, Quant):
+        return free_variables(formula.body) - {formula.variable}
+    raise TypeError(type(formula))
+
+
+# ------------------------- Game semantics and certificates -------------------------
+
+
+def normalize_rules(values: Iterable[int]) -> frozenset[int]:
+    result = set()
+    for value in values:
+        if type(value) is not int or value <= 0:
+            raise ValueError(f"Every subtraction must be a positive integer, got {value!r}")
+        result.add(value)
+    return frozenset(result)
+
+
+def compute_outcomes(
+    sl: frozenset[int], sr: frozenset[int], last: int
+) -> tuple[list[str], list[bool], list[bool]]:
+    """Paired misère recurrence; this is not the independent semantic path."""
+    if last < -1:
+        raise ValueError("last must be at least -1")
+    outcomes: list[str] = []
+    av: list[bool] = []
+    bv: list[bool] = []
+    for n in range(last + 1):
+        left_moves = [s for s in sl if s <= n]
+        right_moves = [s for s in sr if s <= n]
+        a = (not left_moves) or any(bv[n - s] for s in left_moves)
+        b = bool(right_moves) and all(av[n - s] for s in right_moves)
+        av.append(a)
+        bv.append(b)
+        outcomes.append(OUTCOME_FROM_BITS[(a, b)])
+    return outcomes, av, bv
+
+
+def direct_outcome(sl: frozenset[int], sr: frozenset[int], n: int) -> str:
+    """Direct alternating misère strategies, with no outcome/window recurrence."""
+    if type(n) is not int or n < 0:
+        raise ValueError("A game position must be a natural number")
+    memo: dict[tuple[int, str], bool] = {}
+
+    def left_wins(k: int, turn: str) -> bool:
+        key = (k, turn)
+        if key in memo:
+            return memo[key]
+        legal = [s for s in (sl if turn == "L" else sr) if s <= k]
+        if turn == "L":
+            # Misère: Left wins immediately when Left has no legal move.
+            answer = (not legal) or any(left_wins(k - s, "R") for s in legal)
+        else:
+            # Misère: Right wins immediately when Right has no legal move.
+            answer = bool(legal) and all(left_wins(k - s, "L") for s in legal)
+        memo[key] = answer
+        return answer
+
+    return OUTCOME_FROM_BITS[(left_wins(n, "L"), left_wins(n, "R"))]
+
+
+@dataclass(frozen=True)
+class Certificate:
+    sl: frozenset[int]
+    sr: frozenset[int]
+    m: int
+    n: int
+    p: int
+    table: tuple[str, ...]
+    special: str | None = None
+
+    def public_dict(self) -> dict:
+        return {
+            "S_L": sorted(self.sl),
+            "S_R": sorted(self.sr),
+            "M": self.m,
+            "N": self.n,
+            "p": self.p,
+            "outcome_table": list(self.table),
+            "special": self.special,
+        }
+
+
+def make_certificate(sl: frozenset[int], sr: frozenset[int]) -> Certificate:
+    """Construct the proved repeated-window certificate; verify before returning."""
+    sl = normalize_rules(sl)
+    sr = normalize_rules(sr)
+    if not sl and not sr:
+        certificate = Certificate(sl, sr, 0, 0, 1, ("N",), "BOTH_EMPTY")
+        check_certificate(certificate)
+        return certificate
+
+    m = max(sl | sr)
+    outcomes, av, bv = compute_outcomes(sl, sr, m - 1)
+    seen: dict[tuple[str, ...], int] = {}
+    i = 0
+    while True:
+        if len(outcomes) != i + m:
+            raise AssertionError("Broken certificate-generation invariant")
+        window = tuple(outcomes[i : i + m])
+        if window in seen:
+            n = seen[window]
+            p = i - n
+            certificate = Certificate(sl, sr, m, n, p, tuple(outcomes))
+            check_certificate(certificate)
+            return certificate
+        seen[window] = i
+
+        position = i + m
+        left_moves = [s for s in sl if s <= position]
+        right_moves = [s for s in sr if s <= position]
+        a = (not left_moves) or any(bv[position - s] for s in left_moves)
+        b = bool(right_moves) and all(av[position - s] for s in right_moves)
+        av.append(a)
+        bv.append(b)
+        outcomes.append(OUTCOME_FROM_BITS[(a, b)])
+        i += 1
+        if i > 4**m:
+            raise AssertionError("No repeated window within the proved finite bound")
+
+
+class CertificateError(ValueError):
+    pass
+
+
+def require_certificate(condition: bool, message: str) -> None:
+    if not condition:
+        raise CertificateError(message)
+
+
+def check_certificate(certificate: Certificate) -> None:
+    """Independent finite checker used by the Round 2 soundness theorem.
+
+    Every entry is decoded into A/B bits and recomputed only from earlier table
+    entries. This deliberately does not call compute_outcomes, which is used by
+    the constructor. The infinite conclusion uses the paper proof, not this loop.
+    """
+    require_certificate(isinstance(certificate, Certificate), "Malformed certificate object")
+    sl = normalize_rules(certificate.sl)
+    sr = normalize_rules(certificate.sr)
+    n, p, m = certificate.n, certificate.p, certificate.m
+    table = certificate.table
+    require_certificate(type(n) is int and n >= 0, "N must be a natural number")
+    require_certificate(type(p) is int and p >= 1, "p must be a positive integer")
+    require_certificate(type(m) is int and m >= 0, "M must be a natural number")
+    require_certificate(isinstance(table, (tuple, list)), "Outcome table must be finite")
+    require_certificate(
+        all(type(value) is str and value in OUTCOME_NAMES for value in table),
+        "Invalid outcome letter",
+    )
+    table = tuple(table)
+
+    if certificate.special == "BOTH_EMPTY":
+        require_certificate(not sl and not sr, "Empty-rule special used for nonempty rules")
+        require_certificate((n, p, m, table) == (0, 1, 0, ("N",)), "Malformed empty certificate")
+        return
+
+    require_certificate(certificate.special is None, "Unknown certificate special case")
+    require_certificate(bool(sl or sr), "Nonempty certificate used for two empty rules")
+    require_certificate(m == max(sl | sr), "Wrong M")
+    require_certificate(len(table) == n + p + m, "Table does not cover both repeated windows")
+
+    for position, claimed in enumerate(table):
+        left_moves = [s for s in sl if s <= position]
+        right_moves = [s for s in sr if s <= position]
+        if left_moves:
+            a = any(BITS_FROM_OUTCOME[table[position - s]][1] for s in left_moves)
+        else:
+            a = True
+        if right_moves:
+            b = all(BITS_FROM_OUTCOME[table[position - s]][0] for s in right_moves)
+        else:
+            b = False
+        require_certificate(
+            OUTCOME_FROM_BITS[(a, b)] == claimed,
+            f"Table violates the misère paired recurrence at {position}",
+        )
+
+    require_certificate(
+        table[n : n + m] == table[n + p : n + p + m],
+        "The claimed outcome windows are not equal",
+    )
+
+
+def predicate_value(certificate: Certificate, position: int, outcome: str) -> bool:
+    if position < 0 or outcome not in OUTCOME_NAMES:
+        raise ValueError("Invalid position or outcome")
+    if position < certificate.n:
+        return certificate.table[position] == outcome
+    residue = (position - certificate.n) % certificate.p
+    return certificate.table[certificate.n + residue] == outcome
+
+
+# --------------------- Capture-avoiding Presburger translation ---------------------
+
+
+def z3_or(formulas: Iterable) -> object:
+    values = list(formulas)
+    if not values:
+        return z3.BoolVal(False)
+    if len(values) == 1:
+        return values[0]
+    return z3.Or(values)
+
+
+def z3_and(formulas: Iterable) -> object:
+    values = list(formulas)
+    if not values:
+        return z3.BoolVal(True)
+    if len(values) == 1:
+        return values[0]
+    return z3.And(values)
+
+
+class Translator:
+    """Translate the complete AST; no textual substitution is performed."""
+
+    def __init__(self, certificate: Certificate) -> None:
+        check_certificate(certificate)
+        self.certificate = certificate
+        self.counter = 0
+
+    def fresh(self, stem: str) -> object:
+        name = f"__mps_r3_{stem}_{self.counter}"
+        self.counter += 1
+        return z3.Int(name)
+
+    def term(self, term: Term, environment: dict[str, object]) -> object:
+        if isinstance(term, Const):
+            return z3.IntVal(term.value)
+        if isinstance(term, Var):
+            if term.name not in environment:
+                raise ValueError(f"Free variable during translation: {term.name}")
+            return environment[term.name]
+        if isinstance(term, Add):
+            return self.term(term.left, environment) + self.term(term.right, environment)
+        raise TypeError(type(term))
+
+    def chi(self, outcome: str, position_variable: object) -> object:
+        """Construct χ_outcome(position_variable), with fresh bound variables."""
+        certificate = self.certificate
+        branches = []
+        for i in range(certificate.n):
+            if certificate.table[i] == outcome:
+                branches.append(position_variable == i)
+        for residue in range(certificate.p):
+            if certificate.table[certificate.n + residue] == outcome:
+                q = self.fresh("q")
+                branches.append(
+                    z3.Exists(
+                        [q],
+                        z3.And(
+                            q >= 0,
+                            position_variable
+                            == certificate.n + residue + certificate.p * q,
+                        ),
+                    )
+                )
+        return z3_or(branches)
+
+    def formula(self, formula: Formula, environment: dict[str, object]) -> object:
+        if isinstance(formula, Rel):
+            left = self.term(formula.left, environment)
+            right = self.term(formula.right, environment)
+            if formula.op == "=":
+                return left == right
+            if formula.op == "<":
+                return left < right
+            raise ValueError(formula.op)
+
+        if isinstance(formula, Outcome):
+            # A fresh z for every atom prevents capture by every surrounding context.
+            z = self.fresh("z")
+            term_value = self.term(formula.term, environment)
+            return z3.Exists(
+                [z],
+                z3.And(z >= 0, z == term_value, self.chi(formula.name, z)),
+            )
+
+        if isinstance(formula, Not):
+            return z3.Not(self.formula(formula.body, environment))
+
+        if isinstance(formula, Connective):
+            left = self.formula(formula.left, environment)
+            right = self.formula(formula.right, environment)
+            if formula.op == "&":
+                return z3.And(left, right)
+            if formula.op == "|":
+                return z3.Or(left, right)
+            if formula.op == "->":
+                return z3.Implies(left, right)
+            if formula.op == "<->":
+                return left == right
+            raise ValueError(formula.op)
+
+        if isinstance(formula, Quant):
+            # Rename every bound occurrence through the environment. Shadowing is safe.
+            variable = self.fresh("v")
+            nested_environment = dict(environment)
+            nested_environment[formula.variable] = variable
+            body = self.formula(formula.body, nested_environment)
+            if formula.kind == "forall":
+                return z3.ForAll([variable], z3.Implies(variable >= 0, body))
+            if formula.kind == "exists":
+                return z3.Exists([variable], z3.And(variable >= 0, body))
+            raise ValueError(formula.kind)
+
+        raise TypeError(type(formula))
+
+    def sentence(self, formula: Formula) -> object:
+        free = sorted(free_variables(formula))
+        if free:
+            raise ValueError(f"Input is not a sentence; free variables: {', '.join(free)}")
+        return self.formula(formula, {})
+
+
+RECOGNIZED_SOLVER_STATUSES = {"sat", "unsat", "unknown"}
+
+
+def new_lia_solver(timeout_ms: int = 0):
+    # Quantifier elimination followed by SAT is complete for Presburger arithmetic.
+    solver = z3.Then("qe", "smt").solver()
+    if timeout_ms:
+        solver.set("timeout", timeout_ms)
+    return solver
+
+
+def check_raw(expression, timeout_ms: int = 0) -> dict:
+    """Return a response object; operational failure is never a truth value."""
+    try:
+        solver = new_lia_solver(timeout_ms)
+        solver.add(expression)
+        status = str(solver.check())
+        reason = solver.reason_unknown() if status == "unknown" else None
+        return {"status": status, "reason": reason, "error": None}
+    except Exception as error:  # Backend exceptions stay explicitly non-Boolean.
+        return {
+            "status": "exception",
+            "reason": None,
+            "error": f"{type(error).__name__}: {error}",
+        }
+
+
+def invoke_checker(checker, expression, timeout_ms: int):
+    try:
+        return checker(expression, timeout_ms)
+    except Exception as error:
+        return {
+            "status": "exception",
+            "reason": None,
+            "error": f"{type(error).__name__}: {error}",
+        }
+
+
+def normalize_backend_response(response) -> dict:
+    """Validate the response boundary, including missing and non-string fields."""
+    if not isinstance(response, dict):
+        return {
+            "status": response,
+            "reason": None,
+            "errors": ["malformed_response_not_an_object"],
+        }
+    errors = []
+    if "status" not in response:
+        status = None
+        errors.append("missing_status_field")
+    else:
+        status = response["status"]
+    if type(status) is not str:
+        errors.append("non_string_status")
+    elif status not in RECOGNIZED_SOLVER_STATUSES:
+        errors.append(f"unrecognized_status:{status}")
+    if response.get("error") is not None:
+        errors.append(f"query_error:{response['error']}")
+    return {
+        "status": status,
+        "reason": response.get("reason"),
+        "errors": errors,
+    }
+
+
+def classify_statuses(negative_status, positive_status) -> tuple[str, list[str]]:
+    """Conservative two-sided classification with strict response typing."""
+    errors = []
+    for side, status in (("negative", negative_status), ("positive", positive_status)):
+        if type(status) is not str:
+            errors.append(f"{side}_non_string_status")
+        elif status not in RECOGNIZED_SOLVER_STATUSES:
+            errors.append(f"{side}_unrecognized_status:{status}")
+    if errors:
+        return "UNKNOWN", errors
+    if negative_status == "unsat" and positive_status == "unsat":
+        return "UNKNOWN", ["inconsistent_double_unsat"]
+    if negative_status == "unsat":
+        return "TRUE", []
+    if positive_status == "unsat":
+        return "FALSE", []
+    return "UNKNOWN", []
+
+
+def decide_translation(expression, timeout_ms: int = 0, checker=None) -> dict:
+    checker = check_raw if checker is None else checker
+    negative = normalize_backend_response(
+        invoke_checker(checker, z3.Not(expression), timeout_ms)
+    )
+    # Always execute and record the positive query, even after negative UNSAT.
+    positive = normalize_backend_response(invoke_checker(checker, expression, timeout_ms))
+    classified_status, classification_errors = classify_statuses(
+        negative["status"], positive["status"]
+    )
+    response_errors = negative["errors"] + positive["errors"]
+    # A syntactically valid "unsat" inside a malformed/error response is not
+    # allowed to override the response-boundary failure.
+    status = "UNKNOWN" if response_errors else classified_status
+    return {
+        "status": status,
+        "negative_status": negative["status"],
+        "positive_status": positive["status"],
+        "negative_reason": negative["reason"],
+        "positive_reason": positive["reason"],
+        "backend_errors": response_errors + classification_errors,
+    }
+
+
+def decide_formula(
+    sl: Iterable[int],
+    sr: Iterable[int],
+    formula: Formula | str,
+    timeout_ms: int = 0,
+    checker=None,
+) -> dict:
+    sl_normalized = normalize_rules(sl)
+    sr_normalized = normalize_rules(sr)
+    ast = parse_formula(formula) if isinstance(formula, str) else formula
+    certificate = make_certificate(sl_normalized, sr_normalized)
+    translator = Translator(certificate)
+    translated = translator.sentence(ast)
+    backend = decide_translation(translated, timeout_ms, checker)
+    return {
+        **backend,
+        "S_L": sorted(sl_normalized),
+        "S_R": sorted(sr_normalized),
+        "certificate": certificate.public_dict(),
+        "free_variables": sorted(free_variables(ast)),
+        "fresh_variable_count": translator.counter,
+        "translation_sexpr": translated.sexpr(),
+    }
+
+
+# -------------------- Independent bounded semantic evaluator --------------------
+
+
+def evaluate_term(term: Term, assignment: dict[str, int]) -> int:
+    if isinstance(term, Const):
+        return term.value
+    if isinstance(term, Var):
+        return assignment[term.name]
+    if isinstance(term, Add):
+        return evaluate_term(term.left, assignment) + evaluate_term(term.right, assignment)
+    raise TypeError(type(term))
+
+
+def bounded_semantic_value(
+    formula: Formula,
+    sl: frozenset[int],
+    sr: frozenset[int],
+    assignment: dict[str, int] | None = None,
+) -> bool:
+    """Evaluate only syntactically bounded quantifiers, directly from game semantics.
+
+    Accepted quantifiers are forall x. (x<K) -> body and
+    exists x. (x<K) & body. Thus every truth value is a finite exhaustive
+    alternating-play evaluation, not an extrapolation to unbounded quantifiers.
+    """
+    assignment = {} if assignment is None else assignment
+    if isinstance(formula, Rel):
+        left = evaluate_term(formula.left, assignment)
+        right = evaluate_term(formula.right, assignment)
+        return left == right if formula.op == "=" else left < right
+    if isinstance(formula, Outcome):
+        position = evaluate_term(formula.term, assignment)
+        return direct_outcome(sl, sr, position) == formula.name
+    if isinstance(formula, Not):
+        return not bounded_semantic_value(formula.body, sl, sr, assignment)
+    if isinstance(formula, Connective):
+        left = bounded_semantic_value(formula.left, sl, sr, assignment)
+        if formula.op == "&":
+            return left and bounded_semantic_value(formula.right, sl, sr, assignment)
+        if formula.op == "|":
+            return left or bounded_semantic_value(formula.right, sl, sr, assignment)
+        right = bounded_semantic_value(formula.right, sl, sr, assignment)
+        if formula.op == "->":
+            return (not left) or right
+        if formula.op == "<->":
+            return left == right
+        raise ValueError(formula.op)
+    if isinstance(formula, Quant):
+        body = formula.body
+        if formula.kind == "forall":
+            if not (
+                isinstance(body, Connective)
+                and body.op == "->"
+                and isinstance(body.left, Rel)
+                and body.left.op == "<"
+                and body.left.left == Var(formula.variable)
+                and isinstance(body.left.right, Const)
+            ):
+                raise ValueError("Unbounded forall in the independent finite evaluator")
+            bound = body.left.right.value
+            return all(
+                bounded_semantic_value(
+                    body.right, sl, sr, {**assignment, formula.variable: value}
+                )
+                for value in range(bound)
+            )
+        if formula.kind == "exists":
+            if not (
+                isinstance(body, Connective)
+                and body.op == "&"
+                and isinstance(body.left, Rel)
+                and body.left.op == "<"
+                and body.left.left == Var(formula.variable)
+                and isinstance(body.left.right, Const)
+            ):
+                raise ValueError("Unbounded exists in the independent finite evaluator")
+            bound = body.left.right.value
+            return any(
+                bounded_semantic_value(
+                    body.right, sl, sr, {**assignment, formula.variable: value}
+                )
+                for value in range(bound)
+            )
+    raise TypeError(type(formula))
+
+
+# --------------------------------- Self-tests ---------------------------------
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def json_hash(value) -> str:
+    encoded = json.dumps(
+        value, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def canonical_rule_subsets() -> list[frozenset[int]]:
+    universe = (1, 2, 3)
+    return [
+        frozenset(subset)
+        for size in range(4)
+        for subset in itertools.combinations(universe, size)
+    ]
+
+
+def expect_decision(
+    sl: frozenset[int],
+    sr: frozenset[int],
+    text: str,
+    expected: str,
+    tests: list[dict],
+    label: str,
+    independent_bounded: bool = False,
+) -> None:
+    ast = parse_formula(text)
+    result = decide_formula(sl, sr, ast)
+    record = {
+        "label": label,
+        "formula": text,
+        "expected": expected,
+        "status": result["status"],
+        "negative_status": result["negative_status"],
+        "positive_status": result["positive_status"],
+        "backend_errors": result["backend_errors"],
+        "fresh_variable_count": result["fresh_variable_count"],
+        "translation_sha256": hashlib.sha256(
+            result["translation_sexpr"].encode("utf-8")
+        ).hexdigest(),
+    }
+    if independent_bounded:
+        semantic = bounded_semantic_value(ast, sl, sr)
+        record["independent_semantic_value"] = semantic
+        assert result["status"] == ("TRUE" if semantic else "FALSE"), record
+        assert expected == result["status"], record
+    else:
+        assert result["status"] == expected, record
+    assert result["negative_status"] != "unknown", record
+    assert result["positive_status"] != "unknown", record
+    assert not result["backend_errors"], record
+    tests.append(record)
+
+
+def backend_response_regressions() -> list[dict]:
+    """Adversarial response-boundary tests; no solver state becomes a theorem."""
+    cases = [
+        ("negative unsat decides true", [{"status": "unsat"}, {"status": "sat"}], "TRUE", None),
+        ("positive unsat decides false", [{"status": "sat"}, {"status": "unsat"}], "FALSE", None),
+        ("negative unknown remains unknown", [{"status": "unknown"}, {"status": "sat"}], "UNKNOWN", None),
+        ("positive unknown remains unknown", [{"status": "sat"}, {"status": "unknown"}], "UNKNOWN", None),
+        ("one unknown does not block opposite unsat", [{"status": "unknown"}, {"status": "unsat"}], "FALSE", None),
+        ("timeout token is not false", [{"status": "timeout"}, {"status": "sat"}], "UNKNOWN", "unrecognized_status:timeout"),
+        ("missing status field", [{}, {}], "UNKNOWN", "missing_status_field"),
+        ("None status", [{"status": None}, {"status": "sat"}], "UNKNOWN", "non_string_status"),
+        ("list status", [{"status": []}, {"status": "sat"}], "UNKNOWN", "non_string_status"),
+        ("dict status", [{"status": {}}, {"status": "sat"}], "UNKNOWN", "non_string_status"),
+        ("bogus status", [{"status": "bogus"}, {"status": "sat"}], "UNKNOWN", "unrecognized_status:bogus"),
+        ("non-object response", ["sat", "sat"], "UNKNOWN", "malformed_response_not_an_object"),
+        ("non-object unsat cannot decide true", ["unsat", "sat"], "UNKNOWN", "malformed_response_not_an_object"),
+        (
+            "unsat with explicit error cannot decide true",
+            [{"status": "unsat", "error": "inconsistent response"}, {"status": "sat"}],
+            "UNKNOWN",
+            "query_error:inconsistent response",
+        ),
+        ("double unsat is inconsistent", [{"status": "unsat"}, {"status": "unsat"}], "UNKNOWN", "inconsistent_double_unsat"),
+        ("malformed positive blocks negative unsat", [{"status": "unsat"}, {}], "UNKNOWN", "missing_status_field"),
+        (
+            "exception remains unknown",
+            [RuntimeError("injected backend failure"), RuntimeError("injected backend failure")],
+            "UNKNOWN",
+            "query_error:RuntimeError",
+        ),
+        (
+            "exception plus opposite unsat remains unknown",
+            [RuntimeError("injected backend failure"), {"status": "unsat"}],
+            "UNKNOWN",
+            "query_error:RuntimeError",
+        ),
+    ]
+    records = []
+    for label, responses, expected, required_error in cases:
+        calls = 0
+
+        def checker(expression, timeout_ms):
+            nonlocal calls
+            del expression, timeout_ms
+            response = responses[calls]
+            calls += 1
+            if isinstance(response, Exception):
+                raise response
+            return response
+
+        result = decide_translation(z3.BoolVal(True), checker=checker)
+        assert calls == 2, (label, calls)
+        assert result["status"] == expected, (label, result)
+        if required_error is not None:
+            assert any(required_error in error for error in result["backend_errors"]), (
+                label, result
+            )
+        else:
+            assert not result["backend_errors"], (label, result)
+        records.append({
+            "label": label,
+            "expected": expected,
+            "status": result["status"],
+            "negative_status": result["negative_status"],
+            "positive_status": result["positive_status"],
+            "backend_errors": result["backend_errors"],
+            "both_queries_executed": calls == 2,
+            "result": "PASS",
+        })
+
+    def crashing_checker(expression, timeout_ms):
+        del expression, timeout_ms
+        raise RuntimeError("public API injected failure")
+
+    public_result = decide_formula(
+        [1], [1], "A_N(0)", checker=crashing_checker
+    )
+    assert public_result["status"] == "UNKNOWN"
+    assert public_result["negative_status"] == "exception"
+    assert public_result["positive_status"] == "exception"
+    assert public_result["backend_errors"]
+    records.append({
+        "label": "public decide_formula exception boundary",
+        "expected": "UNKNOWN",
+        "status": public_result["status"],
+        "negative_status": public_result["negative_status"],
+        "positive_status": public_result["positive_status"],
+        "backend_errors": public_result["backend_errors"],
+        "both_queries_executed": True,
+        "result": "PASS",
+    })
+    return records
+
+
+def run_self_tests() -> dict:
+    subsets = canonical_rule_subsets()
+    rule_pairs = list(itertools.product(subsets, repeat=2))
+    empty = frozenset()
+    extended_rule_pairs = [
+        (empty, frozenset({4})),
+        (frozenset({4}), empty),
+        (frozenset({2, 5}), frozenset({3, 4})),
+        (frozenset({4, 6}), frozenset({2, 3, 5})),
+        (frozenset({7}), frozenset({2, 4})),
+        (frozenset({1, 4}), frozenset({2, 5, 6})),
+        (frozenset({2, 3, 5}), frozenset({2, 3, 5})),
+        (frozenset({1, 2, 3, 4}), frozenset({5})),
+        (frozenset({5}), frozenset({1, 2, 3, 4})),
+        (frozenset({8}), frozenset({8})),
+        (frozenset({3, 6}), frozenset({1, 7})),
+        (frozenset({1, 7}), frozenset({3, 6})),
+    ]
+    semantic_rule_pairs = rule_pairs + extended_rule_pairs
+    certificates = []
+    semantic_comparisons = 0
+    predicate_point_checks = 0
+
+    for sl, sr in semantic_rule_pairs:
+        certificate = make_certificate(sl, sr)
+        check_certificate(certificate)
+        maximum_position = max(40, certificate.n + certificate.p + certificate.m + 16)
+        outcomes, av, bv = compute_outcomes(sl, sr, maximum_position)
+        for position in range(maximum_position + 1):
+            direct = direct_outcome(sl, sr, position)
+            assert direct == outcomes[position], (sl, sr, position, direct, outcomes[position])
+            semantic_comparisons += 1
+            for outcome in OUTCOME_NAMES:
+                represented = predicate_value(certificate, position, outcome)
+                assert represented == (direct == outcome), (
+                    sl, sr, position, outcome, represented, direct
+                )
+                predicate_point_checks += 1
+        certificates.append(certificate.public_dict())
+
+    # Valid nonminimal repetitions for S_L={1}, S_R={2}: N,R,P repeating.
+    unit = frozenset({1})
+    nonminimal_left, nonminimal_right = frozenset({1}), frozenset({2})
+    nonminimal_sequence, _, _ = compute_outcomes(nonminimal_left, nonminimal_right, 30)
+    valid_nonminimal = [
+        Certificate(
+            nonminimal_left, nonminimal_right, 2, n, p,
+            tuple(nonminimal_sequence[: n + p + 2]),
+        )
+        for n, p in ((0, 3), (1, 3), (0, 6), (2, 6))
+    ]
+    for certificate in valid_nonminimal:
+        check_certificate(certificate)
+
+    base = make_certificate(frozenset({1, 2}), frozenset({1, 3}))
+    adversarial: list[dict] = []
+
+    def rejected(label: str, certificate: Certificate) -> None:
+        try:
+            check_certificate(certificate)
+        except (CertificateError, ValueError):
+            adversarial.append({"label": label, "rejected": True})
+        else:
+            raise AssertionError(f"Forged certificate accepted: {label}")
+
+    altered = list(base.table)
+    altered[1] = "P" if altered[1] != "P" else "N"
+    rejected("altered outcome entry", replace(base, table=tuple(altered)))
+    rejected("truncated outcome table", replace(base, table=base.table[:-1]))
+    rejected("extra outcome entry", replace(base, table=base.table + (base.table[-1],)))
+    rejected("wrong repeated-window start", replace(base, n=base.n + 1))
+    rejected("wrong repeated-window period", replace(base, p=base.p + 1))
+    # Keep N+p+M unchanged so rejection must come from the window equality itself.
+    rejected(
+        "forged unequal windows with unchanged table length",
+        replace(base, n=base.n - 1, p=base.p + 1),
+    )
+    rejected("wrong M", replace(base, m=base.m + 1))
+    rejected("invalid outcome letter", replace(base, table=("X",) + base.table[1:]))
+    rejected("negative N", replace(base, n=-1))
+    rejected("zero period", replace(base, p=0))
+    rejected(
+        "empty-rule special misused for nonempty rules",
+        Certificate(base.sl, base.sr, 0, 0, 1, ("N",), "BOTH_EMPTY"),
+    )
+    empty_certificate = Certificate(empty, empty, 0, 0, 1, ("N",), "BOTH_EMPTY")
+    rejected(
+        "empty-rule special has non-N table",
+        replace(empty_certificate, table=("P",)),
+    )
+    rejected(
+        "ordinary certificate misused for empty rules",
+        Certificate(empty, empty, 0, 0, 1, ("N",)),
+    )
+    rejected("Boolean N is not an integer input", replace(base, n=True))
+    rejected("non-table certificate payload", replace(base, table=None))
+    rejected("negative M", replace(base, m=-1))
+
+    sentence_tests: list[dict] = []
+    # Ground sentences use independent direct play at arbitrary positions, including
+    # positions beyond the finite certificate table.
+    ground_sentence_count = 0
+    for sl, sr in semantic_rule_pairs:
+        certificate = make_certificate(sl, sr)
+        positions = sorted(
+            {
+                0, 1, 2, 3, 4, 7, 11,
+                certificate.n + certificate.p + certificate.m + 5,
+            }
+        )
+        for position in positions:
+            direct = direct_outcome(sl, sr, position)
+            for outcome in OUTCOME_NAMES:
+                text = f"A_{outcome}({position})"
+                expected = "TRUE" if direct == outcome else "FALSE"
+                expect_decision(
+                    sl, sr, text, expected, sentence_tests,
+                    f"ground position {position}", False,
+                )
+                ground_sentence_count += 1
+
+    # Syntactically bounded formulas are independently evaluated by direct play.
+    bounded_templates = [
+        (
+            "partition coverage",
+            "forall x. (x < 12) -> (A_L(x) | A_R(x) | A_N(x) | A_P(x))",
+        ),
+        (
+            "partition disjointness",
+            "forall x. (x < 12) -> not ((A_L(x) & A_R(x)) | (A_L(x) & A_N(x)) | "
+            "(A_L(x) & A_P(x)) | (A_R(x) & A_N(x)) | (A_R(x) & A_P(x)) | "
+            "(A_N(x) & A_P(x)))",
+        ),
+        (
+            "nested addition and quantifier shadowing",
+            "forall x. (x < 5) -> exists x. (x < 4) & A_P((x+1)+1)",
+        ),
+    ]
+    bounded_sentence_count = 0
+    for sl, sr in semantic_rule_pairs:
+        for label, text in bounded_templates:
+            semantic = bounded_semantic_value(parse_formula(text), sl, sr)
+            expect_decision(
+                sl, sr, text, "TRUE" if semantic else "FALSE", sentence_tests,
+                label, True,
+            )
+            bounded_sentence_count += 1
+
+    # Infinite periodicity sentences use the proved theorem, not a finite oracle.
+    periodic_sentence_count = 0
+    for sl, sr in semantic_rule_pairs:
+        certificate = make_certificate(sl, sr)
+        clauses = " & ".join(
+            f"(A_{outcome}(x) <-> A_{outcome}(x+{certificate.p}))"
+            for outcome in OUTCOME_NAMES
+        )
+        text = f"forall x. (x < {certificate.n}) | ({clauses})"
+        expect_decision(
+            sl, sr, text, "TRUE", sentence_tests,
+            "infinite periodicity from the certified window", False,
+        )
+        periodic_sentence_count += 1
+
+    # Degenerate-rule and symmetric-rule full sentences, using misère terminals.
+    structural_sentence_count = 0
+    for sl, sr in semantic_rule_pairs:
+        texts = []
+        if not sl and not sr:
+            texts += [
+                "forall x. A_N(x)",
+                "not exists x. A_P(x)",
+                "forall x. not (A_L(x) | A_R(x))",
+            ]
+        if not sl and sr:
+            threshold = min(sr)
+            texts += [
+                "forall x. not (A_R(x) | A_P(x))",
+                "forall x. A_N(x) | A_L(x)",
+                f"forall x. (x < {threshold}) | A_L(x)",
+            ]
+        if not sr and sl:
+            threshold = min(sl)
+            texts += [
+                "forall x. not (A_L(x) | A_P(x))",
+                "forall x. A_N(x) | A_R(x)",
+                f"forall x. (x < {threshold}) | A_R(x)",
+            ]
+        if sl == sr and sl:
+            texts += [
+                "forall x. not (A_L(x) | A_R(x))",
+                "forall x. A_N(x) <-> not A_P(x)",
+            ]
+        for text in texts:
+            expect_decision(
+                sl, sr, text, "TRUE", sentence_tests,
+                "empty/one-sided/symmetric misère structural consequence", False,
+            )
+            structural_sentence_count += 1
+
+    # Capture regression: the frozen naive form is true at inner q=1.
+    expect_decision(
+        unit, unit, "forall q. exists q. q+1 = q+q", "TRUE", sentence_tests,
+        "naive captured arithmetic form (must not be used as the translation)", False,
+    )
+    # Under misère {1},{1}, N is even and P is odd; q=0 already refutes the sentence.
+    assert direct_outcome(unit, unit, 0) == "N"
+    assert direct_outcome(unit, unit, 1) == "P"
+    expect_decision(
+        unit, unit, "forall q. A_N(q+1)", "FALSE", sentence_tests,
+        "capture regression: correct fresh-bridge translation", False,
+    )
+    expect_decision(
+        unit, unit, "forall q. (q < 5) -> A_N(q+1)", "FALSE", sentence_tests,
+        "capture regression with bounded independent semantics", True,
+    )
+    expect_decision(
+        unit, unit, "forall q. A_N(q+1) | A_P(q+1)", "TRUE", sentence_tests,
+        "capture regression control", False,
+    )
+    expect_decision(
+        unit, unit,
+        "forall q. (q < 5) -> exists q. (q < 3) & A_N(q+1)",
+        "TRUE", sentence_tests, "quantifier shadowing", True,
+    )
+    expect_decision(
+        unit, unit, "A_N(0) & A_P(1) & not A_N(1)", "TRUE", sentence_tests,
+        "Boolean ground combination", False,
+    )
+    expect_decision(
+        unit, unit, "forall q. A_P(q+q+1)", "TRUE", sentence_tests,
+        "odd positions are P under misère unit play", False,
+    )
+
+    # Arbitrary AST shapes: alternating bounded quantifiers, shadowing, relations,
+    # nested addition, every Boolean connective, and explicit universal closure.
+    directed_templates = [
+        (
+            "mixed quantifiers and compound terms",
+            "forall x. (x < 6) -> exists y. (y < 4) & "
+            "(A_N((x+y)+1) | A_P((x+y)+1) | A_L((x+y)+1) | A_R((x+y)+1))",
+        ),
+        (
+            "bounded N/P exclusivity",
+            "forall x. (x < 8) -> not (A_N(x) & A_P(x))",
+        ),
+        (
+            "nested relation arithmetic",
+            "forall x. (x < 5) -> exists y. (y < 4) & (x+y+1 = x+1+y)",
+        ),
+        (
+            "same-name bounded shadowing",
+            "forall q. (q < 4) -> exists q. (q < 3) & A_N(q)",
+        ),
+        (
+            "implication and biconditional",
+            "forall x. (x < 7) -> ((A_N(x) -> not A_P(x)) & "
+            "(A_L(x) -> not A_R(x)))",
+        ),
+        (
+            "existential conjunction at the misère terminal",
+            "exists x. (x < 8) & (A_N(x) & not A_R(x))",
+        ),
+        (
+            "universal false P pattern",
+            "forall x. (x < 6) -> A_P(x)",
+        ),
+        (
+            "ground nested Boolean and arithmetic",
+            "(A_N(0) <-> not A_P(0)) & (0 < 1+1)",
+        ),
+        (
+            "explicit closure and four-class coverage",
+            "forall x. (x < 9) -> (A_L(x) | A_R(x) | A_N(x) | A_P(x))",
+        ),
+        (
+            "nested negated implication",
+            "forall x. (x < 5) -> not ((A_N(x) | A_P(x)) -> (A_L(x) & A_R(x)))",
+        ),
+    ]
+    directed_formula_count = 0
+    directed_rule_pairs = [
+        (empty, empty),
+        (unit, unit),
+        (frozenset({1}), frozenset({1, 2})),
+        (frozenset({1, 2}), frozenset({1, 3})),
+    ] + extended_rule_pairs
+    for sl, sr in directed_rule_pairs:
+        for label, text in directed_templates:
+            ast = parse_formula(text)
+            semantic = bounded_semantic_value(ast, sl, sr)
+            expect_decision(
+                sl, sr, text, "TRUE" if semantic else "FALSE", sentence_tests,
+                label, True,
+            )
+            directed_formula_count += 1
+
+    # Definite unbounded quantifier alternation. Expectations follow from the
+    # proved partition, eventual periodicity, and degenerate-rule propositions,
+    # not from finite semantic extrapolation.
+    unbounded_alternation_count = 0
+    for sl, sr in directed_rule_pairs:
+        alternation_texts = [
+            ("forall-exists arithmetic successor", "forall x. exists y. y = x+1", "TRUE"),
+            (
+                "forall-exists four-class partition",
+                "forall x. exists y. (y = x) & "
+                "(A_L(y) | A_R(y) | A_N(y) | A_P(y))",
+                "TRUE",
+            ),
+        ]
+        if not sl and not sr:
+            alternation_texts.append(
+                ("exists-forall constant N tail", "exists x. forall y. A_N(x+y)", "TRUE")
+            )
+            alternation_texts.append(
+                ("exists-forall no constant P tail", "exists x. forall y. A_P(x+y)", "FALSE")
+            )
+        if not sl and sr:
+            alternation_texts.append(
+                ("exists-forall eventual L tail", "exists x. forall y. A_L(x+y)", "TRUE")
+            )
+        if not sr and sl:
+            alternation_texts.append(
+                ("exists-forall eventual R tail", "exists x. forall y. A_R(x+y)", "TRUE")
+            )
+        if sl == unit and sr == unit:
+            alternation_texts += [
+                ("forall-exists even N representative", "forall x. exists y. A_N(x+y)", "TRUE"),
+                ("exists-forall no constant N tail", "exists x. forall y. A_N(x+y)", "FALSE"),
+            ]
+        for label, text, expected in alternation_texts:
+            expect_decision(
+                sl, sr, text, expected, sentence_tests, label, False,
+            )
+            unbounded_alternation_count += 1
+
+    # Parser, sentence, timeout, and malformed-input discipline.
+    negative_inputs: list[dict] = []
+
+    def input_rejected(label: str, left, right, text: str) -> None:
+        try:
+            decide_formula(left, right, text)
+        except (ParseError, ValueError):
+            negative_inputs.append({"label": label, "rejected": True})
+        else:
+            raise AssertionError(f"Malformed input accepted: {label}")
+
+    input_rejected("free variable", [1], [1], "A_N(x)")
+    input_rejected("variable multiplication", [1], [1], "A_N(x*x)")
+    input_rejected("subtraction", [1], [1], "A_N(x-1)")
+    input_rejected("negative numeral", [1], [1], "A_N(-1)")
+    input_rejected("unbound parenthesis", [1], [1], "A_N((x+1)")
+    input_rejected("trailing tokens", [1], [1], "A_N(1) A_N(2)")
+    input_rejected("nonpositive rule", [0], [1], "A_N(1)")
+    input_rejected("noninteger rule", [1.5], [1], "A_N(1)")
+    input_rejected("empty formula", [1], [1], "")
+    input_rejected("Boolean rule is not an integer", [True], [1], "A_N(1)")
+    input_rejected("unknown outcome predicate", [1], [1], "A_X(1)")
+    input_rejected("quantifier missing dot", [1], [1], "forall x A_N(x)")
+    input_rejected("free variable under another binder", [1], [1], "forall x. A_N(x+y)")
+    input_rejected("free variable in arithmetic atom", [1], [1], "x = 0")
+
+    backend_regressions = backend_response_regressions()
+
+    # Force an operational timeout. Any UNKNOWN is preserved, never relabelled.
+    timeout_probe = decide_formula(
+        [1, 2, 3, 4, 5], [2, 3, 5, 7],
+        "forall x. exists y. forall z. (A_L(x+y) & A_R(y+z)) -> A_N(x+z)",
+        timeout_ms=1,
+    )
+    assert timeout_probe["status"] in {"TRUE", "FALSE", "UNKNOWN"}
+    if timeout_probe["status"] == "UNKNOWN":
+        assert timeout_probe["backend_errors"] or "unknown" in {
+            timeout_probe["negative_status"], timeout_probe["positive_status"]
+        }
+
+    clean_records = [
+        {
+            "status": test["status"],
+            "negative_status": test["negative_status"],
+            "positive_status": test["positive_status"],
+        }
+        for test in sentence_tests
+    ]
+    assert all(record["status"] != "UNKNOWN" for record in clean_records)
+    return {
+        "schema": "MPS-R3-UNIFORM-DECIDER-ADVERSARIAL-AUDIT-1",
+        "date": "2026-12-07",
+        "implementation_sha256": sha256_file(Path(__file__).resolve()),
+        "environment": {
+            "python": platform.python_version(),
+            "z3": z3.get_version_string(),
+        },
+        "scope": {
+            "exhaustive_rule_subsets_of": [1, 2, 3],
+            "exhaustive_ordered_rule_pairs": len(rule_pairs),
+            "extended_rule_pairs": [
+                {"S_L": sorted(sl), "S_R": sorted(sr)}
+                for sl, sr in extended_rule_pairs
+            ],
+            "total_semantic_rule_pairs": len(semantic_rule_pairs),
+            "finite_tests_do_not_constitute_general_proof": True,
+            "internal_review_is_not_external_peer_review": True,
+            "prior_art_overlap_confirmed": True,
+            "paper_originality_established": False,
+            "l3_awarded_by_this_round": False,
+        },
+        "certificate_and_semantics": {
+            "certificates": certificates,
+            "certificate_checks": len(certificates),
+            "direct_semantic_position_comparisons": semantic_comparisons,
+            "predicate_point_checks": predicate_point_checks,
+            "maximum_N_plus_p": max(
+                certificate["N"] + certificate["p"] for certificate in certificates
+            ),
+            "valid_nonminimal_certificates": [
+                {"N": certificate.n, "p": certificate.p, "result": "PASS"}
+                for certificate in valid_nonminimal
+            ],
+        },
+        "forged_certificate_tests": adversarial,
+        "sentence_tests": sentence_tests,
+        "sentence_test_summary": {
+            "total": len(sentence_tests),
+            "ground": ground_sentence_count,
+            "bounded_templates": bounded_sentence_count,
+            "infinite_periodicity": periodic_sentence_count,
+            "structural": structural_sentence_count,
+            "directed_arbitrary_ast": directed_formula_count,
+            "unbounded_quantifier_alternation": unbounded_alternation_count,
+            "targeted_capture_and_boolean": (
+                len(sentence_tests) - ground_sentence_count - bounded_sentence_count
+                - periodic_sentence_count - structural_sentence_count - directed_formula_count
+                - unbounded_alternation_count
+            ),
+            "independent_bounded_total": sum(
+                "independent_semantic_value" in test for test in sentence_tests
+            ),
+            "true_results": sum(test["status"] == "TRUE" for test in sentence_tests),
+            "false_results": sum(test["status"] == "FALSE" for test in sentence_tests),
+            "all_clean_tests_definite": True,
+        },
+        "malformed_input_tests": negative_inputs,
+        "backend_response_regressions": backend_regressions,
+        "timeout_probe": {
+            key: value
+            for key, value in timeout_probe.items()
+            if key != "translation_sexpr"
+        },
+        "status_discipline": {
+            "clean_sentence_tests_all_definite": True,
+            "backend_response_regressions": len(backend_regressions),
+            "timeout_status": timeout_probe["status"],
+            "timeout_backend_errors": timeout_probe["backend_errors"],
+            "unknown_timeout_exception_and_malformed_never_rewritten_as_boolean": True,
+        },
+        "limitations": [
+            "Finite tests do not prove the general window, certificate, or translation theorems.",
+            "The direct game evaluator is an independent semantic path, not an external reviewer.",
+            "UNKNOWN includes operational unknown, timeout, malformed responses, and exceptions.",
+            "No periodicity, regularity, or standalone-paper originality is claimed.",
+        ],
+        "general_theorem_proof_substituted_by_computation": False,
+        "l3_awarded": False,
+        "overall_result": "R3_UNIFORM_DECIDER_ADVERSARIAL_PASS",
+    }
+
+
+def parse_rule_argument(text: str) -> frozenset[int]:
+    if text.strip() == "":
+        return frozenset()
+    try:
+        values = [int(piece.strip()) for piece in text.split(",")]
+    except ValueError as error:
+        raise argparse.ArgumentTypeError("Rules must be comma-separated integers") from error
+    try:
+        return normalize_rules(values)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError(str(error)) from error
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--left", type=parse_rule_argument, default=frozenset({1}))
+    parser.add_argument("--right", type=parse_rule_argument, default=frozenset({1}))
+    parser.add_argument("--formula")
+    parser.add_argument("--timeout-ms", type=int, default=0)
+    parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--output", type=Path)
+    arguments = parser.parse_args()
+    if arguments.timeout_ms < 0:
+        parser.error("--timeout-ms must be nonnegative")
+
+    if arguments.self_test:
+        report = run_self_tests()
+        rendered = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+        if arguments.output is not None:
+            arguments.output.write_text(rendered, encoding="utf-8")
+        print(json.dumps({
+            "self_test": "PASS",
+            "sentence_tests": report["sentence_test_summary"]["total"],
+            "semantic_comparisons": report["certificate_and_semantics"][
+                "direct_semantic_position_comparisons"
+            ],
+            "forged_certificates_rejected": len(report["forged_certificate_tests"]),
+            "backend_response_regressions": len(report["backend_response_regressions"]),
+            "timeout_status": report["status_discipline"]["timeout_status"],
+            "output": str(arguments.output) if arguments.output else None,
+        }, ensure_ascii=False, sort_keys=True))
+        return
+
+    if arguments.formula is None:
+        parser.error("Provide --formula or --self-test")
+    result = decide_formula(
+        arguments.left, arguments.right, arguments.formula, arguments.timeout_ms
+    )
+    print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

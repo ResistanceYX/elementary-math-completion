@@ -1,0 +1,30 @@
+L3-D-MPS_ROUND_1_FILE_MANIFEST
+created=2026-12-07
+file_count=13
+manifest_self_excluded=true
+root_sha256=081a0fdb9d420feecc581a5fa15c87eb8dfd67beaea4ff6c2dde310f6c0cf314
+canonical_record=relative_path NUL byte_count NUL sha256 LF
+canonical_record_order=relative_path UTF-8 ascending
+historical_preexisting_files_verified=113
+historical_preexisting_root_sha256=1866f20f5c6d1d68f9ffa3646bfff35d829d7c5ff26a58d2cd543f6a157b5e6c
+historical_integrity=PASS
+baseline_reproduction=BYTE_IDENTICAL_PASS
+python_cache_artifacts=NONE
+status=CANDIDATE_PROOF_PENDING
+l3_awarded=false
+round_2_started=false
+
+sha256  byte_count  relative_path
+99f6ad88d26962e6982033938119b063641db30b3d5c8bfbe3037c8c26e0edb5     19230  形式规格与候选定理·Formal Specification and Candidate Theorems.md
+0bc6fc30256e25beb211befda4fe79c295cfb567d5c9f7239b64e0ca8fc16bed     23981  第一轮文献与形式化审计·Round 1 Literature and Formalization Audit.md
+d710d84c6063e2420ee617931ec96cda12c66182fbc783c3fec9ce5b71794bc9      5055  验证·Verification/学术检索·Scholar Search/misere_games_presburger.csv
+b73e0b5221e517ec5eea5d6b4b006472b31c44490fa8d7af8733766ef3c0f362      3428  验证·Verification/学术检索·Scholar Search/misere_outcome_presburger.csv
+218880876ca365db3e9bfdb580329ac640cfd3e3400b42fa606bb193aaff30e1      5010  验证·Verification/学术检索·Scholar Search/misere_partizan_subtraction.csv
+4da056c9636bf25c5e966156365d269dcd2aab8f03802a81414343233dc0f785      4753  验证·Verification/学术检索·Scholar Search/misere_subtraction_periodicity.csv
+7cf68f0a3d9c1c770c636020c31e3018289ea3918f9cd8aa4c2f3932ae504b4e      5313  验证·Verification/学术检索·Scholar Search/normal_partizan_subtraction.csv
+f005c880fe159c0bede85e37caae5299c1dba6a8984a51a9ffab9274b53a018b      4975  验证·Verification/学术检索·Scholar Search/partizan_misere_first_order.csv
+5ff792cb77f1d25e7ad61daff7f9b9eab611ce13583debe5511de597cc589b09    584059  验证·Verification/文献全文·Literature Full Text/Liang-2026-A-Finite-Automaton-Approach.pdf
+7802bc5737574e88b486927e3c5b47eb8c5d7c666d7cd7c8adf84600ebca9ad6    130676  验证·Verification/文献全文·Literature Full Text/Liang-2026-A-Finite-Automaton-Approach.txt
+0a71d474d13c47599492f3bf6b890b2b3cef9a91b1a12d5dab6484eee275469b     26672  验证·Verification/第一轮历史文件散列基线·Round 1 Historical SHA-256.txt
+3019fdae3590c6f887e021c6189fbf314cde728c00ffacf03fc102ef8fefe85d     11025  验证·Verification/第一轮最小语义基线·Round 1 Minimal Semantic Baseline.txt
+d6b5d149a72243441b03a461d0e0d7f06698708eebc93a2ec4644209fb2fc90c     86305  验证·Verification/第一轮最小语义基线日志·Round 1 Minimal Semantic Baseline Log.json
