@@ -1,0 +1,773 @@
+{
+  "cases": 81,
+  "date": "2026-12-07",
+  "decider_sha256": "7cf5bf0dedfa6802529c519968f42c2ed261114c0059a7c6b0f45c8e09577fc1",
+  "evidence_scope": "This program audits evidence and implementation fidelity. It does not itself award scoped L3 and is not external peer review.",
+  "failures": [],
+  "group_counts": {
+    "expanded_direct_edges": {
+      "cases": 10,
+      "failed": 0,
+      "passed": 10
+    },
+    "expanded_direct_points": {
+      "cases": 35,
+      "failed": 0,
+      "passed": 35
+    },
+    "expanded_manual": {
+      "cases": 28,
+      "failed": 0,
+      "passed": 28
+    },
+    "mutation_detection": {
+      "cases": 4,
+      "failed": 0,
+      "passed": 4
+    },
+    "quantifier_stress": {
+      "cases": 3,
+      "failed": 0,
+      "passed": 3
+    },
+    "round_3_replay": {
+      "cases": 1,
+      "failed": 0,
+      "passed": 1
+    }
+  },
+  "local_L3_awarded_by_this_program": false,
+  "mutation_scope": "Mutants are injected only in memory and removed after each case; production source files are unchanged.",
+  "r3_verifier_sha256": "d2a8ae5ce0beed42c4956cb7e56a9f0dbf00282ec0c7c5671e15dc5106a8ee0c",
+  "r4_auditor_sha256": "b761a976d472755a0d148c22e92bebb8f00f65c740a3cc4d93e328cb93d3553d",
+  "records": [
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "nonconvex_C_present",
+      "reason": "",
+      "translation_sha256": "0232632792ce18a98757b482d3a755e5aaca712c1f664d2996c260a64ea38fe9"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "nonconvex_exact_values",
+      "reason": "",
+      "translation_sha256": "f77326454b101a72937376782414980b6527d7a947af67f2eee41a09b1edf695"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "nonconvex_move",
+      "reason": "",
+      "translation_sha256": "9e59def3a329c76ad394bb1822a9ebd235f2d2ea673117bc3c5fa9e6bfa72dd9"
+    },
+    {
+      "actual": "FALSE",
+      "expected": "FALSE",
+      "final_query": "unsat",
+      "group": "expanded_manual",
+      "name": "nonconvex_hole",
+      "reason": "",
+      "translation_sha256": "433d8c62b7191b7f8880140d84af5f52cdde2c1f58df8bf30384f1986696e1f8"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "nonconvex_no_move_to_hole",
+      "reason": "",
+      "translation_sha256": "65002fa4c5ca020fbfc6dc87ec3e3a7342e5a620804dd30a30d23201bf39333c"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "large_valid_coordinate",
+      "reason": "",
+      "translation_sha256": "927554c0e1bd31c09959e36a74c414c5fe50a6bbd5a4704039cc15387019b372"
+    },
+    {
+      "actual": "INVALID_NOT_SUCCESSOR_CLOSED",
+      "expected": "INVALID_NOT_SUCCESSOR_CLOSED",
+      "final_query": null,
+      "group": "expanded_manual",
+      "name": "large_coordinate_closure_violation",
+      "reason": "",
+      "translation_sha256": null
+    },
+    {
+      "actual": "INVALID_EMPTY_POSITION_SET",
+      "expected": "INVALID_EMPTY_POSITION_SET",
+      "final_query": null,
+      "group": "expanded_manual",
+      "name": "quantified_empty_C",
+      "reason": "",
+      "translation_sha256": null
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "quantified_even_rank",
+      "reason": "",
+      "translation_sha256": "ded3a44632772c3354b892ebd5e3dff20c10fdc4089c7c764eebe4a279f6e8a7"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "four_pile_exact_values",
+      "reason": "",
+      "translation_sha256": "92922c70662fdd009f17f0d2f1093ffdbca2392b941fd1ae4f9204d2260850c3"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "G_functional",
+      "reason": "",
+      "translation_sha256": "c67d0aab2ccd69392d6b69b2d07530f19ee076f3f8248a249baa697839dd6881"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "R_functional",
+      "reason": "",
+      "translation_sha256": "cd6b5f46f518508ef14e3a431f21b1daa6c262d0ae40854b40296339a7c265f4"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "G_total_on_C",
+      "reason": "",
+      "translation_sha256": "181429c991c96732ab9f7959771d5dad8484402bda72ccc8c480e85eaca03469"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "R_total_on_C",
+      "reason": "",
+      "translation_sha256": "bd39e8114d9e38dbae93cc6975ce76df5d45c51f09ccabb934cf5e142528e385"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "W_iff_exists_O_one",
+      "reason": "",
+      "translation_sha256": "84e3b06c52cde8419128e0487b77af590faad6544a00a119c94c6d841093f5ad"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "W_iff_exists_O_two",
+      "reason": "",
+      "translation_sha256": "c9905fa752c067e018ed4cb4c24101e659cc51c978428e0d2ba45f817add6a2a"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "O_characterization",
+      "reason": "",
+      "translation_sha256": "a94f6153449d2d236c0dfb36ae77c87b4be7599444560ee88d0e221e0dbd2bdf"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "rank_zero_terminal",
+      "reason": "",
+      "translation_sha256": "64eeed5e9c9cf28126d600b460306d0206a38ae0fc72f1629fb2fca0d85517cd"
+    },
+    {
+      "actual": "FALSE",
+      "expected": "FALSE",
+      "final_query": "unsat",
+      "group": "expanded_manual",
+      "name": "grundy_zero_not_rank_zero",
+      "reason": "",
+      "translation_sha256": "d272cd2404d165d9a25f62a8f0d8d2b56f4c2c7fccb83fb616e55a73aba8e61f"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "nonterminal_P_position",
+      "reason": "",
+      "translation_sha256": "d660daceb043f9b79a3e838730226ce77209cf2c2ac496e97fe7c4aa4b9416b2"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "bounded_grundy_range",
+      "reason": "",
+      "translation_sha256": "f9c9b9e441d96c352e05e1f339cbbc532e5a856b57f1111ee4cb7a350e97648e"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "two_pile_xor_range",
+      "reason": "",
+      "translation_sha256": "41479716adddf5833f283306e84ac6d1ad9fcb0ba66f2a6cbfd7609fbd5d673f"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "two_pile_xor_zero",
+      "reason": "",
+      "translation_sha256": "9be73802c9ebc8a283aeadc5f4400f3e44b49c60558803414ed4a37a68bcd571"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "two_pile_xor_one",
+      "reason": "",
+      "translation_sha256": "a0d8a42ad26cb7b8c6d7ab13710d04a9a741d965f1a111512e6bd85e7f17fcd4"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "losing_source_no_O",
+      "reason": "",
+      "translation_sha256": "9be00fe18b34fe5732fe04429d07efd0398ade76c2268678ba27bb29fe9adf4b"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "winning_source_O",
+      "reason": "",
+      "translation_sha256": "f4709c379f1850e454251d96dedf0c411ca3ba4dc5f7fcb30b958817ba28d718"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "nested_shadowing",
+      "reason": "",
+      "translation_sha256": "c42fb0bc93c389651d175148665a6ad6edac2f98164f8c8f1eae37a753395840"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_manual",
+      "name": "C_excluded_middle",
+      "reason": "",
+      "translation_sha256": "83c0ac6ed21d4839b20dd37ad013f4636d0231cc247a365a28fa348419a7b589"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "quantifier_stress",
+      "name": "fourteen_alternating_quantifiers",
+      "reason": "",
+      "translation_sha256": "311ef9a60ff64b1b6c2b54dbaaef781c7c3082dd136941dd3a1b165e15969ea0"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "quantifier_stress",
+      "name": "forty_negations",
+      "reason": "",
+      "translation_sha256": "04cbe139d765d2d2c337712907c602eeaa202b88240dbbc5396f798f76ebc9fc"
+    },
+    {
+      "actual": "FALSE",
+      "expected": "FALSE",
+      "final_query": "unsat",
+      "group": "quantifier_stress",
+      "name": "forty_one_negations",
+      "reason": "",
+      "translation_sha256": "a6c9551af06b0d62b8cc5c84df9c403d14156b1e8cbf907a8ef8def9bc089e83"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(0, 0, 0)",
+      "reason": "",
+      "translation_sha256": "747d6c51f8f4b6b66084e90e1b16b4799170c838e818d7e9fa1b47cf7a937f82"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(0, 0, 1)",
+      "reason": "",
+      "translation_sha256": "c7dc2e15a49c2b787cee2d62ab6637cebd4a66c2d9eeed810d8a863373da6cf5"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(0, 0, 2)",
+      "reason": "",
+      "translation_sha256": "a0fec0d7768e09bb7fb01a9caa99a2044ba0e5fc905f893693b6420067b71c89"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(0, 0, 3)",
+      "reason": "",
+      "translation_sha256": "7ab75c503d3f0ae7f6a0145e3d68cdfe7d8453d72558f52af61a0fc49edf7a53"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(0, 0, 4)",
+      "reason": "",
+      "translation_sha256": "e3e9e64a77fc0cc837e0482aed5891e864acb0753fcf622038bd19298f64a833"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(0, 1, 0)",
+      "reason": "",
+      "translation_sha256": "9bc1b6b02e9b58850735251d5f9b33037627823504cd123779231434f6777a20"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(0, 1, 1)",
+      "reason": "",
+      "translation_sha256": "85d41e94c7e8555bc40091c5dd8013ba36936bbbd9231f1ec30326361035ad1f"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(0, 1, 2)",
+      "reason": "",
+      "translation_sha256": "fc58f2cef737f2c9e9ef6d13fc9db4f7cba4d59db4ff85f491ae3bafcfae8aff"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(0, 1, 3)",
+      "reason": "",
+      "translation_sha256": "af0b59e655b9b40d13a6f7dda3eb3b9adb4d2678a05a5cf7abb110c0f19493d7"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(0, 2, 0)",
+      "reason": "",
+      "translation_sha256": "f09ecaf1359dd433b4fce782e56dcad1381e58b10b3dba425b843898341150fa"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(0, 2, 1)",
+      "reason": "",
+      "translation_sha256": "722a49ea873887d8da4964acf753231dc8c7170ace7c00737ffde3fcfd08d29c"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(0, 2, 2)",
+      "reason": "",
+      "translation_sha256": "1decaca599a608ab697c46871c74906ad6d5ebeea8d3ecba772bc94cd0b12f26"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(0, 3, 0)",
+      "reason": "",
+      "translation_sha256": "2fe396811dd667b8164b051ab147cdeaaacb3f7eb3d640338ffc499c53ab0b10"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(0, 3, 1)",
+      "reason": "",
+      "translation_sha256": "4356080aec508f6a74a099a84303d3873785c88d34ea56150acd95caa92645e1"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(0, 4, 0)",
+      "reason": "",
+      "translation_sha256": "289faf0b8720ce78503165c3ba9530b57220b46338bafe129886e4299777da8e"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(1, 0, 0)",
+      "reason": "",
+      "translation_sha256": "5bc4d8014459d0f02d7a155d33d8d64ee8681be9ef69744e6c5cf399c0287736"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(1, 0, 1)",
+      "reason": "",
+      "translation_sha256": "92fc27cd6c03490c04778b06f74f72a6f1c365fa3864586b678a40a7bb0216f0"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(1, 0, 2)",
+      "reason": "",
+      "translation_sha256": "0ace5d033b2e9580290fbad06b5a0cfe9c27f73029ee563631671525ef41ee23"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(1, 0, 3)",
+      "reason": "",
+      "translation_sha256": "a6c9b899cc110a07e990cbb0471dba64483d80d848bcbb25b9dda77d4ce41e2f"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(1, 1, 0)",
+      "reason": "",
+      "translation_sha256": "0d9fc4c36b04b4ad5cebe0b54aaa481b1b0e41c44dba627f714bb38d37962206"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(1, 1, 1)",
+      "reason": "",
+      "translation_sha256": "e286ed6e8c3c1dcf7509eefcd54ed6137231d0a20327616f90910a7e464f4aa5"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(1, 1, 2)",
+      "reason": "",
+      "translation_sha256": "026ed1d718b4bf07a557b1606707541a1d55bb9b2f115ec8faf1b78c5079aa97"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(1, 2, 0)",
+      "reason": "",
+      "translation_sha256": "56f952229c582be61e3c3453e841bb74ddbabb23308dd1b421045f3a29f39127"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(1, 2, 1)",
+      "reason": "",
+      "translation_sha256": "c769fd487a3f3580468f4948b7c6294f54d301389b256ab2440645d3c5aacf66"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(1, 3, 0)",
+      "reason": "",
+      "translation_sha256": "ce285a5b615f0affb45261caed000e3ce445a23c5ad73502d3df53328ff0904c"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(2, 0, 0)",
+      "reason": "",
+      "translation_sha256": "1ea7f63e5365851a41d058b0656be3e05e34668b8bd917d8776716e2d11b89c6"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(2, 0, 1)",
+      "reason": "",
+      "translation_sha256": "dce7647faf2e0bff198f6dde433f89c95d5882951cad527e5fa53574040b527d"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(2, 0, 2)",
+      "reason": "",
+      "translation_sha256": "19bb41e69bd64a1204a2e8dbeb676f3e530ba6947230f0977bd340df053730de"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(2, 1, 0)",
+      "reason": "",
+      "translation_sha256": "f9fa55e27372414794506203d18bb3b118afa166a5db4e75c603384eb95409a8"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(2, 1, 1)",
+      "reason": "",
+      "translation_sha256": "e4416d8020fcb07bd325eabae814c6e573032835057275e2a23bfa121a14dbcf"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(2, 2, 0)",
+      "reason": "",
+      "translation_sha256": "d78fe5fe471d2969adb508248c741e84d7bc10ed33585b62241db4cd0aa23ec8"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(3, 0, 0)",
+      "reason": "",
+      "translation_sha256": "8b3ea3533c8badc6dc1473039364c5ac5b2345f1403e1ac74e3c03624211e376"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(3, 0, 1)",
+      "reason": "",
+      "translation_sha256": "c5fd9b49737ed9de3f93df7d5470dd3c3276c170d1b30bd15f9bdfe16e830106"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(3, 1, 0)",
+      "reason": "",
+      "translation_sha256": "ab0030ca595c6f125d9631822d34d7d8216c31ba1ac929393ae077148bd9bd52"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_points",
+      "name": "three_pile:(4, 0, 0)",
+      "reason": "",
+      "translation_sha256": "32bae0a0ba7f79e44d559bae4fbff5720c23e01a8e622efaaed9bc87aae55378"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_edges",
+      "name": "three_pile:(0, 0, 0)",
+      "reason": "",
+      "translation_sha256": "88cb8eb9925ad57772008ca530eea3a0e4f4c4b54aed867a136d394dc7251081"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_edges",
+      "name": "three_pile:(0, 0, 1)",
+      "reason": "",
+      "translation_sha256": "0d1f69964946664e925713eea842bfbe8fe0c7b825b4713298e45d91220f6397"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_edges",
+      "name": "three_pile:(0, 0, 2)",
+      "reason": "",
+      "translation_sha256": "73d752100d6f31c256da173cb12afdd336c48a912718ace2fec1cbc8fdd3a062"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_edges",
+      "name": "three_pile:(0, 1, 0)",
+      "reason": "",
+      "translation_sha256": "db9851284a3e9d7f76b122d91d22f08be7bb0c1b8bd5851a55f744aa0edde9dc"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_edges",
+      "name": "three_pile:(0, 1, 1)",
+      "reason": "",
+      "translation_sha256": "b583339e1139b9849cad874a2c889c731f81dd64c0cca548fcffdeaab9ce8b12"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_edges",
+      "name": "three_pile:(0, 2, 0)",
+      "reason": "",
+      "translation_sha256": "6cbec370f0d238a5558a14f4b0d2c138e56fa7c94f1d64700e2c7ef722605250"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_edges",
+      "name": "three_pile:(1, 0, 0)",
+      "reason": "",
+      "translation_sha256": "76587e1d6ea58a876f80d0fe554ad3607d1bc0d8ca9c55ec518a683d87a800c4"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_edges",
+      "name": "three_pile:(1, 0, 1)",
+      "reason": "",
+      "translation_sha256": "b160e3db1576bde496146cbac329dcd1031d5ace1585892a1fe13fd7c6e083f6"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_edges",
+      "name": "three_pile:(1, 1, 0)",
+      "reason": "",
+      "translation_sha256": "82c8ded0023ed138a165f5420e4eb59513ba12d36ec5982ab061d9d820369a73"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "expanded_direct_edges",
+      "name": "three_pile:(2, 0, 0)",
+      "reason": "",
+      "translation_sha256": "c524a8dc22df426029f795b75fdf4faf9a9166b46076b69833006029b20e905f"
+    },
+    {
+      "actual": "KILLED",
+      "correct_status": "TRUE",
+      "expected": "KILLED",
+      "group": "mutation_detection",
+      "mutated_status": "FALSE",
+      "name": "E_R1_01_W_without_C"
+    },
+    {
+      "actual": "KILLED",
+      "correct_status": "TRUE",
+      "expected": "KILLED",
+      "group": "mutation_detection",
+      "mutated_status": "FALSE",
+      "name": "rank_forced_zero"
+    },
+    {
+      "actual": "KILLED",
+      "correct_status": "TRUE",
+      "expected": "KILLED",
+      "group": "mutation_detection",
+      "mutated_status": "FALSE",
+      "name": "grundy_forced_zero"
+    },
+    {
+      "actual": "KILLED",
+      "correct_status": "TRUE",
+      "expected": "KILLED",
+      "group": "mutation_detection",
+      "mutated_status": "FALSE",
+      "name": "move_without_C"
+    },
+    {
+      "actual": "BYTE_IDENTICAL",
+      "expected": "BYTE_IDENTICAL",
+      "group": "round_3_replay",
+      "name": "full_162_case_replay",
+      "original_sha256": "109573824d025eb071c1c075ba04a575172cbb467aee36c6419ca8331746c5ce",
+      "replay_sha256": "109573824d025eb071c1c075ba04a575172cbb467aee36c6419ca8331746c5ce",
+      "returncode": 0
+    }
+  ],
+  "replay_scope": "The complete Round 3 verification suite is rerun in a fresh process and compared byte-for-byte.",
+  "schema": "L3-A-CDS-R4-COMPREHENSIVE-AUDIT-v1",
+  "status": "R4_FINAL_EVIDENCE_AUDIT_PASS"
+}

@@ -1,0 +1,1507 @@
+{
+  "cases": 162,
+  "date": "2026-12-07",
+  "decider_sha256": "7cf5bf0dedfa6802529c519968f42c2ed261114c0059a7c6b0f45c8e09577fc1",
+  "failures": [],
+  "general_proof_note": "Round 2 supplies the general proof. These tests assess executable fidelity and do not replace that proof or external review.",
+  "group_counts": {
+    "certificate_independent_semantics": {
+      "cases": 15,
+      "failed": 0,
+      "passed": 15
+    },
+    "finite_edge_semantics": {
+      "cases": 41,
+      "failed": 0,
+      "passed": 41
+    },
+    "finite_point_semantics": {
+      "cases": 57,
+      "failed": 0,
+      "passed": 57
+    },
+    "manual_and_syntax": {
+      "cases": 45,
+      "failed": 0,
+      "passed": 45
+    },
+    "public_cli": {
+      "cases": 1,
+      "failed": 0,
+      "passed": 1
+    },
+    "unknown_discipline": {
+      "cases": 3,
+      "failed": 0,
+      "passed": 3
+    }
+  },
+  "local_L3_awarded": false,
+  "public_cli_calls": 1,
+  "public_decide_document_calls": 146,
+  "records": [
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "rank_identity",
+      "reason": "",
+      "translation_sha256": "96d8ecbf752e5f4894367514d4f40d6146a3615a5e70b71e3633faa6cb594bb4"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "grundy_parity",
+      "reason": "",
+      "translation_sha256": "2da14dd9ce6944748b87a21722dcdce9289ad556eacbcb3afc6205d7c4b775eb"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "win_iff_nonzero",
+      "reason": "",
+      "translation_sha256": "2f04c082b020d5fcada7409045e63e994d66dc42594b04291c168049d5205c1a"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "some_win",
+      "reason": "",
+      "translation_sha256": "bbf3c4cfcb28b29f84734d3619b920ebd341390303f043178da995be2952e698"
+    },
+    {
+      "actual": "FALSE",
+      "expected": "FALSE",
+      "final_query": "unsat",
+      "group": "manual_and_syntax",
+      "name": "not_all_win",
+      "reason": "",
+      "translation_sha256": "875fd64351370f4c2c0431136057bae152246be4e7b52f5554ffaa58fe6f7471"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "two_pile_rank",
+      "reason": "",
+      "translation_sha256": "035d4c9be696320d869aad2509c44afc0e4902b3b3494b7cdce77e4ee0b88780"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "two_pile_xor_parity",
+      "reason": "",
+      "translation_sha256": "6c0524a10f577cb893c0e19d11140d69e91eb94174866b125826791c95876236"
+    },
+    {
+      "actual": "FALSE",
+      "expected": "FALSE",
+      "final_query": "unsat",
+      "group": "manual_and_syntax",
+      "name": "no_uniform_grundy",
+      "reason": "",
+      "translation_sha256": "910b17276263569d378e415bde8ffa4b6ca18edc4d9accda93b31ee9ad9dcbee"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "each_has_grundy",
+      "reason": "",
+      "translation_sha256": "b459ecb82d91358f70e37e1b6bd4704d8bac2c0a2560b598b46f6c17b50d930f"
+    },
+    {
+      "actual": "FALSE",
+      "expected": "FALSE",
+      "final_query": "unsat",
+      "group": "manual_and_syntax",
+      "name": "mixed_quantifier_false",
+      "reason": "",
+      "translation_sha256": "cd89820ebc4ea9a1c67e8fa9495e3916006252fb36cea0e20241e483341b6b7f"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "quantifier_names_q_r",
+      "reason": "",
+      "translation_sha256": "f4887a438497245b6428c7e20e6093f07193e9a25027af983b57f31a237d2191"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "division_name_pressure",
+      "reason": "",
+      "translation_sha256": "b132516b62ac10106d323aa5a3d0bf433d6ac75282835b91c6b7feb9b286912d"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "compound_term_rank",
+      "reason": "",
+      "translation_sha256": "63ea4518bb4b8f9ea66c292d5ceb10e72657ad148fd0f7e12cd3505ae41c6ad8"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "comma_quantifiers",
+      "reason": "",
+      "translation_sha256": "035d4c9be696320d869aad2509c44afc0e4902b3b3494b7cdce77e4ee0b88780"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "shadowing_true",
+      "reason": "",
+      "translation_sha256": "32dc3d845ce8ce736ba7d426e400b0c2c9ab5019e1dac022085dfc4130ae65cb"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "compound_argument",
+      "reason": "",
+      "translation_sha256": "3051878fe09f468aa4855f1c838788e23539313d8f623ee1b893eee19e32f65f"
+    },
+    {
+      "actual": "FALSE",
+      "expected": "FALSE",
+      "final_query": "unsat",
+      "group": "manual_and_syntax",
+      "name": "impossible_grundy_target",
+      "reason": "",
+      "translation_sha256": "7ee158cb11b7bc23bef8e574ff9523d7e76fe9c7f0db6d8569435269efadd692"
+    },
+    {
+      "actual": "FALSE",
+      "expected": "FALSE",
+      "final_query": "unsat",
+      "group": "manual_and_syntax",
+      "name": "impossible_rank_target",
+      "reason": "",
+      "translation_sha256": "277f67950acfab9a83534445d971e4e77fbb81a47fb5a767ee814e3cef645029"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "move_direction_true",
+      "reason": "",
+      "translation_sha256": "64efeb555ade1ac581dd0b8a733df705835d0eb6fa5fb709eb38170af1a36a38"
+    },
+    {
+      "actual": "FALSE",
+      "expected": "FALSE",
+      "final_query": "unsat",
+      "group": "manual_and_syntax",
+      "name": "move_direction_false",
+      "reason": "",
+      "translation_sha256": "42bbf882cfec9704b56a657d8be0151a2c9c7cb71dd62ca05319f6b56bbf06e7"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "winning_move_true",
+      "reason": "",
+      "translation_sha256": "fdd8d564608dd19c84f752628077df3b83ced555091bc5fb55b01f359eeb28c3"
+    },
+    {
+      "actual": "FALSE",
+      "expected": "FALSE",
+      "final_query": "unsat",
+      "group": "manual_and_syntax",
+      "name": "winning_move_false",
+      "reason": "",
+      "translation_sha256": "b44385636eea94140b499cf3ecc292f6188034fecc61417a48cb357dfcdbac94"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "outside_W_erratum",
+      "reason": "",
+      "translation_sha256": "6cf66fd05a92bb90c09e73450a31c992a0ace51827e4de934618473bd2b59922"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "outside_G",
+      "reason": "",
+      "translation_sha256": "9ccae7f0ea5b94dbd6a3b23a8c1369b4619d90f0f04157e96bedb9f33017ee81"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "outside_R",
+      "reason": "",
+      "translation_sha256": "71c5ddaa807a7a4ec03f0a07d6fa3c294c1b0925d3534d50e01c637de138a18b"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "outside_M",
+      "reason": "",
+      "translation_sha256": "84d64829cc31e845e786535689cc49b219d9265ade74c4460315fc4bf8a92ecd"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "outside_O",
+      "reason": "",
+      "translation_sha256": "59b5ba0931d2c8bd552216196be0d1a11400e8baa551f45bdf3925b8ef9dbe11"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "W_implies_C",
+      "reason": "",
+      "translation_sha256": "5c5ab0f46c6659f18d77b336e8cc33fcacfaf9033d32a303d0953edd23cae463"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "G_implies_C",
+      "reason": "",
+      "translation_sha256": "7b52ef10c2ec28c4737d5b62852e66504ebf5e154200e6e857b1f49d9fe06c2f"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "quantified_C",
+      "reason": "",
+      "translation_sha256": "ad9e169e6bc610ab8d3d1002f1ff521f6211e152c082df3957a6f2c62050f00d"
+    },
+    {
+      "actual": "FALSE",
+      "expected": "FALSE",
+      "final_query": "unsat",
+      "group": "manual_and_syntax",
+      "name": "C_false_outside",
+      "reason": "",
+      "translation_sha256": "9780a6cab19418154c83f0c0e2bf4217a7f348d2faddd26e5e59e51236a8289d"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "natural_nonnegative",
+      "reason": "",
+      "translation_sha256": "3df15d70dec482908902cae8e3d0e11277c641b524cb3ed2b58358c6eafc6fdb"
+    },
+    {
+      "actual": "FALSE",
+      "expected": "FALSE",
+      "final_query": "unsat",
+      "group": "manual_and_syntax",
+      "name": "no_negative_witness",
+      "reason": "",
+      "translation_sha256": "17adfe33f535e78bb32f8de1864c1942073ab653d66871019f37f8f611b78793"
+    },
+    {
+      "actual": "INVALID_EMPTY_POSITION_SET",
+      "expected": "INVALID_EMPTY_POSITION_SET",
+      "final_query": null,
+      "group": "manual_and_syntax",
+      "name": "empty_C",
+      "reason": "",
+      "translation_sha256": null
+    },
+    {
+      "actual": "INVALID_NOT_SUCCESSOR_CLOSED",
+      "expected": "INVALID_NOT_SUCCESSOR_CLOSED",
+      "final_query": null,
+      "group": "manual_and_syntax",
+      "name": "not_closed_C",
+      "reason": "",
+      "translation_sha256": null
+    },
+    {
+      "actual": "INVALID_INPUT",
+      "expected": "INVALID_INPUT",
+      "final_query": null,
+      "group": "manual_and_syntax",
+      "name": "free_sentence",
+      "reason": "Object sentence is not closed: ['x0']",
+      "translation_sha256": null
+    },
+    {
+      "actual": "INVALID_INPUT",
+      "expected": "INVALID_INPUT",
+      "final_query": null,
+      "group": "manual_and_syntax",
+      "name": "variable_multiplication",
+      "reason": "Only multiplication by a numeric constant is allowed",
+      "translation_sha256": null
+    },
+    {
+      "actual": "INVALID_INPUT",
+      "expected": "INVALID_INPUT",
+      "final_query": null,
+      "group": "manual_and_syntax",
+      "name": "unknown_relation",
+      "reason": "Unknown relation P",
+      "translation_sha256": null
+    },
+    {
+      "actual": "INVALID_INPUT",
+      "expected": "INVALID_INPUT",
+      "final_query": null,
+      "group": "manual_and_syntax",
+      "name": "hidden_unknown_relation",
+      "reason": "Unknown relation P",
+      "translation_sha256": null
+    },
+    {
+      "actual": "INVALID_INPUT",
+      "expected": "INVALID_INPUT",
+      "final_query": null,
+      "group": "manual_and_syntax",
+      "name": "hidden_free_variable",
+      "reason": "Object sentence is not closed: ['x0']",
+      "translation_sha256": null
+    },
+    {
+      "actual": "INVALID_INPUT",
+      "expected": "INVALID_INPUT",
+      "final_query": null,
+      "group": "manual_and_syntax",
+      "name": "duplicate_quantifier_binding",
+      "reason": "Repeated variable in one quantifier binding list",
+      "translation_sha256": null
+    },
+    {
+      "actual": "INVALID_INPUT",
+      "expected": "INVALID_INPUT",
+      "final_query": null,
+      "group": "manual_and_syntax",
+      "name": "wrong_arity",
+      "reason": "Relation W expects 1 arguments, got 2",
+      "translation_sha256": null
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "manual_and_syntax",
+      "name": "shadowed_coordinate_inside_C",
+      "reason": "",
+      "translation_sha256": "e1d4fe935a31b3a839398df833db223af2a227620e0943fc544ef0dfc267a711"
+    },
+    {
+      "actual": "INVALID_INPUT",
+      "expected": "INVALID_INPUT",
+      "final_query": null,
+      "group": "manual_and_syntax",
+      "name": "bad_rules",
+      "reason": "Every subtraction rule must be a nonempty list of positive integers",
+      "translation_sha256": null
+    },
+    {
+      "actual": "INVALID_INPUT",
+      "expected": "INVALID_INPUT",
+      "final_query": null,
+      "group": "manual_and_syntax",
+      "name": "mixed_bad_rule",
+      "reason": "Every subtraction rule must be a nonempty list of positive integers",
+      "translation_sha256": null
+    },
+    {
+      "actual": "UNKNOWN_INPUT_NONEMPTY",
+      "expected": "UNKNOWN_INPUT_NONEMPTY",
+      "final_query": null,
+      "group": "unknown_discipline",
+      "name": "nonempty_unknown",
+      "reason": "injected_unknown",
+      "translation_sha256": null
+    },
+    {
+      "actual": "UNKNOWN_SUCCESSOR_CLOSED",
+      "expected": "UNKNOWN_SUCCESSOR_CLOSED",
+      "final_query": null,
+      "group": "unknown_discipline",
+      "name": "closure_unknown",
+      "reason": "injected_unknown",
+      "translation_sha256": null
+    },
+    {
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "final_query": "unknown",
+      "group": "unknown_discipline",
+      "name": "final_unknown",
+      "reason": "injected_unknown",
+      "translation_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+    },
+    {
+      "N": 0,
+      "actual": "PASS",
+      "comparison_points": 97,
+      "expected": "PASS",
+      "group": "certificate_independent_semantics",
+      "name": "rule_(1,)",
+      "p": 2
+    },
+    {
+      "N": 0,
+      "actual": "PASS",
+      "comparison_points": 97,
+      "expected": "PASS",
+      "group": "certificate_independent_semantics",
+      "name": "rule_(2,)",
+      "p": 4
+    },
+    {
+      "N": 0,
+      "actual": "PASS",
+      "comparison_points": 97,
+      "expected": "PASS",
+      "group": "certificate_independent_semantics",
+      "name": "rule_(1, 2)",
+      "p": 3
+    },
+    {
+      "N": 0,
+      "actual": "PASS",
+      "comparison_points": 97,
+      "expected": "PASS",
+      "group": "certificate_independent_semantics",
+      "name": "rule_(3,)",
+      "p": 6
+    },
+    {
+      "N": 0,
+      "actual": "PASS",
+      "comparison_points": 97,
+      "expected": "PASS",
+      "group": "certificate_independent_semantics",
+      "name": "rule_(1, 3)",
+      "p": 2
+    },
+    {
+      "N": 0,
+      "actual": "PASS",
+      "comparison_points": 97,
+      "expected": "PASS",
+      "group": "certificate_independent_semantics",
+      "name": "rule_(2, 3)",
+      "p": 5
+    },
+    {
+      "N": 0,
+      "actual": "PASS",
+      "comparison_points": 97,
+      "expected": "PASS",
+      "group": "certificate_independent_semantics",
+      "name": "rule_(1, 2, 3)",
+      "p": 4
+    },
+    {
+      "N": 0,
+      "actual": "PASS",
+      "comparison_points": 97,
+      "expected": "PASS",
+      "group": "certificate_independent_semantics",
+      "name": "rule_(4,)",
+      "p": 8
+    },
+    {
+      "N": 0,
+      "actual": "PASS",
+      "comparison_points": 97,
+      "expected": "PASS",
+      "group": "certificate_independent_semantics",
+      "name": "rule_(1, 4)",
+      "p": 5
+    },
+    {
+      "N": 0,
+      "actual": "PASS",
+      "comparison_points": 97,
+      "expected": "PASS",
+      "group": "certificate_independent_semantics",
+      "name": "rule_(2, 4)",
+      "p": 6
+    },
+    {
+      "N": 0,
+      "actual": "PASS",
+      "comparison_points": 97,
+      "expected": "PASS",
+      "group": "certificate_independent_semantics",
+      "name": "rule_(1, 2, 4)",
+      "p": 3
+    },
+    {
+      "N": 0,
+      "actual": "PASS",
+      "comparison_points": 97,
+      "expected": "PASS",
+      "group": "certificate_independent_semantics",
+      "name": "rule_(3, 4)",
+      "p": 7
+    },
+    {
+      "N": 0,
+      "actual": "PASS",
+      "comparison_points": 97,
+      "expected": "PASS",
+      "group": "certificate_independent_semantics",
+      "name": "rule_(1, 3, 4)",
+      "p": 7
+    },
+    {
+      "N": 0,
+      "actual": "PASS",
+      "comparison_points": 97,
+      "expected": "PASS",
+      "group": "certificate_independent_semantics",
+      "name": "rule_(2, 3, 4)",
+      "p": 6
+    },
+    {
+      "N": 0,
+      "actual": "PASS",
+      "comparison_points": 97,
+      "expected": "PASS",
+      "group": "certificate_independent_semantics",
+      "name": "rule_(1, 2, 3, 4)",
+      "p": 5
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(0, 0)",
+      "reason": "",
+      "translation_sha256": "fec90fb794bd3c00aa4ffae38a7e74aa7b9c1c23ffdc0005f9260a40bc387981"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(0, 1)",
+      "reason": "",
+      "translation_sha256": "8fd468be377a1cc0cfd694bb1420d39b21b530cc51cca17af1faca61317d2fa5"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(0, 2)",
+      "reason": "",
+      "translation_sha256": "433e144e355b253a930d13d41d76a99e0ef517b4230057416fb979679469e6f8"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(0, 3)",
+      "reason": "",
+      "translation_sha256": "55196be6bc98934c3ce7b0ab7612c4ad5bf5d6788142ecf21d36a39c8fbc5fb2"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(0, 4)",
+      "reason": "",
+      "translation_sha256": "9dd3e505bffc8c52b7fab5cc9b4d6b0692366071f02d6bf9374c3e6acbbbfc6c"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(1, 0)",
+      "reason": "",
+      "translation_sha256": "f39ad86e32d489181f8245fb0ca77e19a575794fb735cab2f7442319c739ab42"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(1, 1)",
+      "reason": "",
+      "translation_sha256": "3d7e03d57bd480790aa45694a26527cc0ef631a862051b5b59818d18af5cbb37"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(1, 2)",
+      "reason": "",
+      "translation_sha256": "d2bc57b9942617bc3e10f01aadee069f496b8b2c128132a4cdd87597082340fd"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(1, 3)",
+      "reason": "",
+      "translation_sha256": "85ed22ea6b554e5e55f8cab63716642db9f9f779ce0332be60b6811ae5ebd090"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(1, 4)",
+      "reason": "",
+      "translation_sha256": "65b391e8af1568b638d9fed1f40dbe5fce3c1aa7f233a18e2f35fe21675e5f10"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(2, 0)",
+      "reason": "",
+      "translation_sha256": "47744f4510e6fda6426a64818035ff4f66f09345afc718045d0ff2472d1cf05e"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(2, 1)",
+      "reason": "",
+      "translation_sha256": "33cdea1ae15f2fb956bc43602eb974ba1289ef5bb760ef448fe77cf7b08b8492"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(2, 2)",
+      "reason": "",
+      "translation_sha256": "275744554ffa7c54885e2a6356444b90cef7f25d88b566b0895b3ba37c8cc799"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(2, 3)",
+      "reason": "",
+      "translation_sha256": "8238a110b8d1b4a76a3807b91b24af58014d68243e66f849ca9361e4bed1baab"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(2, 4)",
+      "reason": "",
+      "translation_sha256": "6f5e8fe8c59abfab1147606b9cde1150f77b5d54a4c83f22a9e904cdd14c2d18"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(3, 0)",
+      "reason": "",
+      "translation_sha256": "871b7f4055ec02feedc0a2e5c6c40b0cf124210840f315340729ef5416d656c1"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(3, 1)",
+      "reason": "",
+      "translation_sha256": "1218243663a4bac3334fe4d84ef305d5011f2869cbc34aab39a97bb864711f0a"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(3, 2)",
+      "reason": "",
+      "translation_sha256": "602d8ab83ee861ced801860bd047d88ba729bc9681574b793256e0f16c2b6a8e"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(3, 3)",
+      "reason": "",
+      "translation_sha256": "e6e55b90dab309fcd7cc1699bc29b5b23601023d0c1259dde000ff7fe136d866"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(3, 4)",
+      "reason": "",
+      "translation_sha256": "615037c91c0531e196f4e4e237c399ac5a3ffd32c64cf30e26b3fa37523d9ab0"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(4, 0)",
+      "reason": "",
+      "translation_sha256": "84659ff1292f4fa2bad96de450fe7f5ba26759c1ae9f49b7ad5394cc279281b2"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(4, 1)",
+      "reason": "",
+      "translation_sha256": "605008fcec94e3e9ce3be3258a02deb0bcdfbe28b74612a3c6d8216145b046cd"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(4, 2)",
+      "reason": "",
+      "translation_sha256": "9c9349c8886986e5ea1152a925372c287b8bdaea6dbc68a7374636159597305f"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(4, 3)",
+      "reason": "",
+      "translation_sha256": "418deb644ef308421df5d100901d416200d8266b8343e7c2895008d49ca7e210"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "unbounded_two_pile:G_R_W:(4, 4)",
+      "reason": "",
+      "translation_sha256": "7b0df6ec6d518e4453419cb184d254da7aa8e558c9774a084b34116b7bfefbf9"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "unbounded_two_pile:M_O:(0, 0)",
+      "reason": "",
+      "translation_sha256": "df3e9e4923ad6df6772bdea0088f596fcc705e29f8d802be579bc26bcfbcb63b"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "unbounded_two_pile:M_O:(0, 1)",
+      "reason": "",
+      "translation_sha256": "42192c60ea27d310ca0c815cc2669a9339863110afa072cde68aeedf81794274"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "unbounded_two_pile:M_O:(0, 2)",
+      "reason": "",
+      "translation_sha256": "fb57dae7ba6d384297a89033c281eb4f44cb250d1257cf8ef58fc72aab9899d7"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "unbounded_two_pile:M_O:(1, 0)",
+      "reason": "",
+      "translation_sha256": "50250066c799e0ee0e9b75f0aefd303b0f5a74c206de04aa8f2b65a51305c742"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "unbounded_two_pile:M_O:(1, 1)",
+      "reason": "",
+      "translation_sha256": "865ec72dc021f63ec48e63da1c5f522a1c303e225920bdb1c5515dfe263c7942"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "unbounded_two_pile:M_O:(1, 2)",
+      "reason": "",
+      "translation_sha256": "85835e6c7bf0675b7ab30718cc9392ce369d569653830ae6c8e11d98414bc21e"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "unbounded_two_pile:M_O:(2, 0)",
+      "reason": "",
+      "translation_sha256": "fa5b5ed6380e826d195fb509d0d9dc8a11ab7e38da851df4df728fd8aaf19bbd"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "unbounded_two_pile:M_O:(2, 1)",
+      "reason": "",
+      "translation_sha256": "272e16a923e4cfaec599d08e48cfd3fe2cf2b53e1a2d5b99252a7162386dcb72"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "unbounded_two_pile:M_O:(2, 2)",
+      "reason": "",
+      "translation_sha256": "517ecc5f2f61a7aa2374eb436ecbc9a6a684df8ee98794b02f181931575c92aa"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "even_bounded_two_pile:G_R_W:(0, 0)",
+      "reason": "",
+      "translation_sha256": "fb0e7b9817bc18ca885bab76cff495c3ad9271e7abad9fa47f3e44b42053536d"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "even_bounded_two_pile:G_R_W:(0, 1)",
+      "reason": "",
+      "translation_sha256": "77ba27ea736692a795d470195512c41605f4aef23bdc0bef3f31d8e617ad96ce"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "even_bounded_two_pile:G_R_W:(0, 2)",
+      "reason": "",
+      "translation_sha256": "628dd595b67fd771d6b4b5dfc14c7380e152d9d10634464891f0472b250f6320"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "even_bounded_two_pile:G_R_W:(0, 3)",
+      "reason": "",
+      "translation_sha256": "9694a671f22d54956f86f0198a37a28f1286a561b8902d4d0d78875f4fd61a4a"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "even_bounded_two_pile:G_R_W:(0, 4)",
+      "reason": "",
+      "translation_sha256": "318bd0418188394bc103df8755d253a00fc5f443d1d7ecfc5f5e05c066ebfe04"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "even_bounded_two_pile:G_R_W:(0, 5)",
+      "reason": "",
+      "translation_sha256": "d2c470fcb59f6c9dec8812066cbf0ec42d5deb860e582f10bb60fd92e53c8ab7"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "even_bounded_two_pile:G_R_W:(2, 0)",
+      "reason": "",
+      "translation_sha256": "94b856f25e7af4530be2ffe46ee96514cf65f27121caac014855a742f2222ed2"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "even_bounded_two_pile:G_R_W:(2, 1)",
+      "reason": "",
+      "translation_sha256": "784cc67c79e66605371ae0c9866958c2e97637b821e5a9dfc54efd530586cfd6"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "even_bounded_two_pile:G_R_W:(2, 2)",
+      "reason": "",
+      "translation_sha256": "406ce545d12842e9578128232c3c46d2e09909fc9ae73899765da523551b76d8"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "even_bounded_two_pile:G_R_W:(2, 3)",
+      "reason": "",
+      "translation_sha256": "014a6e35e1d20703f0e0c15f2435044ca4c360e245295d0d04d3f6798cac724f"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "even_bounded_two_pile:G_R_W:(4, 0)",
+      "reason": "",
+      "translation_sha256": "28623d40b8c6f7e53aa87cbd4e8e4f5501018f79f2cf3d4a49153c5248a761ae"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "even_bounded_two_pile:G_R_W:(4, 1)",
+      "reason": "",
+      "translation_sha256": "628693d3414ee14d0c7247375724436e70d055ccc09ad8552047ee06c8d79c18"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "even_bounded_two_pile:M_O:(0, 0)",
+      "reason": "",
+      "translation_sha256": "b7f24673d29e70326ad4e34e94f61f0cce6b35dc9ee4330eb98bc9cfd02affa9"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "even_bounded_two_pile:M_O:(0, 1)",
+      "reason": "",
+      "translation_sha256": "ae6e875f4bedb3535a17496fcc7fe6874badc2b58152f0d5bd78d7423953ccb7"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "even_bounded_two_pile:M_O:(0, 2)",
+      "reason": "",
+      "translation_sha256": "883e8076a4732daeb677b94619826726a5c79279c08716d05fa1e7b92ca5e493"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "even_bounded_two_pile:M_O:(0, 3)",
+      "reason": "",
+      "translation_sha256": "7342842a45a3eba48cb0ed00c4dc0273c32e87f199805660f934382796dbd9ef"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "even_bounded_two_pile:M_O:(0, 4)",
+      "reason": "",
+      "translation_sha256": "df9184b30d69295e6cb8d52d6c8ab99fab3b49f5f2205898257d019ac50ce10a"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "even_bounded_two_pile:M_O:(0, 5)",
+      "reason": "",
+      "translation_sha256": "3271e0d92d6a16411f09c209d8a3175387c175b4a032d6faa05bec8e775c9624"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "even_bounded_two_pile:M_O:(2, 0)",
+      "reason": "",
+      "translation_sha256": "8bc1ed7e255e16bf86865cf1be002fc84a11434fcf76b36adb975900f27194ce"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "even_bounded_two_pile:M_O:(2, 1)",
+      "reason": "",
+      "translation_sha256": "aa5f8a8fa9a70d20ccbeaa63fc30cf3f5ffa874017377cc3e3ae6f770533b076"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "even_bounded_two_pile:M_O:(2, 2)",
+      "reason": "",
+      "translation_sha256": "b14faf934562ff39b45c7ae1d6d3d206577b2f408c08992919922ddfcd12a8a7"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "even_bounded_two_pile:M_O:(2, 3)",
+      "reason": "",
+      "translation_sha256": "76be9231d1619cd2d9ea15d7d05bb14cd80d74312b9f4e9402530032cce66c01"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "even_bounded_two_pile:M_O:(4, 0)",
+      "reason": "",
+      "translation_sha256": "7d8947c5eb1d2357f01152a6f326c2ca9ccd6230fedfe3f9d4d68de70f3f3da0"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "even_bounded_two_pile:M_O:(4, 1)",
+      "reason": "",
+      "translation_sha256": "de737f53b825c38d1a0979ce96bd9c0998b1a85392b6e9b0a13e195080bb0326"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "bounded_three_pile:G_R_W:(0, 0, 0)",
+      "reason": "",
+      "translation_sha256": "1afc0f00031b92d211b0900ce2cd0ab0934ca89969975b0d2af41a242c46db23"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "bounded_three_pile:G_R_W:(0, 0, 1)",
+      "reason": "",
+      "translation_sha256": "827341f7a8b508f81876c5de3abe74aee63a5ccfb6ee6844bcbe9836d399dfc6"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "bounded_three_pile:G_R_W:(0, 0, 2)",
+      "reason": "",
+      "translation_sha256": "5ce29d4eaaa5f6ddf3cb6a1ac1fe0382a4af6c04b84160547f8b8e9bdfbc35ad"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "bounded_three_pile:G_R_W:(0, 0, 3)",
+      "reason": "",
+      "translation_sha256": "9fef1085b23c032125dcf1cf0c16a845060d7ffdd96a5138c14e1a0d7813db13"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "bounded_three_pile:G_R_W:(0, 1, 0)",
+      "reason": "",
+      "translation_sha256": "37c69dd91540851958d617bf635077fbaa371c11ac786801fc612e61e56eda2a"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "bounded_three_pile:G_R_W:(0, 1, 1)",
+      "reason": "",
+      "translation_sha256": "948477878eaaa546433f640472f304eff9740d061c5662e90af43e9152da86cc"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "bounded_three_pile:G_R_W:(0, 1, 2)",
+      "reason": "",
+      "translation_sha256": "c9c3dca19b1c800d230d666e931174cd1a0ce44927df2efc0d4b97d926a8a29d"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "bounded_three_pile:G_R_W:(0, 2, 0)",
+      "reason": "",
+      "translation_sha256": "b847209c5786b88543530d6fbce6f08b06a6947fcf821f4236da6af15f11efdc"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "bounded_three_pile:G_R_W:(0, 2, 1)",
+      "reason": "",
+      "translation_sha256": "95c583a31ccd4b49ffa92ce0b3417a15e3f899c04c7c6d47379dec2ac5c1de40"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "bounded_three_pile:G_R_W:(0, 3, 0)",
+      "reason": "",
+      "translation_sha256": "3cdd9d0ff8bfb509a1ca740abca3b7370ad5b57f9ad285d8a9e10bda519a4d25"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "bounded_three_pile:G_R_W:(1, 0, 0)",
+      "reason": "",
+      "translation_sha256": "ab5cf57e27552392cf9e06e4dacc9d89119ff222998e026bce9162b56677f777"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "bounded_three_pile:G_R_W:(1, 0, 1)",
+      "reason": "",
+      "translation_sha256": "c84052fc884aa0e1255ffdf7352d8fa3c926c635cce8e28a68d9486b634258b5"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "bounded_three_pile:G_R_W:(1, 0, 2)",
+      "reason": "",
+      "translation_sha256": "f8db5899c30ea8e127dca6550e5a392519b06cbe170273ca04e2c006f3f8f4a8"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "bounded_three_pile:G_R_W:(1, 1, 0)",
+      "reason": "",
+      "translation_sha256": "bb47cbff0ed14268f79855367c7d33b1c09f6c13ddbb8e208703cf5cf2a8e114"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "bounded_three_pile:G_R_W:(1, 1, 1)",
+      "reason": "",
+      "translation_sha256": "f579d0b04c474ba96fc4ef4856e71340b455c1af1717b24a020c8d6820f4a3f5"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "bounded_three_pile:G_R_W:(1, 2, 0)",
+      "reason": "",
+      "translation_sha256": "b2abccd04c3d2611ac0909b754b87d92ff864c13f8d98537705282a1fa6e8eb0"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "bounded_three_pile:G_R_W:(2, 0, 0)",
+      "reason": "",
+      "translation_sha256": "2bcb727278c9803c8832467eaa16cca3012690b56fe64c7c6319b7f5a57498ac"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "bounded_three_pile:G_R_W:(2, 0, 1)",
+      "reason": "",
+      "translation_sha256": "3419ab513c9138cbfe94418b850d8bbb173d623f7624e391c06697b9e8854085"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "bounded_three_pile:G_R_W:(2, 1, 0)",
+      "reason": "",
+      "translation_sha256": "ed7024c2afc338fa1af944fff53039be666a1a176989a855112a5e1717639169"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_point_semantics",
+      "name": "bounded_three_pile:G_R_W:(3, 0, 0)",
+      "reason": "",
+      "translation_sha256": "cdcf413f2f4f23fe5d1faf6f984b53554706bd458c9d931a380b668483729f80"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "bounded_three_pile:M_O:(0, 0, 0)",
+      "reason": "",
+      "translation_sha256": "5a10478beff03c9d80b15f18ff45b928300f88da4de087256f76111afe297bd0"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "bounded_three_pile:M_O:(0, 0, 1)",
+      "reason": "",
+      "translation_sha256": "077356fc4ce872c158907fdabadb4c90ec844a1431d17c8d903d6f5391a046dc"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "bounded_three_pile:M_O:(0, 0, 2)",
+      "reason": "",
+      "translation_sha256": "8fe285dee44be6b2a515507f6da734e032d787b1048dcbe3eb0013d847d19ab0"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "bounded_three_pile:M_O:(0, 0, 3)",
+      "reason": "",
+      "translation_sha256": "8f4fbbea558db367f2e50f3c212d7f80ecd45f3dee959875988dbd9ec34afa01"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "bounded_three_pile:M_O:(0, 1, 0)",
+      "reason": "",
+      "translation_sha256": "7ce195337cd7877fe012023004570d254795fbc05cfa5bf867485fcbdc18c7e6"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "bounded_three_pile:M_O:(0, 1, 1)",
+      "reason": "",
+      "translation_sha256": "659dc15041b5e7e089525940fadce4a7b52506cd33b388ac00e63e38096135c8"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "bounded_three_pile:M_O:(0, 1, 2)",
+      "reason": "",
+      "translation_sha256": "3d2fe5ab6ec0e8c9152eb545a0afab5dee1f8d6415865925c62289a1eca2089b"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "bounded_three_pile:M_O:(0, 2, 0)",
+      "reason": "",
+      "translation_sha256": "4ca8a610dd2051b344f72899264cd0895bdf036b9c943cb7289e4e2e88e47250"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "bounded_three_pile:M_O:(0, 2, 1)",
+      "reason": "",
+      "translation_sha256": "457f095a7ec6e9f17ddd856ad43f2f2a13733864351efa15303d1376b4c91cb5"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "bounded_three_pile:M_O:(0, 3, 0)",
+      "reason": "",
+      "translation_sha256": "b59973b38173bb9af169d9e330a5c787f18cf19250b8515c2cde6ab30cb1670a"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "bounded_three_pile:M_O:(1, 0, 0)",
+      "reason": "",
+      "translation_sha256": "e9447040e4f86bbaba630f7eb5a5958890d1ea9bf7b98f2f113a90236bbdca51"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "bounded_three_pile:M_O:(1, 0, 1)",
+      "reason": "",
+      "translation_sha256": "a889bb41d169771057493e4c887b6a6241f442b80ad74d90c6d5159752f1bee8"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "bounded_three_pile:M_O:(1, 0, 2)",
+      "reason": "",
+      "translation_sha256": "a0c034d88c94a9bfaccbfd1596636c9c695fc317eb4d8beaf7576fd07cc45268"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "bounded_three_pile:M_O:(1, 1, 0)",
+      "reason": "",
+      "translation_sha256": "60900ebfad69c228cfe21ac9d4a85e17f0327312b1d8b8915db5130a80476234"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "bounded_three_pile:M_O:(1, 1, 1)",
+      "reason": "",
+      "translation_sha256": "07adf27b7bd869a0a1290e55cd068ddd7bdacbca22c0178ce9c1847bef4aeb6b"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "bounded_three_pile:M_O:(1, 2, 0)",
+      "reason": "",
+      "translation_sha256": "b073af64f5f506b150924f268eb3228cd7400538ace05eff5693a80e5ccf289a"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "bounded_three_pile:M_O:(2, 0, 0)",
+      "reason": "",
+      "translation_sha256": "219cc5dd22a844dc6deca662b10ba97c066f7522c35026e3b5600331020881c1"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "bounded_three_pile:M_O:(2, 0, 1)",
+      "reason": "",
+      "translation_sha256": "7ce256c63b8bcc2594e64668a94d7f6c45db11bb39fca99351311ac1d75513e8"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "bounded_three_pile:M_O:(2, 1, 0)",
+      "reason": "",
+      "translation_sha256": "0ea1509a7e629a59a13dcf15b27678d1ef14c968ac1cf787cf055f7d490d89e9"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "final_query": "sat",
+      "group": "finite_edge_semantics",
+      "name": "bounded_three_pile:M_O:(3, 0, 0)",
+      "reason": "",
+      "translation_sha256": "3015a78413b20dee83c7cec2eebceec75c8c28b0e2c6b84c4f942cd0f80c3e9e"
+    },
+    {
+      "actual": "TRUE",
+      "expected": "TRUE",
+      "group": "public_cli",
+      "name": "decide_entry_point",
+      "returncode": 0,
+      "translation_sha256": "96d8ecbf752e5f4894367514d4f40d6146a3615a5e70b71e3633faa6cb594bb4"
+    }
+  ],
+  "schema": "L3-A-CDS-R3-ADVERSARIAL-VERIFICATION-v1",
+  "semantic_independence": "Finite point and edge expectations come from direct mex, longest-path, win/loss and move recursions, not from the translator's XOR or rank formulas.",
+  "status": "ROUND_3_ADVERSARIAL_PASS",
+  "unknown_protocol": "UNKNOWN responses are injected by a scripted backend; this tests status discipline and is not presented as a measured timeout.",
+  "verification_sha256": "d2a8ae5ce0beed42c4956cb7e56a9f0dbf00282ec0c7c5671e15dc5106a8ee0c",
+  "z3_version": "5.5.0"
+}
