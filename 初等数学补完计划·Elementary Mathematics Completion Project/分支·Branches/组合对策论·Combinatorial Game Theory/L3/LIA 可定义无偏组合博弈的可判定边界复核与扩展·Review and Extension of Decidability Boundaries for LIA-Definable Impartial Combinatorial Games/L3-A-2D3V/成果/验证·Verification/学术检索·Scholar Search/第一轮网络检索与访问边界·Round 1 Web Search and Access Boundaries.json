@@ -1,0 +1,124 @@
+{
+  "schema": "L3-A-2D3V-R1-WEB-ACCESS-RECORD-V1",
+  "date": "2026-12-08",
+  "queries": [
+    "\"Subtraction Games in More Than One Dimension\" \"Conjecture 49\"",
+    "\"Nim-values of two-move and symmetric three-move vector subtraction games\"",
+    "multidimensional subtraction games semilinear P-positions",
+    "two dimensional vector subtraction games"
+  ],
+  "primary_sources": [
+    {
+      "work": "Subtraction Games in More Than One Dimension",
+      "authors": "Urban Larsson, Indrajit Saha, Makoto Yokoo",
+      "publication": "Theoretical Computer Science 1016 (2024), 114775",
+      "urls": [
+        "https://arxiv.org/abs/2307.12458v4",
+        "https://arxiv.org/pdf/2307.12458",
+        "https://www.sciencedirect.com/science/article/pii/S030439752400392X"
+      ],
+      "access": "FULL_PDF_OBTAINED",
+      "pages": 40,
+      "local_file": "文献·Literature/Subtraction Games in More Than One Dimension·Larsson-Saha-Yokoo·2024.pdf",
+      "bytes": 2477601,
+      "sha256": "3219ace2930759930496cdc111376ed2b5794b65b808519016fa550eedec8bbe",
+      "audited_items": [
+        "two-move P-to-P principle",
+        "row/column eventual periodicity",
+        "Definitions 41 and 43 on outcome segments and outcome segmentation",
+        "Propositions 46 and 47",
+        "Conjecture 49: If |S| = 3, there is an outcome segmentation",
+        "Problems 62 and 63"
+      ]
+    },
+    {
+      "work": "On Computational Hardness of Multidimensional Subtraction Games",
+      "authors": "Vladimir Gurvich, Mikhail Vyalyi",
+      "publication": "Algorithms 14(3), 71 (2021)",
+      "url": "https://www.mdpi.com/1999-4893/14/3/71",
+      "access": "FULL_HTML_READ",
+      "audited_items": [
+        "general FDG permits negative coordinates subject to positive coordinate sum",
+        "the hardness construction uses negative coordinates",
+        "Conjecture 1: polynomial solvability for nonnegative difference vectors",
+        "Conjecture 2: semilinearity of P-positions for nonnegative difference vectors",
+        "Conjecture 2 implies Conjecture 1"
+      ]
+    },
+    {
+      "work": "Nim-values of two-move and symmetric three-move vector subtraction games, with machine-checked proofs",
+      "author": "Shubham Hemant Chakrawar",
+      "platform_identifier": "hexagon:2611.01142v1",
+      "urls": [
+        "https://hexagonmath.org/2611.01142v1",
+        "https://hexagonmath.org/pdf/2611.01142v1",
+        "https://github.com/ChakrawarShubham/leaper-subtraction-games-lean"
+      ],
+      "access": "FULL_V1_PDF_OBTAINED",
+      "pages": 19,
+      "local_file": "文献·Literature/Nim-values of Two-Move and Symmetric Three-Move Vector Subtraction Games·Hexagon 2611.01142v1·2026.pdf",
+      "bytes": 401781,
+      "sha256": "fe5ffdf39b3fe867c81a420db48c9f795efec7ca9ee55abd73c884d269307a1b",
+      "provenance": "The landing page states that the paper was primarily AI-generated with Claude through Claude Code, and that no combinatorial-game-theory specialist had reviewed correctness or novelty.",
+      "proof_levels_reported_by_the_paper": [
+        "Lean 4 with Mathlib for Theorems 4, 6, 7, 8, 9, 10, 12, Corollary 5 and the listed single-game certificates",
+        "Z3 and external scripts, not Lean, for Theorems 15, 18, 20 and 21",
+        "a NumPy program for Proposition 17",
+        "Section 7 explicitly states that nothing in that section is proved"
+      ],
+      "project_audit_boundary": "The PDF and its statements were read in this round. The Lean repository, standalone kernel replay, SMT encodings and NumPy computations were not independently replayed here; all such claims remain attributed to the manuscript."
+    },
+    {
+      "work": "Two Dimensional Subtraction--Transfer Games",
+      "authors": "A. Danai, P. Ellis, T. A. Thanatipanonda",
+      "identifier": "arXiv:2602.14325v2",
+      "url": "https://arxiv.org/abs/2602.14325",
+      "access": "ABSTRACT_READ",
+      "scope_note": "The abstract describes subtraction-transfer moves and nim-value periodicity. Transfer moves are outside the frozen nonnegative vector-subtraction semantics, except for any separately proved lemma about ordinary two-move subtraction games."
+    },
+    {
+      "work": "On the Complexity of Recurrence Evaluation",
+      "authors": "A. Parfenov, M. Vyalyi",
+      "identifier": "arXiv:2606.01175v1",
+      "url": "https://arxiv.org/abs/2606.01175",
+      "access": "ABSTRACT_READ",
+      "scope_note": "The PP-hardness statement concerns a three-dimensional coordinate-vector recurrence with arbitrary boundary conditions. Arbitrary boundary conditions are not the standard normal-play terminal semantics of L3-A-2D3V."
+    }
+  ],
+  "access_boundaries_and_corrections": [
+    {
+      "url": "https://hexagonmath.org/papers/2611.01142.pdf",
+      "observed_result": "HTML login page, not a PDF",
+      "local_evidence": "文献·Literature/Hexagon直接PDF访问返回登录页·Access Response.html",
+      "bytes": 4334,
+      "sha256": "3c8147fbd6c0502d0497e0227a537ccb3b0b6aa72ecc9a043c2de097225e4ddd",
+      "resolution": "The older failed URL is retained as evidence, but the canonical /pdf/2611.01142v1 URL subsequently supplied a valid PDF."
+    },
+    {
+      "url": "https://hexagonmath.org/pdf/2611.01142v2",
+      "observed_result": "13-byte ASCII response: PDF not found",
+      "resolution": "Only v1 is treated as the retrieved full text. Search-index labels mentioning v2 are not used as evidence that a v2 PDF exists."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.01142",
+      "observed_result": "An unrelated paper titled A Game of Scales",
+      "resolution": "The Hexagon identifier must not be rewritten as an arXiv identifier."
+    },
+    {
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4926321",
+      "observed_result": "direct page opening rejected by the access layer",
+      "resolution": "The Scholar hit for On Pet N-Dimensional Subtraction Games is retained as a lead, not as a full-text-audited source."
+    }
+  ],
+  "scholar_exports": [
+    {
+      "file": "验证·Verification/学术检索·Scholar Search/multidimensional_semilinear.csv",
+      "sha256": "07ed6990c1d57c5f4feb4db83656e882bc74de9bed6bb6a83d30910f57791632"
+    },
+    {
+      "file": "验证·Verification/学术检索·Scholar Search/two_dimensional_vector_subtraction.csv",
+      "sha256": "3664cf3f542b8820b0d2a28a53db3b60affe00bcf5193ef843d6ad77c2bd6889"
+    }
+  ],
+  "novelty_conclusion": "No retrieved source proves a uniform effective semilinear certificate for every asymmetric two-dimensional three-move nonnegative vector subtraction game. The Hexagon manuscript substantially covers symmetric additive subfamilies and supplies a finite-window reduction, but explicitly leaves general cases open. This is a scoped literature audit, not a claim of exhaustive priority or external peer review."
+}
