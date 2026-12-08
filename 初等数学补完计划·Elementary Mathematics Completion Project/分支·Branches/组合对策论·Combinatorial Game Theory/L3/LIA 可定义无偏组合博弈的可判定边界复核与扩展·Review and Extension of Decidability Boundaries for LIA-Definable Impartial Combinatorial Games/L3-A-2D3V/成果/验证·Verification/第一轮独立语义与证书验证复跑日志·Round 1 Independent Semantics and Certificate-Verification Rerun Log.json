@@ -1,0 +1,657 @@
+{
+  "axis_xor_checks": [
+    {
+      "rule": "(0,1);(0,2);(1,0)",
+      "x_subtractions": [
+        1
+      ],
+      "xor_mismatches": 0,
+      "xor_positions_checked": 1024,
+      "y_subtractions": [
+        1,
+        2
+      ]
+    },
+    {
+      "rule": "(0,1);(0,2);(2,0)",
+      "x_subtractions": [
+        2
+      ],
+      "xor_mismatches": 0,
+      "xor_positions_checked": 1024,
+      "y_subtractions": [
+        1,
+        2
+      ]
+    },
+    {
+      "rule": "(0,1);(1,0);(2,0)",
+      "x_subtractions": [
+        1,
+        2
+      ],
+      "xor_mismatches": 0,
+      "xor_positions_checked": 1024,
+      "y_subtractions": [
+        1
+      ]
+    },
+    {
+      "rule": "(0,2);(1,0);(2,0)",
+      "x_subtractions": [
+        1,
+        2
+      ],
+      "xor_mismatches": 0,
+      "xor_positions_checked": 1024,
+      "y_subtractions": [
+        2
+      ]
+    }
+  ],
+  "completed_local_l3_count": 8,
+  "coupled_xor_counterexample": {
+    "actual_outcome": "N",
+    "component_grundy_model": "each coordinate independently uses subtraction set {1}",
+    "conclusion": "CDS-style component XOR does not extend to coupled moves",
+    "position": [
+      1,
+      1
+    ],
+    "rule": "(0,1);(1,0);(1,1)",
+    "successor_actual_outcome": "P",
+    "witness_move": [
+      1,
+      1
+    ],
+    "witness_successor": [
+      0,
+      0
+    ],
+    "xor_prediction": "P"
+  },
+  "deliberate_certificate_mutant": {
+    "candidate": "x mod 2 = y mod 2",
+    "certificate_verdict": "REJECTED_BY_GLOBAL_CONDITION_A",
+    "checks": [
+      {
+        "interpretation": "COUNTEREXAMPLE_FOUND",
+        "model": {
+          "u": 0,
+          "v": 0,
+          "x": 1,
+          "y": 1
+        },
+        "query": "A_P_TO_P_COUNTEREXAMPLE",
+        "result": "sat"
+      },
+      {
+        "interpretation": "NO_COUNTEREXAMPLE",
+        "query": "B_N_WITHOUT_P_COUNTEREXAMPLE",
+        "result": "unsat"
+      }
+    ],
+    "expected_witness_position": [
+      1,
+      1
+    ],
+    "rule": "(0,1);(1,0);(1,1)"
+  },
+  "general_semilinearity": "UNPROVED",
+  "global_axis_certificate_checks": [
+    {
+      "candidate": "G_(1,)(x) = G_(1, 2)(y)",
+      "certificate_verdict": "GLOBAL_A_AND_B_PASS",
+      "checks": [
+        {
+          "interpretation": "NO_COUNTEREXAMPLE",
+          "query": "A_P_TO_P_COUNTEREXAMPLE",
+          "result": "unsat"
+        },
+        {
+          "interpretation": "NO_COUNTEREXAMPLE",
+          "query": "B_N_WITHOUT_P_COUNTEREXAMPLE",
+          "result": "unsat"
+        }
+      ],
+      "rule": "(0,1);(0,2);(1,0)"
+    },
+    {
+      "candidate": "G_(2,)(x) = G_(1, 2)(y)",
+      "certificate_verdict": "GLOBAL_A_AND_B_PASS",
+      "checks": [
+        {
+          "interpretation": "NO_COUNTEREXAMPLE",
+          "query": "A_P_TO_P_COUNTEREXAMPLE",
+          "result": "unsat"
+        },
+        {
+          "interpretation": "NO_COUNTEREXAMPLE",
+          "query": "B_N_WITHOUT_P_COUNTEREXAMPLE",
+          "result": "unsat"
+        }
+      ],
+      "rule": "(0,1);(0,2);(2,0)"
+    },
+    {
+      "candidate": "G_(1, 2)(x) = G_(1,)(y)",
+      "certificate_verdict": "GLOBAL_A_AND_B_PASS",
+      "checks": [
+        {
+          "interpretation": "NO_COUNTEREXAMPLE",
+          "query": "A_P_TO_P_COUNTEREXAMPLE",
+          "result": "unsat"
+        },
+        {
+          "interpretation": "NO_COUNTEREXAMPLE",
+          "query": "B_N_WITHOUT_P_COUNTEREXAMPLE",
+          "result": "unsat"
+        }
+      ],
+      "rule": "(0,1);(1,0);(2,0)"
+    },
+    {
+      "candidate": "G_(1, 2)(x) = G_(2,)(y)",
+      "certificate_verdict": "GLOBAL_A_AND_B_PASS",
+      "checks": [
+        {
+          "interpretation": "NO_COUNTEREXAMPLE",
+          "query": "A_P_TO_P_COUNTEREXAMPLE",
+          "result": "unsat"
+        },
+        {
+          "interpretation": "NO_COUNTEREXAMPLE",
+          "query": "B_N_WITHOUT_P_COUNTEREXAMPLE",
+          "result": "unsat"
+        }
+      ],
+      "rule": "(0,2);(1,0);(2,0)"
+    }
+  ],
+  "local_l3_awarded": false,
+  "rectangle": {
+    "x": [
+      0,
+      31
+    ],
+    "y": [
+      0,
+      31
+    ]
+  },
+  "rules": [
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2944,
+      "outcome_sha256": "5272dde3edf852457d9328b383794cddad5089614df8b82aa7128093f6409a45",
+      "p_positions_in_rectangle": 352,
+      "rule": "(0,1);(0,2);(1,0)",
+      "winning_transitions_checked": 997
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2913,
+      "outcome_sha256": "8e14e0a34be6f17e04b78ef154dea0e9095a44a64f2295e97fc0b68307eefd8a",
+      "p_positions_in_rectangle": 352,
+      "rule": "(0,1);(0,2);(1,1)",
+      "winning_transitions_checked": 1013
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2882,
+      "outcome_sha256": "8e14e0a34be6f17e04b78ef154dea0e9095a44a64f2295e97fc0b68307eefd8a",
+      "p_positions_in_rectangle": 352,
+      "rule": "(0,1);(0,2);(1,2)",
+      "winning_transitions_checked": 982
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2912,
+      "outcome_sha256": "b5ba1904a6a6650cf764633d329032f3321f14cd1d6c0798df81208084fcfb72",
+      "p_positions_in_rectangle": 352,
+      "rule": "(0,1);(0,2);(2,0)",
+      "winning_transitions_checked": 986
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2882,
+      "outcome_sha256": "8e14e0a34be6f17e04b78ef154dea0e9095a44a64f2295e97fc0b68307eefd8a",
+      "p_positions_in_rectangle": 352,
+      "rule": "(0,1);(0,2);(2,1)",
+      "winning_transitions_checked": 1002
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2852,
+      "outcome_sha256": "8e14e0a34be6f17e04b78ef154dea0e9095a44a64f2295e97fc0b68307eefd8a",
+      "p_positions_in_rectangle": 352,
+      "rule": "(0,1);(0,2);(2,2)",
+      "winning_transitions_checked": 972
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2945,
+      "outcome_sha256": "ce9f20d5d2ff1fa220ed20afef514a1f0e2ae37824652f85d0b46b5d774a1146",
+      "p_positions_in_rectangle": 256,
+      "rule": "(0,1);(1,0);(1,1)",
+      "winning_transitions_checked": 768
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2914,
+      "outcome_sha256": "379f0a8e3d543cf80690f2e95f7df9919f1994f9e5cde986781fd27f284d273b",
+      "p_positions_in_rectangle": 512,
+      "rule": "(0,1);(1,0);(1,2)",
+      "winning_transitions_checked": 1457
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2944,
+      "outcome_sha256": "3413d7a61c98555244fe38439ffff1789e4451f5425ca2bab522cc0fd4271321",
+      "p_positions_in_rectangle": 352,
+      "rule": "(0,1);(1,0);(2,0)",
+      "winning_transitions_checked": 997
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2914,
+      "outcome_sha256": "379f0a8e3d543cf80690f2e95f7df9919f1994f9e5cde986781fd27f284d273b",
+      "p_positions_in_rectangle": 512,
+      "rule": "(0,1);(1,0);(2,1)",
+      "winning_transitions_checked": 1457
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2884,
+      "outcome_sha256": "43b4ee65f6e44d821dec758fed0abaaa5c628af6c3be447cb87ebde0fbc06925",
+      "p_positions_in_rectangle": 352,
+      "rule": "(0,1);(1,0);(2,2)",
+      "winning_transitions_checked": 992
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2883,
+      "outcome_sha256": "40e203be30300f6dba0c40686cb611331f445be926017fe10ec2eb40cd9be3ef",
+      "p_positions_in_rectangle": 327,
+      "rule": "(0,1);(1,1);(1,2)",
+      "winning_transitions_checked": 928
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2913,
+      "outcome_sha256": "2d6d74b327ed8a127454ecf36c4506dacb3c7b9b1be89a663d51d5e815e60d0f",
+      "p_positions_in_rectangle": 364,
+      "rule": "(0,1);(1,1);(2,0)",
+      "winning_transitions_checked": 1033
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2883,
+      "outcome_sha256": "a2a54f02804c403b4b4c3e4931acf90206337fb15af15f7b1e832dab6cb75a72",
+      "p_positions_in_rectangle": 512,
+      "rule": "(0,1);(1,1);(2,1)",
+      "winning_transitions_checked": 1488
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2853,
+      "outcome_sha256": "80af6a2b64966e33442fc4f5e18bbdac70196b84258c78044d737f337183ea3a",
+      "p_positions_in_rectangle": 357,
+      "rule": "(0,1);(1,1);(2,2)",
+      "winning_transitions_checked": 998
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2882,
+      "outcome_sha256": "90e469192aba918955fd6b173b06c181849627e92e1c2fe5dcc35b96fbe52c19",
+      "p_positions_in_rectangle": 399,
+      "rule": "(0,1);(1,2);(2,0)",
+      "winning_transitions_checked": 1125
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2852,
+      "outcome_sha256": "97c274805a7fee2c0a8da21ddaa135f9ba56e334f4512a861562814e7ca03919",
+      "p_positions_in_rectangle": 427,
+      "rule": "(0,1);(1,2);(2,1)",
+      "winning_transitions_checked": 1187
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2822,
+      "outcome_sha256": "2f0d9b570847f0bf07844a0bbfcf5d2ac7b92545bda0db7d4dc6e964dbe4c67d",
+      "p_positions_in_rectangle": 357,
+      "rule": "(0,1);(1,2);(2,2)",
+      "winning_transitions_checked": 982
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2882,
+      "outcome_sha256": "6cda54ecee8926099611bbadea37b3aa8ce8b5322a8d92abffa23fc2604fbaa7",
+      "p_positions_in_rectangle": 256,
+      "rule": "(0,1);(2,0);(2,1)",
+      "winning_transitions_checked": 768
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2852,
+      "outcome_sha256": "bd9e8f59c902c2361478790ca030592ecd711d528eab950a3da121c232d6ac25",
+      "p_positions_in_rectangle": 512,
+      "rule": "(0,1);(2,0);(2,2)",
+      "winning_transitions_checked": 1426
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2822,
+      "outcome_sha256": "6e285d0b4f2bb3495074cd3a96eb0364b0f98f3180ea9e9a0835cc8144128609",
+      "p_positions_in_rectangle": 304,
+      "rule": "(0,1);(2,1);(2,2)",
+      "winning_transitions_checked": 848
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2913,
+      "outcome_sha256": "3fce1ba0ff09e7956d95cfbbe198059ce4b10d7ba4e50fdf57d3ec85e18a7e4d",
+      "p_positions_in_rectangle": 364,
+      "rule": "(0,2);(1,0);(1,1)",
+      "winning_transitions_checked": 1033
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2882,
+      "outcome_sha256": "ed67737cd215667b6ac76586036d3e98c8bdcff4830419ddda29705c35512be9",
+      "p_positions_in_rectangle": 256,
+      "rule": "(0,2);(1,0);(1,2)",
+      "winning_transitions_checked": 768
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2912,
+      "outcome_sha256": "9fcafda407589bf3e36a3dadb6978e3f4c6363fc716ef06f7a3a16658e4e47f9",
+      "p_positions_in_rectangle": 352,
+      "rule": "(0,2);(1,0);(2,0)",
+      "winning_transitions_checked": 986
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2882,
+      "outcome_sha256": "5ef63c3f3e041ebc8d5e39b2e4e8c8c0532e211ee9bef6a8f7155947650e0253",
+      "p_positions_in_rectangle": 399,
+      "rule": "(0,2);(1,0);(2,1)",
+      "winning_transitions_checked": 1125
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2852,
+      "outcome_sha256": "d0ae6392362dc85626875c8363afbf2e77775645e591f9c606a25aa49abb4cf4",
+      "p_positions_in_rectangle": 512,
+      "rule": "(0,2);(1,0);(2,2)",
+      "winning_transitions_checked": 1426
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2851,
+      "outcome_sha256": "d2032e181b35786bf53dd2f0a87104d74afc89d825d9280eb8f168f259ba3e24",
+      "p_positions_in_rectangle": 370,
+      "rule": "(0,2);(1,1);(1,2)",
+      "winning_transitions_checked": 1026
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2881,
+      "outcome_sha256": "52fcab276691970243d3a57c10f32e5240d185716828f03f19d50587a92a2367",
+      "p_positions_in_rectangle": 512,
+      "rule": "(0,2);(1,1);(2,0)",
+      "winning_transitions_checked": 1440
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2851,
+      "outcome_sha256": "79d7afa4e29cabfc78a1d0e21445e22e6e13baa336f5d63dd8ef2b18fd5a7b55",
+      "p_positions_in_rectangle": 379,
+      "rule": "(0,2);(1,1);(2,1)",
+      "winning_transitions_checked": 1056
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2821,
+      "outcome_sha256": "6d53d3dc46e03ba9d23ae5f8eb74a766cbdff98b1794f7ad252eefab727c8974",
+      "p_positions_in_rectangle": 358,
+      "rule": "(0,2);(1,1);(2,2)",
+      "winning_transitions_checked": 985
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2850,
+      "outcome_sha256": "3a6bb1941eb12a9966284851a39b5a524c378199e0f9013d894fa96b4491c11c",
+      "p_positions_in_rectangle": 376,
+      "rule": "(0,2);(1,2);(2,0)",
+      "winning_transitions_checked": 1052
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2820,
+      "outcome_sha256": "5cc1b3f26905443952e2f790a71d1e7af0a4789e51cb4e7afa023441ecfafa65",
+      "p_positions_in_rectangle": 403,
+      "rule": "(0,2);(1,2);(2,1)",
+      "winning_transitions_checked": 1108
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2790,
+      "outcome_sha256": "b312744f3a9bafeb39312f767fd20bceaec00a63aba48e1d1e3bcd94b425d5ee",
+      "p_positions_in_rectangle": 512,
+      "rule": "(0,2);(1,2);(2,2)",
+      "winning_transitions_checked": 1488
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2850,
+      "outcome_sha256": "b44f51d6503b362513c60813dd005c8f9be0ee5ecfbdb5115a9e03010c03265d",
+      "p_positions_in_rectangle": 376,
+      "rule": "(0,2);(2,0);(2,1)",
+      "winning_transitions_checked": 1052
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2820,
+      "outcome_sha256": "6b9f8b501a058371900abb708d276289e6327c8a985d33beae3dd2cf28473142",
+      "p_positions_in_rectangle": 256,
+      "rule": "(0,2);(2,0);(2,2)",
+      "winning_transitions_checked": 768
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2790,
+      "outcome_sha256": "e100f2b65593cb9628cd12cad2ee1dae287c44e65bca7c8b7e1f780c7e04acdc",
+      "p_positions_in_rectangle": 384,
+      "rule": "(0,2);(2,1);(2,2)",
+      "winning_transitions_checked": 1052
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2883,
+      "outcome_sha256": "7beaffb6afaf6c5e233fd8d332dfa1187cf8f7f059d010ecf228d3c92af916e7",
+      "p_positions_in_rectangle": 512,
+      "rule": "(1,0);(1,1);(1,2)",
+      "winning_transitions_checked": 1488
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2913,
+      "outcome_sha256": "1a46d11530fa0cf1591e1991a419991ec6e5a2648864c2365cd394d717d505bd",
+      "p_positions_in_rectangle": 352,
+      "rule": "(1,0);(1,1);(2,0)",
+      "winning_transitions_checked": 1013
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2883,
+      "outcome_sha256": "a38cda1c99c2dfbc5c44307434e9cabb850cc96618688919955379e2410f409b",
+      "p_positions_in_rectangle": 327,
+      "rule": "(1,0);(1,1);(2,1)",
+      "winning_transitions_checked": 928
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2853,
+      "outcome_sha256": "a4192888d40b8b26d049f14bdd6ee7a741511f9f07c7aa0df190f7c5b43f670e",
+      "p_positions_in_rectangle": 357,
+      "rule": "(1,0);(1,1);(2,2)",
+      "winning_transitions_checked": 998
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2882,
+      "outcome_sha256": "1a46d11530fa0cf1591e1991a419991ec6e5a2648864c2365cd394d717d505bd",
+      "p_positions_in_rectangle": 352,
+      "rule": "(1,0);(1,2);(2,0)",
+      "winning_transitions_checked": 1002
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2852,
+      "outcome_sha256": "afc0f66fe7633cb1088503c20a9a4b87581c486edf922ede5e0d0daebb4c644b",
+      "p_positions_in_rectangle": 427,
+      "rule": "(1,0);(1,2);(2,1)",
+      "winning_transitions_checked": 1187
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2822,
+      "outcome_sha256": "8dae1fe98a66b5df70a6274e98a4501cbc61f29a430bbc258d36f1f1f78b8049",
+      "p_positions_in_rectangle": 304,
+      "rule": "(1,0);(1,2);(2,2)",
+      "winning_transitions_checked": 848
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2882,
+      "outcome_sha256": "1a46d11530fa0cf1591e1991a419991ec6e5a2648864c2365cd394d717d505bd",
+      "p_positions_in_rectangle": 352,
+      "rule": "(1,0);(2,0);(2,1)",
+      "winning_transitions_checked": 982
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2852,
+      "outcome_sha256": "1a46d11530fa0cf1591e1991a419991ec6e5a2648864c2365cd394d717d505bd",
+      "p_positions_in_rectangle": 352,
+      "rule": "(1,0);(2,0);(2,2)",
+      "winning_transitions_checked": 972
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2822,
+      "outcome_sha256": "d2529ed85b3de4487b32141b6fa86fdb90bfaa4d00c2ab7396d0800c761b8157",
+      "p_positions_in_rectangle": 357,
+      "rule": "(1,0);(2,1);(2,2)",
+      "winning_transitions_checked": 982
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2851,
+      "outcome_sha256": "cd00112f573b5c6b61c394026a16c7c5c9881bf3d81d9432e4e7885e49079ba5",
+      "p_positions_in_rectangle": 379,
+      "rule": "(1,1);(1,2);(2,0)",
+      "winning_transitions_checked": 1056
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2821,
+      "outcome_sha256": "2505ce85d266fa86a00e905e578f41c6fc87e8dd0e59e2993018bc1b2b9c764d",
+      "p_positions_in_rectangle": 363,
+      "rule": "(1,1);(1,2);(2,1)",
+      "winning_transitions_checked": 1001
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2791,
+      "outcome_sha256": "2505ce85d266fa86a00e905e578f41c6fc87e8dd0e59e2993018bc1b2b9c764d",
+      "p_positions_in_rectangle": 363,
+      "rule": "(1,1);(1,2);(2,2)",
+      "winning_transitions_checked": 991
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2851,
+      "outcome_sha256": "3ae0b2ef117c9f4a2ec03871e3ee96896afe96c49c6b5a729ed50092323594af",
+      "p_positions_in_rectangle": 370,
+      "rule": "(1,1);(2,0);(2,1)",
+      "winning_transitions_checked": 1026
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2821,
+      "outcome_sha256": "bf793b89dada44d48c09780dac433795099b4d5e98ca13d2e22aab5cf962f5de",
+      "p_positions_in_rectangle": 358,
+      "rule": "(1,1);(2,0);(2,2)",
+      "winning_transitions_checked": 985
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2791,
+      "outcome_sha256": "2505ce85d266fa86a00e905e578f41c6fc87e8dd0e59e2993018bc1b2b9c764d",
+      "p_positions_in_rectangle": 363,
+      "rule": "(1,1);(2,1);(2,2)",
+      "winning_transitions_checked": 991
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2820,
+      "outcome_sha256": "8332e837b4b006aa5922c306dd59729b54d1b1ae208780d63fdded5251cc0afd",
+      "p_positions_in_rectangle": 403,
+      "rule": "(1,2);(2,0);(2,1)",
+      "winning_transitions_checked": 1108
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2790,
+      "outcome_sha256": "486ff90815c7daf7f5702b75c3a4e6902057a29fbfd4939dbfddea4a1a4c34d2",
+      "p_positions_in_rectangle": 384,
+      "rule": "(1,2);(2,0);(2,2)",
+      "winning_transitions_checked": 1052
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2760,
+      "outcome_sha256": "c97414c5084917ce58337db95004f081b4ee9408525cc7a344a543464d3c0361",
+      "p_positions_in_rectangle": 390,
+      "rule": "(1,2);(2,1);(2,2)",
+      "winning_transitions_checked": 1060
+    },
+    {
+      "independent_semantics_identical": true,
+      "legal_transitions_checked": 2790,
+      "outcome_sha256": "3b1ababd3f6b52b2ca77cb94f8f0ad8283a3408f2f342fbdb0b5d3d0e0ff994b",
+      "p_positions_in_rectangle": 512,
+      "rule": "(2,0);(2,1);(2,2)",
+      "winning_transitions_checked": 1488
+    }
+  ],
+  "schema": "L3-A-2D3V-R1-SEMANTICS-CERTIFICATE-BASELINE-V1",
+  "scope_note": "Finite enumeration and four known axis certificates are not a general three-move semilinearity theorem.",
+  "semantics": {
+    "false_means": "N",
+    "implementation_A": "direct x+y-layer dynamic programming",
+    "implementation_B": "explicit finite DAG with terminal-first Kahn topological order",
+    "true_means": "P"
+  },
+  "status": "FINITE_SEMANTIC_BASELINE_PASS",
+  "summary": {
+    "cross_semantics_position_comparisons": 57344,
+    "deliberate_mutants_rejected": 1,
+    "global_axis_certificates_passed": 4,
+    "global_certificate_queries": 10,
+    "invalid_rules_rejected": 4,
+    "legal_transitions_checked": 160125,
+    "positions_checked_by_each_semantics": 57344,
+    "positions_per_rule": 1024,
+    "pure_axis_rules_xor_checked": 4,
+    "rules_enumerated": 56,
+    "small_vectors": 8,
+    "solver_unknown_count": 0,
+    "winning_transitions_checked": 59929
+  },
+  "z3_version": "5.5.0"
+}

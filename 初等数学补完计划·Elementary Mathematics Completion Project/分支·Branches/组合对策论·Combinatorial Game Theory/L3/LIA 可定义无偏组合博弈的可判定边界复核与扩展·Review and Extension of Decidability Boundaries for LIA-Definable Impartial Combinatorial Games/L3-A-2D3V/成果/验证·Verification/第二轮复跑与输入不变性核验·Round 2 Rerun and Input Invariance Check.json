@@ -1,0 +1,22 @@
+{
+  "completed_local_l3_count": 8,
+  "general_interior_semilinearity": "UNPROVED",
+  "historical_files_excluding_direction": {
+    "count": 206,
+    "root_sha256": "e64c6b54f7c5c057b33c479185c9575b2ecdfa6e91e26df73bf1630982f969ba"
+  },
+  "input_files": {
+    "every_path_size_and_sha256_identical": true,
+    "expected": 221,
+    "root_sha256": "66da1e0655a57e4c803115ad3d3e40c0c37df318f23ba5ce20dcbf1d7f5239b9"
+  },
+  "local_l3_awarded": false,
+  "python_ast_parse": "PASS",
+  "rerun": {
+    "byte_identical": true,
+    "main_log_sha256": "ec5249072849b665b42fa513b6f0a65b845ae3b004135a9b37b5a413024ec19f",
+    "rerun_log_sha256": "ec5249072849b665b42fa513b6f0a65b845ae3b004135a9b37b5a413024ec19f"
+  },
+  "schema": "L3-A-2D3V-R2-SEAL-CHECK-V1",
+  "status": "ROUND_2_SEAL_CHECK_PASS"
+}

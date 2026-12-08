@@ -1,0 +1,20 @@
+{
+  "baseline_python_ast_parse": "PASS",
+  "completed_local_l3_count": 8,
+  "general_semilinearity": "UNPROVED",
+  "historical_files": {
+    "actual": 206,
+    "every_path_size_and_sha256_identical": true,
+    "expected": 206,
+    "root_sha256": "e64c6b54f7c5c057b33c479185c9575b2ecdfa6e91e26df73bf1630982f969ba"
+  },
+  "json_records_parsed": 3,
+  "local_l3_awarded": false,
+  "rerun": {
+    "byte_identical": true,
+    "main_log_sha256": "6f911106c4c49c1bad8122ae97065ca2ee0e0d24188a300f08c782708280cc36",
+    "rerun_log_sha256": "6f911106c4c49c1bad8122ae97065ca2ee0e0d24188a300f08c782708280cc36"
+  },
+  "schema": "L3-A-2D3V-R1-SEAL-CHECK-V1",
+  "status": "ROUND_1_SEAL_CHECK_PASS"
+}

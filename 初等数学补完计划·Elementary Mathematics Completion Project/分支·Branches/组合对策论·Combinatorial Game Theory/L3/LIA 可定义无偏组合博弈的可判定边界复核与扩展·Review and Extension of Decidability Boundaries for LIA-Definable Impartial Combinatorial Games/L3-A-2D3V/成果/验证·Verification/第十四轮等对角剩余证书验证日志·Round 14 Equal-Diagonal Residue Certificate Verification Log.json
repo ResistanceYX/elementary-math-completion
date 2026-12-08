@@ -1,0 +1,1614 @@
+{
+  "completed_local_L3_count": 9,
+  "equal_diagonal_G_m_m_all_positive_m_proved": true,
+  "equal_diagonal_complete_first_order_outcome_theory_proved": true,
+  "equal_diagonal_even_sum_semilinear_certificate_proved": true,
+  "format": "L3-A-2D3V-R14-EQUAL-DIAGONAL-RESIDUE-V1",
+  "general_T1_uniform_all_three_vector_inputs_proved": false,
+  "general_even_sum_G_k_l_with_k_ne_l_proved": false,
+  "general_proof_basis": "Three successor types, finite residue arithmetic, exhaustive small-minimum and large-minimum N-position coverage, then the global A/B certificate theorem.",
+  "general_proof_lemmas": [
+    "R14_RESIDUE_ARITHMETIC",
+    "R14_A",
+    "R14_B",
+    "R14_EQUAL_DIAGONAL_P"
+  ],
+  "general_semilinearity_proved": false,
+  "mathematical_scope": "R14 proves an exact minimum-coordinate residue formula for every G(m,m) with m>=1: m=1 uses R3-O and every m>=2 uses the R0/R1 global A/B proof. Asymmetric even-sum G(k,l), arbitrary three-vector T1 and general semilinearity remain open.",
+  "mutant_count": 4,
+  "mutants": [
+    {
+      "box": [
+        48,
+        42
+      ],
+      "finite_difference_count_in_box": 731,
+      "finite_difference_witnesses": {
+        "actual_minus_certificate": [
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            14
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            8,
+            20
+          ],
+          [
+            8,
+            22
+          ],
+          [
+            8,
+            24
+          ],
+          [
+            8,
+            26
+          ],
+          [
+            8,
+            28
+          ],
+          [
+            8,
+            30
+          ],
+          [
+            8,
+            32
+          ],
+          [
+            8,
+            34
+          ],
+          [
+            8,
+            36
+          ],
+          [
+            8,
+            38
+          ],
+          [
+            8,
+            40
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            13
+          ]
+        ],
+        "certificate_minus_actual": [
+          [
+            11,
+            11
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            11,
+            17
+          ],
+          [
+            11,
+            19
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            11,
+            23
+          ],
+          [
+            11,
+            25
+          ],
+          [
+            11,
+            27
+          ],
+          [
+            11,
+            29
+          ],
+          [
+            11,
+            31
+          ],
+          [
+            11,
+            33
+          ],
+          [
+            11,
+            35
+          ],
+          [
+            11,
+            37
+          ],
+          [
+            11,
+            39
+          ],
+          [
+            11,
+            41
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            12,
+            18
+          ]
+        ]
+      },
+      "name": "wrong_residue_modulus",
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "model": {
+            "x": 9,
+            "y": 13
+          },
+          "status": "sat"
+        }
+      },
+      "rejected_by_at_least_one_global_counterexample": true,
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "box": [
+        58,
+        50
+      ],
+      "finite_difference_count_in_box": 155,
+      "finite_difference_witnesses": {
+        "actual_minus_certificate": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            14
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            2,
+            18
+          ],
+          [
+            2,
+            20
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            28
+          ],
+          [
+            2,
+            30
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            2,
+            34
+          ],
+          [
+            2,
+            36
+          ],
+          [
+            2,
+            38
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "certificate_minus_actual": []
+      },
+      "name": "missing_even_difference_residue",
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "model": {
+            "x": 26,
+            "y": 2
+          },
+          "status": "sat"
+        }
+      },
+      "rejected_by_at_least_one_global_counterexample": true,
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "box": [
+        58,
+        50
+      ],
+      "finite_difference_count_in_box": 145,
+      "finite_difference_witnesses": {
+        "actual_minus_certificate": [],
+        "certificate_minus_actual": [
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            4,
+            14
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            4,
+            18
+          ],
+          [
+            4,
+            20
+          ],
+          [
+            4,
+            22
+          ],
+          [
+            4,
+            24
+          ],
+          [
+            4,
+            26
+          ],
+          [
+            4,
+            28
+          ],
+          [
+            4,
+            30
+          ],
+          [
+            4,
+            32
+          ],
+          [
+            4,
+            34
+          ],
+          [
+            4,
+            36
+          ],
+          [
+            4,
+            38
+          ],
+          [
+            4,
+            40
+          ],
+          [
+            4,
+            42
+          ]
+        ]
+      },
+      "name": "wrongly_extended_even_residue_interval",
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "model": {
+            "u": 290,
+            "v": 298,
+            "x": 294,
+            "y": 302
+          },
+          "status": "sat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "rejected_by_at_least_one_global_counterexample": true,
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "box": [
+        58,
+        50
+      ],
+      "finite_difference_count_in_box": 1,
+      "finite_difference_witnesses": {
+        "actual_minus_certificate": [],
+        "certificate_minus_actual": [
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      "name": "extra_P_point_with_P_successor",
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "model": {
+            "u": 0,
+            "v": 0,
+            "x": 4,
+            "y": 4
+          },
+          "status": "sat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "rejected_by_at_least_one_global_counterexample": true,
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    }
+  ],
+  "mutants_rejected": 4,
+  "new_local_L3_awarded": false,
+  "parameter_grid_sweep": {
+    "linear_set_count": 3277,
+    "m_counts": {
+      "general_m_at_least_2": 39,
+      "special_m_1": 1
+    },
+    "m_range": [
+      1,
+      40
+    ],
+    "mismatch_count": 0,
+    "parameter_values": 40,
+    "position_comparisons": 2049512,
+    "residue_arithmetic_audits": 40,
+    "scope": "Finite implementation sweep only; all-m coverage comes from the manual R14 A/B proof."
+  },
+  "round_15_started": false,
+  "solver_timeout_ms_per_query": 120000,
+  "status": "PASS",
+  "total_linear_sets": 2069,
+  "total_position_comparisons_per_representation": 2161360,
+  "true_global_query_count": 48,
+  "true_global_unsat_count": 48,
+  "true_instance_count": 24,
+  "true_instances": [
+    {
+      "L": 2,
+      "box": [
+        20,
+        20
+      ],
+      "certificate_sha256": "f0058b261e29087e15e6e0c12059ef8aa4ff0e62d87c70d5dfb83121c6f943e1",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 1,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 1,
+      "m": 1,
+      "position_comparisons_per_representation": 400,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "special_R3_O_case": true
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "L": 6,
+      "box": [
+        38,
+        34
+      ],
+      "certificate_sha256": "85c696d5c8ce67a91e30d3dd4b141b45d16028e05b58bee17945a19a2b371668",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 8,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 8,
+      "m": 2,
+      "position_comparisons_per_representation": 1292,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 2,
+        "R1_size": 2,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "L": 8,
+      "box": [
+        48,
+        42
+      ],
+      "certificate_sha256": "b2f0705452b42234aee0940d1f6d25aecca500b6b0b0112f420985d8dd405453",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 12,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 12,
+      "m": 3,
+      "position_comparisons_per_representation": 2016,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 3,
+        "R1_size": 3,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "L": 10,
+      "box": [
+        58,
+        50
+      ],
+      "certificate_sha256": "62d21b4dd63b1f3347931b5905fa469b304186168f80ed905832ddf6f84ff007",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 16,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 16,
+      "m": 4,
+      "position_comparisons_per_representation": 2900,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 4,
+        "R1_size": 4,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "L": 12,
+      "box": [
+        68,
+        58
+      ],
+      "certificate_sha256": "b424ab71c837143159e33ce066a56e6aa58a8f228c8cb3ca825701bf8944c5ad",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 20,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 20,
+      "m": 5,
+      "position_comparisons_per_representation": 3944,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 5,
+        "R1_size": 5,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "L": 14,
+      "box": [
+        78,
+        66
+      ],
+      "certificate_sha256": "c21c7024943bea86fb40d49556ff27ca576f152c8a7280207a3b71119c8df59d",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 24,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 24,
+      "m": 6,
+      "position_comparisons_per_representation": 5148,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 6,
+        "R1_size": 6,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          6,
+          6
+        ]
+      ]
+    },
+    {
+      "L": 16,
+      "box": [
+        88,
+        74
+      ],
+      "certificate_sha256": "470d6a10f0412e1f27eef9f3b6dd61c3032e9081baa37a898fab12d0104b229a",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 28,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 28,
+      "m": 7,
+      "position_comparisons_per_representation": 6512,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 7,
+        "R1_size": 7,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          7,
+          7
+        ]
+      ]
+    },
+    {
+      "L": 18,
+      "box": [
+        98,
+        82
+      ],
+      "certificate_sha256": "9d32612c830f55ca256e41b2bc90f45b8f9545e5d871a8b9adc922a6e5551e47",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 32,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 32,
+      "m": 8,
+      "position_comparisons_per_representation": 8036,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 8,
+        "R1_size": 8,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          8,
+          8
+        ]
+      ]
+    },
+    {
+      "L": 20,
+      "box": [
+        108,
+        90
+      ],
+      "certificate_sha256": "02aa4ba18dcb8ab44555922e0d89d65a16ee67d1844d74bccc9297eb18a641cf",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 36,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 36,
+      "m": 9,
+      "position_comparisons_per_representation": 9720,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 9,
+        "R1_size": 9,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          9,
+          9
+        ]
+      ]
+    },
+    {
+      "L": 22,
+      "box": [
+        118,
+        98
+      ],
+      "certificate_sha256": "525e3f4f3fa33a4b2b22bf8536cc69ea1f3a59d7bd46e598d02050973a273ceb",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 40,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 40,
+      "m": 10,
+      "position_comparisons_per_representation": 11564,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 10,
+        "R1_size": 10,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          10,
+          10
+        ]
+      ]
+    },
+    {
+      "L": 24,
+      "box": [
+        128,
+        106
+      ],
+      "certificate_sha256": "7683bfc105b862f4eaea6f949b02a5400da984a9de147b16e27a9d469095a0cb",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 44,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 44,
+      "m": 11,
+      "position_comparisons_per_representation": 13568,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 11,
+        "R1_size": 11,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          11,
+          11
+        ]
+      ]
+    },
+    {
+      "L": 26,
+      "box": [
+        138,
+        114
+      ],
+      "certificate_sha256": "9895c9e5c2a30258d32871a8bcef7081ee42247d529e4930e1587317d9edf7e0",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 48,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 48,
+      "m": 12,
+      "position_comparisons_per_representation": 15732,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 12,
+        "R1_size": 12,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          12,
+          12
+        ]
+      ]
+    },
+    {
+      "L": 28,
+      "box": [
+        148,
+        122
+      ],
+      "certificate_sha256": "d9da6d48e50137afdc2da29bb99057ab669adf3a2ab4c8473906fdcf9e1ac3f1",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 52,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 52,
+      "m": 13,
+      "position_comparisons_per_representation": 18056,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 13,
+        "R1_size": 13,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "L": 30,
+      "box": [
+        158,
+        130
+      ],
+      "certificate_sha256": "e9f88299e4529699238b10524c90942f38c7643007695e761e69ebf4b52d1e3a",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 56,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 56,
+      "m": 14,
+      "position_comparisons_per_representation": 20540,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 14,
+        "R1_size": 14,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          14,
+          14
+        ]
+      ]
+    },
+    {
+      "L": 32,
+      "box": [
+        168,
+        138
+      ],
+      "certificate_sha256": "6329d279fe6f23965b80d70bd5e5866bd94edc958d1061861507f21d52307076",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 60,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 60,
+      "m": 15,
+      "position_comparisons_per_representation": 23184,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 15,
+        "R1_size": 15,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          15,
+          15
+        ]
+      ]
+    },
+    {
+      "L": 34,
+      "box": [
+        178,
+        146
+      ],
+      "certificate_sha256": "5291e50037cc908131ef0fa64c7505c0e01fc47f81100974ecd5be7ae099d202",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 64,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 64,
+      "m": 16,
+      "position_comparisons_per_representation": 25988,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 16,
+        "R1_size": 16,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "L": 42,
+      "box": [
+        218,
+        178
+      ],
+      "certificate_sha256": "318a553d45ad0d6b61b0049b5f47a84111f3ae477bc3f794f2e660babfb47564",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 80,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 80,
+      "m": 20,
+      "position_comparisons_per_representation": 38804,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 20,
+        "R1_size": 20,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          20,
+          20
+        ]
+      ]
+    },
+    {
+      "L": 50,
+      "box": [
+        258,
+        210
+      ],
+      "certificate_sha256": "3492f76e57b454d318e130d71d418f299c53c8698333f6610453b62a57e6c18d",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 96,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 96,
+      "m": 24,
+      "position_comparisons_per_representation": 54180,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 24,
+        "R1_size": 24,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          24,
+          24
+        ]
+      ]
+    },
+    {
+      "L": 64,
+      "box": [
+        328,
+        266
+      ],
+      "certificate_sha256": "168be275e7b6edeb5af66c3d4bd0f767e5d8cd570e0cc4c58aa55036040011d5",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 124,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 124,
+      "m": 31,
+      "position_comparisons_per_representation": 87248,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 31,
+        "R1_size": 31,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          31,
+          31
+        ]
+      ]
+    },
+    {
+      "L": 66,
+      "box": [
+        338,
+        274
+      ],
+      "certificate_sha256": "6794808bd41e0fa97ea58755ee47c1b70adcf5700679a3df1c7934912719bd33",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 128,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 128,
+      "m": 32,
+      "position_comparisons_per_representation": 92612,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 32,
+        "R1_size": 32,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          32,
+          32
+        ]
+      ]
+    },
+    {
+      "L": 98,
+      "box": [
+        498,
+        402
+      ],
+      "certificate_sha256": "bfe9b898ad12c36778bbcb7de89c29ae328546432f45c85a0f1db1d399a029af",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 192,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 192,
+      "m": 48,
+      "position_comparisons_per_representation": 200196,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 48,
+        "R1_size": 48,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          48,
+          48
+        ]
+      ]
+    },
+    {
+      "L": 128,
+      "box": [
+        648,
+        522
+      ],
+      "certificate_sha256": "08182449a6fbc975d3e7590a294d9ed7cd565c8a1373e1527b8ea9ceb9e59f83",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 252,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 252,
+      "m": 63,
+      "position_comparisons_per_representation": 338256,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 63,
+        "R1_size": 63,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          63,
+          63
+        ]
+      ]
+    },
+    {
+      "L": 130,
+      "box": [
+        658,
+        530
+      ],
+      "certificate_sha256": "18211a9dbff7b76147018dae7d528d78d24a79d821dc0e9396159822908eeceb",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 256,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 256,
+      "m": 64,
+      "position_comparisons_per_representation": 348740,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 64,
+        "R1_size": 64,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          64,
+          64
+        ]
+      ]
+    },
+    {
+      "L": 202,
+      "box": [
+        1018,
+        818
+      ],
+      "certificate_sha256": "f1beb95963e3d6ce477f8ca25e005aebc3599a4ea364e1e87323f1452a12d816",
+      "coordinate_swap_invariant": true,
+      "expected_linear_set_count": 400,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "linear_set_count": 400,
+      "m": 100,
+      "position_comparisons_per_representation": 832724,
+      "queries": {
+        "A_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "residue_audit": {
+        "R0_size": 100,
+        "R1_size": 100,
+        "axis_A_disjointness": true,
+        "diagonal_A_disjointness": true,
+        "selector_partition_identity": true,
+        "special_R3_O_case": false
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          100,
+          100
+        ]
+      ]
+    }
+  ],
+  "unknown_count": 0
+}

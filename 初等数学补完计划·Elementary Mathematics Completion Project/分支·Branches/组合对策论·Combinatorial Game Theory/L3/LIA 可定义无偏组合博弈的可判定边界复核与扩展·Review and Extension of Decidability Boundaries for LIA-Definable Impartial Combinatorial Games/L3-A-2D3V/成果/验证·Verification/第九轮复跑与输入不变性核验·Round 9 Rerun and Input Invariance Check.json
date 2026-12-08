@@ -1,0 +1,19 @@
+{
+  "format": "L3-A-2D3V-R9-RERUN-AND-INPUT-INVARIANCE-V1",
+  "input_baseline": "第九轮输入文件散列基线·Round 9 Input SHA-256.txt",
+  "input_files_changed": 0,
+  "input_files_expected": 285,
+  "input_files_found": 285,
+  "input_files_missing": 0,
+  "input_hash_format": "relative_path<TAB>bytes<TAB>sha256\\n",
+  "input_problems": [],
+  "input_root_sha256_actual": "cad8bb361160b2f6c07a6f796d1b698be5173bcc5caa005aac0a01f245f19c79",
+  "input_root_sha256_expected": "cad8bb361160b2f6c07a6f796d1b698be5173bcc5caa005aac0a01f245f19c79",
+  "log_sha256": "f229cb735a2b9fa7df8be5c81d32b5c56a182c7319cde82f6da0c24a6968c077",
+  "main_log": "第九轮四耦合跨度证书验证日志·Round 9 Four-Coupling-Span Certificate Verification Log.json",
+  "rerun_byte_identical": true,
+  "rerun_log": "第九轮四耦合跨度证书验证复跑日志·Round 9 Four-Coupling-Span Certificate Verification Rerun Log.json",
+  "status": "PASS",
+  "symbolic_proof_unsat_count": 120,
+  "unknown_count": 0
+}

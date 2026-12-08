@@ -1,0 +1,2735 @@
+{
+  "all_non_equal_even_sum_G_k_l_proved": false,
+  "auxiliary_state_definitions_outside_negation": true,
+  "completed_local_L3_count": 9,
+  "format": "L3-A-2D3V-R15-TWO-TO-FOUR-SPINE-TAIL-V1",
+  "general_T1_uniform_all_three_vector_inputs_proved": false,
+  "general_even_sum_G_k_l_with_k_ne_l_proved": false,
+  "general_proof_basis": "R15 block geometry, horizontal A, consecutive-row vertical disjointness, coupled odd-offset A, exhaustive nonterminal and terminal B coverage, then the global A/B certificate theorem and the three-part linear-set splice.",
+  "general_proof_lemmas": [
+    "R15_BLOCK_GEOMETRY",
+    "R15_HORIZONTAL_A",
+    "R15_VERTICAL_A",
+    "R15_COUPLED_A",
+    "R15_B_NONTERMINAL",
+    "R15_B_TERMINAL",
+    "R15_RATIO_TWO_FOUR_P",
+    "R15_SEMILINEAR_CERTIFICATE"
+  ],
+  "general_semilinearity_proved": false,
+  "mathematical_scope": "R15 proves the exact spine-and-tail row formula for every G(2h,4h) with h>=1 and its coordinate transpose G(4h,2h), with an explicit 14h-linear-set certificate. The general asymmetric even-sum family and arbitrary three-vector T1 remain open.",
+  "mutant_count": 4,
+  "mutants": [
+    {
+      "box": [
+        44,
+        55
+      ],
+      "finite_difference_count_in_box": 396,
+      "finite_difference_witnesses": {
+        "actual_minus_certificate": [
+          [
+            7,
+            14
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            9,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            13
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            14,
+            28
+          ],
+          [
+            15,
+            14
+          ],
+          [
+            15,
+            27
+          ],
+          [
+            15,
+            29
+          ],
+          [
+            16,
+            13
+          ],
+          [
+            16,
+            26
+          ],
+          [
+            16,
+            28
+          ],
+          [
+            17,
+            14
+          ],
+          [
+            17,
+            27
+          ],
+          [
+            17,
+            29
+          ],
+          [
+            18,
+            13
+          ]
+        ],
+        "certificate_minus_actual": [
+          [
+            6,
+            12
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            13,
+            26
+          ],
+          [
+            13,
+            28
+          ],
+          [
+            14,
+            12
+          ],
+          [
+            14,
+            25
+          ],
+          [
+            14,
+            27
+          ],
+          [
+            15,
+            13
+          ],
+          [
+            15,
+            26
+          ],
+          [
+            15,
+            28
+          ],
+          [
+            16,
+            12
+          ],
+          [
+            16,
+            25
+          ],
+          [
+            16,
+            27
+          ],
+          [
+            17,
+            13
+          ]
+        ]
+      },
+      "name": "wrong_band_modulus",
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "model": {
+            "current_j": 0,
+            "current_q": 0,
+            "current_w": 6,
+            "successor_j": 0,
+            "successor_q": 0,
+            "successor_w": 0,
+            "x": 7,
+            "y": 13
+          },
+          "status": "sat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "rejected_by_at_least_one_global_counterexample": true,
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          6,
+          12
+        ]
+      ]
+    },
+    {
+      "box": [
+        34,
+        41
+      ],
+      "finite_difference_count_in_box": 4,
+      "finite_difference_witnesses": {
+        "actual_minus_certificate": [
+          [
+            0,
+            8
+          ],
+          [
+            6,
+            17
+          ],
+          [
+            10,
+            26
+          ],
+          [
+            16,
+            35
+          ]
+        ],
+        "certificate_minus_actual": []
+      },
+      "name": "missing_terminal_block_orbit",
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "model": {
+            "current_j": 0,
+            "current_q": 1,
+            "current_w": 4,
+            "successor_0_j": 0,
+            "successor_0_q": 1,
+            "successor_0_w": 3,
+            "successor_1_j": 0,
+            "successor_1_q": 1,
+            "successor_1_w": 3,
+            "successor_2_j": 0,
+            "successor_2_q": 0,
+            "successor_2_w": 0,
+            "x": 4,
+            "y": 16
+          },
+          "status": "sat"
+        }
+      },
+      "rejected_by_at_least_one_global_counterexample": true,
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          8
+        ]
+      ]
+    },
+    {
+      "box": [
+        34,
+        41
+      ],
+      "finite_difference_count_in_box": 44,
+      "finite_difference_witnesses": {
+        "actual_minus_certificate": [],
+        "certificate_minus_actual": [
+          [
+            4,
+            8
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            10,
+            8
+          ],
+          [
+            10,
+            17
+          ],
+          [
+            12,
+            8
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            14,
+            8
+          ],
+          [
+            14,
+            17
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            16,
+            8
+          ],
+          [
+            16,
+            17
+          ],
+          [
+            16,
+            26
+          ],
+          [
+            18,
+            8
+          ],
+          [
+            18,
+            17
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            20,
+            8
+          ],
+          [
+            20,
+            17
+          ],
+          [
+            20,
+            26
+          ],
+          [
+            20,
+            35
+          ]
+        ]
+      },
+      "name": "wrongly_extended_terminal_tail",
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "model": {
+            "current_j": 35,
+            "current_q": 2,
+            "current_w": 3,
+            "successor_j": 34,
+            "successor_q": 2,
+            "successor_w": 4,
+            "x": 178,
+            "y": 26
+          },
+          "status": "sat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "model": {
+            "current_j": 29,
+            "current_q": 29,
+            "current_w": 0,
+            "successor_j": 29,
+            "successor_q": 28,
+            "successor_w": 1,
+            "x": 146,
+            "y": 261
+          },
+          "status": "sat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "rejected_by_at_least_one_global_counterexample": true,
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          8
+        ]
+      ]
+    },
+    {
+      "box": [
+        24,
+        27
+      ],
+      "finite_difference_count_in_box": 1,
+      "finite_difference_witnesses": {
+        "actual_minus_certificate": [],
+        "certificate_minus_actual": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "name": "extra_P_point_with_P_successor",
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "model": {
+            "current_j": 0,
+            "current_q": 0,
+            "current_w": 1,
+            "successor_j": 0,
+            "successor_q": 0,
+            "successor_w": 0,
+            "x": 1,
+            "y": 0
+          },
+          "status": "sat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "model": {
+            "current_j": 0,
+            "current_q": 0,
+            "current_w": 0,
+            "successor_j": 0,
+            "successor_q": 0,
+            "successor_w": 1,
+            "x": 1,
+            "y": 1
+          },
+          "status": "sat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "rejected_by_at_least_one_global_counterexample": true,
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    }
+  ],
+  "mutants_rejected": 4,
+  "new_local_L3_awarded": false,
+  "orientations_per_parameter": 2,
+  "parameter_grid_sweep": {
+    "block_geometry_audits": 40,
+    "h_range": [
+      1,
+      40
+    ],
+    "linear_set_count_original_orientation": 11480,
+    "mismatch_count": 0,
+    "orientation_instances": 80,
+    "orientations_per_parameter": 2,
+    "parameter_values": 40,
+    "position_comparisons": 6748400,
+    "scope": "Finite implementation sweep only; all-h coverage comes from the manual R15 A/B proof."
+  },
+  "parameter_values": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    16,
+    24,
+    31,
+    32,
+    48,
+    63,
+    64,
+    100
+  ],
+  "representation_equivalence_query_count": 40,
+  "representation_equivalence_unsat_count": 40,
+  "round_16_started": false,
+  "solver_timeout_ms_per_query": 120000,
+  "status": "PASS",
+  "total_linear_sets": 12768,
+  "total_position_comparisons_per_representation": 6978672,
+  "true_global_query_count": 160,
+  "true_global_unsat_count": 160,
+  "true_instance_count": 40,
+  "true_instances": [
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        24,
+        27
+      ],
+      "certificate_sha256": "cbd9fdacc63ce8d4b46176eb830a242f238df57eb7e34b983d549f49073d7540",
+      "expected_linear_set_count": 14,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 1,
+      "linear_set_count": 14,
+      "orientation": "original_G_2h_4h",
+      "position_comparisons_per_representation": 648,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        27,
+        24
+      ],
+      "certificate_sha256": "35bf2e323bb76ab9c9c5b6f8e2e39125336014195e6829bd517c834b0a6ab9e1",
+      "expected_linear_set_count": 14,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 1,
+      "linear_set_count": 14,
+      "orientation": "transpose_G_4h_2h",
+      "position_comparisons_per_representation": 648,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        34,
+        41
+      ],
+      "certificate_sha256": "9e0718459e54df4efaeb2140fb9027f7c230dbf91e6ed9fae259ecd4185b1744",
+      "expected_linear_set_count": 28,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 2,
+      "linear_set_count": 28,
+      "orientation": "original_G_2h_4h",
+      "position_comparisons_per_representation": 1394,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          8
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        41,
+        34
+      ],
+      "certificate_sha256": "fa75043102142fa3828f4ce4520da40f49bca0acad7dd93916693998eeb01ec3",
+      "expected_linear_set_count": 28,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 2,
+      "linear_set_count": 28,
+      "orientation": "transpose_G_4h_2h",
+      "position_comparisons_per_representation": 1394,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          8,
+          4
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        44,
+        55
+      ],
+      "certificate_sha256": "ffd3492529b67ae48f91bfab9e91c40e9e63ef90b401aa8254d4028812615fa5",
+      "expected_linear_set_count": 42,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 3,
+      "linear_set_count": 42,
+      "orientation": "original_G_2h_4h",
+      "position_comparisons_per_representation": 2420,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          6,
+          12
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        55,
+        44
+      ],
+      "certificate_sha256": "90684423da51ff5c7a8146ecb422c4dc189d304d32c05d7901e07bcb26f39e0b",
+      "expected_linear_set_count": 42,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 3,
+      "linear_set_count": 42,
+      "orientation": "transpose_G_4h_2h",
+      "position_comparisons_per_representation": 2420,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          12,
+          6
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        54,
+        69
+      ],
+      "certificate_sha256": "04ff6e2d9ab68676ae78c5845dfa5b989cb56e17654dd47a875f4ec0f7b72fe6",
+      "expected_linear_set_count": 56,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 4,
+      "linear_set_count": 56,
+      "orientation": "original_G_2h_4h",
+      "position_comparisons_per_representation": 3726,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          8,
+          16
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        69,
+        54
+      ],
+      "certificate_sha256": "c657daf9a4a39d235bcb2bde3969f0895b2c8060cc3edd427242a2949beefa1d",
+      "expected_linear_set_count": 56,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 4,
+      "linear_set_count": 56,
+      "orientation": "transpose_G_4h_2h",
+      "position_comparisons_per_representation": 3726,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          16,
+          8
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        64,
+        83
+      ],
+      "certificate_sha256": "452afa25858a6b6aba18518e296ccec52bd027b3a7bf4ec14adf4ed3b7ae7f24",
+      "expected_linear_set_count": 70,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 5,
+      "linear_set_count": 70,
+      "orientation": "original_G_2h_4h",
+      "position_comparisons_per_representation": 5312,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          10,
+          20
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        83,
+        64
+      ],
+      "certificate_sha256": "41f0b74d692766a283c35d045dbf8e5b0eb91f7679b938edda62625f928f51e5",
+      "expected_linear_set_count": 70,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 5,
+      "linear_set_count": 70,
+      "orientation": "transpose_G_4h_2h",
+      "position_comparisons_per_representation": 5312,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          20,
+          10
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        74,
+        97
+      ],
+      "certificate_sha256": "affee8e17c0cdb3c5b7969bd3b3f2e4e31c01e17c0b18067d5086fe7ab6dcabd",
+      "expected_linear_set_count": 84,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 6,
+      "linear_set_count": 84,
+      "orientation": "original_G_2h_4h",
+      "position_comparisons_per_representation": 7178,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          12,
+          24
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        97,
+        74
+      ],
+      "certificate_sha256": "7c4bdbf684f9bcab7afffb8029ed30acbd7abc41ca79911b6ea940170115e335",
+      "expected_linear_set_count": 84,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 6,
+      "linear_set_count": 84,
+      "orientation": "transpose_G_4h_2h",
+      "position_comparisons_per_representation": 7178,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          24,
+          12
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        84,
+        111
+      ],
+      "certificate_sha256": "f5bcda4bd19621cd2a1ff7e983599571d1392c795504ca5ec47956684c913691",
+      "expected_linear_set_count": 98,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 7,
+      "linear_set_count": 98,
+      "orientation": "original_G_2h_4h",
+      "position_comparisons_per_representation": 9324,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          14,
+          28
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        111,
+        84
+      ],
+      "certificate_sha256": "ed2a0146df3f60631ddb9f364982a9ac68ed1f79844f91b4738d6f03eac43f72",
+      "expected_linear_set_count": 98,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 7,
+      "linear_set_count": 98,
+      "orientation": "transpose_G_4h_2h",
+      "position_comparisons_per_representation": 9324,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          28,
+          14
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        94,
+        125
+      ],
+      "certificate_sha256": "e584d6e09c1349ef8b1d29518eac09ceb044dc046f2a96a8552440200bab51dc",
+      "expected_linear_set_count": 112,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 8,
+      "linear_set_count": 112,
+      "orientation": "original_G_2h_4h",
+      "position_comparisons_per_representation": 11750,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          16,
+          32
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        125,
+        94
+      ],
+      "certificate_sha256": "8525e821ad0d28b33345dc34aaa6734adbf01934705e136ccf50f9a2d127ef02",
+      "expected_linear_set_count": 112,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 8,
+      "linear_set_count": 112,
+      "orientation": "transpose_G_4h_2h",
+      "position_comparisons_per_representation": 11750,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          32,
+          16
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        104,
+        139
+      ],
+      "certificate_sha256": "7d972c9cf897033e51fd6eb124ce42fde80ecf6bbb17f347448357d61aa6ed85",
+      "expected_linear_set_count": 126,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 9,
+      "linear_set_count": 126,
+      "orientation": "original_G_2h_4h",
+      "position_comparisons_per_representation": 14456,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          18,
+          36
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        139,
+        104
+      ],
+      "certificate_sha256": "f2bef99032540746d6e5fc12f9b8ac10497d34a5cf9cb99c11a05cec0eef76a9",
+      "expected_linear_set_count": 126,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 9,
+      "linear_set_count": 126,
+      "orientation": "transpose_G_4h_2h",
+      "position_comparisons_per_representation": 14456,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          36,
+          18
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        114,
+        153
+      ],
+      "certificate_sha256": "d156928abe2c1bf09dfead8a8cca7f7eb683340d3c8b08905bc026cce5fdd827",
+      "expected_linear_set_count": 140,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 10,
+      "linear_set_count": 140,
+      "orientation": "original_G_2h_4h",
+      "position_comparisons_per_representation": 17442,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          20,
+          40
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        153,
+        114
+      ],
+      "certificate_sha256": "217a5c7448fa8702a042fc627932c050add41ef8a4cb292541e08efc7a1c1db5",
+      "expected_linear_set_count": 140,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 10,
+      "linear_set_count": 140,
+      "orientation": "transpose_G_4h_2h",
+      "position_comparisons_per_representation": 17442,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          40,
+          20
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        124,
+        167
+      ],
+      "certificate_sha256": "1d921e8cea72e49c2eaa16200a751b9d39a585a73f1f76633ddf0716210b8ff2",
+      "expected_linear_set_count": 154,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 11,
+      "linear_set_count": 154,
+      "orientation": "original_G_2h_4h",
+      "position_comparisons_per_representation": 20708,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          22,
+          44
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        167,
+        124
+      ],
+      "certificate_sha256": "5f7a192b5b9d55e1bbd46bf01ca6547abef4b1e51112ad919b935d0505650ceb",
+      "expected_linear_set_count": 154,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 11,
+      "linear_set_count": 154,
+      "orientation": "transpose_G_4h_2h",
+      "position_comparisons_per_representation": 20708,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          44,
+          22
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        134,
+        181
+      ],
+      "certificate_sha256": "420f24a2816644a7974a1c2369c8f1c64770535a58511089a155decb3ce98513",
+      "expected_linear_set_count": 168,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 12,
+      "linear_set_count": 168,
+      "orientation": "original_G_2h_4h",
+      "position_comparisons_per_representation": 24254,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          24,
+          48
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        181,
+        134
+      ],
+      "certificate_sha256": "18902dda7016bf9815228630e6377ffc54f1b50bfc3b73920c6c8bf79c8ae52a",
+      "expected_linear_set_count": 168,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 12,
+      "linear_set_count": 168,
+      "orientation": "transpose_G_4h_2h",
+      "position_comparisons_per_representation": 24254,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          48,
+          24
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        174,
+        237
+      ],
+      "certificate_sha256": "e736d92df00c7bc0781e1438b26197876a8c1cef0fd93697b8997dd3c0533fd2",
+      "expected_linear_set_count": 224,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 16,
+      "linear_set_count": 224,
+      "orientation": "original_G_2h_4h",
+      "position_comparisons_per_representation": 41238,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          32,
+          64
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        237,
+        174
+      ],
+      "certificate_sha256": "07b9a2fa372385e99be5d598da0a3e690c901a0ffdb8f758cf8cbdca788b5cfc",
+      "expected_linear_set_count": 224,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 16,
+      "linear_set_count": 224,
+      "orientation": "transpose_G_4h_2h",
+      "position_comparisons_per_representation": 41238,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          64,
+          32
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        254,
+        349
+      ],
+      "certificate_sha256": "fa0ddc6cc29ad42f70f6b6a776d55e3450c662c55def6b5a1ef36424e9c3c53b",
+      "expected_linear_set_count": 336,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 24,
+      "linear_set_count": 336,
+      "orientation": "original_G_2h_4h",
+      "position_comparisons_per_representation": 88646,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          48,
+          96
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        349,
+        254
+      ],
+      "certificate_sha256": "958d5a3234dce99d27affc759a50460b82a93acc00c2a70090f06b51d14e0f62",
+      "expected_linear_set_count": 336,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 24,
+      "linear_set_count": 336,
+      "orientation": "transpose_G_4h_2h",
+      "position_comparisons_per_representation": 88646,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          96,
+          48
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        324,
+        447
+      ],
+      "certificate_sha256": "7bf74330f48037f53dd5bbb23e281d36f42c789062c91addb31308fdd3f5d5ff",
+      "expected_linear_set_count": 434,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 31,
+      "linear_set_count": 434,
+      "orientation": "original_G_2h_4h",
+      "position_comparisons_per_representation": 144828,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          62,
+          124
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        447,
+        324
+      ],
+      "certificate_sha256": "125c1e4d3cb06a9dee1f41f8a0fd550a40bb2060fbdcc56147ac9a01febfddd1",
+      "expected_linear_set_count": 434,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 31,
+      "linear_set_count": 434,
+      "orientation": "transpose_G_4h_2h",
+      "position_comparisons_per_representation": 144828,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          124,
+          62
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        334,
+        461
+      ],
+      "certificate_sha256": "dbb686390978298292e47d60c48ae205e145a00f6c9aadaf883371ba42ee6b51",
+      "expected_linear_set_count": 448,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 32,
+      "linear_set_count": 448,
+      "orientation": "original_G_2h_4h",
+      "position_comparisons_per_representation": 153974,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          64,
+          128
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        461,
+        334
+      ],
+      "certificate_sha256": "ff3727b5c8b9c5c3dc20d3772b0f5432ae1eb4ee623433b79553f097b773cb7b",
+      "expected_linear_set_count": 448,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 32,
+      "linear_set_count": 448,
+      "orientation": "transpose_G_4h_2h",
+      "position_comparisons_per_representation": 153974,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          128,
+          64
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        494,
+        685
+      ],
+      "certificate_sha256": "bc40ce6d9cc4499676607008f822ad4e8d7542425cf81a53efefc8849a395d53",
+      "expected_linear_set_count": 672,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 48,
+      "linear_set_count": 672,
+      "orientation": "original_G_2h_4h",
+      "position_comparisons_per_representation": 338390,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          96,
+          192
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        685,
+        494
+      ],
+      "certificate_sha256": "d72dc3b4ebdbb257cac642986795544b9ce01d2d33d27afd2210bdd41b130752",
+      "expected_linear_set_count": 672,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 48,
+      "linear_set_count": 672,
+      "orientation": "transpose_G_4h_2h",
+      "position_comparisons_per_representation": 338390,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          192,
+          96
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        644,
+        895
+      ],
+      "certificate_sha256": "c2972abe5f97b3035a2af2fcb76c61f8e619ca95ac9aaad8117f6f54c82c0e14",
+      "expected_linear_set_count": 882,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 63,
+      "linear_set_count": 882,
+      "orientation": "original_G_2h_4h",
+      "position_comparisons_per_representation": 576380,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          126,
+          252
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        895,
+        644
+      ],
+      "certificate_sha256": "9fa8216b03c358441471861f1262524a58b0aa02585aea5a6613475634d2be0a",
+      "expected_linear_set_count": 882,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 63,
+      "linear_set_count": 882,
+      "orientation": "transpose_G_4h_2h",
+      "position_comparisons_per_representation": 576380,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          252,
+          126
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        654,
+        909
+      ],
+      "certificate_sha256": "8b59f86257a32762a8ee6a96f4bf180e9e1cecd1717551d700fc0cddaf0aa5e6",
+      "expected_linear_set_count": 896,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 64,
+      "linear_set_count": 896,
+      "orientation": "original_G_2h_4h",
+      "position_comparisons_per_representation": 594486,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          128,
+          256
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        909,
+        654
+      ],
+      "certificate_sha256": "63c16473a19eadcff7bf614caa737b0329d959b70dbc9b79202a97f2ef630397",
+      "expected_linear_set_count": 896,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 64,
+      "linear_set_count": 896,
+      "orientation": "transpose_G_4h_2h",
+      "position_comparisons_per_representation": 594486,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          256,
+          128
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        1014,
+        1413
+      ],
+      "certificate_sha256": "46b3a8a2a18bd03dd785ee866283879fc69f1c98bd4396553f4feff31a246a24",
+      "expected_linear_set_count": 1400,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 100,
+      "linear_set_count": 1400,
+      "orientation": "original_G_2h_4h",
+      "position_comparisons_per_representation": 1432782,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          200,
+          400
+        ]
+      ]
+    },
+    {
+      "auxiliary_definitions_outside_negation": true,
+      "box": [
+        1413,
+        1014
+      ],
+      "certificate_sha256": "fa6973d2fef6cb66e799547de3c51e83a9a8e2b2b9bed66a9b7e4a05f92a28ab",
+      "expected_linear_set_count": 1400,
+      "finite_certificate_equals_exact_dp": true,
+      "finite_direct_formula_equals_exact_dp": true,
+      "geometry_audit": {
+        "H_eq_a_plus_c": true,
+        "a_eq_2h": true,
+        "b_eq_4h": true,
+        "block_gap_geometry": true,
+        "coupled_parity_preservation": true,
+        "vertical_parity_flip": true
+      },
+      "h": 100,
+      "linear_set_count": 1400,
+      "orientation": "transpose_G_4h_2h",
+      "position_comparisons_per_representation": 1432782,
+      "queries": {
+        "A_COUPLED_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_HORIZONTAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "A_VERTICAL_P_TO_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        },
+        "B_N_WITHOUT_P_COUNTEREXAMPLE": {
+          "status": "unsat"
+        }
+      },
+      "representation_equivalence_query": {
+        "status": "unsat"
+      },
+      "rule": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          400,
+          200
+        ]
+      ]
+    }
+  ],
+  "two_to_four_G_2h_4h_all_positive_h_proved": true,
+  "two_to_four_complete_first_order_outcome_theory_proved": true,
+  "two_to_four_coordinate_transposes_proved": true,
+  "two_to_four_semilinear_certificate_proved": true,
+  "unknown_count": 0
+}
