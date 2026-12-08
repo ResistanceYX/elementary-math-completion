@@ -1,0 +1,162 @@
+L3-A-2D3V十六轮全量成果包文件散列清单
+DATE=2026-12-08
+SOURCE_DIRECTION_FILES=151
+SUMMARY_FILES=1
+FILES_LISTED=152
+MANIFEST_ROOT_SHA256=c5cbfecf613665fa6884f961080fdaa75f165d24e50fa1790f16523656956068
+DECISION=NO_ROUND_17_NEEDED_WITHIN_L3_A_2D3V
+GENERAL_T1_UNIFORM_ALL_THREE_VECTOR_INPUTS=NOT_PROVED
+FORMAT=archive_path<TAB>bytes<TAB>sha256
+NOTE=包含方向目录151份持久文件与最终总结；本清单另计入压缩包但不列入自身；排除__pycache__与.pyc。
+L3-A-2D3V最终总结与停轮裁决.md	7645	a8352ce62ee8f41c172e7fb017e41d026508a3226c770a398ec98896464b15d3
+L3-A-2D3V/形式规格与候选定理·Formal Specification and Candidate Theorems.md	11444	1b1c07695009513ef34eb6157730b43d48d03ed92285b063e51e5f6796a7b883
+L3-A-2D3V/文献·Literature/Hexagon直接PDF访问返回登录页·Access Response.html	4334	3c8147fbd6c0502d0497e0227a537ccb3b0b6aa72ecc9a043c2de097225e4ddd
+L3-A-2D3V/文献·Literature/Nim-values of Two-Move and Symmetric Three-Move Vector Subtraction Games·Hexagon 2611.01142v1·2026.pdf	401781	fe5ffdf39b3fe867c81a420db48c9f795efec7ca9ee55abd73c884d269307a1b
+L3-A-2D3V/文献·Literature/Subtraction Games in More Than One Dimension·Larsson-Saha-Yokoo·2024.pdf	2477601	3219ace2930759930496cdc111376ed2b5794b65b808519016fa550eedec8bbe
+L3-A-2D3V/第一轮完成报告·Round 1 Completion Report.md	6958	af0244164db86e03f3c046875ac48975c507c877d51a003b5f5d5c54a9ba4fb5
+L3-A-2D3V/第一轮文献与形式化审计·Round 1 Literature and Formalization Audit.md	14697	e51fcdd731e5f952a85258185ec95ec60dae6ef96b7d5e245c4a51032204d225
+L3-A-2D3V/第七轮双耦合跨度全参数公式与符号窗口证明·Round 7 Full Two-Coupling-Span Formula and Symbolic Window Proof.md	12641	887f030c91ff36933676fe4339f1bcfe31e864e4de0f827db6cc978e0b1a9d4b
+L3-A-2D3V/第七轮完成报告·Round 7 Completion Report.md	7942	804857aa87894bcc62d4e54fd4bc2053434351d56be1b323295aaf89494ad37a
+L3-A-2D3V/第七轮实现与对抗验证·Round 7 Implementation and Adversarial Verification.md	6494	56702c2f5c493e69dbe888aea1b232ac258a887d5a947ad9072d79c135bec6a3
+L3-A-2D3V/第三轮完成报告·Round 3 Completion Report.md	7911	44abecc29e509c33e75462beafce95e242a9d343356f5fa6dde5ad0179044eba
+L3-A-2D3V/第三轮实现与对抗验证·Round 3 Implementation and Adversarial Verification.md	5448	b3bf717df50aec617010aaa9982cf5b23bff3fd92dcdc66291b75a8669221fe6
+L3-A-2D3V/第三轮无限耦合族的精确P位置公式·Round 3 Exact P-Position Formulas for Infinite Coupled Families.md	13300	1a46f5874f53bea47ad41fb02d640a58bcf345773a57357ee11dd0adf86cfa4f
+L3-A-2D3V/第九轮四耦合跨度全参数公式与符号窗口证明·Round 9 Full Four-Coupling-Span Formula and Symbolic Window Proof.md	13412	544faf7a72b275512163dd309d75fc3c6dbf3a05dc4cc18e16abf693e8cbc74e
+L3-A-2D3V/第九轮完成报告·Round 9 Completion Report.md	7228	eb55c45f8962971b955fa3a0d6a721ca0ae79ac4f31b058deb6cc0b2474b0892
+L3-A-2D3V/第九轮实现与对抗验证·Round 9 Implementation and Adversarial Verification.md	6698	2ca2271e6bee9116951b8f56d78556439c328a98b566f3a1fa97c46b5dffce40
+L3-A-2D3V/第二轮半线性证书有效化与范围勘误·Round 2 Semilinear Certificate Effectivization and Scope Correction.md	7696	63a52cc1e0ce9dc8fe08e593637bba103f435d74cf8197a83058e52f075e4006
+L3-A-2D3V/第二轮完成报告·Round 2 Completion Report.md	6848	f914d5caff3b847a6e796ead1002a7f2ba54be8e4bf0dee4f8787e5e30535b81
+L3-A-2D3V/第二轮实现与对抗验证·Round 2 Implementation and Adversarial Verification.md	6487	a607aaedf66f69e93e3a9eb3fb23915337109714412116ed2b9541786749ef9d
+L3-A-2D3V/第二轮有效边界归约与候选定理·Round 2 Effective Boundary Reduction and Candidate Theorems.md	10636	9e5b53af71ab5d461bc32184ef8e80d70c5f42c74593323a8b5b24a10d800e2e
+L3-A-2D3V/第五轮完成报告·Round 5 Completion Report.md	6194	5afeb0d9f0cd4333ac74de59ae43b82ec29f906ec5f43eefca872d796c4afb32
+L3-A-2D3V/第五轮实现与对抗验证·Round 5 Implementation and Adversarial Verification.md	3508	a2bb277f1aa84f4b40b2a3e71a239c14bbbc0b680acbb843b6beafcd74fa2a43
+L3-A-2D3V/第五轮高窗口递推与单位耦合跨度全参数公式·Round 5 Higher-Window Recursion and the Unit-Coupling-Span Formula.md	12692	076f0ad9dc77c7fa5e36e5f316420e15e21fa288b55420ee029cb9d69a30e094
+L3-A-2D3V/第八轮三耦合跨度全参数公式与符号窗口证明·Round 8 Full Three-Coupling-Span Formula and Symbolic Window Proof.md	12406	9645b1003f73ea31628875a2cb319ff3d70d54e7ca8a8f9f2d226e2390b2b7c9
+L3-A-2D3V/第八轮完成报告·Round 8 Completion Report.md	6628	e6fd39186f0336af746203de97b1dfd266ad81497f8261388de8565f10da1ebf
+L3-A-2D3V/第八轮实现与对抗验证·Round 8 Implementation and Adversarial Verification.md	5249	91c468548a1a6ab14efa897136a31226db00e4d9696224e73451d51d964a8bae
+L3-A-2D3V/第六轮一般窗口闭合与剩余类缩放·Round 6 General Window Closure and Residue-Class Scaling.md	7869	008532e80592256bb51f58292654f956edbd70329617b25a123bb9c4a9c8a657
+L3-A-2D3V/第六轮完成报告·Round 6 Completion Report.md	8043	892928193a530adc0895702113b879988a568ff5d6b0d0878e6da57aaa4a6200
+L3-A-2D3V/第六轮实现与对抗验证·Round 6 Implementation and Adversarial Verification.md	6824	ea50975982f8c00ae204ed4497ea015f080dad1e26ffe4fd1034f27bb3df6ef8
+L3-A-2D3V/第十一轮商偶数全跨度静态分量定理与高窗口剩余义务·Round 11 Even-Quotient All-Span Static Component Theorem and Remaining Window Obligation.md	15158	5c2ef8d14248ebca298f4d956319b3f2a1be2377e3df8ead6a453d4d997f82b5
+L3-A-2D3V/第十一轮完成报告·Round 11 Completion Report.md	7944	77a9aab93032fa60ea1f745044be4f11c353d8ed6cd1aeeff1b6e64ea7cdfebb
+L3-A-2D3V/第十一轮实现与对抗验证·Round 11 Implementation and Adversarial Verification.md	6182	cacad18d5ae927f388ce7de6c7c5f7193e4901bd451880347676da02211d14e6
+L3-A-2D3V/第十三轮反向偶商分量窗口与H族全参数闭合·Round 13 Reversed Even-Quotient Component Windows and Full H-Family Closure.md	13889	eaed1257de13b99c2bf9c68d229fbd58a8d2a4695f89d18ac623d0420d6edcb9
+L3-A-2D3V/第十三轮完成报告·Round 13 Completion Report.md	10942	5817e7f4729dc89941f5e7acfda6e08a15e0382d1fbbd81015dd813ab03f19c2
+L3-A-2D3V/第十三轮实现与对抗验证·Round 13 Implementation and Adversarial Verification.md	10744	b0223b4140c29561cae1c60026259855bbe334a43d0925830655049617f3452a
+L3-A-2D3V/第十二轮商偶数计数包选择器尾部与二维窗口闭合·Round 12 Even-Quotient Packets Selector Tails and Two-Dimensional Window Closure.md	15640	77cc5cedbfe784a4313a65518bcdc2f4ce6f5616e8c27023eb426920a5ff21d8
+L3-A-2D3V/第十二轮完成报告·Round 12 Completion Report.md	9589	a0807e746663ea38bb43aae884acea377a6ed31a9afa6bea7d24a9a5206d51c1
+L3-A-2D3V/第十二轮实现与对抗验证·Round 12 Implementation and Adversarial Verification.md	9810	6fee689ee6ba31156a95c0ec678cc778394b1a9ee43135a1609aee5839a3e29c
+L3-A-2D3V/第十五轮二比四非等对角族的脊线尾部证书·Round 15 Spine-and-Tail Certificates for the Two-to-Four Asymmetric Family.md	14312	dc253c401265ed460e589b3c3d90098669523a33563c156949dd1a4c4b79a47b
+L3-A-2D3V/第十五轮完成报告·Round 15 Completion Report.md	9479	095986dada13e2a594ce6d08c3b49f3eff8e7cefe0e39a99c9ae11c9898c5951
+L3-A-2D3V/第十五轮实现与对抗验证·Round 15 Implementation and Adversarial Verification.md	6946	8d5b0a5955596172546f515ba4d70dd6c9396324040f7e48f99e5ee031855bfc
+L3-A-2D3V/第十六轮全体正偶数耦合向量的统一脊线尾部证书·Round 16 Unified Spine-and-Tail Certificates for All Positive Even Coupled Vectors.md	14774	d13331f8f61afcbfc4b35154652e5cfcf095aea81ccd3f573449f94ed98eb322
+L3-A-2D3V/第十六轮完成报告·Round 16 Completion Report.md	9320	de66aa19350740fcd832fbeb80841f1294837ffdeba139f938c80ea8abb36e50
+L3-A-2D3V/第十六轮实现与对抗验证·Round 16 Implementation and Adversarial Verification.md	7242	c10de4494fbfcdea06eaa82236e2f0e2cebd7fd4f4fb449bcfb742a30d8d3f77
+L3-A-2D3V/第十四轮完成报告·Round 14 Completion Report.md	9517	c984272bc8f142e037154a0bc203ec4aa3fdf9df9fde017ffbdb2bb1879f5ef1
+L3-A-2D3V/第十四轮实现与对抗验证·Round 14 Implementation and Adversarial Verification.md	6992	b693c36eef776b7950e6a49de7af3d5769b1a5b003e1a36d61f602f982bf423e
+L3-A-2D3V/第十四轮等对角偶和族的最小坐标剩余证书·Round 14 Minimum-Coordinate Residue Certificates for the Equal-Diagonal Even-Sum Family.md	9589	d6aebacbd40fe25a01b35b4ee3d37cbbaf6c3ccbeb711e8a04a0362a261679cf
+L3-A-2D3V/第十轮奇商全跨度统一公式与单尾部窗口证明·Round 10 Unified Odd-Quotient All-Span Formula and Single-Tail Window Proof.md	17952	e830392c0824b41b68fbbb7761dbc61e5022239f04396bfecc7e2d4def9ff4bc
+L3-A-2D3V/第十轮完成报告·Round 10 Completion Report.md	8447	0662b9229b414290e82e939e6072c42e053a1769e38befe728a665b6f4263602
+L3-A-2D3V/第十轮实现与对抗验证·Round 10 Implementation and Adversarial Verification.md	7142	4ba73b8c24ee45a08ce75f83f2b0e271798f67a5a7359a9f0950a5a00da9e175
+L3-A-2D3V/第四轮完成报告·Round 4 Completion Report.md	7295	079c82a028fed42d4d3d06869134bf3e80b0622e7a112659efa5c54121b4a750
+L3-A-2D3V/第四轮实现与对抗验证·Round 4 Implementation and Adversarial Verification.md	5162	41930e54b272322bda03906812eabaa72f30c73b4ceab4df68056283cefb2b26
+L3-A-2D3V/第四轮斜向块模板与水平步长推广·Round 4 Sloped Block Templates and Horizontal-Step Generalization.md	12448	31a6b065e54c1dc80a562f20d9ee33b50d5e3adabd9ef34cf6a4046cbb466237
+L3-A-2D3V/验证·Verification/学术检索·Scholar Search/multidimensional_semilinear.csv	2938	07ed6990c1d57c5f4feb4db83656e882bc74de9bed6bb6a83d30910f57791632
+L3-A-2D3V/验证·Verification/学术检索·Scholar Search/two_dimensional_vector_subtraction.csv	7780	3664cf3f542b8820b0d2a28a53db3b60affe00bcf5193ef843d6ad77c2bd6889
+L3-A-2D3V/验证·Verification/学术检索·Scholar Search/第一轮网络检索与访问边界·Round 1 Web Search and Access Boundaries.json	6876	e7aa6dd40bc2b639c394961b679d40a2f5e18ec055490411bb9a4da21bd789db
+L3-A-2D3V/验证·Verification/第一轮复跑与历史不变性核验·Round 1 Rerun and Historical Invariance Check.json	685	d05b534df4a3d774e95e500eb822e8a525a5b6599e54de852c1a9d9dbd70f8d1
+L3-A-2D3V/验证·Verification/第一轮文件散列清单·Round 1 Artifact SHA-256.txt	3055	0f1f2caa2e06f24dbb7b19cfce76ee99fba8384a204c54b14dbf37e42b989734
+L3-A-2D3V/验证·Verification/第一轮独立语义与证书验证基线·Round 1 Independent Semantics and Certificate-Verification Baseline.py	14968	a02d5b3fbfb6ab09276b2498dd88f8057af37f9562d5834e4e63a9c05b28928a
+L3-A-2D3V/验证·Verification/第一轮独立语义与证书验证复跑日志·Round 1 Independent Semantics and Certificate-Verification Rerun Log.json	22346	6f911106c4c49c1bad8122ae97065ca2ee0e0d24188a300f08c782708280cc36
+L3-A-2D3V/验证·Verification/第一轮独立语义与证书验证日志·Round 1 Independent Semantics and Certificate-Verification Log.json	22346	6f911106c4c49c1bad8122ae97065ca2ee0e0d24188a300f08c782708280cc36
+L3-A-2D3V/验证·Verification/第一轮输入文件散列基线·Round 1 Input SHA-256.txt	53698	45dd757c8502ab12713d24ad0bb3055e5178bb6e2e024998ca360d237cc57c12
+L3-A-2D3V/验证·Verification/第七轮双耦合跨度证书生成与全参数验证器·Round 7 Two-Coupling-Span Certificate Generator and All-Parameter Verifier.py	25102	983da1a1b24f16b2beba557ee0ee27ca079f1ce7988dd62bee432ae8a179b856
+L3-A-2D3V/验证·Verification/第七轮双耦合跨度证书验证复跑日志·Round 7 Two-Coupling-Span Certificate Verification Rerun Log.json	31139	e9f0abe8cb5b359eca59e4cfeee2230a337698c4ba0b06949a7f09a6d48011b2
+L3-A-2D3V/验证·Verification/第七轮双耦合跨度证书验证日志·Round 7 Two-Coupling-Span Certificate Verification Log.json	31139	e9f0abe8cb5b359eca59e4cfeee2230a337698c4ba0b06949a7f09a6d48011b2
+L3-A-2D3V/验证·Verification/第七轮复跑与输入不变性核验·Round 7 Rerun and Input Invariance Check.json	995	7d70ab55a2b7f81a0ecbfef07a7be3f0ec04ae734d921bef0f4678116388da85
+L3-A-2D3V/验证·Verification/第七轮文件散列清单·Round 7 Artifact SHA-256.txt	2535	68680cdada29617af4326fb88fca8fedbfceee69187d4d3cf7a3a26898faf1a1
+L3-A-2D3V/验证·Verification/第七轮输入文件散列基线·Round 7 Input SHA-256.txt	72063	54dba691ba4aac8036ff37c9f301e58dc612153a7276c3a06465889c43d3ecef
+L3-A-2D3V/验证·Verification/第三轮复跑与输入不变性核验·Round 3 Rerun and Input Invariance Check.json	947	248461bd7b5a69f7420dc97b284defa7c1db0fd439e71a2bb6995fed765f1e5d
+L3-A-2D3V/验证·Verification/第三轮文件散列清单·Round 3 Artifact SHA-256.txt	2315	da2e97a22f058bcbeaabe7649f2dec39b881bfbba5a165dc0695812485206299
+L3-A-2D3V/验证·Verification/第三轮无限耦合族证书生成与全局验证器·Round 3 Infinite Coupled-Family Certificate Generator and Global Verifier.py	17722	bfb562801779df82340db491b284bb7e8de34cc3418736cd401aa50791b2146d
+L3-A-2D3V/验证·Verification/第三轮无限耦合族证书验证复跑日志·Round 3 Infinite Coupled-Family Certificate Verification Rerun Log.json	37793	760e428f8b1010d66fd2ddedc351ba9c7bbb344aa6c3a4c37c5668bfb299a2cb
+L3-A-2D3V/验证·Verification/第三轮无限耦合族证书验证日志·Round 3 Infinite Coupled-Family Certificate Verification Log.json	37793	760e428f8b1010d66fd2ddedc351ba9c7bbb344aa6c3a4c37c5668bfb299a2cb
+L3-A-2D3V/验证·Verification/第三轮输入文件散列基线·Round 3 Input SHA-256.txt	61011	6cd52be83220192751dfdecdaf2601e00d8807bf4883ff145e322301e5dbf946
+L3-A-2D3V/验证·Verification/第九轮四耦合跨度证书生成与全参数验证器·Round 9 Four-Coupling-Span Certificate Generator and All-Parameter Verifier.py	32720	02a1921bace06e9cc82ff07637c8724a402b3375dd0c74aaec78f7296f124137
+L3-A-2D3V/验证·Verification/第九轮四耦合跨度证书验证复跑日志·Round 9 Four-Coupling-Span Certificate Verification Rerun Log.json	59388	f229cb735a2b9fa7df8be5c81d32b5c56a182c7319cde82f6da0c24a6968c077
+L3-A-2D3V/验证·Verification/第九轮四耦合跨度证书验证日志·Round 9 Four-Coupling-Span Certificate Verification Log.json	59388	f229cb735a2b9fa7df8be5c81d32b5c56a182c7319cde82f6da0c24a6968c077
+L3-A-2D3V/验证·Verification/第九轮复跑与输入不变性核验·Round 9 Rerun and Input Invariance Check.json	998	1ef5987a08cbd8e839b01118483e7d134180bcaf3e8a23808db165930d35da94
+L3-A-2D3V/验证·Verification/第九轮文件散列清单·Round 9 Artifact SHA-256.txt	2518	8b42aff65babf94b9589c2a1d09a1768a2a79c28a587b4b2d44b42d95d7d86e4
+L3-A-2D3V/验证·Verification/第九轮输入文件散列基线·Round 9 Input SHA-256.txt	77299	f8d90164ea4a264a3fcff0fca029d365addf6399aedcced5f42c2cd37ecd1351
+L3-A-2D3V/验证·Verification/第二轮复跑与输入不变性核验·Round 2 Rerun and Input Invariance Check.json	786	95983e39201ba539df2e916db6574f55afec9f2e26e3231acc0749e96c64ce27
+L3-A-2D3V/验证·Verification/第二轮文件散列清单·Round 2 Artifact SHA-256.txt	2377	da7763ea276ff1df8406f6f803febf7a925b8bb5d3eed310c5b0d567a9ba0603
+L3-A-2D3V/验证·Verification/第二轮有效边界证书生成与全局验证器·Round 2 Effective Boundary Certificate Generator and Global Verifier.py	20989	aee6422349feb53e1061052544c3e20dc9fafb4c68627ef3d54625ed6a6f9a5a
+L3-A-2D3V/验证·Verification/第二轮有效边界证书验证复跑日志·Round 2 Effective Boundary Certificate Verification Rerun Log.json	263241	ec5249072849b665b42fa513b6f0a65b845ae3b004135a9b37b5a413024ec19f
+L3-A-2D3V/验证·Verification/第二轮有效边界证书验证日志·Round 2 Effective Boundary Certificate Verification Log.json	263241	ec5249072849b665b42fa513b6f0a65b845ae3b004135a9b37b5a413024ec19f
+L3-A-2D3V/验证·Verification/第二轮输入文件散列基线·Round 2 Input SHA-256.txt	58045	6e73b8a1c4287b04a98f269fe9f8aed2cd0acf72b54973bc4f2be0ef0393e122
+L3-A-2D3V/验证·Verification/第五轮复跑与输入不变性核验·Round 5 Rerun and Input Invariance Check.json	915	be80ba020d012d0af1ce5de65eee183421b9b0be0aef7d603d0b0efc7439fcc7
+L3-A-2D3V/验证·Verification/第五轮文件散列清单·Round 5 Artifact SHA-256.txt	2377	8069fa4b6c3422cbfc04d04a1b39dfbaf73ab7f604013c81063e57d8d42b601b
+L3-A-2D3V/验证·Verification/第五轮输入文件散列基线·Round 5 Input SHA-256.txt	66737	32b90a837896b7ce5658a271eb1fb00fd0e1c5625dcc20d7314ccc89463e884a
+L3-A-2D3V/验证·Verification/第五轮高窗口证书生成与全局验证器·Round 5 Higher-Window Certificate Generator and Global Verifier.py	20718	964e62d377182f8afda171415cb9b7f25ff2e697531e50a39f49ebf999a45547
+L3-A-2D3V/验证·Verification/第五轮高窗口证书验证复跑日志·Round 5 Higher-Window Certificate Verification Rerun Log.json	35339	04f542509b0eaad617e393a7374166986e668e73dd5a44698bb90f96fd6392b9
+L3-A-2D3V/验证·Verification/第五轮高窗口证书验证日志·Round 5 Higher-Window Certificate Verification Log.json	35339	04f542509b0eaad617e393a7374166986e668e73dd5a44698bb90f96fd6392b9
+L3-A-2D3V/验证·Verification/第八轮三耦合跨度证书生成与全参数验证器·Round 8 Three-Coupling-Span Certificate Generator and All-Parameter Verifier.py	31740	d3ae3d9971db5c180df0dac0cb087ce3e8cafc387c76ec1a05134b8ce917c5be
+L3-A-2D3V/验证·Verification/第八轮三耦合跨度证书验证复跑日志·Round 8 Three-Coupling-Span Certificate Verification Rerun Log.json	45189	6aff2d2b0b15471b9c45b5f345e2731467f6165177bc2bee81431c610a13daf8
+L3-A-2D3V/验证·Verification/第八轮三耦合跨度证书验证日志·Round 8 Three-Coupling-Span Certificate Verification Log.json	45189	6aff2d2b0b15471b9c45b5f345e2731467f6165177bc2bee81431c610a13daf8
+L3-A-2D3V/验证·Verification/第八轮复跑与输入不变性核验·Round 8 Rerun and Input Invariance Check.json	999	827225ca49e9a85d4eab74ccccff217b15e9eb2443d4b92b667077de57088b2a
+L3-A-2D3V/验证·Verification/第八轮文件散列清单·Round 8 Artifact SHA-256.txt	2520	6f7cff692667034fe7ab4aa624311288906448001f1249dfe994810620bf2c2b
+L3-A-2D3V/验证·Verification/第八轮输入文件散列基线·Round 8 Input SHA-256.txt	75518	5fc8c714c41489e539422664e9abda198cb30c1a09fb8936e9fc070095e19fda
+L3-A-2D3V/验证·Verification/第六轮复跑与输入不变性核验·Round 6 Rerun and Input Invariance Check.json	947	9718dddf03ee98121fdf08a02932ae79cb8df5596fe15dab06d2a5b60d337389
+L3-A-2D3V/验证·Verification/第六轮文件散列清单·Round 6 Artifact SHA-256.txt	2324	08b1785d28cea275d3ed24cfee09bbbfb13144a0bf70028d39385d9d6b38f5b9
+L3-A-2D3V/验证·Verification/第六轮窗口闭合证书生成与全局验证器·Round 6 Window-Closure Certificate Generator and Global Verifier.py	22484	4739ef8d190563625aa84a6caef81c9bec31aa9fb5b2ccf40ff3cc61c7d85b31
+L3-A-2D3V/验证·Verification/第六轮窗口闭合证书验证复跑日志·Round 6 Window-Closure Certificate Verification Rerun Log.json	42555	e96efbbf7d7e9f3ce1b3249073fc343db8b48e8d666d884d6b3909caf9619f63
+L3-A-2D3V/验证·Verification/第六轮窗口闭合证书验证日志·Round 6 Window-Closure Certificate Verification Log.json	42555	e96efbbf7d7e9f3ce1b3249073fc343db8b48e8d666d884d6b3909caf9619f63
+L3-A-2D3V/验证·Verification/第六轮输入文件散列基线·Round 6 Input SHA-256.txt	69407	fbca837a40b8b5f6241e65b08b23f96687c8ddec5b8b3ef2696da51d31625d8b
+L3-A-2D3V/验证·Verification/第十一轮商偶数全跨度静态证书生成与一般证明验证器·Round 11 Even-Quotient All-Span Static Certificate Generator and General-Proof Verifier.py	14111	ed17942936a2ec1df3b59e7183785c259fc319dfebc8a511e656aceb806f099f
+L3-A-2D3V/验证·Verification/第十一轮商偶数全跨度静态证书验证复跑日志·Round 11 Even-Quotient All-Span Static Certificate Verification Rerun Log.json	35701	6d85e3ade5cece20f31d0eccaebb558ef17a8deaea4be240ba4ab7b7aea00822
+L3-A-2D3V/验证·Verification/第十一轮商偶数全跨度静态证书验证日志·Round 11 Even-Quotient All-Span Static Certificate Verification Log.json	35701	6d85e3ade5cece20f31d0eccaebb558ef17a8deaea4be240ba4ab7b7aea00822
+L3-A-2D3V/验证·Verification/第十一轮复跑与输入不变性核验·Round 11 Rerun and Input Invariance Check.json	1430	fe4a8f6591d7bffa2c07ff8c26f2d22b7cebeecf9352d5fdbc0d66646eaf4fc7
+L3-A-2D3V/验证·Verification/第十一轮文件散列清单·Round 11 Artifact SHA-256.txt	2689	3e2cadcca7343e939841c772144e566678c4a3973b69aaf013c38377ea519ea9
+L3-A-2D3V/验证·Verification/第十一轮输入文件散列基线·Round 11 Input SHA-256.txt	82694	cc6e3c7c790341919ab839111f9149ec1444e87d88b894d7186375a9b280ee38
+L3-A-2D3V/验证·Verification/第十三轮反向偶商窗口证书生成与一般证明验证器·Round 13 Reversed Even-Quotient Window Certificate Generator and General-Proof Verifier.py	28129	3196a17a049d71ee88a75e9c1e3c34649ba034857301b92086fe4e00ceca294f
+L3-A-2D3V/验证·Verification/第十三轮反向偶商窗口证书验证复跑日志·Round 13 Reversed Even-Quotient Window Certificate Verification Rerun Log.json	55748	d1459d345073405248655413bc1a5e4844b0c4a48b248100e3394bda193a46f6
+L3-A-2D3V/验证·Verification/第十三轮反向偶商窗口证书验证日志·Round 13 Reversed Even-Quotient Window Certificate Verification Log.json	55748	d1459d345073405248655413bc1a5e4844b0c4a48b248100e3394bda193a46f6
+L3-A-2D3V/验证·Verification/第十三轮复跑与输入不变性核验·Round 13 Rerun and Input Invariance Check.json	2277	8e1348f255b8e019a3a4646be21c299b76303044d6cc82916113daad3f964d42
+L3-A-2D3V/验证·Verification/第十三轮文件散列清单·Round 13 Artifact SHA-256.txt	2658	fd78f5ae391a7761c18e960a1d0196249271df630739059269305704f9fe5e10
+L3-A-2D3V/验证·Verification/第十三轮输入文件散列基线·Round 13 Input SHA-256.txt	88314	76994e9615878007c3d50417a2baa5a38cab779759db31a4c7f0a622d39fe61e
+L3-A-2D3V/验证·Verification/第十二轮商偶数窗口证书生成与一般证明验证器·Round 12 Even-Quotient Window Certificate Generator and General-Proof Verifier.py	27628	1d4a8f1fa3cd90eb9ec4143e6e0c35e6baef42981e16eeb0afc89ef48970943d
+L3-A-2D3V/验证·Verification/第十二轮商偶数窗口证书验证复跑日志·Round 12 Even-Quotient Window Certificate Verification Rerun Log.json	52681	21b61fb7995a61345d57de956d5f2a7c61d4efa4f5765a0568ab4d31cdb29e41
+L3-A-2D3V/验证·Verification/第十二轮商偶数窗口证书验证日志·Round 12 Even-Quotient Window Certificate Verification Log.json	52681	21b61fb7995a61345d57de956d5f2a7c61d4efa4f5765a0568ab4d31cdb29e41
+L3-A-2D3V/验证·Verification/第十二轮复跑与输入不变性核验·Round 12 Rerun and Input Invariance Check.json	1778	9815e040f2f882239af66fd1f2f0a31a71dbd983c1246ff6ca6f8647291d26ec
+L3-A-2D3V/验证·Verification/第十二轮文件散列清单·Round 12 Artifact SHA-256.txt	2558	f3186c97d56d391c6d23a7b70841f99875a3b95f86bae0dee7454378ef3c69cf
+L3-A-2D3V/验证·Verification/第十二轮输入文件散列基线·Round 12 Input SHA-256.txt	85539	2dbd05b28b297eed059016940a533e1b2e08f2fbaeda154a20a2be6bf17726c6
+L3-A-2D3V/验证·Verification/第十五轮二比四脊线尾部证书生成与一般证明验证器·Round 15 Two-to-Four Spine-and-Tail Certificate Generator and General-Proof Verifier.py	20504	894993a63b4a02ca1fc8307fb1ef1cea72e825706d9f23029c33f08488f7aa3b
+L3-A-2D3V/验证·Verification/第十五轮二比四脊线尾部证书验证复跑日志·Round 15 Two-to-Four Spine-and-Tail Certificate Verification Rerun Log.json	64753	0078cc4a0846bfd981d6ddee43860866e1ac05e837574d125e03ccdc1a8d9e5d
+L3-A-2D3V/验证·Verification/第十五轮二比四脊线尾部证书验证日志·Round 15 Two-to-Four Spine-and-Tail Certificate Verification Log.json	64753	0078cc4a0846bfd981d6ddee43860866e1ac05e837574d125e03ccdc1a8d9e5d
+L3-A-2D3V/验证·Verification/第十五轮复跑与输入不变性核验·Round 15 Rerun and Input Invariance Check.json	2282	2fe0c5bd159035d10691d90414fd75086d46afecb696b0386991a53804ccc9e2
+L3-A-2D3V/验证·Verification/第十五轮文件散列清单·Round 15 Artifact SHA-256.txt	2754	c4d59bc7056dd7d6784ecff0170a50136d6dfad217d9fc515dc50a2dce051b16
+L3-A-2D3V/验证·Verification/第十五轮输入文件散列基线·Round 15 Input SHA-256.txt	94078	df230b85f845962ca164d9a8c8502b6bc0cf11fe023a03fe13430f4781563e10
+L3-A-2D3V/验证·Verification/第十六轮全体正偶数统一脊线尾部证书生成与一般证明验证器·Round 16 All-Positive-Even Unified Spine-and-Tail Certificate Generator and General-Proof Verifier.py	21919	7f0bd0b5398aa3eca0bef67395bf3d7ef09b839ff1bfe385a8d1307a5e31b5b2
+L3-A-2D3V/验证·Verification/第十六轮全体正偶数统一脊线尾部证书验证复跑日志·Round 16 All-Positive-Even Unified Spine-and-Tail Certificate Verification Rerun Log.json	83820	35cd2110ba9359f345b029249f3269b69ab676ce06cb82058b327ab398969c69
+L3-A-2D3V/验证·Verification/第十六轮全体正偶数统一脊线尾部证书验证日志·Round 16 All-Positive-Even Unified Spine-and-Tail Certificate Verification Log.json	83820	35cd2110ba9359f345b029249f3269b69ab676ce06cb82058b327ab398969c69
+L3-A-2D3V/验证·Verification/第十六轮复跑与输入不变性核验·Round 16 Rerun and Input Invariance Check.json	2306	fd6eecae37fd1b0c91695d314f12bf0f308947594421e078c4967796e22b0c6e
+L3-A-2D3V/验证·Verification/第十六轮文件散列清单·Round 16 Artifact SHA-256.txt	2901	6f58bf25db204ea29ca927a5fc65b3ee70124468ec29be6c8d15a29a362d0b66
+L3-A-2D3V/验证·Verification/第十六轮输入文件散列基线·Round 16 Input SHA-256.txt	96874	2511d45b8026958eac3943dfd52779b2e680d4e767b96f943376d73e31fde226
+L3-A-2D3V/验证·Verification/第十四轮复跑与输入不变性核验·Round 14 Rerun and Input Invariance Check.json	1931	b7cff87a35b1a6a17e639b93db7791bffb0b83f2579331ee8448ab57bed8d426
+L3-A-2D3V/验证·Verification/第十四轮文件散列清单·Round 14 Artifact SHA-256.txt	2674	c126c47420b9962e855d90f2af5ed04ec0b47a5219b631faffb6493859d796f3
+L3-A-2D3V/验证·Verification/第十四轮等对角剩余证书生成与一般证明验证器·Round 14 Equal-Diagonal Residue Certificate Generator and General-Proof Verifier.py	12591	381510a170b341fbba20d0b8575cfde49e4cb2452047088e56da8b86cc5c73f6
+L3-A-2D3V/验证·Verification/第十四轮等对角剩余证书验证复跑日志·Round 14 Equal-Diagonal Residue Certificate Verification Rerun Log.json	34245	bd459f17e4ffe1a91590cdbefe620b05e6f76b8776b10fc41160dbc76178430d
+L3-A-2D3V/验证·Verification/第十四轮等对角剩余证书验证日志·Round 14 Equal-Diagonal Residue Certificate Verification Log.json	34245	bd459f17e4ffe1a91590cdbefe620b05e6f76b8776b10fc41160dbc76178430d
+L3-A-2D3V/验证·Verification/第十四轮输入文件散列基线·Round 14 Input SHA-256.txt	91114	050cae5588b58883ce6731b240711f4d8ad640dd729d17b0a30b103ad9f21144
+L3-A-2D3V/验证·Verification/第十轮复跑与输入不变性核验·Round 10 Rerun and Input Invariance Check.json	1285	c9f2edbc861e5689deaa1b9b98dcc1fadcc21bd9b4bbf17927aaf83bde4b6710
+L3-A-2D3V/验证·Verification/第十轮奇商全跨度证书生成与一般证明验证器·Round 10 Odd-Quotient All-Span Certificate Generator and General-Proof Verifier.py	17987	c6cd96d70d15acb065dd2741fdea4c52641c2cd912c675b9c4be8f81634918cd
+L3-A-2D3V/验证·Verification/第十轮奇商全跨度证书验证复跑日志·Round 10 Odd-Quotient All-Span Certificate Verification Rerun Log.json	52525	889215e42fae2a7d9894934534b36b6c457dc1914402783a4391b937a5e4d8e0
+L3-A-2D3V/验证·Verification/第十轮奇商全跨度证书验证日志·Round 10 Odd-Quotient All-Span Certificate Verification Log.json	52525	889215e42fae2a7d9894934534b36b6c457dc1914402783a4391b937a5e4d8e0
+L3-A-2D3V/验证·Verification/第十轮文件散列清单·Round 10 Artifact SHA-256.txt	2560	9b7a3ec9fb8b1441a8f6dc358460a960fd9cef91102943dcead1800a6d2ab21c
+L3-A-2D3V/验证·Verification/第十轮输入文件散列基线·Round 10 Input SHA-256.txt	79943	414f518fe7174229362f03a92b3cd1ccccfdbc47c62408e7d4f8fa8bd0373c45
+L3-A-2D3V/验证·Verification/第四轮复跑与输入不变性核验·Round 4 Rerun and Input Invariance Check.json	913	5516dbaa22b3215a365c18081d56fd5a259e7e6d0af26e7791931f3a03f2517d
+L3-A-2D3V/验证·Verification/第四轮文件散列清单·Round 4 Artifact SHA-256.txt	2411	37a5cca317efcea7baf667cfdb5d08903088b17cbc729dcaa79be40a9a67ca96
+L3-A-2D3V/验证·Verification/第四轮斜向块证书生成与全局验证器·Round 4 Sloped-Block Certificate Generator and Global Verifier.py	22550	154a29f3d514cf5581296e6e3d1a713ad03d29d40bfa0517965b13058e308a28
+L3-A-2D3V/验证·Verification/第四轮斜向块证书验证复跑日志·Round 4 Sloped-Block Certificate Verification Rerun Log.json	54365	911820dc1f89d26610c0b584c36ee82caf153bcbaad04ad265db67915b95271d
+L3-A-2D3V/验证·Verification/第四轮斜向块证书验证日志·Round 4 Sloped-Block Certificate Verification Log.json	54365	911820dc1f89d26610c0b584c36ee82caf153bcbaad04ad265db67915b95271d
+L3-A-2D3V/验证·Verification/第四轮输入文件散列基线·Round 4 Input SHA-256.txt	64086	4f7d22ecb30ef7767613fd75396cbbf3682c411f5e0f9db3ed6b10f1abba4fa6
