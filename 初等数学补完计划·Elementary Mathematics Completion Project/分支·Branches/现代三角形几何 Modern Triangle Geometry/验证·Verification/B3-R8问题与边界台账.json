@@ -1,0 +1,1371 @@
+{
+  "schema": "B3-R8-problem-boundary-ledger-v0.1",
+  "revision": "R8-v0.1@2026-12-08",
+  "status": "R8_SCOPED_PROBLEM_MAP_NO_RATING",
+  "scope": {
+    "authorization": "执行 B3 第 8 轮",
+    "deliverable": "《问题图谱与研究边界》：动态条目、开放状态、接轨区和局部形式片段边界",
+    "acceptance_gate": "状态带日期且来源可回指，不制造伪完整开放问题清单",
+    "stop_line": "正文层、验证层、分层打包和实际还原复验后停止；不进入 R9；不授予 L1／L2／L3／L4",
+    "external_corpus": "不新增外部生成语料，不使用网络检索制造当前全局开放结论",
+    "security": "没有新增凭据、秘密文件、敏感数据操作或其他安全授权。"
+  },
+  "source_registry": [
+    {
+      "id": "B3-S01",
+      "reference": "B3-S01 Paul Yiu, Introduction to the Geometry of the Triangle, Version 13.0411, April 2013; only passages actually read within the R1 freeze",
+      "role": "GENERATIVE",
+      "r8_use": "仅回指已核读段落，不新增命题或开放状态／only previously read passages; no new proposition or open status"
+    },
+    {
+      "id": "B3-S02",
+      "reference": "B3-S02 Clark Kimberling, ETC Part 1, accessed 2026-12-07; NOTATION AND COORDINATES and X(1)—X(18) name/definition/coordinate passages only",
+      "role": "GENERATIVE+DATABASE",
+      "r8_use": "仅复核带日期映射与四条排除；不抓取后续条目／only dated reconciliation and four exclusions; no later-entry crawl"
+    },
+    {
+      "id": "B3-S03—B3-S06",
+      "reference": "R1 frozen CHECK_ONLY/META monograph records",
+      "role": "CHECK_ONLY/META",
+      "r8_use": "不凭题名增加对象、问题或解决状态／no object, problem or resolution inferred from titles"
+    },
+    {
+      "id": "PROJECT-R1—R6",
+      "reference": "PROJECT B3 R1—R6 canonical records, v0.1@2026-12-07",
+      "role": "RULE/DEFINITION/PROOF/METHOD",
+      "r8_use": "项目内来源、证明与失效路径回指／project-internal provenance, proofs and failure paths"
+    },
+    {
+      "id": "PROJECT-R7",
+      "reference": "PROJECT 三角形谱系与对象卡·Triangle Genealogy and Object Cards, R7-v0.1@2026-12-07 and B3-R7 candidate ledger",
+      "role": "LEDGER/PROOF_INDEX",
+      "r8_use": "Q01—Q06 的实际记录与证书入口；R8 另行重放／actual records and certificate entry points for Q01—Q06; independently replayed in R8"
+    }
+  ],
+  "open_status_policy": {
+    "OPEN_AS_OF": "在明示来源和核查日期内未登记已解决证据；不是全局未解或永久未解／no resolution evidence is registered within the identified sources and checking date; neither global nor permanent openness",
+    "RESOLVED_HERE": "只解决项目内明示的对账或协议，不推广／only the identified project-internal reconciliation or protocol is resolved",
+    "PROVED_HERE": "只回指项目内已经证明并在 R8 重放的限定命题／only a restricted proposition already proved in the project and replayed in R8",
+    "FUTURE_L3_CANDIDATE_SPEC": "只冻结未来规格，不是算法、覆盖证明或可判定性定理／a future specification only, not an algorithm, coverage proof or decidability theorem",
+    "DATABASE_ASSERTION": "带访问日期的外部数据库断言，与项目内证明分账／a dated external database assertion, separate from project proof"
+  },
+  "independent_counts": {
+    "candidates": 19,
+    "decisions": {
+      "NEW_PROBLEM": 8,
+      "OUT_OF_SCOPE": 8,
+      "NOT_A_PROBLEM": 1,
+      "JUNCTION_ONLY": 1,
+      "NOT_REGISTERED": 1
+    },
+    "problem_cards": 8,
+    "status_counts": {
+      "OPEN_AS_OF 2026-12-08": 1,
+      "RESOLVED_HERE + DATABASE_ASSERTION": 1,
+      "RESOLVED_HERE": 1,
+      "PROVED_HERE": 3,
+      "FUTURE_L3_CANDIDATE_SPEC": 2
+    },
+    "open_cards": 1,
+    "future_l3_specs": 2,
+    "boundary_records": 11,
+    "dependency_edges": 28,
+    "problem_to_problem_cycles": 0
+  },
+  "dependency_closure": {
+    "edges": [
+      {
+        "source": "B3-Q-01",
+        "target": "B3-R7-C119"
+      },
+      {
+        "source": "B3-Q-01",
+        "target": "T04-O03"
+      },
+      {
+        "source": "B3-Q-01",
+        "target": "T04-O06"
+      },
+      {
+        "source": "B3-Q-01",
+        "target": "B3-AX-08"
+      },
+      {
+        "source": "B3-Q-02",
+        "target": "T08-O01"
+      },
+      {
+        "source": "B3-Q-02",
+        "target": "B3-S02"
+      },
+      {
+        "source": "B3-Q-03",
+        "target": "T08-O02"
+      },
+      {
+        "source": "B3-Q-03",
+        "target": "B3-M-08"
+      },
+      {
+        "source": "B3-Q-03",
+        "target": "T08-O04"
+      },
+      {
+        "source": "B3-Q-04",
+        "target": "T06-O01"
+      },
+      {
+        "source": "B3-Q-04",
+        "target": "T05-O02"
+      },
+      {
+        "source": "B3-Q-04",
+        "target": "T03-O10"
+      },
+      {
+        "source": "B3-Q-04",
+        "target": "B3-THM-14"
+      },
+      {
+        "source": "B3-Q-05",
+        "target": "T06-O03"
+      },
+      {
+        "source": "B3-Q-05",
+        "target": "T04-O10"
+      },
+      {
+        "source": "B3-Q-05",
+        "target": "T07-O03"
+      },
+      {
+        "source": "B3-Q-05",
+        "target": "B3-THM-17"
+      },
+      {
+        "source": "B3-Q-06",
+        "target": "T06-O04"
+      },
+      {
+        "source": "B3-Q-06",
+        "target": "T05-O01"
+      },
+      {
+        "source": "B3-Q-06",
+        "target": "T03-O01"
+      },
+      {
+        "source": "B3-Q-06",
+        "target": "B3-THM-13"
+      },
+      {
+        "source": "B3-Q-07",
+        "target": "T03-O05"
+      },
+      {
+        "source": "B3-Q-07",
+        "target": "T03-O06"
+      },
+      {
+        "source": "B3-Q-07",
+        "target": "T03-O07"
+      },
+      {
+        "source": "B3-Q-08",
+        "target": "T07-O01"
+      },
+      {
+        "source": "B3-Q-08",
+        "target": "T07-O03"
+      },
+      {
+        "source": "B3-Q-08",
+        "target": "B3-M-07"
+      },
+      {
+        "source": "B3-Q-08",
+        "target": "T02-O06"
+      }
+    ],
+    "rule": "依赖只回指 R1—R7 已登记对象、定理、方法、校准、来源或 R7 候选；不借问题卡生成新对象／dependencies refer only to registered R1—R7 objects, theorems, methods, calibrations, sources or R7 candidates; problem cards generate no new objects",
+    "termination": "没有 B3-Q 到 B3-Q 的依赖边；外部目标由 R7 台账或 R1—R6 文档回指／there are no B3-Q-to-B3-Q dependency edges; external targets are traceable to the R7 ledger or R1—R6 documents"
+  },
+  "candidates": [
+    {
+      "candidate_id": "B3-R8-C001",
+      "name_zh": "反垂足经典命名等价来源缺口",
+      "name_en": "Classical antipedal naming-equivalence source gap",
+      "sector": "T04",
+      "origin_type": "R8_PROBLEM_MAP",
+      "origin_ref": "R7 B3-R7-C119 + R2 B3-AX-08 naming gap",
+      "decision": "NEW_PROBLEM",
+      "target": "B3-Q-01",
+      "decision_basis": "有精确限定命题、真实已试路径、来源与不可推出项／has an exact scoped proposition, actual attempted paths, sources and non-entailments",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8",
+        "PROJECT 三角形谱系与对象卡·Triangle Genealogy and Object Cards, R7-v0.1@2026-12-07 and B3-R7 candidate ledger"
+      ],
+      "source_gap": "见目标问题卡／see target problem card",
+      "blocks_scoped_L1": true
+    },
+    {
+      "candidate_id": "B3-R8-C002",
+      "name_zh": "ETC X(1)—X(18) 带日期快照与既有主卡调和",
+      "name_en": "Dated ETC X(1)—X(18) snapshot reconciled with existing principal cards",
+      "sector": "T08",
+      "origin_type": "R8_PROBLEM_MAP",
+      "origin_ref": "R1 §2 T08 + R7 dated alias/exclusion records",
+      "decision": "NEW_PROBLEM",
+      "target": "B3-Q-02",
+      "decision_basis": "有精确限定命题、真实已试路径、来源与不可推出项／has an exact scoped proposition, actual attempted paths, sources and non-entailments",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8",
+        "PROJECT 三角形谱系与对象卡·Triangle Genealogy and Object Cards, R7-v0.1@2026-12-07 and B3-R7 candidate ledger"
+      ],
+      "source_gap": null,
+      "blocks_scoped_L1": false
+    },
+    {
+      "candidate_id": "B3-R8-C003",
+      "name_zh": "计算机数值近零候选的精确裁决协议",
+      "name_en": "Exact adjudication protocol for numerically near-zero computer candidates",
+      "sector": "T08",
+      "origin_type": "R8_PROBLEM_MAP",
+      "origin_ref": "R1 §3 exclusion 6 + R7 evidence-separation audit",
+      "decision": "NEW_PROBLEM",
+      "target": "B3-Q-03",
+      "decision_basis": "有精确限定命题、真实已试路径、来源与不可推出项／has an exact scoped proposition, actual attempted paths, sources and non-entailments",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8",
+        "PROJECT 三角形谱系与对象卡·Triangle Genealogy and Object Cards, R7-v0.1@2026-12-07 and B3-R7 candidate ledger"
+      ],
+      "source_gap": null,
+      "blocks_scoped_L1": false
+    },
+    {
+      "candidate_id": "B3-R8-C004",
+      "name_zh": "Steiner 外接椭圆主定义域双向对应与边线拒绝",
+      "name_en": "Steiner circumellipse principal-domain two-way correspondence and sideline rejection",
+      "sector": "T06",
+      "origin_type": "R8_PROBLEM_MAP",
+      "origin_ref": "R1 §2 T06 + R7 T06-O01/B3-DM-71",
+      "decision": "NEW_PROBLEM",
+      "target": "B3-Q-04",
+      "decision_basis": "有精确限定命题、真实已试路径、来源与不可推出项／has an exact scoped proposition, actual attempted paths, sources and non-entailments",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8",
+        "PROJECT 三角形谱系与对象卡·Triangle Genealogy and Object Cards, R7-v0.1@2026-12-07 and B3-R7 candidate ledger"
+      ],
+      "source_gap": null,
+      "blocks_scoped_L1": false
+    },
+    {
+      "candidate_id": "B3-R8-C005",
+      "name_zh": "Kiepert 代数零集与参数像的区分",
+      "name_en": "Distinction between the Kiepert algebraic zero set and parameter image",
+      "sector": "T06",
+      "origin_type": "R8_PROBLEM_MAP",
+      "origin_ref": "R1 §2 T06 + R7 T06-O03/B3-DM-71",
+      "decision": "NEW_PROBLEM",
+      "target": "B3-Q-05",
+      "decision_basis": "有精确限定命题、真实已试路径、来源与不可推出项／has an exact scoped proposition, actual attempted paths, sources and non-entailments",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8",
+        "PROJECT 三角形谱系与对象卡·Triangle Genealogy and Object Cards, R7-v0.1@2026-12-07 and B3-R7 candidate ledger"
+      ],
+      "source_gap": null,
+      "blocks_scoped_L1": false
+    },
+    {
+      "candidate_id": "B3-R8-C006",
+      "name_zh": "一般外接圆锥曲线的有限接口与非分类边界",
+      "name_en": "Finite general-circumconic interface and non-classification boundary",
+      "sector": "T06",
+      "origin_type": "R8_PROBLEM_MAP",
+      "origin_ref": "R1 §2 T06 + R7 T06-O04/B3-DM-71",
+      "decision": "NEW_PROBLEM",
+      "target": "B3-Q-06",
+      "decision_basis": "有精确限定命题、真实已试路径、来源与不可推出项／has an exact scoped proposition, actual attempted paths, sources and non-entailments",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8",
+        "PROJECT 三角形谱系与对象卡·Triangle Genealogy and Object Cards, R7-v0.1@2026-12-07 and B3-R7 candidate ledger"
+      ],
+      "source_gap": null,
+      "blocks_scoped_L1": false
+    },
+    {
+      "candidate_id": "B3-R8-C007",
+      "name_zh": "固定中心函数签名的未来 RCF／L3 候选规格",
+      "name_en": "Future RCF/L3 candidate specification for a fixed center-function signature",
+      "sector": "T03",
+      "origin_type": "R8_PROBLEM_MAP",
+      "origin_ref": "R1 §2 T03 + Survey RCF junction; specification only",
+      "decision": "NEW_PROBLEM",
+      "target": "B3-Q-07",
+      "decision_basis": "有精确限定命题、真实已试路径、来源与不可推出项／has an exact scoped proposition, actual attempted paths, sources and non-entailments",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8",
+        "PROJECT 三角形谱系与对象卡·Triangle Genealogy and Object Cards, R7-v0.1@2026-12-07 and B3-R7 candidate ledger"
+      ],
+      "source_gap": null,
+      "blocks_scoped_L1": false
+    },
+    {
+      "candidate_id": "B3-R8-C008",
+      "name_zh": "固定有限半代数构造片段的未来 RCF／L3 候选规格",
+      "name_en": "Future RCF/L3 candidate specification for a fixed finite semi-algebraic construction fragment",
+      "sector": "T07",
+      "origin_type": "R8_PROBLEM_MAP",
+      "origin_ref": "R1 §2 T07 + Survey RCF junction; specification only",
+      "decision": "NEW_PROBLEM",
+      "target": "B3-Q-08",
+      "decision_basis": "有精确限定命题、真实已试路径、来源与不可推出项／has an exact scoped proposition, actual attempted paths, sources and non-entailments",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8",
+        "PROJECT 三角形谱系与对象卡·Triangle Genealogy and Object Cards, R7-v0.1@2026-12-07 and B3-R7 candidate ledger"
+      ],
+      "source_gap": null,
+      "blocks_scoped_L1": false
+    },
+    {
+      "candidate_id": "B3-R8-C009",
+      "name_zh": "X(19) 起及其他 ETC 分页",
+      "name_en": "ETC entries from X(19) onward and other ETC pages",
+      "sector": "T08",
+      "origin_type": "R8_BOUNDARY_SCAN",
+      "origin_ref": "R1 §1.1, §3.3; no frozen generating corpus",
+      "decision": "OUT_OF_SCOPE",
+      "target": null,
+      "decision_basis": "超出 R1 冻结范围／outside the R1 freeze",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8"
+      ],
+      "source_gap": null,
+      "blocks_scoped_L1": false
+    },
+    {
+      "candidate_id": "B3-R8-C010",
+      "name_zh": "ETC 长关系表",
+      "name_en": "ETC long relation tables",
+      "sector": "T08",
+      "origin_type": "R8_BOUNDARY_SCAN",
+      "origin_ref": "R1 §3.2; relation text is not an object-generation license",
+      "decision": "OUT_OF_SCOPE",
+      "target": null,
+      "decision_basis": "超出 R1 冻结范围／outside the R1 freeze",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8"
+      ],
+      "source_gap": null,
+      "blocks_scoped_L1": false
+    },
+    {
+      "candidate_id": "B3-R8-C011",
+      "name_zh": "永久中心总数或所有中心的完备分类",
+      "name_en": "A permanent total number of centers or a complete classification of all centers",
+      "sector": "T08",
+      "origin_type": "R8_BOUNDARY_SCAN",
+      "origin_ref": "No stable universe, admissible definition or completion criterion is frozen",
+      "decision": "NOT_A_PROBLEM",
+      "target": null,
+      "decision_basis": "缺少稳定论域与完成判据，不能形成良态问题卡／lacks a stable universe and completion criterion",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8"
+      ],
+      "source_gap": null,
+      "blocks_scoped_L1": false
+    },
+    {
+      "candidate_id": "B3-R8-C012",
+      "name_zh": "poristic 家族",
+      "name_en": "Poristic families",
+      "sector": "T06",
+      "origin_type": "R8_BOUNDARY_SCAN",
+      "origin_ref": "Survey research lead only; no R8 generating source or exact frozen statement",
+      "decision": "OUT_OF_SCOPE",
+      "target": null,
+      "decision_basis": "超出 R1 冻结范围／outside the R1 freeze",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8"
+      ],
+      "source_gap": null,
+      "blocks_scoped_L1": false
+    },
+    {
+      "candidate_id": "B3-R8-C013",
+      "name_zh": "Feuerbach 双曲线",
+      "name_en": "Feuerbach hyperbola",
+      "sector": "T06",
+      "origin_type": "R8_BOUNDARY_SCAN",
+      "origin_ref": "R1 §2 T06 express boundary",
+      "decision": "OUT_OF_SCOPE",
+      "target": null,
+      "decision_basis": "超出 R1 冻结范围／outside the R1 freeze",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8"
+      ],
+      "source_gap": null,
+      "blocks_scoped_L1": false
+    },
+    {
+      "candidate_id": "B3-R8-C014",
+      "name_zh": "任意三次及更高次曲线",
+      "name_en": "Arbitrary cubics and higher-degree curves",
+      "sector": "T06",
+      "origin_type": "R8_BOUNDARY_SCAN",
+      "origin_ref": "R1 §2 T06 and §3.4",
+      "decision": "OUT_OF_SCOPE",
+      "target": null,
+      "decision_basis": "超出 R1 冻结范围／outside the R1 freeze",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8"
+      ],
+      "source_gap": null,
+      "blocks_scoped_L1": false
+    },
+    {
+      "candidate_id": "B3-R8-C015",
+      "name_zh": "全部特殊圆锥曲线与包络分类",
+      "name_en": "Classification of all special conics and envelopes",
+      "sector": "T06",
+      "origin_type": "R8_BOUNDARY_SCAN",
+      "origin_ref": "R1 §2 T06 express boundary",
+      "decision": "OUT_OF_SCOPE",
+      "target": null,
+      "decision_basis": "超出 R1 冻结范围／outside the R1 freeze",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8"
+      ],
+      "source_gap": null,
+      "blocks_scoped_L1": false
+    },
+    {
+      "candidate_id": "B3-R8-C016",
+      "name_zh": "任意中心函数与双有理变换全集",
+      "name_en": "The universe of arbitrary center functions and birational transformations",
+      "sector": "T03",
+      "origin_type": "R8_BOUNDARY_SCAN",
+      "origin_ref": "R1 §2 T03/T05 express boundary",
+      "decision": "OUT_OF_SCOPE",
+      "target": null,
+      "decision_basis": "超出 R1 冻结范围／outside the R1 freeze",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8"
+      ],
+      "source_gap": null,
+      "blocks_scoped_L1": false
+    },
+    {
+      "candidate_id": "B3-R8-C017",
+      "name_zh": "一般可作图性理论",
+      "name_en": "General constructibility theory",
+      "sector": "T07",
+      "origin_type": "R8_BOUNDARY_SCAN",
+      "origin_ref": "R1 §2 T07; only constructions required by frozen seeds",
+      "decision": "OUT_OF_SCOPE",
+      "target": null,
+      "decision_basis": "超出 R1 冻结范围／outside the R1 freeze",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8"
+      ],
+      "source_gap": null,
+      "blocks_scoped_L1": false
+    },
+    {
+      "candidate_id": "B3-R8-C018",
+      "name_zh": "通用实闭域量词消去",
+      "name_en": "General real-closed-field quantifier elimination",
+      "sector": "T07",
+      "origin_type": "R8_BOUNDARY_SCAN",
+      "origin_ref": "C2 junction only; R8 specifies local fragments but supplies no general algorithm",
+      "decision": "JUNCTION_ONLY",
+      "target": null,
+      "decision_basis": "仅登记跨分支接轨，不生成 B3 问题卡／cross-branch junction only; no B3 problem card",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8"
+      ],
+      "source_gap": null,
+      "blocks_scoped_L1": false
+    },
+    {
+      "candidate_id": "B3-R8-C019",
+      "name_zh": "未核读现代论文、预印本和计算机主张",
+      "name_en": "Unread modern papers, preprints and computer claims",
+      "sector": "T08",
+      "origin_type": "R8_BOUNDARY_SCAN",
+      "origin_ref": "No direct reading and no new corpus authorization; no open/resolved status is assigned",
+      "decision": "NOT_REGISTERED",
+      "target": null,
+      "decision_basis": "未核读材料不登记开放或已解状态／unread material receives no open or resolved status",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8"
+      ],
+      "source_gap": null,
+      "blocks_scoped_L1": false
+    }
+  ],
+  "cards": [
+    {
+      "id": "B3-Q-01",
+      "kind": "PROBLEM",
+      "status": "OPEN_AS_OF 2026-12-08",
+      "title_zh": "反垂足经典命名等价来源缺口",
+      "title_en": "Classical antipedal naming-equivalence source gap",
+      "aliases": [
+        "经典反垂足三角形命名问题",
+        "classical antipedal-triangle naming issue"
+      ],
+      "sector": "T04",
+      "definition": "精确命题：在 R1 冻结语料与 R2—R7 项目记录中，是否存在可审计的经典“antipedal triangle”一般定义，并证明它与 T04-O03 的项目暂用构造在不退化的共同定义域上等价；若存在，须给出逐条件对应，若不存在，只能保留来源缺口。／Exact proposition: determine whether the R1 frozen corpus and R2—R7 project records contain an auditable general classical definition of “antipedal triangle” and a proof that it agrees with the provisional T04-O03 construction on their common nondegenerate domain; any affirmative answer must give a condition-by-condition correspondence, while absence of such evidence leaves a source gap.",
+      "domain": "参照非退化三角形 ABC；有限非顶点 P；T04-O03 分别过 A,B,C 作垂直于 PA,PB,PC 的直线并取两两交点。经典名称的外部一般定义只能来自明示来源，不由常识补写。／Nondegenerate reference triangle ABC and finite nonvertex P; T04-O03 draws through A,B,C the lines perpendicular to PA,PB,PC and intersects them pairwise. An external general definition of the classical name must come from an identified source, not from common-knowledge completion.",
+      "degeneracy": "P 为顶点、无穷远或使构造退化的情形须另案；P=O 的项目内特例不裁决一般命名等价。／Vertices, infinite P and degenerate construction branches require separate cases; the project-internal P=O special case does not decide general naming equivalence.",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8",
+        "PROJECT 公理与定义·Axioms and Definitions, R2-v0.1@2026-12-07 B3-AX-08 naming gap",
+        "PROJECT 核心定理 I—III·Core Theorems I—III, R3—R5-v0.1@2026-12-07 B3-THM-12",
+        "PROJECT 三角形谱系与对象卡·Triangle Genealogy and Object Cards, R7-v0.1@2026-12-07 and B3-R7 candidate ledger B3-R7-C119"
+      ],
+      "evidence": [
+        "冻结语料内来源缺口／SOURCE_GAP within the frozen corpus",
+        "带日期限定开放状态／OPEN_AS_OF with explicit search scope",
+        "P=O 有限精确重放／FINITE_COMPUTED local for P=O"
+      ],
+      "dependencies": [
+        "B3-R7-C119",
+        "T04-O03",
+        "T04-O06",
+        "B3-AX-08"
+      ],
+      "dedup_key": "(problem; Classical antipedal naming-equivalence source gap; fixed R8 scope; checked 2026-12-08)",
+      "verification": [
+        "B3-DM-76",
+        "B3-DM-84",
+        "B3-DM-85"
+      ],
+      "non_entailments": "不把项目记录当作外部数学完备性；有限计算不推出全称命题；本轮不授予 L1／L2／L3／L4／project records are not external mathematical completeness; finite computation does not imply a universal proposition; no L1/L2/L3/L4 is awarded；不得把“未在冻结来源核证”改写为“全世界尚未解决”／absence of verification in frozen sources must not be rewritten as global mathematical openness",
+      "revision": "R8-v0.1@2026-12-08；NEW_PROBLEM，状态更新须追加日期／NEW_PROBLEM; status updates append a checking date",
+      "problem": {
+        "checked_at": "2026-12-08",
+        "search_scope": "检索范围：R1 已登记的 B3-S01 已核读段落及其核读记录、B3-S02 限定段落快照、R2—R7 项目定义／候选／证书记录；核查日期 2026-12-08。本轮通过冻结记录回查，未重新打开外部 PDF 或网页，未检索未冻结论文、网页或 ETC 后续分页。／Search scope: R1-registered read B3-S01 passages and their reading records, the restricted B3-S02 snapshot, and R2—R7 project definition/candidate/certificate records, checked 2026-12-08. This round rechecked frozen records without reopening an external PDF or web page; unfrozen papers, web pages and later ETC pages were not searched.",
+        "attempted_paths": [
+          "回查 R2 B3-AX-08 的命名缺口与 T04-O03 构造步骤／rechecked the R2 B3-AX-08 naming gap and T04-O03 construction steps",
+          "回查 R7 B3-R7-C119 的来源、裁决与阻止授级标记／rechecked the sources, decision and scoped-L1 blocker in R7 B3-R7-C119",
+          "重放 P=O 时项目暂用反垂足构造与切线构造的精确有限比较／replayed an exact finite comparison of the provisional antipedal and tangential constructions at P=O"
+        ],
+        "failure_reasons": [
+          "冻结段落没有提供足以完成经典外部命名去重的一般定义与等价证明／the frozen passages do not supply both a general external classical definition and an equivalence proof sufficient for naming deduplication",
+          "P=O 特例只覆盖一个参数值，不能证明任意合法 P 的外部命名等价／the P=O special case covers one parameter value and cannot prove external naming equivalence for arbitrary admissible P"
+        ],
+        "known_partial_results": [
+          "T04-O03 的项目内构造、定义域和退化分案已登记／the project-internal construction, domain and degeneracy cases of T04-O03 are registered",
+          "R7 REL-003 登记 P=O 的项目内参数等价；这不消除外部命名缺口／R7 REL-003 registers the project-internal parameter equivalence at P=O; this does not remove the external naming gap"
+        ],
+        "rating_interface": "B3-R7-C119 继续阻止限定范围 L1；R9 必须解决或拒绝授级／B3-R7-C119 continues to block scoped L1; R9 must resolve it or refuse the rating"
+      }
+    },
+    {
+      "id": "B3-Q-02",
+      "kind": "PROBLEM",
+      "status": "RESOLVED_HERE + DATABASE_ASSERTION",
+      "title_zh": "ETC X(1)—X(18) 带日期快照与既有主卡调和",
+      "title_en": "Dated ETC X(1)—X(18) snapshot reconciled with existing principal cards",
+      "aliases": [
+        "ETC 前十八条对账",
+        "ETC first-eighteen reconciliation"
+      ],
+      "sector": "T08",
+      "definition": "精确命题：对 2026-12-07 冻结的 ETC Part 1 中 X(1)—X(18)，只依据名称、定义和坐标段，判定每条是既有主卡的带日期外部别名还是 R1 范围排除；结论须完整覆盖十八条且不创建重复对象。／Exact proposition: for X(1)—X(18) in the ETC Part 1 snapshot frozen on 2026-12-07, using only name, definition and coordinate passages, classify every entry either as a dated external alias of an existing principal card or as excluded by the R1 scope; all eighteen entries must be covered without creating duplicate objects.",
+      "domain": "仅 X(1)—X(18) 的指定段与 R7 已建主卡；ETC 编号是外部标签。X(19) 起、长关系表、其他分页和 glossary 不在命题内。／Only the identified passages for X(1)—X(18) and the existing R7 principal cards; ETC numbers are external labels. Entries from X(19), long relation tables, other pages and the glossary are outside the proposition.",
+      "degeneracy": "条目内容变化或访问日期变化必须产生新快照；X(9)、X(12)、X(15)、X(16) 的排除不是“不存在”或“不重要”。／Changed entry content or access date requires a new snapshot; exclusion of X(9), X(12), X(15) and X(16) means neither nonexistence nor unimportance.",
+      "sources": [
+        "B3-S02 Clark Kimberling, ETC Part 1, accessed 2026-12-07; NOTATION AND COORDINATES and X(1)—X(18) name/definition/coordinate passages only",
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8 §2 T08, §3, §5.6",
+        "PROJECT 三角形谱系与对象卡·Triangle Genealogy and Object Cards, R7-v0.1@2026-12-07 and B3-R7 candidate ledger candidates C086—C099 and C103—C106"
+      ],
+      "evidence": [
+        "数据库断言／DATABASE_ASSERTION",
+        "项目内对账已解决／RESOLVED_HERE reconciliation",
+        "R8 独立重算／FINITE_COMPUTED local R8 recomputation"
+      ],
+      "dependencies": [
+        "T08-O01",
+        "B3-S02"
+      ],
+      "dedup_key": "(problem; Dated ETC X(1)—X(18) snapshot reconciled with existing principal cards; fixed R8 scope; checked 2026-12-08)",
+      "verification": [
+        "B3-DM-77",
+        "B3-DM-84",
+        "B3-DM-85"
+      ],
+      "non_entailments": "不固定 ETC 永久中心总数；不推出 X(19) 起的性质；数据库收录不等于人工一般证明／no permanent ETC center total is fixed; nothing follows about X(19) onward; database inclusion is not a human general proof",
+      "revision": "R8-v0.1@2026-12-08；NEW_PROBLEM，状态更新须追加日期／NEW_PROBLEM; status updates append a checking date",
+      "problem": {
+        "checked_at": "2026-12-08",
+        "search_scope": "核查范围：2026-12-07 的 B3-S02 冻结快照与 R7 候选、别名、主卡台账；2026-12-08 仅做项目内重算，未刷新网页。／Scope checked: the B3-S02 frozen snapshot dated 2026-12-07 and the R7 candidate, alias and principal-card ledgers; only project-internal recomputation was performed on 2026-12-08, without refreshing the web page.",
+        "attempted_paths": [
+          "从 R7 台账筛选 kind=DATED_ETC_ALIAS 的记录并重算十四条映射／filtered R7 records with kind=DATED_ETC_ALIAS and recomputed fourteen mappings",
+          "按候选编号重算 X(9)、X(12)、X(15)、X(16) 四条范围排除／recomputed the four scope exclusions for X(9), X(12), X(15) and X(16) from candidate identifiers",
+          "检查 X(1)—X(18) 的编号并集无遗漏且无重复／checked that the union of X(1)—X(18) labels has neither omission nor duplication"
+        ],
+        "failure_reasons": [
+          "把十八条全部强制并卡会与四条明示范围排除冲突／forcing all eighteen entries into principal cards conflicts with the four explicit scope exclusions",
+          "把 ETC 编号当项目内部主键会绕过 R7 去重键／using ETC numbers as project-internal primary keys would bypass the R7 deduplication key"
+        ],
+        "known_partial_results": [
+          "十四条带日期别名映射与四条排除覆盖冻结的十八条，项目内对账闭合／fourteen dated alias mappings and four exclusions cover the frozen eighteen entries, closing the project-internal reconciliation",
+          "X(19) 起继续保持 OUT_OF_SCOPE／entries from X(19) onward remain OUT_OF_SCOPE"
+        ]
+      }
+    },
+    {
+      "id": "B3-Q-03",
+      "kind": "PROBLEM",
+      "status": "RESOLVED_HERE",
+      "title_zh": "计算机数值近零候选的精确裁决协议",
+      "title_en": "Exact adjudication protocol for numerically near-zero computer candidates",
+      "aliases": [
+        "数值近零不等于精确零",
+        "numerical near-zero is not exact zero"
+      ],
+      "sector": "T08",
+      "definition": "精确命题：给定一个浮点残差小于预设数值容差的候选等式，不得直接登记精确恒等；只有另给精确符号化简、精确算术证书或可审计的一般证明，才可升级为精确命题。代表例须区分浮点残差与 (1+e)²-(1+2e)=e² 的精确残差。／Exact proposition: when a floating-point residual is below a prescribed numerical tolerance, the candidate identity must not be registered as exact; an upgrade requires separate exact symbolic simplification, exact-arithmetic certification or an auditable general proof. The representative example must distinguish the floating residual from the exact residual (1+e)²-(1+2e)=e².",
+      "domain": "候选须保存原表达式、输入精度、容差和运算环境；代表例取 e≠0。数值实验可产生候选或反例线索，不自动产生恒等式。／The original expression, input precision, tolerance and arithmetic environment must be retained; the representative example uses e≠0. Numerical experiments may generate candidates or counterexample leads, not automatic identities.",
+      "degeneracy": "舍入、相消和浮点上溢／下溢可使残差零、近零或符号反常；e=0 的精确零不能推广到 e≠0。／Rounding, cancellation and floating overflow/underflow can make residuals zero, near-zero or sign-anomalous; exact zero at e=0 does not generalize to e≠0.",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8 §3 exclusion 6 and §6",
+        "PROJECT 方法目录·Method Catalog, R6-v0.1@2026-12-07 B3-M-07/B3-M-08 evidence separation",
+        "PROJECT 验证·Verification/B3-R7谱系与退化证书·Genealogy and Degeneracy Certificates.py, B3-DM-61—74 B3-DM-74"
+      ],
+      "evidence": [
+        "项目内协议已解决／RESOLVED_HERE protocol",
+        "数值实验／NUMERIC_EXPERIMENT",
+        "精确符号证书／SYMBOLIC_CERTIFICATE"
+      ],
+      "dependencies": [
+        "T08-O02",
+        "B3-M-08",
+        "T08-O04"
+      ],
+      "dedup_key": "(problem; Exact adjudication protocol for numerically near-zero computer candidates; fixed R8 scope; checked 2026-12-08)",
+      "verification": [
+        "B3-DM-78",
+        "B3-DM-84",
+        "B3-DM-85"
+      ],
+      "non_entailments": "不把数值近零、符号程序输出或有限示例单独升级为人工一般证明；本协议不裁决所有计算机发现／numerical near-zero, symbolic-program output or finite examples alone are not promoted to a human general proof; this protocol does not adjudicate every computer discovery",
+      "revision": "R8-v0.1@2026-12-08；NEW_PROBLEM，状态更新须追加日期／NEW_PROBLEM; status updates append a checking date",
+      "problem": {
+        "checked_at": "2026-12-08",
+        "search_scope": "核查范围：R1 证据分账规则、R6 方法失效记录与 R7 B3-DM-74；代表例于 2026-12-08 在 R8 独立重放。／Scope checked: R1 evidence separation, R6 method-failure records and R7 B3-DM-74; the representative example was independently replayed in R8 on 2026-12-08.",
+        "attempted_paths": [
+          "以双精度计算代表例的浮点残差并按明示容差判定为近零候选／computed the representative floating residual in double precision and classified it as near-zero under the declared tolerance",
+          "用精确有理数与符号展开分别计算同一表达式／evaluated the same expression with exact rational arithmetic and symbolic expansion",
+          "比较两种残差并拒绝把浮点判据写成精确零／compared the two residuals and refused to record the floating test as exact zero"
+        ],
+        "failure_reasons": [
+          "浮点近零判据无法区分舍入误差与未化简的非零精确残差／a floating near-zero test cannot distinguish rounding error from an unsimplified nonzero exact residual",
+          "只打印符号程序“零”而不保存表达式与定义域也不足以完成证据链／printing symbolic-program “zero” without retaining the expression and domain is also insufficient for the evidence chain"
+        ],
+        "known_partial_results": [
+          "代表例精确残差为 e²，在 e≠0 时非零／the representative exact residual is e², nonzero for e≠0",
+          "NUMERIC_EXPERIMENT、SYMBOLIC_CERTIFICATE 与 PROVED_HERE 继续分账／NUMERIC_EXPERIMENT, SYMBOLIC_CERTIFICATE and PROVED_HERE remain separate"
+        ],
+        "numeric_record": {
+          "expression": "(1+e)^2-(1+2e)，原始表达式保存后再分别计算／the original expression is retained before separate evaluations",
+          "input_e": "精确 e=1/100000000；浮点输入写字面量 1e-8／exact e=1/100000000; floating input written as the literal 1e-8",
+          "precision": "Python float，sys.float_info.mant_dig=53；精确分账使用 Rational 与符号表达式／Python float with sys.float_info.mant_dig=53; exact separation uses Rational and symbolic expressions",
+          "tolerance": "绝对浮点容差 1e-12，仅用于 NUMERICALLY_NEAR_ZERO_CANDIDATE／absolute floating tolerance 1e-12, used only for NUMERICALLY_NEAR_ZERO_CANDIDATE",
+          "environment": "本地 CPython 3.12／Linux；无数值外部求解器、无网络调用／local CPython 3.12/Linux; no external numerical solver and no network call",
+          "observed_float_residual": "-2.220446049250313e-16",
+          "exact_residual": "1/10000000000000000",
+          "classification": "浮点近零候选；精确非零／NUMERICALLY_NEAR_ZERO_CANDIDATE; EXACT_NONZERO"
+        }
+      }
+    },
+    {
+      "id": "B3-Q-04",
+      "kind": "PROBLEM",
+      "status": "PROVED_HERE",
+      "title_zh": "Steiner 外接椭圆主定义域双向对应与边线拒绝",
+      "title_en": "Steiner circumellipse principal-domain two-way correspondence and sideline rejection",
+      "aliases": [
+        "Steiner 外接椭圆与无穷远线",
+        "Steiner circumellipse and the line at infinity"
+      ],
+      "sector": "T06",
+      "definition": "精确命题：令 E_S 为 xy+yz+zx=0，主定义域 D 为 xyz≠0 的非零齐次代表元，T[x:y:z]=[yz:zx:xy]。在 D 上，X∈E_S 当且仅当 T(X) 的坐标和为零，且 T 为对合；D 外顶点满足二次式但不属于该变换对应，边线上的普通点不得未经检验代入。／Exact proposition: let E_S be xy+yz+zx=0, let the principal domain D consist of nonzero homogeneous representatives with xyz≠0, and define T[x:y:z]=[yz:zx:xy]. On D, X lies on E_S if and only if the coordinate sum of T(X) is zero, and T is an involution; vertices outside D satisfy the quadratic but do not belong to this transformation correspondence, and arbitrary sideline points must not be substituted without a domain test.",
+      "domain": "射影重心代表元；主对应要求 xyz≠0。代数曲线本身另含顶点，须与主定义域分账。／Projective barycentric representatives; the principal correspondence requires xyz≠0. The algebraic curve additionally contains the vertices, which must be accounted separately from the principal domain.",
+      "degeneracy": "xyz=0 时先检查零输出；顶点使 T 的输出为 0:0:0。把二次式恒等代入与主域双向对应混写会产生伪证明。／When xyz=0, zero output must be checked first; vertices make T output 0:0:0. Conflating algebraic substitution with the principal-domain two-way correspondence creates a spurious proof.",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8 §2 T06",
+        "PROJECT 核心定理 I—III·Core Theorems I—III, R3—R5-v0.1@2026-12-07 B3-THM-14",
+        "PROJECT 三角形谱系与对象卡·Triangle Genealogy and Object Cards, R7-v0.1@2026-12-07 and B3-R7 candidate ledger T06-O01, T05-O02",
+        "PROJECT 验证·Verification/B3-R7谱系与退化证书·Genealogy and Degeneracy Certificates.py, B3-DM-61—74 B3-DM-71"
+      ],
+      "evidence": [
+        "项目内限定命题已证明／PROVED_HERE restricted statement",
+        "精确符号证书／SYMBOLIC_CERTIFICATE",
+        "R8 独立重放／FINITE_COMPUTED local R8 replay"
+      ],
+      "dependencies": [
+        "T06-O01",
+        "T05-O02",
+        "T03-O10",
+        "B3-THM-14"
+      ],
+      "dedup_key": "(problem; Steiner circumellipse principal-domain two-way correspondence and sideline rejection; fixed R8 scope; checked 2026-12-08)",
+      "verification": [
+        "B3-DM-79",
+        "B3-DM-84",
+        "B3-DM-85"
+      ],
+      "non_entailments": "不推出所有外接椭圆或所有特殊曲线的分类；不把曲线在顶点处的代数延伸当作原变换有定义／no classification of all circumellipses or special curves follows; algebraic extension at vertices is not treated as definedness of the original transformation",
+      "revision": "R8-v0.1@2026-12-08；NEW_PROBLEM，状态更新须追加日期／NEW_PROBLEM; status updates append a checking date",
+      "problem": {
+        "checked_at": "2026-12-08",
+        "search_scope": "核查范围：R1 T06 接口、R3—R5 等截共轭与曲线定理、R7 T06-O01 和 B3-DM-71；R8 于 2026-12-08 重放主域与边界分案。／Scope checked: the R1 T06 interface, R3—R5 isotomic-conjugacy and curve theorems, R7 T06-O01 and B3-DM-71; R8 replayed principal-domain and boundary cases on 2026-12-08.",
+        "attempted_paths": [
+          "独立展开 E_S(T(X)) 并因式分解为 xyz(x+y+z)／independently expanded E_S(T(X)) and factored it as xyz(x+y+z)",
+          "在 xyz≠0 上重放 T(T(X)) 与 X 的射影等价／replayed projective equivalence of T(T(X)) and X on xyz≠0",
+          "代入三个顶点与普通边线点，分别检查二次式、变换输出和主域资格／substituted the three vertices and an arbitrary sideline point, checking the quadratic, transform output and principal-domain eligibility separately"
+        ],
+        "failure_reasons": [
+          "省略 xyz≠0 会把顶点的零输出伪装成合法共轭点／omitting xyz≠0 would disguise zero output at a vertex as a legitimate conjugate point",
+          "只验证正向代入不能单独证明双向对应；R8 另查对合与非零因子／forward substitution alone does not prove a two-way correspondence; R8 separately checks involution and nonzero factors"
+        ],
+        "known_partial_results": [
+          "主定义域上的双向对应与对合恒等式成立／the two-way correspondence and involution identity hold on the principal domain",
+          "顶点边界与普通边线反例均单独登记，不扩张为曲线分类／vertex boundary and ordinary-sideline counterexample are registered separately without expanding to curve classification"
+        ]
+      }
+    },
+    {
+      "id": "B3-Q-05",
+      "kind": "PROBLEM",
+      "status": "PROVED_HERE",
+      "title_zh": "Kiepert 代数零集与参数像的区分",
+      "title_en": "Distinction between the Kiepert algebraic zero set and parameter image",
+      "aliases": [
+        "Kiepert 等腰分裂与等边零式",
+        "Kiepert isosceles split and equilateral zero form"
+      ],
+      "sector": "T06",
+      "definition": "精确命题：对 H_K=(b²-c²)yz+(c²-a²)zx+(a²-b²)xy 与已登记的 Kiepert 参数代表 K(u,v)，分别判定一般参数代入、等腰 b=c 非等边时的零集分裂、参数像所在分支，以及等边时零式与合法参数像的关系。／Exact proposition: for H_K=(b²-c²)yz+(c²-a²)zx+(a²-b²)xy and the registered Kiepert parameter representative K(u,v), determine separately substitution for general parameters, the zero-set split for non-equilateral isosceles b=c, the branch containing the parameter image, and the relation between the identically zero form and admissible parameter image in the equilateral case.",
+      "domain": "采用 R7 Conway 参数与合法非零 K(u,v)；等腰分案要求 b=c 且非等边，等边分案另行处理。零参数代表元不属于参数像。／Use the R7 Conway parameters and admissible nonzero K(u,v); the isosceles case requires b=c and non-equilateral, while the equilateral case is separate. Zero parameter representatives are excluded from the image.",
+      "degeneracy": "等腰零集含 x=0 与 y=z，参数像只在 y=z；等边时 H_K 恒等零但合法参数代表元仅为 G。把零式当成全平面轨迹是定义域错误。／The isosceles zero set contains x=0 and y=z, while the parameter image lies only on y=z; in the equilateral case H_K is identically zero but the admissible parameter representative is only G. Treating the zero form as the whole-plane locus is a domain error.",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8 §2 T06 and §7",
+        "PROJECT 核心定理 I—III·Core Theorems I—III, R3—R5-v0.1@2026-12-07 B3-THM-17",
+        "PROJECT 三角形谱系与对象卡·Triangle Genealogy and Object Cards, R7-v0.1@2026-12-07 and B3-R7 candidate ledger T06-O03 and REL-009",
+        "PROJECT 验证·Verification/B3-R7谱系与退化证书·Genealogy and Degeneracy Certificates.py, B3-DM-61—74 B3-DM-69, B3-DM-71"
+      ],
+      "evidence": [
+        "项目内限定命题已证明／PROVED_HERE restricted statement",
+        "精确符号证书／SYMBOLIC_CERTIFICATE",
+        "独立一般点分解／independent generic-point factorization"
+      ],
+      "dependencies": [
+        "T06-O03",
+        "T04-O10",
+        "T07-O03",
+        "B3-THM-17"
+      ],
+      "dedup_key": "(problem; Distinction between the Kiepert algebraic zero set and parameter image; fixed R8 scope; checked 2026-12-08)",
+      "verification": [
+        "B3-DM-80",
+        "B3-DM-84",
+        "B3-DM-85"
+      ],
+      "non_entailments": "不把代数零集等同于参数像；不把等边零式称为全平面 Kiepert 轨迹；不推出任意三次曲线结论／the algebraic zero set is not identified with the parameter image; the equilateral zero form is not called a whole-plane Kiepert locus; no assertion about arbitrary cubics follows",
+      "revision": "R8-v0.1@2026-12-08；NEW_PROBLEM，状态更新须追加日期／NEW_PROBLEM; status updates append a checking date",
+      "problem": {
+        "checked_at": "2026-12-08",
+        "search_scope": "核查范围：R7 Kiepert 参数卡、曲线卡、REL-009、B3-DM-69 与 B3-DM-71；R8 于 2026-12-08 在一般独立点上重做分解，避免 0=0 平凡化。／Scope checked: R7 Kiepert parameter and curve cards, REL-009, B3-DM-69 and B3-DM-71; R8 repeated the factorization on an independent generic point on 2026-12-08 to avoid a trivial 0=0 test.",
+        "attempted_paths": [
+          "先把 K(u,v) 代入一般 H_K 并精确化简／first substituted K(u,v) into general H_K and simplified exactly",
+          "在未代入 K 的一般点 X0:X1:X2 上令 SC=SB，分解 H_K／set SC=SB on a generic point X0:X1:X2 before substituting K, and factored H_K",
+          "再代入参数像检查 y=z 与 x 非恒零，最后检查等边零式和 G 代表元／then substituted the parameter image to check y=z and non-identically-zero x, and finally checked the equilateral zero form and G representative"
+        ],
+        "failure_reasons": [
+          "先把参数像代入再分解会把等腰测试平凡化为 0=0，不能证明零集分裂／substituting the parameter image before factorization trivializes the isosceles test to 0=0 and cannot prove the zero-set split",
+          "在等边情形仅凭 H_K=0 宣称全平面轨迹忽略合法参数非零条件／claiming a whole-plane locus from H_K=0 in the equilateral case ignores the admissible nonzero-parameter condition"
+        ],
+        "known_partial_results": [
+          "等腰零集分解为 (SA-SB)x(z-y)，参数像满足 y=z／the isosceles zero set factors as (SA-SB)x(z-y), and the parameter image satisfies y=z",
+          "等边时合法非零参数代表与 G 射影等价／for admissible nonzero parameters in the equilateral case, the representative is projectively equivalent to G"
+        ]
+      }
+    },
+    {
+      "id": "B3-Q-06",
+      "kind": "PROBLEM",
+      "status": "PROVED_HERE",
+      "title_zh": "一般外接圆锥曲线的有限接口与非分类边界",
+      "title_en": "Finite general-circumconic interface and non-classification boundary",
+      "aliases": [
+        "外接圆锥曲线—等角直线接口",
+        "circumconic–isogonal-line interface"
+      ],
+      "sector": "T06",
+      "definition": "精确命题：对非零系数三元组 (p,q,r)，令 C_(p,q,r):pyz+qzx+rxy=0。在 xyz≠0 且 a²,b²,c²>0 的主定义域上，等角共轭 I[x:y:z]=[a²/x:b²/y:c²/z] 把该二次式转换为直线 L:p x/a²+q y/b²+r z/c²=0 的分子条件；三个顶点满足二次式，零系数三元组被拒绝。／Exact proposition: for a nonzero coefficient triple (p,q,r), let C_(p,q,r):pyz+qzx+rxy=0. On the principal domain xyz≠0 with a²,b²,c²>0, isogonal conjugacy I[x:y:z]=[a²/x:b²/y:c²/z] converts this quadratic to the numerator condition for the line L:p x/a²+q y/b²+r z/c²=0; the three vertices satisfy the quadratic, and the zero coefficient triple is rejected.",
+      "domain": "p,q,r 不同时为零；主对应要求 xyz≠0，边长平方为正。顶点作为代数边界另记，不用来规避主域分母条件。／The coefficients p,q,r are not all zero; the principal correspondence requires xyz≠0 and positive squared side lengths. Vertices are recorded separately as algebraic boundary points and do not bypass principal-domain denominators.",
+      "degeneracy": "p=q=r=0 给出零式而非圆锥曲线；xyz=0 时原等角分式可能无定义。代入恒等式不构成所有圆锥曲线、包络或特殊命名曲线的分类。／p=q=r=0 gives a zero form rather than a conic; original isogonal fractions may be undefined when xyz=0. The substitution identity is not a classification of all conics, envelopes or specially named curves.",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8 §2 T06",
+        "PROJECT 核心定理 I—III·Core Theorems I—III, R3—R5-v0.1@2026-12-07 B3-THM-13",
+        "PROJECT 三角形谱系与对象卡·Triangle Genealogy and Object Cards, R7-v0.1@2026-12-07 and B3-R7 candidate ledger T06-O04 and T05-O01",
+        "PROJECT 验证·Verification/B3-R7谱系与退化证书·Genealogy and Degeneracy Certificates.py, B3-DM-61—74 B3-DM-71"
+      ],
+      "evidence": [
+        "项目内限定命题已证明／PROVED_HERE restricted statement",
+        "精确符号证书／SYMBOLIC_CERTIFICATE",
+        "定义域拒绝重放／domain-rejection replay"
+      ],
+      "dependencies": [
+        "T06-O04",
+        "T05-O01",
+        "T03-O01",
+        "B3-THM-13"
+      ],
+      "dedup_key": "(problem; Finite general-circumconic interface and non-classification boundary; fixed R8 scope; checked 2026-12-08)",
+      "verification": [
+        "B3-DM-81",
+        "B3-DM-84",
+        "B3-DM-85"
+      ],
+      "non_entailments": "不生成“所有特殊圆锥曲线与包络”清单；不把顶点边界纳入原分式定义域；不凭系数名称推断新曲线／no catalogue of all special conics and envelopes is generated; vertex boundary points are not admitted to the original fractional domain; no new curve is inferred from a coefficient name",
+      "revision": "R8-v0.1@2026-12-08；NEW_PROBLEM，状态更新须追加日期／NEW_PROBLEM; status updates append a checking date",
+      "problem": {
+        "checked_at": "2026-12-08",
+        "search_scope": "核查范围：R1 一般外接圆锥曲线接口、R3—R5 等角共轭、R7 T06-O04 与 B3-DM-71；R8 于 2026-12-08 重放代入、顶点与零系数分案。／Scope checked: the R1 general-circumconic interface, R3—R5 isogonal conjugacy, R7 T06-O04 and B3-DM-71; R8 replayed substitution, vertices and zero-coefficient cases on 2026-12-08.",
+        "attempted_paths": [
+          "对一般 x,y,z,p,q,r 与正 a²,b²,c² 展开 I(X) 的二次式／expanded the quadratic at I(X) for general x,y,z,p,q,r and positive a²,b²,c²",
+          "与 a²b²c²L/(xyz) 作精确差并化简／took and simplified the exact difference from a²b²c²L/(xyz)",
+          "分别代入 A,B,C，并调用零三元组拒绝检查 p=q=r=0／substituted A,B,C separately and invoked the nonzero-triple rejection for p=q=r=0"
+        ],
+        "failure_reasons": [
+          "忘记非零系数条件会把恒等零式误登记为圆锥曲线／omitting the nonzero-coefficient condition would register an identically zero form as a conic",
+          "把主域恒等式解释为全集分类超出了公式提供的信息／interpreting the principal-domain identity as a universal classification exceeds the information supplied by the formula"
+        ],
+        "known_partial_results": [
+          "一般外接圆锥曲线与对应直线的有限符号接口成立／the finite symbolic interface between a general circumconic and its corresponding line holds",
+          "顶点代入和零系数拒绝均已执行；分类问题继续排除／vertex substitution and zero-coefficient rejection are executed; classification remains excluded"
+        ]
+      }
+    },
+    {
+      "id": "B3-Q-07",
+      "kind": "PROBLEM",
+      "status": "FUTURE_L3_CANDIDATE_SPEC",
+      "title_zh": "固定中心函数签名的未来 RCF／L3 候选规格",
+      "title_en": "Future RCF/L3 candidate specification for a fixed center-function signature",
+      "aliases": [
+        "中心函数局部判定片段",
+        "local center-function decision fragment"
+      ],
+      "sector": "T03",
+      "definition": "精确规格命题：未来若获 L3 研究授权，可针对显式给定的定义域 D、f 与齐次次数 h，研究一个判定或证伪程序，检查 D 对循环、b/c 交换与正缩放稳定，f(a,c,b)=f(a,b,c)，f(λa,λb,λc)=λ^h f(a,b,c)，以及 F_f=f(a,b,c):f(b,c,a):f(c,a,b) 的输出非零；本轮只冻结输入、输出与覆盖证明要求。／Exact specification proposition: if L3 research is separately authorized in the future, a decision or refutation procedure may be studied for explicitly given D, f and homogeneity degree h, checking stability of D under cycles, b/c interchange and positive scaling, f(a,c,b)=f(a,b,c), f(λa,λb,λc)=λ^h f(a,b,c), and nonzero output F_f=f(a,b,c):f(b,c,a):f(c,a,b); this round freezes only inputs, outputs and coverage-proof requirements.",
+      "domain": "D⊂R_(>0)³ 必须显式给出且在三种操作下稳定；f 的每个分母、根式或分支必须明示，不默认连续性。输出三元组不得为 0:0:0。／D⊂R_(>0)³ must be explicitly given and stable under the three operations; every denominator, radical or branch of f must be identified, and continuity is not assumed. The output triple must not be 0:0:0.",
+      "degeneracy": "非法定义域、未声明分支、零分母与零输出均先于判定拒绝。f=a² 是合法有限例；f=a+b 在一般三角形参数上不满足 b/c 交换条件。／Invalid domains, undeclared branches, zero denominators and zero output are rejected before adjudication. f=a² is an admissible finite example; f=a+b generally fails the b/c-interchange condition.",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8 §2 T03 and §4.3",
+        "PROJECT 公理与定义·Axioms and Definitions, R2-v0.1@2026-12-07 B3-AX-07 center-function domain convention",
+        "PROJECT 三角形谱系与对象卡·Triangle Genealogy and Object Cards, R7-v0.1@2026-12-07 and B3-R7 candidate ledger T03-O05—T03-O07",
+        "PROJECT 测绘·Survey, dynamic status and RCF junction"
+      ],
+      "evidence": [
+        "未来 L3 候选规格／FUTURE_L3_CANDIDATE_SPEC",
+        "有限精确输入例／FINITE_COMPUTED local examples only",
+        "尚无可判定性定理／NO_DECIDABILITY_THEOREM"
+      ],
+      "dependencies": [
+        "T03-O05",
+        "T03-O06",
+        "T03-O07"
+      ],
+      "dedup_key": "(problem; Future RCF/L3 candidate specification for a fixed center-function signature; fixed R8 scope; checked 2026-12-08)",
+      "verification": [
+        "B3-DM-82",
+        "B3-DM-84",
+        "B3-DM-85"
+      ],
+      "non_entailments": "不宣布中心函数全集或任何一般签名类的可判定性；不把有限正例与反例当成覆盖证明；不默认连续性或可微性／no decidability theorem is announced for all center functions or any general signature class; finite positive and negative examples are not coverage proofs; continuity and differentiability are not assumed",
+      "revision": "R8-v0.1@2026-12-08；NEW_PROBLEM，状态更新须追加日期／NEW_PROBLEM; status updates append a checking date",
+      "problem": {
+        "checked_at": "2026-12-08",
+        "search_scope": "核查范围：R1 中心函数边界、R2 定义域约定、R7 T03-O05—O07 与测绘中的 RCF 接轨说明；2026-12-08 仅重放两个有限输入例。／Scope checked: the R1 center-function boundary, R2 domain convention, R7 T03-O05—O07 and the Survey RCF junction; only two finite input examples were replayed on 2026-12-08.",
+        "attempted_paths": [
+          "用 f=a² 检查 b/c 交换、二次齐次和非零输出／checked b/c interchange, degree-two homogeneity and nonzero output for f=a²",
+          "用合法三角形参数 (a,b,c)=(2,3,4) 比较 f=a+b 与交换后的 f=a+c／compared f=a+b with the interchanged f=a+c at the admissible triangle parameters (a,b,c)=(2,3,4)",
+          "逐项审计未来规格是否含定义域稳定、分支、分母、非零输出和覆盖证明字段／audited the future specification field by field for domain stability, branches, denominators, nonzero output and coverage-proof requirements"
+        ],
+        "failure_reasons": [
+          "只给公式 f 而不给 D、h 和分支，输入签名不完整，无法确定合法句子类／giving only a formula f without D, h and branches leaves the input signature incomplete and the admissible sentence class indeterminate",
+          "有限例通过不能证明所有合法 f 与 D 上的签名条件／finite examples cannot prove signature conditions for all admissible f and D"
+        ],
+        "known_partial_results": [
+          "f=a² 的有限例满足所列签名条件；f=a+b 有精确交换反例／the finite f=a² example satisfies the listed signature conditions, and f=a+b has an exact interchange counterexample",
+          "未来算法的输入、拒绝条件和覆盖证明责任已明示，但算法本体未提供／future algorithm inputs, rejection conditions and coverage-proof obligations are explicit, but no algorithm is supplied"
+        ],
+        "future_l3_spec": {
+          "signature": "输入 (D,f,h)：D 显式且对 C(a,b,c)=(b,c,a)、S(a,b,c)=(a,c,b)、λ>0 缩放稳定；f 与所有分支、分母显式；输出 F_f 及合法性或反例／input (D,f,h): D explicit and stable under C(a,b,c)=(b,c,a), S(a,b,c)=(a,c,b) and positive scaling; f and all branches/denominators explicit; output F_f with validity or a counterexample",
+          "model_class": "固定精确中心函数签名，不是任意中心函数全集／FIXED_EXACT_CENTER_FUNCTION_SIGNATURE; not the universe of arbitrary center functions",
+          "formula_fragment": "循环稳定；b/c 交换稳定；正缩放稳定；f(a,c,b)=f(a,b,c)；f(λa,λb,λc)=λ^h f(a,b,c)；F_f≠0:0:0／cyclic stability; b/c-interchange stability; positive-scaling stability; f(a,c,b)=f(a,b,c); f(λa,λb,λc)=λ^h f(a,b,c); F_f≠0:0:0",
+          "required_algorithm": "未来须给出精确解析、定义域拒绝、判定或反例生成算法及其终止／soundness 证明；本轮未给出／a future exact parser, domain rejection, decision or counterexample algorithm with termination and soundness proofs is required; none is supplied here",
+          "coverage_requirement": "须证明覆盖该签名允许的全部 (D,f,h)，包括所有分母与分支；有限测试不构成覆盖／coverage must be proved for every (D,f,h) admitted by the signature, including all denominators and branches; finite tests are not coverage"
+        }
+      }
+    },
+    {
+      "id": "B3-Q-08",
+      "kind": "PROBLEM",
+      "status": "FUTURE_L3_CANDIDATE_SPEC",
+      "title_zh": "固定有限半代数构造片段的未来 RCF／L3 候选规格",
+      "title_en": "Future RCF/L3 candidate specification for a fixed finite semi-algebraic construction fragment",
+      "aliases": [
+        "局部半代数构造判定片段",
+        "local semi-algebraic construction decision fragment"
+      ],
+      "sector": "T07",
+      "definition": "精确规格命题：未来若获 L3 研究授权，可针对显式固定的有限构造程序与量词自由多项式符号条件，研究精确验证或判定算法；输入必须限制在有理系数、明示构造步骤和有限原子公式内。本轮只给规格，并用 A=(0,0)、B=(4,0)、C=(1,3)、O=(2,1) 重放一个外心验证例，不调用通用量词消去。／Exact specification proposition: if L3 research is separately authorized, an exact verification or decision algorithm may be studied for an explicitly fixed finite construction program and quantifier-free polynomial sign conditions; inputs must be restricted to rational coefficients, identified construction steps and finitely many atomic formulas. This round supplies only the specification and replays one circumcenter-verification example with A=(0,0), B=(4,0), C=(1,3), O=(2,1), without invoking general quantifier elimination.",
+      "domain": "固定有限片段使用精确有理坐标、多项式 =,≠,>,≥ 条件及其有限布尔组合；构造程序、维数、量词自由性和所有分母必须显式。一般 RCF 句子不在本轮模型类内。／The fixed finite fragment uses exact rational coordinates, polynomial =,≠,>,≥ conditions and finite Boolean combinations; the construction program, dimension, quantifier-freeness and every denominator must be explicit. General RCF sentences are outside this round’s model class.",
+      "degeneracy": "退化三角形、零分母、未声明构造分支和超出固定语法的输入均拒绝。有限验证通过只覆盖该实例，不证明片段完备判定。／Degenerate triangles, zero denominators, undeclared construction branches and inputs outside the fixed syntax are rejected. A successful finite verification covers that instance only and does not prove complete fragment decision.",
+      "sources": [
+        "PROJECT 语料冻结与卡片规范·Corpus Freeze and Card Schemas, v0.1@2026-12-07 §1—§8 §2 T07, §3.7 and §4.3",
+        "PROJECT 方法目录·Method Catalog, R6-v0.1@2026-12-07 B3-M-05/B3-M-07 exact construction and failure records",
+        "PROJECT 测绘·Survey, RCF junction and local-fragment boundary"
+      ],
+      "evidence": [
+        "未来 L3 候选规格／FUTURE_L3_CANDIDATE_SPEC",
+        "有限精确半代数验证／FINITE_COMPUTED local exact semi-algebraic verification",
+        "尚无通用量词消去实现／NO_GENERAL_QUANTIFIER_ELIMINATION"
+      ],
+      "dependencies": [
+        "T07-O01",
+        "T07-O03",
+        "B3-M-07",
+        "T02-O06"
+      ],
+      "dedup_key": "(problem; Future RCF/L3 candidate specification for a fixed finite semi-algebraic construction fragment; fixed R8 scope; checked 2026-12-08)",
+      "verification": [
+        "B3-DM-83",
+        "B3-DM-84",
+        "B3-DM-85"
+      ],
+      "non_entailments": "不宣布通用 RCF 可判定性实现；不把有限实例验证升级为所有合法句子的 soundness／completeness；不把 C2 正文重包装为 B3 成果／no implementation of general RCF decidability is announced; finite exact verification is not promoted to soundness/completeness for all legal sentences; C2 material is not repackaged as a B3 result",
+      "revision": "R8-v0.1@2026-12-08；NEW_PROBLEM，状态更新须追加日期／NEW_PROBLEM; status updates append a checking date",
+      "problem": {
+        "checked_at": "2026-12-08",
+        "search_scope": "核查范围：R1 T07 边界、R6 精确构造／失效记录与测绘的 RCF 接轨说明；2026-12-08 只执行固定有理坐标例，未调用外部求解器。／Scope checked: the R1 T07 boundary, R6 exact-construction/failure records and the Survey RCF junction; only the fixed rational-coordinate example was executed on 2026-12-08, without an external solver.",
+        "attempted_paths": [
+          "以精确有理算术验证三角形非退化及 O 在 AB、AC 两条垂直平分线上／verified triangle nondegeneracy and that O lies on both perpendicular bisectors of AB and AC using exact rational arithmetic",
+          "独立计算 O 到 A,B,C 的平方距离均为 5／independently computed squared distances from O to A,B,C as 5",
+          "检查零分母与退化输入会被拒绝，并审计规格没有调用通用量词消去／checked rejection of zero denominators and degenerate inputs, and audited that the specification invokes no general quantifier elimination"
+        ],
+        "failure_reasons": [
+          "有限验证程序若未证明终止、可靠性与覆盖范围，不能称为该片段的完备判定器／a finite verifier without termination, soundness and coverage proofs cannot be called a complete decision procedure for the fragment",
+          "“实闭域可判定”这一外部一般背景不能替代本轮固定语法、算法和复杂度／覆盖证明／the general external background that real closed fields are decidable cannot replace a fixed syntax, algorithm and complexity/coverage proof in this round"
+        ],
+        "known_partial_results": [
+          "固定实例的非退化、垂直平分线和等距条件均精确成立／nondegeneracy, perpendicular-bisector and equal-distance conditions hold exactly in the fixed example",
+          "未来片段的输入语法、拒绝条件与覆盖证明责任已登记，算法本体未提供／input syntax, rejection conditions and coverage-proof obligations for the future fragment are registered, but no algorithm is supplied"
+        ],
+        "future_l3_spec": {
+          "signature": "输入 (P,Φ)：P 为固定有限精确构造程序，Φ 为有理系数量词自由多项式符号条件；输出精确真／假／拒绝及证书／input (P,Φ): P is a fixed finite exact construction program and Φ a quantifier-free polynomial sign condition over rational coefficients; output exact true/false/reject with a certificate",
+          "model_class": "固定有限半代数构造片段，不是通用 RCF／FIXED_FINITE_SEMIALGEBRAIC_CONSTRUCTION_FRAGMENT; not general RCF",
+          "formula_fragment": "有限多项式原子 =,≠,>,≥ 及其布尔组合；示例为 cross(B-A,C-A)≠0、两个垂直平分线点积=0、三个平方距离相等／finitely many polynomial atoms =,≠,>,≥ and Boolean combinations; the example uses cross(B-A,C-A)≠0, two perpendicular-bisector dot products=0 and three equal squared distances",
+          "required_algorithm": "未来须明确是验证器还是判定器，给出精确解析、构造定义域检查、终止与 soundness；若称完备判定还须 completeness／a future specification must identify a verifier or decider and provide exact parsing, construction-domain checks, termination and soundness; completeness is additionally required for a claimed complete decider",
+          "coverage_requirement": "须覆盖固定语法内全部合法 (P,Φ) 与退化分支；单一有理实例只验证示例／coverage must include every admissible (P,Φ) and degenerate branch in the fixed syntax; one rational instance verifies only the example"
+        }
+      }
+    }
+  ],
+  "rating_blockers": [
+    {
+      "candidate_id": "B3-R7-C119",
+      "problem_id": "B3-Q-01",
+      "reason": "经典反垂足外部命名等价仍只有冻结语料内来源缺口／classical external antipedal naming equivalence remains a frozen-corpus source gap",
+      "r9_action": "解决精确来源与一般等价，或拒绝限定范围 L1；R8 不自行授级／resolve the exact source and general equivalence, or refuse scoped L1; R8 awards no rating"
+    }
+  ],
+  "test_matrix": {
+    "dimensions": [
+      "exact_statement",
+      "source_date",
+      "attempted_path_replay",
+      "partial_result_replay",
+      "non_entailment_guard"
+    ],
+    "by_card": {
+      "B3-Q-01": {
+        "exact_statement": {
+          "status": "EXECUTED",
+          "tests": [
+            "required proposition tokens present",
+            "parameter range and degeneracy boundary present",
+            "Chinese/English exact statement mirror present"
+          ],
+          "reason": "2026-12-08 实际执行：精确命题、参数范围与退化边界／actually executed: exact proposition, parameter range and degeneracy boundary"
+        },
+        "source_date": {
+          "status": "EXECUTED",
+          "tests": [
+            "checking date and revision date",
+            "nonempty source and search-scope backreferences",
+            "open-status date and unfrozen-source exclusion"
+          ],
+          "reason": "2026-12-08 实际执行：来源回指、核查日期与动态快照日期／actually executed: source backreference, checking date and dynamic-snapshot date"
+        },
+        "attempted_path_replay": {
+          "status": "EXECUTED",
+          "tests": [
+            "dm76 independently executed",
+            "C119 dated SOURCE_GAP preserved; exact finite P=O replay passed; no general naming equivalence claimed"
+          ],
+          "reason": "2026-12-08 实际执行：该卡已试路径独立重放／actually executed: independent replay of this card's attempted path"
+        },
+        "partial_result_replay": {
+          "status": "EXECUTED",
+          "tests": [
+            "R7 REL-003 parameter equivalence located",
+            "external naming PENDING_EQUIVALENCE preserved"
+          ],
+          "reason": "2026-12-08 实际执行：已知部分结果独立重放／actually executed: independent replay of known partial results"
+        },
+        "non_entailment_guard": {
+          "status": "EXECUTED",
+          "tests": [
+            "B3-R8-C001 remains NEW_PROBLEM",
+            "card-specific forbidden inference present",
+            "global no-rating and no-R9 stop line",
+            "B3-R7-C119 remains an R9 blocker"
+          ],
+          "reason": "2026-12-08 实际执行：不可推出项与范围阻止守卫／actually executed: non-entailment and scope-blocker guards"
+        }
+      },
+      "B3-Q-02": {
+        "exact_statement": {
+          "status": "EXECUTED",
+          "tests": [
+            "required proposition tokens present",
+            "parameter range and degeneracy boundary present",
+            "Chinese/English exact statement mirror present"
+          ],
+          "reason": "2026-12-08 实际执行：精确命题、参数范围与退化边界／actually executed: exact proposition, parameter range and degeneracy boundary"
+        },
+        "source_date": {
+          "status": "EXECUTED",
+          "tests": [
+            "checking date and revision date",
+            "nonempty source and search-scope backreferences",
+            "fourteen source snapshots dated 2026-12-07; no 2026-12-08 refresh claimed"
+          ],
+          "reason": "2026-12-08 实际执行：来源回指、核查日期与动态快照日期／actually executed: source backreference, checking date and dynamic-snapshot date"
+        },
+        "attempted_path_replay": {
+          "status": "EXECUTED",
+          "tests": [
+            "dm77 independently executed",
+            "14 dated DATABASE_ASSERTION aliases + 4 exclusions = X(1)—X(18); X(19)+ unchanged"
+          ],
+          "reason": "2026-12-08 实际执行：该卡已试路径独立重放／actually executed: independent replay of this card's attempted path"
+        },
+        "partial_result_replay": {
+          "status": "EXECUTED",
+          "tests": [
+            "fourteen aliases independently recounted",
+            "four exclusions independently recounted"
+          ],
+          "reason": "2026-12-08 实际执行：已知部分结果独立重放／actually executed: independent replay of known partial results"
+        },
+        "non_entailment_guard": {
+          "status": "EXECUTED",
+          "tests": [
+            "B3-R8-C009 remains OUT_OF_SCOPE",
+            "card-specific forbidden inference present",
+            "global no-rating and no-R9 stop line"
+          ],
+          "reason": "2026-12-08 实际执行：不可推出项与范围阻止守卫／actually executed: non-entailment and scope-blocker guards"
+        }
+      },
+      "B3-Q-03": {
+        "exact_statement": {
+          "status": "EXECUTED",
+          "tests": [
+            "required proposition tokens present",
+            "parameter range and degeneracy boundary present",
+            "Chinese/English exact statement mirror present"
+          ],
+          "reason": "2026-12-08 实际执行：精确命题、参数范围与退化边界／actually executed: exact proposition, parameter range and degeneracy boundary"
+        },
+        "source_date": {
+          "status": "EXECUTED",
+          "tests": [
+            "checking date and revision date",
+            "nonempty source and search-scope backreferences",
+            "R7 B3-DM-74 evidence-separation backreference"
+          ],
+          "reason": "2026-12-08 实际执行：来源回指、核查日期与动态快照日期／actually executed: source backreference, checking date and dynamic-snapshot date"
+        },
+        "attempted_path_replay": {
+          "status": "EXECUTED",
+          "tests": [
+            "dm78 independently executed",
+            "floating residual -2.220446049250313e-16 is only a candidate; exact residual at e=1/10^8 is 1/10000000000000000"
+          ],
+          "reason": "2026-12-08 实际执行：该卡已试路径独立重放／actually executed: independent replay of this card's attempted path"
+        },
+        "partial_result_replay": {
+          "status": "EXECUTED",
+          "tests": [
+            "symbolic residual e^2",
+            "exact residual 1/10^16 is nonzero"
+          ],
+          "reason": "2026-12-08 实际执行：已知部分结果独立重放／actually executed: independent replay of known partial results"
+        },
+        "non_entailment_guard": {
+          "status": "EXECUTED",
+          "tests": [
+            "B3-R8-C019 remains NOT_REGISTERED",
+            "card-specific forbidden inference present",
+            "global no-rating and no-R9 stop line"
+          ],
+          "reason": "2026-12-08 实际执行：不可推出项与范围阻止守卫／actually executed: non-entailment and scope-blocker guards"
+        }
+      },
+      "B3-Q-04": {
+        "exact_statement": {
+          "status": "EXECUTED",
+          "tests": [
+            "required proposition tokens present",
+            "parameter range and degeneracy boundary present",
+            "Chinese/English exact statement mirror present"
+          ],
+          "reason": "2026-12-08 实际执行：精确命题、参数范围与退化边界／actually executed: exact proposition, parameter range and degeneracy boundary"
+        },
+        "source_date": {
+          "status": "EXECUTED",
+          "tests": [
+            "checking date and revision date",
+            "nonempty source and search-scope backreferences",
+            "R7 B3-DM-71 backreference and R8 checking date"
+          ],
+          "reason": "2026-12-08 实际执行：来源回指、核查日期与动态快照日期／actually executed: source backreference, checking date and dynamic-snapshot date"
+        },
+        "attempted_path_replay": {
+          "status": "EXECUTED",
+          "tests": [
+            "dm79 independently executed",
+            "Steiner two-way correspondence and involution on xyz!=0; vertices and ordinary sideline case separated"
+          ],
+          "reason": "2026-12-08 实际执行：该卡已试路径独立重放／actually executed: independent replay of this card's attempted path"
+        },
+        "partial_result_replay": {
+          "status": "EXECUTED",
+          "tests": [
+            "finite point 1:2:-2/3 lies on E and its image on the line at infinity",
+            "finite involution replay"
+          ],
+          "reason": "2026-12-08 实际执行：已知部分结果独立重放／actually executed: independent replay of known partial results"
+        },
+        "non_entailment_guard": {
+          "status": "EXECUTED",
+          "tests": [
+            "B3-R8-C015 remains OUT_OF_SCOPE",
+            "card-specific forbidden inference present",
+            "global no-rating and no-R9 stop line"
+          ],
+          "reason": "2026-12-08 实际执行：不可推出项与范围阻止守卫／actually executed: non-entailment and scope-blocker guards"
+        }
+      },
+      "B3-Q-05": {
+        "exact_statement": {
+          "status": "EXECUTED",
+          "tests": [
+            "required proposition tokens present",
+            "parameter range and degeneracy boundary present",
+            "Chinese/English exact statement mirror present"
+          ],
+          "reason": "2026-12-08 实际执行：精确命题、参数范围与退化边界／actually executed: exact proposition, parameter range and degeneracy boundary"
+        },
+        "source_date": {
+          "status": "EXECUTED",
+          "tests": [
+            "checking date and revision date",
+            "nonempty source and search-scope backreferences",
+            "R7 B3-DM-71 backreference and R8 checking date"
+          ],
+          "reason": "2026-12-08 实际执行：来源回指、核查日期与动态快照日期／actually executed: source backreference, checking date and dynamic-snapshot date"
+        },
+        "attempted_path_replay": {
+          "status": "EXECUTED",
+          "tests": [
+            "dm80 independently executed",
+            "Kiepert substitution, independent isosceles split, parameter branch and equilateral zero-parameter rejection passed"
+          ],
+          "reason": "2026-12-08 实际执行：该卡已试路径独立重放／actually executed: independent replay of this card's attempted path"
+        },
+        "partial_result_replay": {
+          "status": "EXECUTED",
+          "tests": [
+            "finite isosceles H=x(y-z) checked on both branches",
+            "K(0,1)=4:2:2 distinguished from 0:1:1"
+          ],
+          "reason": "2026-12-08 实际执行：已知部分结果独立重放／actually executed: independent replay of known partial results"
+        },
+        "non_entailment_guard": {
+          "status": "EXECUTED",
+          "tests": [
+            "B3-R8-C014 remains OUT_OF_SCOPE",
+            "card-specific forbidden inference present",
+            "global no-rating and no-R9 stop line"
+          ],
+          "reason": "2026-12-08 实际执行：不可推出项与范围阻止守卫／actually executed: non-entailment and scope-blocker guards"
+        }
+      },
+      "B3-Q-06": {
+        "exact_statement": {
+          "status": "EXECUTED",
+          "tests": [
+            "required proposition tokens present",
+            "parameter range and degeneracy boundary present",
+            "Chinese/English exact statement mirror present"
+          ],
+          "reason": "2026-12-08 实际执行：精确命题、参数范围与退化边界／actually executed: exact proposition, parameter range and degeneracy boundary"
+        },
+        "source_date": {
+          "status": "EXECUTED",
+          "tests": [
+            "checking date and revision date",
+            "nonempty source and search-scope backreferences",
+            "R7 B3-DM-71 backreference and R8 checking date"
+          ],
+          "reason": "2026-12-08 实际执行：来源回指、核查日期与动态快照日期／actually executed: source backreference, checking date and dynamic-snapshot date"
+        },
+        "attempted_path_replay": {
+          "status": "EXECUTED",
+          "tests": [
+            "dm81 independently executed",
+            "general circumconic identity with arbitrary nonzero (p,q,r), vertex boundary and zero-form rejection passed"
+          ],
+          "reason": "2026-12-08 实际执行：该卡已试路径独立重放／actually executed: independent replay of this card's attempted path"
+        },
+        "partial_result_replay": {
+          "status": "EXECUTED",
+          "tests": [
+            "mixed-sign finite line equals 109/144",
+            "finite conic equals 218/3 = 96 times the line"
+          ],
+          "reason": "2026-12-08 实际执行：已知部分结果独立重放／actually executed: independent replay of known partial results"
+        },
+        "non_entailment_guard": {
+          "status": "EXECUTED",
+          "tests": [
+            "B3-R8-C015 remains OUT_OF_SCOPE",
+            "card-specific forbidden inference present",
+            "global no-rating and no-R9 stop line"
+          ],
+          "reason": "2026-12-08 实际执行：不可推出项与范围阻止守卫／actually executed: non-entailment and scope-blocker guards"
+        }
+      },
+      "B3-Q-07": {
+        "exact_statement": {
+          "status": "EXECUTED",
+          "tests": [
+            "required proposition tokens present",
+            "parameter range and degeneracy boundary present",
+            "Chinese/English exact statement mirror present"
+          ],
+          "reason": "2026-12-08 实际执行：精确命题、参数范围与退化边界／actually executed: exact proposition, parameter range and degeneracy boundary"
+        },
+        "source_date": {
+          "status": "EXECUTED",
+          "tests": [
+            "checking date and revision date",
+            "nonempty source and search-scope backreferences",
+            "Survey junction backreference; no external algorithm source invented"
+          ],
+          "reason": "2026-12-08 实际执行：来源回指、核查日期与动态快照日期／actually executed: source backreference, checking date and dynamic-snapshot date"
+        },
+        "attempted_path_replay": {
+          "status": "EXECUTED",
+          "tests": [
+            "dm82 independently executed",
+            "Q07 complete signature and rejection audited; a^2 positive example and a+b counterexample replayed; no algorithm claimed"
+          ],
+          "reason": "2026-12-08 实际执行：该卡已试路径独立重放／actually executed: independent replay of this card's attempted path"
+        },
+        "partial_result_replay": {
+          "status": "EXECUTED",
+          "tests": [
+            "a^2 gives 4:9:16 and scaled output 16:36:64",
+            "a+b gives 5 versus 6 after interchange"
+          ],
+          "reason": "2026-12-08 实际执行：已知部分结果独立重放／actually executed: independent replay of known partial results"
+        },
+        "non_entailment_guard": {
+          "status": "EXECUTED",
+          "tests": [
+            "B3-R8-C016 remains OUT_OF_SCOPE",
+            "card-specific forbidden inference present",
+            "global no-rating and no-R9 stop line",
+            "future specification is not an implemented algorithm"
+          ],
+          "reason": "2026-12-08 实际执行：不可推出项与范围阻止守卫／actually executed: non-entailment and scope-blocker guards"
+        }
+      },
+      "B3-Q-08": {
+        "exact_statement": {
+          "status": "EXECUTED",
+          "tests": [
+            "required proposition tokens present",
+            "parameter range and degeneracy boundary present",
+            "Chinese/English exact statement mirror present"
+          ],
+          "reason": "2026-12-08 实际执行：精确命题、参数范围与退化边界／actually executed: exact proposition, parameter range and degeneracy boundary"
+        },
+        "source_date": {
+          "status": "EXECUTED",
+          "tests": [
+            "checking date and revision date",
+            "nonempty source and search-scope backreferences",
+            "Survey junction backreference; no external algorithm source invented"
+          ],
+          "reason": "2026-12-08 实际执行：来源回指、核查日期与动态快照日期／actually executed: source backreference, checking date and dynamic-snapshot date"
+        },
+        "attempted_path_replay": {
+          "status": "EXECUTED",
+          "tests": [
+            "dm83 independently executed",
+            "Q08 fixed rational example: true, false and domain-reject replayed exactly; no quantifier elimination invoked"
+          ],
+          "reason": "2026-12-08 实际执行：该卡已试路径独立重放／actually executed: independent replay of this card's attempted path"
+        },
+        "partial_result_replay": {
+          "status": "EXECUTED",
+          "tests": [
+            "fixed rational circumcenter verification true",
+            "cross=12, both bisectors zero, all squared distances five"
+          ],
+          "reason": "2026-12-08 实际执行：已知部分结果独立重放／actually executed: independent replay of known partial results"
+        },
+        "non_entailment_guard": {
+          "status": "EXECUTED",
+          "tests": [
+            "B3-R8-C018 remains JUNCTION_ONLY",
+            "card-specific forbidden inference present",
+            "global no-rating and no-R9 stop line",
+            "future specification is not an implemented algorithm"
+          ],
+          "reason": "2026-12-08 实际执行：不可推出项与范围阻止守卫／actually executed: non-entailment and scope-blocker guards"
+        }
+      }
+    },
+    "summary": {
+      "EXECUTED": 40,
+      "PLANNED": 0,
+      "TOTAL": 40,
+      "status": "ALL_CELLS_ACTUALLY_EXECUTED_BY_B3_DM_85"
+    }
+  }
+}

@@ -1,0 +1,640 @@
+{
+  "schema": "B3-R9-whole-book-review-ledger-v0.1",
+  "revision": "R9-v0.1@2026-12-08",
+  "status": "R9_SCOPED_L1_REFUSED_SCOPED_L2_AWARDED",
+  "scope": {
+    "authorization": "执行 B3 第 9 轮",
+    "deliverable": "《全书复核与边界固化》及分层完整交付",
+    "rating_gate": "全章、习题、程序、文献、双语、公式、链接和实际解压复核后才裁决 L1／L2",
+    "security": "没有新增凭据、秘密文件、敏感数据操作或其他安全授权。",
+    "external_corpus": "不新增外部生成语料；仅重放同一哈希的冻结 Yiu 文件，不刷新 ETC 或其他网页",
+    "stop_line": "R9 完成实际解压、逐字节比较和还原树复验后停止；不进入 B6、其他分支或新增研究；不同步 GitHub"
+  },
+  "document_matrix": [
+    {
+      "path": "测绘·Survey.md",
+      "sha256": "f284709ab9c27e6598ae1f7210eed340df274215a1630b9d2bea07ac41a8e1eb",
+      "formal_cards": 0,
+      "exercise_ids": [],
+      "per_language": {
+        "formula_nodes": 9,
+        "tables": 2,
+        "code_blocks": 0,
+        "level_3_headings": 9,
+        "level_4_headings": 0
+      },
+      "local_links": 2,
+      "program_range": "R9 structure, link, source and history audit"
+    },
+    {
+      "path": "专著与原始文献·Monographs and Primary Sources.md",
+      "sha256": "f2ab15b1af4c8d7f68dcc5c049bbc6a35cf636e59ab373d4826dce61c39f810f",
+      "formal_cards": 0,
+      "exercise_ids": [],
+      "per_language": {
+        "formula_nodes": 2,
+        "tables": 2,
+        "code_blocks": 0,
+        "level_3_headings": 9,
+        "level_4_headings": 0
+      },
+      "local_links": 0,
+      "program_range": "R9 structure, link, source and history audit"
+    },
+    {
+      "path": "施工规划·Construction Plan.md",
+      "sha256": "fc9fbc7581540d9e328f9078e3526a4277ee1e0ae8abd38e58a48d06509611ca",
+      "formal_cards": 0,
+      "exercise_ids": [],
+      "per_language": {
+        "formula_nodes": 10,
+        "tables": 2,
+        "code_blocks": 0,
+        "level_3_headings": 9,
+        "level_4_headings": 14
+      },
+      "local_links": 4,
+      "program_range": "R9 structure, link, source and history audit"
+    },
+    {
+      "path": "施工校准与勘误·Construction Calibration and Corrections.md",
+      "sha256": "2b1a8ef9e24deee0014d30a4ba2b349ee4432c56a04370a02b19f7b4db909025",
+      "formal_cards": 0,
+      "exercise_ids": [],
+      "per_language": {
+        "formula_nodes": 23,
+        "tables": 4,
+        "code_blocks": 0,
+        "level_3_headings": 8,
+        "level_4_headings": 6
+      },
+      "local_links": 8,
+      "program_range": "R9 structure, link, source and history audit"
+    },
+    {
+      "path": "语料冻结与卡片规范·Corpus Freeze and Card Schemas.md",
+      "sha256": "19fb894224f93f2da23f5fb5d663f278ef473d1116906f194d403bd5940f80d4",
+      "formal_cards": 0,
+      "exercise_ids": [],
+      "per_language": {
+        "formula_nodes": 46,
+        "tables": 5,
+        "code_blocks": 1,
+        "level_3_headings": 9,
+        "level_4_headings": 9
+      },
+      "local_links": 4,
+      "program_range": "R9 structure, link, source and history audit"
+    },
+    {
+      "path": "公理与定义·Axioms and Definitions.md",
+      "sha256": "08f8da318bbd9c26176ed44a6552f8284c7dbe4dd07ea6e3d6c6281606bd0705",
+      "formal_cards": 0,
+      "exercise_ids": [],
+      "per_language": {
+        "formula_nodes": 261,
+        "tables": 5,
+        "code_blocks": 0,
+        "level_3_headings": 12,
+        "level_4_headings": 0
+      },
+      "local_links": 4,
+      "program_range": "B3-DM-14—28"
+    },
+    {
+      "path": "核心定理 I·Core Theorems I.md",
+      "sha256": "a1303f169bcb77ab94640b560fc269529a9b86f49c2f6eb75f3ff17c1d3ac5fc",
+      "formal_cards": 7,
+      "exercise_ids": [
+        "B3-EX-01",
+        "B3-EX-02",
+        "B3-EX-03",
+        "B3-EX-04",
+        "B3-EX-05",
+        "B3-EX-06",
+        "B3-EX-07"
+      ],
+      "per_language": {
+        "formula_nodes": 240,
+        "tables": 2,
+        "code_blocks": 7,
+        "level_3_headings": 12,
+        "level_4_headings": 0
+      },
+      "local_links": 6,
+      "program_range": "B3-DM-29—36"
+    },
+    {
+      "path": "核心定理 II·Core Theorems II.md",
+      "sha256": "cd4653f21bc744ee57bc43ef75bea95e6dc5ce58e6ad18365ffd677c55d73d71",
+      "formal_cards": 4,
+      "exercise_ids": [
+        "B3-EX-08",
+        "B3-EX-09",
+        "B3-EX-10",
+        "B3-EX-11"
+      ],
+      "per_language": {
+        "formula_nodes": 338,
+        "tables": 4,
+        "code_blocks": 4,
+        "level_3_headings": 10,
+        "level_4_headings": 0
+      },
+      "local_links": 8,
+      "program_range": "B3-DM-37—44"
+    },
+    {
+      "path": "核心定理 III·Core Theorems III.md",
+      "sha256": "3667db2cad4dd4c430c268ce53eb42a9acc104c632acfd549197884142637168",
+      "formal_cards": 6,
+      "exercise_ids": [
+        "B3-EX-12",
+        "B3-EX-13",
+        "B3-EX-14",
+        "B3-EX-15",
+        "B3-EX-16",
+        "B3-EX-17"
+      ],
+      "per_language": {
+        "formula_nodes": 430,
+        "tables": 2,
+        "code_blocks": 6,
+        "level_3_headings": 12,
+        "level_4_headings": 0
+      },
+      "local_links": 10,
+      "program_range": "B3-DM-45—52"
+    },
+    {
+      "path": "方法目录·Method Catalog.md",
+      "sha256": "53dddc547e81dd0d83ae7910977b79c1f0eeb3afab94efbe05c10568df93b3a8",
+      "formal_cards": 8,
+      "exercise_ids": [
+        "B3-EX-18",
+        "B3-EX-19",
+        "B3-EX-20",
+        "B3-EX-21",
+        "B3-EX-22",
+        "B3-EX-23",
+        "B3-EX-24",
+        "B3-EX-25"
+      ],
+      "per_language": {
+        "formula_nodes": 303,
+        "tables": 4,
+        "code_blocks": 8,
+        "level_3_headings": 12,
+        "level_4_headings": 0
+      },
+      "local_links": 12,
+      "program_range": "B3-DM-53—60"
+    },
+    {
+      "path": "三角形谱系与对象卡·Triangle Genealogy and Object Cards.md",
+      "sha256": "755337d7fd66ba07a45971f6c3ead46372407a1792060557a392d07edee720c0",
+      "formal_cards": 77,
+      "exercise_ids": [],
+      "per_language": {
+        "formula_nodes": 0,
+        "tables": 6,
+        "code_blocks": 77,
+        "level_3_headings": 16,
+        "level_4_headings": 77
+      },
+      "local_links": 2,
+      "program_range": "B3-DM-61—75"
+    },
+    {
+      "path": "问题图谱与研究边界·Problem Map and Research Boundaries.md",
+      "sha256": "cd3976286a76aa559660292cf300a8d789d1438bb9240eb41f924e68d1a95ca5",
+      "formal_cards": 8,
+      "exercise_ids": [],
+      "per_language": {
+        "formula_nodes": 0,
+        "tables": 6,
+        "code_blocks": 8,
+        "level_3_headings": 8,
+        "level_4_headings": 8
+      },
+      "local_links": 10,
+      "program_range": "B3-DM-76—85"
+    },
+    {
+      "path": "全书复核与边界固化·Whole-Book Review and Boundary Consolidation.md",
+      "sha256": "d348c6b5357a8ada2d5f19dac32bf48538c0ee678727520176f38cd155d6ffae",
+      "formal_cards": 0,
+      "exercise_ids": [
+        "B3-EX-01",
+        "B3-EX-08",
+        "B3-EX-12",
+        "B3-EX-18"
+      ],
+      "per_language": {
+        "formula_nodes": 0,
+        "tables": 8,
+        "code_blocks": 0,
+        "level_3_headings": 8,
+        "level_4_headings": 0
+      },
+      "local_links": 42,
+      "program_range": "B3-DM-87"
+    }
+  ],
+  "independent_counts": {
+    "historical_documents": 12,
+    "r9_documents": 1,
+    "documents_total": 13,
+    "historical_formula_nodes_per_language": 1662,
+    "historical_tables_per_language": 44,
+    "formal_cards": 110,
+    "formal_cards_by_kind": {
+      "THEOREM": 17,
+      "METHOD": 8,
+      "OBJECT": 77,
+      "PROBLEM": 8
+    },
+    "unique_dedup_keys": 110,
+    "exercises": 25,
+    "bilingual_exercise_statements": 50,
+    "bilingual_solutions": 50,
+    "all_card_dependency_records": 411,
+    "formal_card_dependency_edges": 217,
+    "formal_card_dependency_cycles": 0,
+    "formal_card_self_loops": 0,
+    "object_dependency_edges": 103,
+    "R7_candidates": 119,
+    "R7_decisions": {
+      "NEW": 77,
+      "ALIAS_OF": 22,
+      "SPLIT_FROM": 3,
+      "OUT_OF_SCOPE": 16,
+      "PENDING_EQUIVALENCE": 1
+    },
+    "R7_alias_index": 205,
+    "R7_conditional_relations": 9,
+    "R7_matrix": {
+      "EXECUTED": 382,
+      "NOT_APPLICABLE": 157,
+      "TOTAL": 539
+    },
+    "R8_candidates": 19,
+    "R8_boundary_records": 11,
+    "R8_matrix": {
+      "EXECUTED": 40,
+      "PLANNED": 0,
+      "TOTAL": 40
+    },
+    "cross_kind_title_reuse": [
+      {
+        "title": "Euler 线／Euler line",
+        "ids": [
+          "B3-THM-05",
+          "T02-O27"
+        ],
+        "disposition": "LEGAL_CROSS_KIND_REUSE_NO_OBJECT_MERGE"
+      }
+    ]
+  },
+  "card_registry": {
+    "object_ids": [
+      "T01-O01",
+      "T01-O02",
+      "T01-O03",
+      "T01-O04",
+      "T01-O05",
+      "T01-O06",
+      "T01-O07",
+      "T02-O01",
+      "T02-O02",
+      "T02-O03",
+      "T02-O04",
+      "T02-O05",
+      "T02-O06",
+      "T02-O07",
+      "T02-O08",
+      "T02-O09",
+      "T02-O10",
+      "T02-O11",
+      "T02-O12",
+      "T02-O13",
+      "T02-O14",
+      "T02-O15",
+      "T02-O16",
+      "T02-O17",
+      "T02-O18",
+      "T02-O19",
+      "T02-O20",
+      "T02-O21",
+      "T02-O22",
+      "T02-O23",
+      "T02-O24",
+      "T02-O25",
+      "T02-O26",
+      "T02-O27",
+      "T02-O28",
+      "T02-O29",
+      "T03-O01",
+      "T03-O02",
+      "T03-O03",
+      "T03-O04",
+      "T03-O05",
+      "T03-O06",
+      "T03-O07",
+      "T03-O08",
+      "T03-O09",
+      "T03-O10",
+      "T03-O11",
+      "T03-O12",
+      "T04-O01",
+      "T04-O02",
+      "T04-O03",
+      "T04-O04",
+      "T04-O05",
+      "T04-O06",
+      "T04-O07",
+      "T04-O08",
+      "T04-O09",
+      "T04-O10",
+      "T05-O01",
+      "T05-O02",
+      "T05-O03",
+      "T05-O04",
+      "T05-O05",
+      "T05-O06",
+      "T05-O07",
+      "T06-O01",
+      "T06-O02",
+      "T06-O03",
+      "T06-O04",
+      "T07-O01",
+      "T07-O02",
+      "T07-O03",
+      "T07-O04",
+      "T08-O01",
+      "T08-O02",
+      "T08-O03",
+      "T08-O04"
+    ],
+    "theorem_ids": [
+      "B3-THM-01",
+      "B3-THM-02",
+      "B3-THM-03",
+      "B3-THM-04",
+      "B3-THM-05",
+      "B3-THM-06",
+      "B3-THM-07",
+      "B3-THM-08",
+      "B3-THM-09",
+      "B3-THM-10",
+      "B3-THM-11",
+      "B3-THM-12",
+      "B3-THM-13",
+      "B3-THM-14",
+      "B3-THM-15",
+      "B3-THM-16",
+      "B3-THM-17"
+    ],
+    "method_ids": [
+      "B3-M-01",
+      "B3-M-02",
+      "B3-M-03",
+      "B3-M-04",
+      "B3-M-05",
+      "B3-M-06",
+      "B3-M-07",
+      "B3-M-08"
+    ],
+    "problem_ids": [
+      "B3-Q-01",
+      "B3-Q-02",
+      "B3-Q-03",
+      "B3-Q-04",
+      "B3-Q-05",
+      "B3-Q-06",
+      "B3-Q-07",
+      "B3-Q-08"
+    ],
+    "local_lemma_namespace": "containing document; identical labels in different documents are distinct nodes",
+    "axiom_interfaces": [
+      "B3-AX-01",
+      "B3-AX-02",
+      "B3-AX-03",
+      "B3-AX-04",
+      "B3-AX-05",
+      "B3-AX-06",
+      "B3-AX-07",
+      "B3-AX-08",
+      "B3-AX-09",
+      "B3-AX-10"
+    ]
+  },
+  "exercise_replay": {
+    "certificate": "B3-DM-86",
+    "program": "验证·Verification/B3-R9习题独立重放·Independent Exercise Replay.py",
+    "exercise_ids": [
+      "B3-EX-01",
+      "B3-EX-02",
+      "B3-EX-03",
+      "B3-EX-04",
+      "B3-EX-05",
+      "B3-EX-06",
+      "B3-EX-07",
+      "B3-EX-08",
+      "B3-EX-09",
+      "B3-EX-10",
+      "B3-EX-11",
+      "B3-EX-12",
+      "B3-EX-13",
+      "B3-EX-14",
+      "B3-EX-15",
+      "B3-EX-16",
+      "B3-EX-17",
+      "B3-EX-18",
+      "B3-EX-19",
+      "B3-EX-20",
+      "B3-EX-21",
+      "B3-EX-22",
+      "B3-EX-23",
+      "B3-EX-24",
+      "B3-EX-25"
+    ],
+    "status": "25/25 exact replays executed; expected rejections included",
+    "non_entailment": "finite and symbolic witnesses support but do not replace general proofs"
+  },
+  "program_registry": [
+    {
+      "round": "R1",
+      "range": "B3-DM-01—13",
+      "program": "验证·Verification/B3-R1坐标与退化校准·Coordinate Calibration.py",
+      "expected": "ALL B3-R1 COORDINATE CHECKS PASSED (13/13)"
+    },
+    {
+      "round": "R2",
+      "range": "B3-DM-14—28",
+      "program": "验证·Verification/B3-R2符号与构造证书·Symbolic and Construction Certificates.py",
+      "expected": "ALL B3-R2 SYMBOLIC AND CONSTRUCTION CHECKS PASSED (15/15)"
+    },
+    {
+      "round": "R3",
+      "range": "B3-DM-29—36",
+      "program": "验证·Verification/B3-R3定理证书与特殊分案·Theorem Certificates and Special Cases.py",
+      "expected": "ALL B3-R3 THEOREM AND SPECIAL-CASE CHECKS PASSED (8/8)"
+    },
+    {
+      "round": "R4",
+      "range": "B3-DM-37—44",
+      "program": "验证·Verification/B3-R4中心与相切证书·Center and Tangency Certificates.py",
+      "expected": "ALL B3-R4 CENTER AND TANGENCY CHECKS PASSED (8/8)"
+    },
+    {
+      "round": "R5",
+      "range": "B3-DM-45—52",
+      "program": "验证·Verification/B3-R5派生共轭与参数证书·Derived Conjugacy and Parameter Certificates.py",
+      "expected": "ALL B3-R5 DERIVED CONJUGACY AND PARAMETER CHECKS PASSED (8/8)"
+    },
+    {
+      "round": "R6",
+      "range": "B3-DM-53—60",
+      "program": "验证·Verification/B3-R6方法与失效证书·Method and Failure Certificates.py",
+      "expected": "ALL B3-R6 METHOD AND FAILURE CHECKS PASSED (8/8)"
+    },
+    {
+      "round": "R7",
+      "range": "B3-DM-61—74",
+      "program": "验证·Verification/B3-R7谱系与退化证书·Genealogy and Degeneracy Certificates.py",
+      "expected": "ALL B3-R7 GENEALOGY AND DEGENERACY CERTIFICATES PASSED 14/14"
+    },
+    {
+      "round": "R7",
+      "range": "B3-DM-75",
+      "program": "验证·Verification/B3-R7逐卡分案证书·Card-by-Card Case Certificates.py",
+      "expected": "EXECUTED 382 | NOT_APPLICABLE 157 | TOTAL 539"
+    },
+    {
+      "round": "R8",
+      "range": "B3-DM-76—84",
+      "program": "验证·Verification/B3-R8问题与边界证书·Problem and Boundary Certificates.py",
+      "expected": "ALL B3-R8 PROBLEM AND BOUNDARY CERTIFICATES PASSED 9/9"
+    },
+    {
+      "round": "R8",
+      "range": "B3-DM-85",
+      "program": "验证·Verification/B3-R8逐卡分案证书·Card-by-Card Problem Certificates.py",
+      "expected": "B3-DM-85 PASS | EXECUTED 40 | PLANNED 0 | TOTAL 40"
+    },
+    {
+      "round": "R9",
+      "range": "B3-DM-86",
+      "program": "验证·Verification/B3-R9习题独立重放·Independent Exercise Replay.py",
+      "expected": "B3-DM-86 PASS | 25/25 independent exact exercise replays; expected rejections included"
+    },
+    {
+      "round": "R9",
+      "range": "B3-DM-87",
+      "program": "验证·Verification/B3-R9全书复核证书·Whole-Book Review Certificates.py",
+      "expected": "B3-DM-87 PASS | 13 documents, 110 cards, 411 dependencies and all source/correction/rating gates"
+    }
+  ],
+  "source_review": {
+    "frozen_source_ids": [
+      "B3-S01",
+      "B3-S02",
+      "B3-S03",
+      "B3-S04",
+      "B3-S05",
+      "B3-S06"
+    ],
+    "implicit_seventh_source": false,
+    "c119_audit": "验证·Verification/B3-R9-C119来源审计.json",
+    "c119_result": "FROZEN_SOURCE_GAP_REMAINS",
+    "etc_access_date": "2026-12-07",
+    "etc_scope": "NOTATION AND COORDINATES and X(1)—X(18) only; no R9 web refresh",
+    "old_pending_policy": "Gallatly, Mackay and Forum Geometricorum remain PENDING without new evidence"
+  },
+  "corrections": [
+    {
+      "calibration_id": "B3-CAL-05",
+      "target": "B3-Q-06",
+      "historical_file": "问题图谱与研究边界·Problem Map and Research Boundaries.md",
+      "original_summary_dependencies": [
+        "T06-O04",
+        "T05-O01",
+        "T03-O03",
+        "B3-THM-13"
+      ],
+      "effective_dependencies": [
+        "T06-O04",
+        "T05-O01",
+        "T03-O01",
+        "B3-THM-13"
+      ],
+      "machine_card_dependencies": [
+        "T06-O04",
+        "T05-O01",
+        "T03-O01",
+        "B3-THM-13"
+      ],
+      "original_statement_location": "Chinese and English §3 summary tables",
+      "reason": "general circumconic formula and isogonal conjugacy use homogeneous barycentric coordinates",
+      "affected_card": "B3-Q-06 human-readable summary back-reference only; formula and machine card unchanged",
+      "tests_rerun": [
+        "B3-DM-81",
+        "B3-DM-85",
+        "B3-DM-87"
+      ],
+      "new_evidence_state": "APPEND_ONLY_CORRECTION_ACTIVE",
+      "historical_bytes_changed": false
+    }
+  ],
+  "rating_decisions": {
+    "L1": {
+      "decision": "REFUSED_ORIGINAL_R7_REQUEST",
+      "scope": "R1 frozen corpus and R7 actual coverage/deduplication/dependency/failure-path execution",
+      "blocker": "B3-R7-C119",
+      "reason": "no exact general equivalence and auditable frozen-source classical antipedal naming definition"
+    },
+    "L2": {
+      "decision": "SCOPED_AWARDED",
+      "scope": "R2—R8 axiom—theorem—method—exercise—research-boundary tutorial chain only",
+      "effective_reading_interface": "B3-CAL-05",
+      "includes_project_provisional_antipedal_construction": true,
+      "includes_classical_antipedal_naming_equivalence": false,
+      "activation_gate": "all final checks and actual 56-file restoration reverification pass"
+    },
+    "L3": {
+      "decision": "NOT_ADJUDICATED",
+      "future_specs": [
+        "B3-Q-07",
+        "B3-Q-08"
+      ]
+    },
+    "L4": {
+      "decision": "NOT_ADJUDICATED"
+    }
+  },
+  "delivery": {
+    "historical_R1_R8_payloads": 48,
+    "new_R9_payloads": 8,
+    "full_restored_payloads": 56,
+    "text_payloads": 13,
+    "verification_payloads": 43,
+    "layers": {
+      "text": {
+        "archive_root": "B3-R9-T/",
+        "files": 13
+      },
+      "verification": {
+        "archive_root": "B3-R9-V/",
+        "files": 42
+      },
+      "ledger": {
+        "archive_root": "B3-R9-L/",
+        "files": 1
+      }
+    },
+    "manifest_excludes_itself": true,
+    "requires_CRC_UTF8_byte_comparison_and_restored_acceptance": true,
+    "github_synchronized": false
+  }
+}

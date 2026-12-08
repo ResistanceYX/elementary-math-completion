@@ -1,0 +1,68 @@
+{
+  "round": "B3-R3",
+  "date": "2026-12-07",
+  "manifest_excludes_itself": true,
+  "canonical_payload_count_including_manifest": 11,
+  "files": [
+    {
+      "path": "核心定理 I·Core Theorems I.md",
+      "layer": "text",
+      "bytes": 52199,
+      "sha256": "a1303f169bcb77ab94640b560fc269529a9b86f49c2f6eb75f3ff17c1d3ac5fc"
+    },
+    {
+      "path": "测绘·Survey.md",
+      "layer": "text-dependency",
+      "bytes": 19075,
+      "sha256": "f284709ab9c27e6598ae1f7210eed340df274215a1630b9d2bea07ac41a8e1eb"
+    },
+    {
+      "path": "专著与原始文献·Monographs and Primary Sources.md",
+      "layer": "text-dependency",
+      "bytes": 14312,
+      "sha256": "f2ab15b1af4c8d7f68dcc5c049bbc6a35cf636e59ab373d4826dce61c39f810f"
+    },
+    {
+      "path": "施工规划·Construction Plan.md",
+      "layer": "text-dependency",
+      "bytes": 29350,
+      "sha256": "fc9fbc7581540d9e328f9078e3526a4277ee1e0ae8abd38e58a48d06509611ca"
+    },
+    {
+      "path": "施工校准与勘误·Construction Calibration and Corrections.md",
+      "layer": "text-dependency",
+      "bytes": 28405,
+      "sha256": "2b1a8ef9e24deee0014d30a4ba2b349ee4432c56a04370a02b19f7b4db909025"
+    },
+    {
+      "path": "语料冻结与卡片规范·Corpus Freeze and Card Schemas.md",
+      "layer": "text-dependency",
+      "bytes": 36329,
+      "sha256": "19fb894224f93f2da23f5fb5d663f278ef473d1116906f194d403bd5940f80d4"
+    },
+    {
+      "path": "公理与定义·Axioms and Definitions.md",
+      "layer": "text-dependency",
+      "bytes": 54128,
+      "sha256": "08f8da318bbd9c26176ed44a6552f8284c7dbe4dd07ea6e3d6c6281606bd0705"
+    },
+    {
+      "path": "验证·Verification/B3-R3定理证书与特殊分案·Theorem Certificates and Special Cases.py",
+      "layer": "verification",
+      "bytes": 24100,
+      "sha256": "856f4f61725f986f54839f7a2392b22a0ddaab1336514d47b8a8d1a99244e8d3"
+    },
+    {
+      "path": "验证·Verification/B3-R3交付验收·Delivery Acceptance.py",
+      "layer": "verification",
+      "bytes": 17276,
+      "sha256": "10e24bb70bc896ea51875ee91b79770c7e68fd1b4f0f9b705fceddc23f3fc0bd"
+    },
+    {
+      "path": "验证·Verification/B3-R3验证记录·Verification Record.md",
+      "layer": "verification",
+      "bytes": 15144,
+      "sha256": "357ca792167bc1b16345d9939470d0b73e74f1060e4546ceab818ffd967b4540"
+    }
+  ]
+}

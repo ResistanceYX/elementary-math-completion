@@ -1,0 +1,486 @@
+{
+  "round": "B3-R9",
+  "manifest_version": "B3-R9-v0.1",
+  "date": "2026-12-08",
+  "manifest_excludes_itself": true,
+  "canonical_payload_count_including_manifest": 56,
+  "new_R9_canonical_payload_count_including_manifest": 8,
+  "historical_R1_R8_canonical_payload_count": 48,
+  "full_restored_canonical_payload_count": 56,
+  "text_payload_count": 13,
+  "verification_payload_count": 43,
+  "historical_manifest_entry_count_replayed": 96,
+  "layer_file_counts": {
+    "text": 13,
+    "verification": 42,
+    "ledger": 1
+  },
+  "archive_roots": {
+    "text": "B3-R9-T/",
+    "verification": "B3-R9-V/",
+    "ledger": "B3-R9-L/"
+  },
+  "ledger_archive_path": "B3-R9-L/B3-R9文件清单.json",
+  "restoration": {
+    "text": "copy the thirteen B3-R9-T files into the B3 root",
+    "verification": "copy the forty-two B3-R9-V files into 验证·Verification/",
+    "ledger": "copy B3-R9-L/B3-R9文件清单.json into 验证·Verification/",
+    "acceptance": "python3 -B 验证·Verification/B3-R9交付验收·Delivery Acceptance.py --b3-root <restored-B3-root> --yiu-pdf <same-frozen-Yiu.pdf> --require-frozen-pdf"
+  },
+  "packages_are_complete_disjoint_layers_not_increments": true,
+  "requires_zip_crc_utf8_and_byte_comparison": true,
+  "github_synchronized": false,
+  "security": "没有新增凭据、秘密文件、敏感数据操作或其他安全授权。",
+  "new_R9_paths": [
+    "全书复核与边界固化·Whole-Book Review and Boundary Consolidation.md",
+    "验证·Verification/B3-R9-C119来源审计.json",
+    "验证·Verification/B3-R9习题独立重放·Independent Exercise Replay.py",
+    "验证·Verification/B3-R9交付验收·Delivery Acceptance.py",
+    "验证·Verification/B3-R9全书复核台账.json",
+    "验证·Verification/B3-R9全书复核证书·Whole-Book Review Certificates.py",
+    "验证·Verification/B3-R9文件清单.json",
+    "验证·Verification/B3-R9验证记录·Verification Record.md"
+  ],
+  "files": [
+    {
+      "path": "三角形谱系与对象卡·Triangle Genealogy and Object Cards.md",
+      "layer": "text",
+      "archive_path": "B3-R9-T/三角形谱系与对象卡·Triangle Genealogy and Object Cards.md",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 490935,
+      "sha256": "755337d7fd66ba07a45971f6c3ead46372407a1792060557a392d07edee720c0"
+    },
+    {
+      "path": "专著与原始文献·Monographs and Primary Sources.md",
+      "layer": "text",
+      "archive_path": "B3-R9-T/专著与原始文献·Monographs and Primary Sources.md",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 14312,
+      "sha256": "f2ab15b1af4c8d7f68dcc5c049bbc6a35cf636e59ab373d4826dce61c39f810f"
+    },
+    {
+      "path": "全书复核与边界固化·Whole-Book Review and Boundary Consolidation.md",
+      "layer": "text",
+      "archive_path": "B3-R9-T/全书复核与边界固化·Whole-Book Review and Boundary Consolidation.md",
+      "role": "R9_NEW",
+      "bytes": 33231,
+      "sha256": "d348c6b5357a8ada2d5f19dac32bf48538c0ee678727520176f38cd155d6ffae"
+    },
+    {
+      "path": "公理与定义·Axioms and Definitions.md",
+      "layer": "text",
+      "archive_path": "B3-R9-T/公理与定义·Axioms and Definitions.md",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 54128,
+      "sha256": "08f8da318bbd9c26176ed44a6552f8284c7dbe4dd07ea6e3d6c6281606bd0705"
+    },
+    {
+      "path": "方法目录·Method Catalog.md",
+      "layer": "text",
+      "archive_path": "B3-R9-T/方法目录·Method Catalog.md",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 98754,
+      "sha256": "53dddc547e81dd0d83ae7910977b79c1f0eeb3afab94efbe05c10568df93b3a8"
+    },
+    {
+      "path": "施工校准与勘误·Construction Calibration and Corrections.md",
+      "layer": "text",
+      "archive_path": "B3-R9-T/施工校准与勘误·Construction Calibration and Corrections.md",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 28405,
+      "sha256": "2b1a8ef9e24deee0014d30a4ba2b349ee4432c56a04370a02b19f7b4db909025"
+    },
+    {
+      "path": "施工规划·Construction Plan.md",
+      "layer": "text",
+      "archive_path": "B3-R9-T/施工规划·Construction Plan.md",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 29350,
+      "sha256": "fc9fbc7581540d9e328f9078e3526a4277ee1e0ae8abd38e58a48d06509611ca"
+    },
+    {
+      "path": "核心定理 III·Core Theorems III.md",
+      "layer": "text",
+      "archive_path": "B3-R9-T/核心定理 III·Core Theorems III.md",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 89012,
+      "sha256": "3667db2cad4dd4c430c268ce53eb42a9acc104c632acfd549197884142637168"
+    },
+    {
+      "path": "核心定理 II·Core Theorems II.md",
+      "layer": "text",
+      "archive_path": "B3-R9-T/核心定理 II·Core Theorems II.md",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 61677,
+      "sha256": "cd4653f21bc744ee57bc43ef75bea95e6dc5ce58e6ad18365ffd677c55d73d71"
+    },
+    {
+      "path": "核心定理 I·Core Theorems I.md",
+      "layer": "text",
+      "archive_path": "B3-R9-T/核心定理 I·Core Theorems I.md",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 52199,
+      "sha256": "a1303f169bcb77ab94640b560fc269529a9b86f49c2f6eb75f3ff17c1d3ac5fc"
+    },
+    {
+      "path": "测绘·Survey.md",
+      "layer": "text",
+      "archive_path": "B3-R9-T/测绘·Survey.md",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 19075,
+      "sha256": "f284709ab9c27e6598ae1f7210eed340df274215a1630b9d2bea07ac41a8e1eb"
+    },
+    {
+      "path": "语料冻结与卡片规范·Corpus Freeze and Card Schemas.md",
+      "layer": "text",
+      "archive_path": "B3-R9-T/语料冻结与卡片规范·Corpus Freeze and Card Schemas.md",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 36329,
+      "sha256": "19fb894224f93f2da23f5fb5d663f278ef473d1116906f194d403bd5940f80d4"
+    },
+    {
+      "path": "问题图谱与研究边界·Problem Map and Research Boundaries.md",
+      "layer": "text",
+      "archive_path": "B3-R9-T/问题图谱与研究边界·Problem Map and Research Boundaries.md",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 114822,
+      "sha256": "cd3976286a76aa559660292cf300a8d789d1438bb9240eb41f924e68d1a95ca5"
+    },
+    {
+      "path": "验证·Verification/B3-R1交付验收·Delivery Acceptance.py",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R1交付验收·Delivery Acceptance.py",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 7461,
+      "sha256": "5de8639a7f0fa8989717a459d82e7ff4dc691977b30f6c67d86ac2b66a9924cd"
+    },
+    {
+      "path": "验证·Verification/B3-R1坐标与退化校准·Coordinate Calibration.py",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R1坐标与退化校准·Coordinate Calibration.py",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 12804,
+      "sha256": "2de6a5f6af183f54fb5b6a7b561fd2d4071dfc1c2603e2481309308e65f3dbed"
+    },
+    {
+      "path": "验证·Verification/B3-R1文件清单.json",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R1文件清单.json",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 3002,
+      "sha256": "82895a774ac2cfda907b8e1ae282212d9ba7066094d9dd20c42f91fcc5876976"
+    },
+    {
+      "path": "验证·Verification/B3-R1验证记录·Verification Record.md",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R1验证记录·Verification Record.md",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 17739,
+      "sha256": "7cd6b452910e1abcccdd24268b23fd0b30c771b7ae14bfc1b2f990b95a98509a"
+    },
+    {
+      "path": "验证·Verification/B3-R2交付验收·Delivery Acceptance.py",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R2交付验收·Delivery Acceptance.py",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 11044,
+      "sha256": "4b80b08a83de113505fcffb7f3508760b00c5da00c350cfac75fdf860bbe5a94"
+    },
+    {
+      "path": "验证·Verification/B3-R2文件清单.json",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R2文件清单.json",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 2153,
+      "sha256": "40d4fae67732c06c3c699400c661af8cd4ec370932913690fa58b689cf5e1bc5"
+    },
+    {
+      "path": "验证·Verification/B3-R2符号与构造证书·Symbolic and Construction Certificates.py",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R2符号与构造证书·Symbolic and Construction Certificates.py",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 23535,
+      "sha256": "7dc09a06449bfb96329fdf9c5cf95f7a34c2aee1cff951831739ee562b904257"
+    },
+    {
+      "path": "验证·Verification/B3-R2验证记录·Verification Record.md",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R2验证记录·Verification Record.md",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 16266,
+      "sha256": "9cecc93f3fa83a6909e4e77c7888ac6f6999309b20ff7d5ce9b98eef2a34ba57"
+    },
+    {
+      "path": "验证·Verification/B3-R3交付验收·Delivery Acceptance.py",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R3交付验收·Delivery Acceptance.py",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 17276,
+      "sha256": "10e24bb70bc896ea51875ee91b79770c7e68fd1b4f0f9b705fceddc23f3fc0bd"
+    },
+    {
+      "path": "验证·Verification/B3-R3定理证书与特殊分案·Theorem Certificates and Special Cases.py",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R3定理证书与特殊分案·Theorem Certificates and Special Cases.py",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 24100,
+      "sha256": "856f4f61725f986f54839f7a2392b22a0ddaab1336514d47b8a8d1a99244e8d3"
+    },
+    {
+      "path": "验证·Verification/B3-R3文件清单.json",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R3文件清单.json",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 2363,
+      "sha256": "bafd01bfd43016078c8e2af2bf286ead55b03dddcc5bcf0583a733e66305f574"
+    },
+    {
+      "path": "验证·Verification/B3-R3验证记录·Verification Record.md",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R3验证记录·Verification Record.md",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 15144,
+      "sha256": "357ca792167bc1b16345d9939470d0b73e74f1060e4546ceab818ffd967b4540"
+    },
+    {
+      "path": "验证·Verification/B3-R4中心与相切证书·Center and Tangency Certificates.py",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R4中心与相切证书·Center and Tangency Certificates.py",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 22957,
+      "sha256": "57fc0cf61bc764f1c1146cff927a3c71a1822aaea788c1dd6fed3b35277829ac"
+    },
+    {
+      "path": "验证·Verification/B3-R4交付验收·Delivery Acceptance.py",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R4交付验收·Delivery Acceptance.py",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 17614,
+      "sha256": "828fae3ec1d4f5dba52f90e1ec8ea9ad723d97be823a16ad8fe893e0139a79d3"
+    },
+    {
+      "path": "验证·Verification/B3-R4文件清单.json",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R4文件清单.json",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 2533,
+      "sha256": "3b63c9690884644b7264c1b8f0a1230a66ce76161c00371c349948194f580eae"
+    },
+    {
+      "path": "验证·Verification/B3-R4验证记录·Verification Record.md",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R4验证记录·Verification Record.md",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 12883,
+      "sha256": "712c69e9c8083449d0bcfda0351aa3fa3cc049ae7e9ca76f5654e18ed1a29564"
+    },
+    {
+      "path": "验证·Verification/B3-R5交付验收·Delivery Acceptance.py",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R5交付验收·Delivery Acceptance.py",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 18947,
+      "sha256": "fc500c5556d84d4f3e9d640aa94939f610e6a14381f7be3d019881975b5dfb86"
+    },
+    {
+      "path": "验证·Verification/B3-R5文件清单.json",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R5文件清单.json",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 2759,
+      "sha256": "ad30a51b1333556f728e581f771168e41440a72b7fb798af2396b41f6be9e835"
+    },
+    {
+      "path": "验证·Verification/B3-R5派生共轭与参数证书·Derived Conjugacy and Parameter Certificates.py",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R5派生共轭与参数证书·Derived Conjugacy and Parameter Certificates.py",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 38679,
+      "sha256": "024f1118c56515511984f1614fd51a982c6c44a9735f2d9e01930f4ed9dea281"
+    },
+    {
+      "path": "验证·Verification/B3-R5验证记录·Verification Record.md",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R5验证记录·Verification Record.md",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 13439,
+      "sha256": "658403bf08ad4886ca94c9becd9b91e404584fe2435f15db60710269ad301f3d"
+    },
+    {
+      "path": "验证·Verification/B3-R6交付验收·Delivery Acceptance.py",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R6交付验收·Delivery Acceptance.py",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 20316,
+      "sha256": "7305d862ac4708ed101423c541ad7eaf404b2905bdd8b2e40b19f0912ad1ff01"
+    },
+    {
+      "path": "验证·Verification/B3-R6文件清单.json",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R6文件清单.json",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 2941,
+      "sha256": "b53045e1298f52f32ff0591796db85761e89ecd1f837e7e01cee262ca832df38"
+    },
+    {
+      "path": "验证·Verification/B3-R6方法与失效证书·Method and Failure Certificates.py",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R6方法与失效证书·Method and Failure Certificates.py",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 15648,
+      "sha256": "d857b53209359e1767caf62ddb2778ff26a9bbfa80531891c9b7671ee8625694"
+    },
+    {
+      "path": "验证·Verification/B3-R6验证记录·Verification Record.md",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R6验证记录·Verification Record.md",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 14513,
+      "sha256": "4dc655105c49b35d70d0b9bdd5a2bbbca01c32008b9df48264a1fbe2a573731c"
+    },
+    {
+      "path": "验证·Verification/B3-R7交付验收·Delivery Acceptance.py",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R7交付验收·Delivery Acceptance.py",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 29054,
+      "sha256": "0c1372cbc1236553e2da6603a5ad953048af8aab1ea1566f6989ba6974c2a8a2"
+    },
+    {
+      "path": "验证·Verification/B3-R7候选与去重台账.json",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R7候选与去重台账.json",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 719197,
+      "sha256": "054474347463da164aa1289e0c125cbf646a195a45c82f3405c0fe259139d403"
+    },
+    {
+      "path": "验证·Verification/B3-R7文件清单.json",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R7文件清单.json",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 3756,
+      "sha256": "836e3880e7a6101ddcafe0160ec2252918c52bca9626fd30a5e5c0614508cd97"
+    },
+    {
+      "path": "验证·Verification/B3-R7谱系与退化证书·Genealogy and Degeneracy Certificates.py",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R7谱系与退化证书·Genealogy and Degeneracy Certificates.py",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 46210,
+      "sha256": "d6fb05172249a451b48ecf62255cb0b2af84c2f17351d7ee876781d73761cd03"
+    },
+    {
+      "path": "验证·Verification/B3-R7逐卡分案证书·Card-by-Card Case Certificates.py",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R7逐卡分案证书·Card-by-Card Case Certificates.py",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 38450,
+      "sha256": "547edf86f488c5c67940ea26a3f5b93dbe8d45e64dac58d3240819e5bf39f886"
+    },
+    {
+      "path": "验证·Verification/B3-R7验证记录·Verification Record.md",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R7验证记录·Verification Record.md",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 26750,
+      "sha256": "44e923efb69c90a91738c9b046a5939ed394e3b080fb9a337e0e8cd2977a23e4"
+    },
+    {
+      "path": "验证·Verification/B3-R8交付验收·Delivery Acceptance.py",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R8交付验收·Delivery Acceptance.py",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 22926,
+      "sha256": "c03d9cf033e49d2b80682747ecd3828d5668264beb93d4c5ee5e0e15ae8da4b2"
+    },
+    {
+      "path": "验证·Verification/B3-R8文件清单.json",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R8文件清单.json",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 4042,
+      "sha256": "1aeda9f61a7fec7b40fb2575e17b7a9e27db1b46a78d0ffffc8d8fb677693740"
+    },
+    {
+      "path": "验证·Verification/B3-R8逐卡分案证书·Card-by-Card Problem Certificates.py",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R8逐卡分案证书·Card-by-Card Problem Certificates.py",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 13273,
+      "sha256": "f008bce8c04b1be987d02e113f7e57fbcf75925b9ae4bebf386b4b545009cab3"
+    },
+    {
+      "path": "验证·Verification/B3-R8问题与边界台账.json",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R8问题与边界台账.json",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 86594,
+      "sha256": "378d059621a1ebf8308d42afa98a49f23af4160cfbb175d964354b5e2cefa1ee"
+    },
+    {
+      "path": "验证·Verification/B3-R8问题与边界证书·Problem and Boundary Certificates.py",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R8问题与边界证书·Problem and Boundary Certificates.py",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 23679,
+      "sha256": "cb9c2e3740733cf102b659739b160e3ab3ffa5f088fdd72613ee1f4d300bf281"
+    },
+    {
+      "path": "验证·Verification/B3-R8验证记录·Verification Record.md",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R8验证记录·Verification Record.md",
+      "role": "HISTORICAL_R1_R8",
+      "bytes": 23725,
+      "sha256": "f42c1e5cee28ad7353900a42cca0335eb3a0592a97b93440dbb82bf198662c56"
+    },
+    {
+      "path": "验证·Verification/B3-R9-C119来源审计.json",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R9-C119来源审计.json",
+      "role": "R9_NEW",
+      "bytes": 1476,
+      "sha256": "4e3cd356bb7e3e3f05acc5e14843144fefe10084b2fd6dc0d7e7b85511a407d6"
+    },
+    {
+      "path": "验证·Verification/B3-R9习题独立重放·Independent Exercise Replay.py",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R9习题独立重放·Independent Exercise Replay.py",
+      "role": "R9_NEW",
+      "bytes": 18396,
+      "sha256": "4fb497a90055079852be1a9de637062f8f66d5ecd1ca62ebff2b99a8df11bf31"
+    },
+    {
+      "path": "验证·Verification/B3-R9交付验收·Delivery Acceptance.py",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R9交付验收·Delivery Acceptance.py",
+      "role": "R9_NEW",
+      "bytes": 12425,
+      "sha256": "2e7e2c0776c36f7b88e8afc68e1ea574407632d0037ac3bfa92c7b94ccbb6c17"
+    },
+    {
+      "path": "验证·Verification/B3-R9全书复核台账.json",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R9全书复核台账.json",
+      "role": "R9_NEW",
+      "bytes": 18104,
+      "sha256": "fd3e20c5afc2fa47de2bedc43bc258d2c8ea383507057a9202422f52f1431f4f"
+    },
+    {
+      "path": "验证·Verification/B3-R9全书复核证书·Whole-Book Review Certificates.py",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R9全书复核证书·Whole-Book Review Certificates.py",
+      "role": "R9_NEW",
+      "bytes": 26043,
+      "sha256": "1cc09b182f8360b63473e2878eccc2d36948f8da15e5fe4700e540575b736cb2"
+    },
+    {
+      "path": "验证·Verification/B3-R9验证记录·Verification Record.md",
+      "layer": "verification",
+      "archive_path": "B3-R9-V/B3-R9验证记录·Verification Record.md",
+      "role": "R9_NEW",
+      "bytes": 29745,
+      "sha256": "a348da1e5ac8f64010c717632b2f40b2bf814773a4fe1007f6a3ca9ae4440d44"
+    }
+  ]
+}

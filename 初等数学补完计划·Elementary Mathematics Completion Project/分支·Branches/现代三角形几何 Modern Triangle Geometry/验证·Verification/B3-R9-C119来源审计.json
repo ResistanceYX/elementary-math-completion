@@ -1,0 +1,32 @@
+{
+  "schema": "B3-R9-C119-frozen-source-audit-v0.1",
+  "audit_date": "2026-12-08",
+  "candidate_id": "B3-R7-C119",
+  "source_id": "B3-S01",
+  "sha256": "3fd970c3a7cabb180fd187df466f7463164e7a1746aae28e646eaaaaa20215fa",
+  "pdf_pages": 160,
+  "extraction": {
+    "program": "pdftotext",
+    "layout_flag": false,
+    "input": "the frozen PDF identified by the SHA256 above",
+    "output": "temporary plain text; not a new canonical or generative corpus",
+    "fresh_extraction_characters": 187927
+  },
+  "fresh_extraction_characters": 187927,
+  "search_terms": {
+    "antipedal": 0,
+    "anti-pedal": 0,
+    "anti–pedal": 0,
+    "anti—pedal": 0
+  },
+  "pedal_occurrences": 60,
+  "matching": "case-insensitive literal substring counts on the fresh default pdftotext extraction",
+  "result": "FROZEN_SOURCE_GAP_REMAINS",
+  "scope": "Exact frozen-file terminology audit for C119; no external web search and no new generative corpus.",
+  "non_entailments": [
+    "不证明外部世界不存在经典反垂足定义／does not prove that no classical antipedal definition exists elsewhere",
+    "不证明任意点上项目构造与经典构造不同／does not prove that the project and classical constructions differ at every point",
+    "P=O 特例不解决任意 P 的一般命名等价／the P=O special case does not settle general naming equivalence for arbitrary P"
+  ],
+  "security": "没有新增凭据、秘密文件、敏感数据操作或其他安全授权。"
+}

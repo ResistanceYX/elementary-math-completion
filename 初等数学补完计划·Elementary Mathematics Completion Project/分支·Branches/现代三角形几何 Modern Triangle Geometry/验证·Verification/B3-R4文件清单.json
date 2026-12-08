@@ -1,0 +1,73 @@
+{
+  "round": "B3-R4",
+  "manifest_excludes_itself": true,
+  "canonical_payload_count_including_manifest": 12,
+  "files": [
+    {
+      "path": "核心定理 II·Core Theorems II.md",
+      "layer": "text",
+      "bytes": 61677,
+      "sha256": "cd4653f21bc744ee57bc43ef75bea95e6dc5ce58e6ad18365ffd677c55d73d71"
+    },
+    {
+      "path": "验证·Verification/B3-R4验证记录·Verification Record.md",
+      "layer": "verification",
+      "bytes": 12883,
+      "sha256": "712c69e9c8083449d0bcfda0351aa3fa3cc049ae7e9ca76f5654e18ed1a29564"
+    },
+    {
+      "path": "验证·Verification/B3-R4中心与相切证书·Center and Tangency Certificates.py",
+      "layer": "verification",
+      "bytes": 22957,
+      "sha256": "57fc0cf61bc764f1c1146cff927a3c71a1822aaea788c1dd6fed3b35277829ac"
+    },
+    {
+      "path": "验证·Verification/B3-R4交付验收·Delivery Acceptance.py",
+      "layer": "verification",
+      "bytes": 17614,
+      "sha256": "828fae3ec1d4f5dba52f90e1ec8ea9ad723d97be823a16ad8fe893e0139a79d3"
+    },
+    {
+      "path": "核心定理 I·Core Theorems I.md",
+      "layer": "text-dependency",
+      "bytes": 52199,
+      "sha256": "a1303f169bcb77ab94640b560fc269529a9b86f49c2f6eb75f3ff17c1d3ac5fc"
+    },
+    {
+      "path": "测绘·Survey.md",
+      "layer": "text-dependency",
+      "bytes": 19075,
+      "sha256": "f284709ab9c27e6598ae1f7210eed340df274215a1630b9d2bea07ac41a8e1eb"
+    },
+    {
+      "path": "专著与原始文献·Monographs and Primary Sources.md",
+      "layer": "text-dependency",
+      "bytes": 14312,
+      "sha256": "f2ab15b1af4c8d7f68dcc5c049bbc6a35cf636e59ab373d4826dce61c39f810f"
+    },
+    {
+      "path": "施工规划·Construction Plan.md",
+      "layer": "text-dependency",
+      "bytes": 29350,
+      "sha256": "fc9fbc7581540d9e328f9078e3526a4277ee1e0ae8abd38e58a48d06509611ca"
+    },
+    {
+      "path": "施工校准与勘误·Construction Calibration and Corrections.md",
+      "layer": "text-dependency",
+      "bytes": 28405,
+      "sha256": "2b1a8ef9e24deee0014d30a4ba2b349ee4432c56a04370a02b19f7b4db909025"
+    },
+    {
+      "path": "语料冻结与卡片规范·Corpus Freeze and Card Schemas.md",
+      "layer": "text-dependency",
+      "bytes": 36329,
+      "sha256": "19fb894224f93f2da23f5fb5d663f278ef473d1116906f194d403bd5940f80d4"
+    },
+    {
+      "path": "公理与定义·Axioms and Definitions.md",
+      "layer": "text-dependency",
+      "bytes": 54128,
+      "sha256": "08f8da318bbd9c26176ed44a6552f8284c7dbe4dd07ea6e3d6c6281606bd0705"
+    }
+  ]
+}

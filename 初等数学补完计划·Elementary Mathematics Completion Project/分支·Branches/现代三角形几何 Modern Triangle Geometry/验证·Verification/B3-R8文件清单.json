@@ -1,0 +1,112 @@
+{
+  "round": "B3-R8",
+  "manifest_excludes_itself": true,
+  "canonical_payload_count_including_manifest": 18,
+  "new_R8_canonical_payload_count_including_manifest": 7,
+  "historical_R1_R7_canonical_payload_count": 41,
+  "full_restored_canonical_payload_count": 48,
+  "files": [
+    {
+      "path": "问题图谱与研究边界·Problem Map and Research Boundaries.md",
+      "layer": "text",
+      "bytes": 114822,
+      "sha256": "cd3976286a76aa559660292cf300a8d789d1438bb9240eb41f924e68d1a95ca5"
+    },
+    {
+      "path": "验证·Verification/B3-R8验证记录·Verification Record.md",
+      "layer": "verification",
+      "bytes": 23725,
+      "sha256": "f42c1e5cee28ad7353900a42cca0335eb3a0592a97b93440dbb82bf198662c56"
+    },
+    {
+      "path": "验证·Verification/B3-R8问题与边界证书·Problem and Boundary Certificates.py",
+      "layer": "verification",
+      "bytes": 23679,
+      "sha256": "cb9c2e3740733cf102b659739b160e3ab3ffa5f088fdd72613ee1f4d300bf281"
+    },
+    {
+      "path": "验证·Verification/B3-R8逐卡分案证书·Card-by-Card Problem Certificates.py",
+      "layer": "verification",
+      "bytes": 13273,
+      "sha256": "f008bce8c04b1be987d02e113f7e57fbcf75925b9ae4bebf386b4b545009cab3"
+    },
+    {
+      "path": "验证·Verification/B3-R8问题与边界台账.json",
+      "layer": "verification",
+      "bytes": 86594,
+      "sha256": "378d059621a1ebf8308d42afa98a49f23af4160cfbb175d964354b5e2cefa1ee"
+    },
+    {
+      "path": "验证·Verification/B3-R8交付验收·Delivery Acceptance.py",
+      "layer": "verification",
+      "bytes": 22926,
+      "sha256": "c03d9cf033e49d2b80682747ecd3828d5668264beb93d4c5ee5e0e15ae8da4b2"
+    },
+    {
+      "path": "方法目录·Method Catalog.md",
+      "layer": "text-dependency",
+      "bytes": 98754,
+      "sha256": "53dddc547e81dd0d83ae7910977b79c1f0eeb3afab94efbe05c10568df93b3a8"
+    },
+    {
+      "path": "三角形谱系与对象卡·Triangle Genealogy and Object Cards.md",
+      "layer": "text-dependency",
+      "bytes": 490935,
+      "sha256": "755337d7fd66ba07a45971f6c3ead46372407a1792060557a392d07edee720c0"
+    },
+    {
+      "path": "核心定理 III·Core Theorems III.md",
+      "layer": "text-dependency",
+      "bytes": 89012,
+      "sha256": "3667db2cad4dd4c430c268ce53eb42a9acc104c632acfd549197884142637168"
+    },
+    {
+      "path": "核心定理 II·Core Theorems II.md",
+      "layer": "text-dependency",
+      "bytes": 61677,
+      "sha256": "cd4653f21bc744ee57bc43ef75bea95e6dc5ce58e6ad18365ffd677c55d73d71"
+    },
+    {
+      "path": "核心定理 I·Core Theorems I.md",
+      "layer": "text-dependency",
+      "bytes": 52199,
+      "sha256": "a1303f169bcb77ab94640b560fc269529a9b86f49c2f6eb75f3ff17c1d3ac5fc"
+    },
+    {
+      "path": "测绘·Survey.md",
+      "layer": "text-dependency",
+      "bytes": 19075,
+      "sha256": "f284709ab9c27e6598ae1f7210eed340df274215a1630b9d2bea07ac41a8e1eb"
+    },
+    {
+      "path": "专著与原始文献·Monographs and Primary Sources.md",
+      "layer": "text-dependency",
+      "bytes": 14312,
+      "sha256": "f2ab15b1af4c8d7f68dcc5c049bbc6a35cf636e59ab373d4826dce61c39f810f"
+    },
+    {
+      "path": "施工规划·Construction Plan.md",
+      "layer": "text-dependency",
+      "bytes": 29350,
+      "sha256": "fc9fbc7581540d9e328f9078e3526a4277ee1e0ae8abd38e58a48d06509611ca"
+    },
+    {
+      "path": "施工校准与勘误·Construction Calibration and Corrections.md",
+      "layer": "text-dependency",
+      "bytes": 28405,
+      "sha256": "2b1a8ef9e24deee0014d30a4ba2b349ee4432c56a04370a02b19f7b4db909025"
+    },
+    {
+      "path": "语料冻结与卡片规范·Corpus Freeze and Card Schemas.md",
+      "layer": "text-dependency",
+      "bytes": 36329,
+      "sha256": "19fb894224f93f2da23f5fb5d663f278ef473d1116906f194d403bd5940f80d4"
+    },
+    {
+      "path": "公理与定义·Axioms and Definitions.md",
+      "layer": "text-dependency",
+      "bytes": 54128,
+      "sha256": "08f8da318bbd9c26176ed44a6552f8284c7dbe4dd07ea6e3d6c6281606bd0705"
+    }
+  ]
+}

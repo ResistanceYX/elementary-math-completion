@@ -1,0 +1,73 @@
+{
+  "manifest_version": "B3-R1-v0.1",
+  "date": "2026-12-07",
+  "canonical_b3_directory": "初等数学补完计划·Elementary Mathematics Completion Project/分支·Branches/现代三角形几何·Modern Triangle Geometry",
+  "manifest_excludes_itself": true,
+  "packages_are_increments_not_full_repository": true,
+  "files": [
+    {
+      "layer": "T",
+      "archive_path": "B3-R1-T/测绘·Survey.md",
+      "canonical_path": "测绘·Survey.md",
+      "bytes": 19075,
+      "sha256": "f284709ab9c27e6598ae1f7210eed340df274215a1630b9d2bea07ac41a8e1eb",
+      "role": "protected_baseline"
+    },
+    {
+      "layer": "T",
+      "archive_path": "B3-R1-T/专著与原始文献·Monographs and Primary Sources.md",
+      "canonical_path": "专著与原始文献·Monographs and Primary Sources.md",
+      "bytes": 14312,
+      "sha256": "f2ab15b1af4c8d7f68dcc5c049bbc6a35cf636e59ab373d4826dce61c39f810f",
+      "role": "protected_baseline"
+    },
+    {
+      "layer": "T",
+      "archive_path": "B3-R1-T/施工规划·Construction Plan.md",
+      "canonical_path": "施工规划·Construction Plan.md",
+      "bytes": 29350,
+      "sha256": "fc9fbc7581540d9e328f9078e3526a4277ee1e0ae8abd38e58a48d06509611ca",
+      "role": "protected_baseline"
+    },
+    {
+      "layer": "T",
+      "archive_path": "B3-R1-T/施工校准与勘误·Construction Calibration and Corrections.md",
+      "canonical_path": "施工校准与勘误·Construction Calibration and Corrections.md",
+      "bytes": 28405,
+      "sha256": "2b1a8ef9e24deee0014d30a4ba2b349ee4432c56a04370a02b19f7b4db909025",
+      "role": "r1_treatise"
+    },
+    {
+      "layer": "T",
+      "archive_path": "B3-R1-T/语料冻结与卡片规范·Corpus Freeze and Card Schemas.md",
+      "canonical_path": "语料冻结与卡片规范·Corpus Freeze and Card Schemas.md",
+      "bytes": 36329,
+      "sha256": "19fb894224f93f2da23f5fb5d663f278ef473d1116906f194d403bd5940f80d4",
+      "role": "r1_treatise"
+    },
+    {
+      "layer": "V",
+      "archive_path": "B3-R1-V/B3-R1坐标与退化校准·Coordinate Calibration.py",
+      "canonical_path": "验证·Verification/B3-R1坐标与退化校准·Coordinate Calibration.py",
+      "bytes": 12804,
+      "sha256": "2de6a5f6af183f54fb5b6a7b561fd2d4071dfc1c2603e2481309308e65f3dbed",
+      "role": "r1_verification"
+    },
+    {
+      "layer": "V",
+      "archive_path": "B3-R1-V/B3-R1交付验收·Delivery Acceptance.py",
+      "canonical_path": "验证·Verification/B3-R1交付验收·Delivery Acceptance.py",
+      "bytes": 7461,
+      "sha256": "5de8639a7f0fa8989717a459d82e7ff4dc691977b30f6c67d86ac2b66a9924cd",
+      "role": "r1_verification"
+    },
+    {
+      "layer": "V",
+      "archive_path": "B3-R1-V/B3-R1验证记录·Verification Record.md",
+      "canonical_path": "验证·Verification/B3-R1验证记录·Verification Record.md",
+      "bytes": 17739,
+      "sha256": "7cd6b452910e1abcccdd24268b23fd0b30c771b7ae14bfc1b2f990b95a98509a",
+      "role": "r1_verification"
+    }
+  ]
+}
